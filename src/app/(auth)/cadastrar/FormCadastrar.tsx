@@ -38,10 +38,16 @@ export function FormCadastrar({ cadastroPublico }: { cadastroPublico: boolean })
     }
     if (data.session) {
       // Sem confirmação de e-mail: já há sessão, então registra o aceite agora.
-      await supabase
+      const { error: erroTermos } = await supabase
         .from("perfis")
         .update({ termos_aceitos_em: new Date().toISOString() })
         .eq("id", data.session.user.id);
+      if (erroTermos) {
+        // Conta criada, mas o aceite não foi gravado: a tela de termos permite aceitar de novo.
+        router.replace("/termos?aceitar=1");
+        router.refresh();
+        return;
+      }
       router.replace("/"); router.refresh();
       return;
     }
