@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import { lerBase, validarBase, validarDados, type BaseBruta } from "@/conteudo/validar";
+import { avaliarCasoExemplo } from "@/motor/investigacao";
 
 const FIXTURE = "tests/fixtures/conteudo";
 
@@ -18,11 +19,28 @@ function errosCom(b: BaseBruta, id: string, opts = {}) {
 
 describe("validarBase", () => {
   it("fixture válida não gera erros", () => {
-    expect(validarBase(FIXTURE).erros).toEqual([]);
+    expect(validarBase(FIXTURE, { avaliarCasoExemplo }).erros).toEqual([]);
   });
 
   it("base real (conteudo/) é válida", () => {
-    expect(validarBase("conteudo").erros).toEqual([]);
+    expect(validarBase("conteudo", { avaliarCasoExemplo }).erros).toEqual([]);
+  });
+
+  it("caso de exemplo que não bate com o motor gera erro", () => {
+    const b = base();
+    (b.arquivos["casos-exemplo/ombro_biceps.yaml"] as Any).espera.primeira = "slap";
+    const { erros } = validarDados(b, { avaliarCasoExemplo });
+    expect(erros).toHaveLength(1);
+    expect(erros[0]).toContain("casos-exemplo/ombro_biceps.yaml");
+    expect(erros[0]).toContain("esperava slap");
+  });
+
+  it("nível esperado do caso de exemplo só aceita alta/media/baixa", () => {
+    const b = base();
+    (b.arquivos["casos-exemplo/ombro_biceps.yaml"] as Any).espera.nivel = "alto";
+    const { erros } = validarDados(b);
+    expect(erros).toHaveLength(1);
+    expect(erros[0]).toContain("espera.nivel");
   });
 
   it("PMID inexistente", () => {

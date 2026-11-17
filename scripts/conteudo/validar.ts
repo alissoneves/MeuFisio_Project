@@ -1,7 +1,7 @@
 import { validarBase } from "../../src/conteudo/validar";
+import { avaliarCasoExemplo } from "../../src/motor/investigacao";
 
-// A regra de casos-exemplo será conectada pela Task 4 (avaliarCasoExemplo).
-const { erros } = validarBase("conteudo");
+const { erros } = validarBase("conteudo", { avaliarCasoExemplo });
 if (erros.length > 0) {
   console.error(`Base de conteúdo inválida (${erros.length} erro(s)):`);
   for (const e of erros) console.error(` - ${e}`);

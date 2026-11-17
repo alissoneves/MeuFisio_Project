@@ -30,6 +30,14 @@ perguntas:
     opcoes:
       - { id: sim, rotulo: "Sim", pesos: { slap: 2 } }
       - { id: nao, rotulo: "Não", pesos: {} }
+  - id: irradia
+    texto: "A dor desce pelo braço?"
+    porque: "Dor que irradia pode vir da coluna cervical."
+    mostrar_se: null
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: {} }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
 condicoes:
   - id: tendinopatia_biceps
     nome: "Tendinopatia da cabeça longa do bíceps"

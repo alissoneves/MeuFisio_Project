@@ -36,6 +36,7 @@ describe("compilarBase", () => {
         "pergunta:ombro.local_dor",
         "pergunta:ombro.dor_noturna",
         "pergunta:ombro.estalo",
+        "pergunta:ombro.irradia",
         "condicao:ombro.tendinopatia_biceps",
         "condicao:ombro.slap",
         "conduta:ombro.tendinopatia_biceps.excentrico_biceps",

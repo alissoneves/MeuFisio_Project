@@ -180,7 +180,7 @@ export const CasoExemploSchema = z.strictObject({
   regiao: IdSchema,
   respostas: z.record(IdSchema, z.string()),
   testes: z.record(IdSchema, z.enum(["positivo", "negativo"])).default({}),
-  espera: z.strictObject({ primeira: IdSchema, nivel: z.string() }),
+  espera: z.strictObject({ primeira: IdSchema, nivel: z.enum(["alta", "media", "baixa"]) }),
 });
 export type CasoExemplo = z.infer<typeof CasoExemploSchema>;
 
