@@ -11,14 +11,19 @@
     "test:e2e": "playwright test",
     "conteudo:validar": "tsx scripts/conteudo/validar.ts",
     "conteudo:compilar": "tsx scripts/conteudo/compilar.ts",
-    "conteudo:pmids": "tsx scripts/conteudo/verificar-pmids.ts"
+    "conteudo:pmids": "tsx scripts/conteudo/verificar-pmids.ts",
+    "test:db": "dotenv -e .env.local -- sh -c \"supabase test db --db-url \\\"$SUPABASE_DB_URL\\\"\"",
+    "db:push": "dotenv -e .env.local -- sh -c \"supabase db push --db-url \\\"$SUPABASE_DB_URL\\\"\""
   },
   "dependencies": {
     "@serwist/turbopack": "^9.5.15",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.0",
     "esbuild": "^0.28.2",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
     "serwist": "^9.5.15",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
@@ -33,9 +38,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.0",
+    "dotenv-cli": "^11.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsdom": "^31.0.1",
+    "supabase": "^3.2.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
