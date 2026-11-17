@@ -9,7 +9,7 @@ language sql as $f$
   values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
 $f$;
 
-select plan(9);
+select plan(10);
 
 -- Estado controlado: cadastro fechado e convites de teste.
 update public.config_app set valor = 'false'::jsonb where chave = 'cadastro_publico';
@@ -47,6 +47,10 @@ select is(
   (select usado_por from public.convites where codigo = 'valido'),
   '00000000-0000-0000-0000-000000000006'::uuid,
   'convite fica com usado_por');
+
+select throws_ok(
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000008'::uuid, 'outro@teste.local', '{"convite":"valido"}'::jsonb)$$,
+  'P0001', 'Cadastro apenas por convite.', 'rejeita segundo usuário com convite já usado');
 
 select results_eq(
   $$select plano, papel from public.perfis where id = '00000000-0000-0000-0000-000000000006'$$,

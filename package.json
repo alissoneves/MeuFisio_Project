@@ -13,7 +13,7 @@
     "conteudo:compilar": "tsx scripts/conteudo/compilar.ts",
     "conteudo:pmids": "tsx scripts/conteudo/verificar-pmids.ts",
     "test:db": "dotenv -e .env.local -- tsx scripts/test-db.ts",
-    "db:push": "dotenv -e .env.local -- sh -c \"supabase db push --remote=\\\"$SUPABASE_DB_URL\\\"\"",
+    "db:push": "dotenv -e .env.local -- tsx scripts/db-push.ts",
     "convite:criar": "dotenv -e .env.local -- tsx scripts/criar-convite.ts"
   },
   "dependencies": {

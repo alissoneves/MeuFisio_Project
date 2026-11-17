@@ -9,7 +9,7 @@ language sql as $f$
   values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
 $f$;
 
-select plan(14);
+select plan(15);
 
 -- Cadastro público ligado só dentro desta transação, para criar usuários de teste.
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
@@ -43,6 +43,10 @@ select is(
   'B não altera casos de A');
 
 delete from public.casos;
+
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', true);
+select is((select count(*)::int from public.casos), 3, 'casos de A sobrevivem ao delete de B');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}', true);
 
 select throws_ok(
   $$insert into public.casos (id, usuario_id, estado, versao_conteudo)
@@ -84,6 +88,13 @@ select throws_ok(
 select throws_ok(
   $$insert into public.videos (teste_id, youtube_id) values ('t2', 'curto')$$,
   '23514', null, 'youtube_id inválido é rejeitado');
+
+-- Direito de exclusão: apagar o usuário remove seus casos.
+reset role;
+delete from auth.users where id = '00000000-0000-0000-0000-0000000000a1';
+select is(
+  (select count(*)::int from public.casos where usuario_id = '00000000-0000-0000-0000-0000000000a1'), 0,
+  'excluir usuário remove seus casos');
 
 select * from finish();
 rollback;

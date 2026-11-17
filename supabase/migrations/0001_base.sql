@@ -18,9 +18,9 @@ insert into public.config_app (chave, valor) values ('cadastro_publico', 'false'
 
 create table public.convites (
   codigo text primary key,
-  criado_por uuid,
+  criado_por uuid references auth.users (id) on delete set null,
   email text,
-  usado_por uuid,
+  usado_por uuid references auth.users (id) on delete set null,
   usado_em timestamptz,
   expira_em timestamptz not null,
   criado_em timestamptz not null default now()
@@ -35,7 +35,7 @@ create table public.liberacoes (
 create table public.revisoes (
   item text primary key,
   hash text not null,
-  revisado_por uuid,
+  revisado_por uuid references auth.users (id) on delete set null,
   revisado_em timestamptz,
   criado_em timestamptz not null default now()
 );
@@ -44,7 +44,7 @@ create table public.sugestoes (
   id uuid primary key default gen_random_uuid(),
   item text not null,
   texto text not null check (char_length(texto) between 3 and 2000),
-  autor uuid not null,
+  autor uuid not null references auth.users (id) on delete cascade,
   aplicada boolean not null default false,
   criado_em timestamptz not null default now()
 );
@@ -52,13 +52,13 @@ create table public.sugestoes (
 create table public.videos (
   teste_id text primary key,
   youtube_id text not null check (youtube_id ~ '^[A-Za-z0-9_-]{11}$'),
-  atualizado_por uuid,
+  atualizado_por uuid references auth.users (id) on delete set null,
   criado_em timestamptz not null default now()
 );
 
 create table public.casos (
   id uuid primary key,
-  usuario_id uuid not null,
+  usuario_id uuid not null references auth.users (id) on delete cascade,
   numero int not null,
   tipo text check (tipo in ('investigacao', 'avaliacao')),
   sexo text check (sexo in ('M', 'F', 'outro')),
