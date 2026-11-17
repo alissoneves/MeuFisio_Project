@@ -77,7 +77,7 @@ Mockups de referência em `docs/superpowers/specs/mockups/`:
 
 **Glossário**: lista pronta de termos e siglas com busca.
 
-**Visual**: tema claro e escuro seguindo o sistema, com alternância manual; acentos verde-menta `#3ee6a8` + azul `#1fb6d4`; ícones em círculo com gradiente nos itens de menu e navegação.
+**Visual**: tema claro e escuro seguindo o sistema, com alternância manual; acentos verde-menta `#3ee6a8` + azul `#1fb6d4`; ícones em círculo com gradiente nos itens de menu e navegação. **Somente ícones SVG próprios — nenhum emoji** (vários não aparecem no Windows 10). **Barra inferior: opção A de `mockups/nav-inferior.html`** — aba ativa numa bolha com gradiente que "salta" da barra, demais abas com ícone e rótulo em verde-água `#0a8a5f`, linha em gradiente no topo da barra.
 
 ## 5. Como funciona sem IA ao vivo
 
