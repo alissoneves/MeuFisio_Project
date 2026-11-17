@@ -1,0 +1,90 @@
+<style>
+  .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;margin-top:20px}
+  .phone{width:280px;height:590px;margin:0 auto 12px;border-radius:40px;background:#0b0f0e;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;font-size:12px;background:linear-gradient(180deg,#e6f4ee 0%,#f8faf9 40%);color:#10201a}
+  .wrap{padding:16px 14px 0;flex:1;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+  .muted{color:#6b7c75}
+  .gi{border-radius:50%;background:linear-gradient(135deg,#3ee6a8,#1fb6d4);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(31,182,212,.28);flex:none;font-size:15px}
+  .word{font-size:18px;letter-spacing:-.4px}.word span{font-weight:300}.word b{font-weight:800;color:#0a8a5f}
+  .hero{border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center}
+  .h1{background:#10201a;color:#fff}.h2{background:linear-gradient(135deg,#3ee6a8,#1fb6d4);color:#06231a}
+  .hero b{font-size:14px}.hero p{margin:2px 0 0;font-size:10.5px;opacity:.8;line-height:1.35}
+  .search{background:#fff;border:1px solid #e1e9e5;border-radius:14px;padding:10px 12px;color:#6b7c75}
+  .areas{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .area{background:#fff;border:1px solid #e1e9e5;border-radius:14px;padding:9px;display:flex;gap:8px;align-items:center;font-weight:700;font-size:11px}
+  .area.on{border:2px solid #3ee6a8;box-shadow:0 0 0 3px rgba(62,230,168,.15)}
+  .dx{background:#fff;border:1px solid #e1e9e5;border-radius:12px;padding:8px 10px;font-size:11px;display:flex;justify-content:space-between}
+  .dx.on{background:#10201a;color:#fff;border-color:#10201a}
+  .step{display:flex;gap:8px;align-items:center;font-size:11px;padding:5px 0}
+  .dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex:none}
+  .ok{background:#0a8a5f;color:#fff}.cur{background:linear-gradient(135deg,#3ee6a8,#1fb6d4);color:#06231a}.todo{background:#e1e9e5;color:#6b7c75}
+  .card{background:#fff;border:1px solid #e1e9e5;border-radius:14px;padding:10px}
+  .lb{font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#6b7c75}
+  .score{display:flex;gap:5px;margin-top:6px}.score span{flex:1;text-align:center;padding:7px 0;border-radius:9px;background:#eef3f1;font-weight:800}
+  .score span.on{background:#10201a;color:#fff}
+  .total{display:flex;justify-content:space-between;align-items:center;background:#10201a;color:#fff;border-radius:14px;padding:10px 12px}
+  .total b{font-size:20px}
+  .pill{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:#fff4e0;color:#b26b00}
+  .alerta{background:#fde8e6;color:#8f2a20;border-radius:12px;padding:8px 10px;font-size:10.5px;line-height:1.4}
+  .nav{display:flex;justify-content:space-around;padding:10px 0 14px;font-size:9.5px;font-weight:600;background:#fff;border-top:1px solid #e1e9e5;color:#6b7c75}
+</style>
+
+<h2>Dois caminhos, versão 2: logo fixo no topo</h2>
+<p class="subtitle">(1) Página inicial com os dois caminhos. (2) Em "Avaliar paciente", o estudante escolhe a área e o diagnóstico. (3) Avaliação guiada: um roteiro de etapas, escalas com pontuação calculada automaticamente e critérios de segurança sempre visíveis. Os conteúdos clínicos são ilustrativos.</p>
+
+<div class="phones">
+  <div>
+    <div class="phone"><div class="scr"><div class="wrap">
+      <div style="display:flex;align-items:center;gap:8px"><div class="gi" style="width:32px;height:32px">🧍</div><div class="word"><span>Meu</span><b>Fisio</b></div></div>
+      <div style="font-weight:700;font-size:15px">Qual é o caso de hoje?</div>
+      <div class="search">Queixa ou diagnóstico… ex.: "dor no ombro" ou "AVC"</div>
+      <div class="hero h1"><div class="gi" style="width:38px;height:38px">🔍</div><div><b>Investigar caso</b><p>Paciente com dor ou queixa sem diagnóstico. Mapa do corpo → perguntas → hipóteses.</p></div></div>
+      <div class="hero h2"><div class="gi" style="width:38px;height:38px;background:#06231a">📋</div><div><b>Avaliar paciente</b><p>Paciente com diagnóstico. Escalas, sinais de alerta e conduta por área.</p></div></div>
+      <div class="areas">
+        <div class="area"><div class="gi" style="width:26px;height:26px;font-size:12px">📖</div>Glossário</div>
+        <div class="area"><div class="gi" style="width:26px;height:26px;font-size:12px">🗂️</div>Meus casos</div>
+      </div>
+    </div><div class="nav"><span>Início</span><span>Buscar</span><span>Casos</span><span>Perfil</span></div></div></div>
+    <p class="subtitle" style="text-align:center"><b>1 · Página inicial</b><br>A busca entende queixa ("dor no ombro") ou diagnóstico ("AVC") e abre o caminho certo.</p>
+  </div>
+
+  <div>
+    <div class="phone"><div class="scr"><div class="wrap"><div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><div class="gi" style="width:32px;height:32px">🧍</div><div class="word"><span>Meu</span><b>Fisio</b></div></div><span class="muted" style="font-size:10px;font-weight:700">‹ Voltar</span></div>
+      <div style="font-weight:800;font-size:16px">Avaliar paciente</div>
+      <div class="lb">1 · Área</div>
+      <div class="areas">
+        <div class="area">🦴 Ortopedia</div>
+        <div class="area on">🧠 Neurológica</div>
+        <div class="area">🫁 Cardiorresp.</div>
+        <div class="area">🌸 Pélvica</div>
+        <div class="area">👶 Pediátrica</div>
+        <div class="area">👵 Geriatria</div>
+      </div>
+      <div class="lb">2 · Diagnóstico</div>
+      <div class="search" style="padding:8px 10px">Buscar diagnóstico…</div>
+      <div class="dx on"><span>AVC — fase subaguda</span><span>→</span></div>
+      <div class="dx"><span>Doença de Parkinson</span><span>→</span></div>
+      <div class="dx"><span>Lesão medular incompleta</span><span>→</span></div>
+      <div class="dx"><span>Esclerose múltipla</span><span>→</span></div>
+    </div><div class="nav"><span>Início</span><span>Buscar</span><span>Casos</span><span>Perfil</span></div></div></div>
+    <p class="subtitle" style="text-align:center"><b>2 · Área e diagnóstico</b><br>Seis áreas, incluindo Geriatria.</p>
+  </div>
+
+  <div>
+    <div class="phone"><div class="scr"><div class="wrap"><div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><div class="gi" style="width:32px;height:32px">🧍</div><div class="word"><span>Meu</span><b>Fisio</b></div></div><span class="muted" style="font-size:10px;font-weight:700">Salvar</span></div>
+      <div><span class="muted" style="font-size:10px">AVC subagudo · F, 67a</span><div style="font-weight:800;font-size:15px">Avaliação guiada</div></div>
+      <div class="alerta">⚠️ <b>Interrompa e avise o preceptor se:</b> PA &gt; 180/110, SpO₂ &lt; 90%, dor torácica, piora neurológica súbita.</div>
+      <div class="card" style="padding:6px 10px">
+        <div class="step"><span class="dot ok">✓</span>Sinais vitais</div>
+        <div class="step"><span class="dot ok">✓</span>Tônus — Ashworth modificada</div>
+        <div class="step"><span class="dot cur">3</span><b>Equilíbrio — Escala de Berg</b></div>
+        <div class="step"><span class="dot todo">4</span>Marcha — Velocidade de 10 m</div>
+      </div>
+      <div class="card"><div class="lb">Berg · item 4 de 14</div><div style="font-weight:700;margin-top:3px">Sentado para em pé sem usar as mãos</div>
+        <div class="score"><span>0</span><span>1</span><span>2</span><span class="on">3</span><span>4</span></div>
+        <div class="muted" style="font-size:10px;margin-top:5px">3 = levanta sozinho, usando as mãos</div></div>
+      <div class="total"><div><span style="font-size:10px;opacity:.7">Parcial</span><br><b>38</b><span style="opacity:.6">/56</span></div><span class="pill">Risco de queda moderado</span></div>
+    </div><div class="nav"><span>Início</span><span>Buscar</span><span>Casos</span><span>Perfil</span></div></div></div>
+    <p class="subtitle" style="text-align:center"><b>3 · Avaliação guiada</b><br>No fim: resumo, objetivos e conduta com fontes do PubMed, salvos em Meus casos.</p>
+  </div>
+</div>
