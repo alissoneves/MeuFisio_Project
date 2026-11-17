@@ -11,6 +11,10 @@ $f$;
 
 select plan(10);
 
+-- Usuário prévio (dono do convite "usado"), criado com cadastro público aberto.
+update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
+select pg_temp.novo_usuario('00000000-0000-0000-0000-00000000dead'::uuid, 'previo@teste.local');
+
 -- Estado controlado: cadastro fechado e convites de teste.
 update public.config_app set valor = 'false'::jsonb where chave = 'cadastro_publico';
 insert into public.convites (codigo, email, usado_por, expira_em) values

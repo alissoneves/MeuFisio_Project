@@ -9,7 +9,8 @@ async function main() {
   const url = process.env.SUPABASE_DB_URL;
   if (!url) throw new Error("SUPABASE_DB_URL não definida (.env.local).");
   const dir = join(process.cwd(), "supabase", "tests");
-  const arquivos = readdirSync(dir).filter((f) => f.endsWith(".test.sql")).sort();
+  const pedidos = process.argv.slice(2).map((a) => a.replace(/^.*[\/]/, ""));
+  const arquivos = pedidos.length > 0 ? pedidos : readdirSync(dir).filter((f) => f.endsWith(".test.sql")).sort();
   const sql = postgres(url, { max: 1, onnotice: () => {} });
   let falhou = false;
   try {

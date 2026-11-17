@@ -9,7 +9,7 @@ if (!url) {
   process.exit(1);
 }
 const cli = join(process.cwd(), "node_modules", "supabase", "dist", "supabase.js");
-const r = spawnSync(process.execPath, [cli, "db", "push", `--remote=${url}`], {
+const r = spawnSync(process.execPath, [cli, "db", "push", `--remote=${url}`, "--yes"], {
   stdio: "inherit",
 });
 process.exit(r.status ?? 1);
