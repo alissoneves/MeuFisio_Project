@@ -48,6 +48,7 @@ export const FaixaSchema = z.strictObject({
   nivel: z.enum(NIVEIS),
   interpretacao: z.string().min(1),
 });
+export type Faixa = z.infer<typeof FaixaSchema>;
 export const ItemEscalaSchema = z.strictObject({
   id: IdSchema,
   texto: z.string().min(1),
