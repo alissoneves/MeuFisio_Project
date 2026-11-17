@@ -2,14 +2,20 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
+-- Único ponto que insere em auth.users (colunas mínimas documentadas).
+create function pg_temp.novo_usuario(p_id uuid, p_email text, p_meta jsonb default '{}') returns void
+language sql as $f$
+  insert into auth.users (id, aud, role, email, raw_user_meta_data)
+  values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
+$f$;
+
 select plan(14);
 
 -- Cadastro público ligado só dentro desta transação, para criar usuários de teste.
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
-insert into auth.users (id, email) values
-  ('00000000-0000-0000-0000-0000000000a1', 'a@teste.local'),
-  ('00000000-0000-0000-0000-0000000000b1', 'b@teste.local'),
-  ('00000000-0000-0000-0000-0000000000c1', 'revisor@teste.local');
+select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000a1', 'a@teste.local');
+select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000b1', 'b@teste.local');
+select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000c1', 'revisor@teste.local');
 update public.perfis set papel = 'revisor' where id = '00000000-0000-0000-0000-0000000000c1';
 
 -- Usuário A: três casos, numero 1, 2, 3.

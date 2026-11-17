@@ -2,6 +2,13 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
+-- Único ponto que insere em auth.users (colunas mínimas documentadas).
+create function pg_temp.novo_usuario(p_id uuid, p_email text, p_meta jsonb default '{}') returns void
+language sql as $f$
+  insert into auth.users (id, aud, role, email, raw_user_meta_data)
+  values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
+$f$;
+
 select plan(9);
 
 -- Estado controlado: cadastro fechado e convites de teste.
@@ -13,32 +20,27 @@ insert into public.convites (codigo, email, usado_por, expira_em) values
   ('com-email', 'certo@teste.local', null, now() + interval '1 day');
 
 select throws_ok(
-  $$insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000001', 'x@teste.local')$$,
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000001'::uuid, 'x@teste.local')$$,
   'P0001', 'Cadastro apenas por convite.', 'rejeita sem convite');
 
 select throws_ok(
-  $$insert into auth.users (id, email, raw_user_meta_data)
-    values ('00000000-0000-0000-0000-000000000002', 'x@teste.local', '{"convite":"expirado"}')$$,
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000002'::uuid, 'x@teste.local', '{"convite":"expirado"}'::jsonb)$$,
   'P0001', 'Cadastro apenas por convite.', 'rejeita convite expirado');
 
 select throws_ok(
-  $$insert into auth.users (id, email, raw_user_meta_data)
-    values ('00000000-0000-0000-0000-000000000003', 'x@teste.local', '{"convite":"usado"}')$$,
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000003'::uuid, 'x@teste.local', '{"convite":"usado"}'::jsonb)$$,
   'P0001', 'Cadastro apenas por convite.', 'rejeita convite usado');
 
 select throws_ok(
-  $$insert into auth.users (id, email, raw_user_meta_data)
-    values ('00000000-0000-0000-0000-000000000004', 'errado@teste.local', '{"convite":"com-email"}')$$,
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000004'::uuid, 'errado@teste.local', '{"convite":"com-email"}'::jsonb)$$,
   'P0001', 'Cadastro apenas por convite.', 'rejeita convite com e-mail diferente');
 
 select lives_ok(
-  $$insert into auth.users (id, email, raw_user_meta_data)
-    values ('00000000-0000-0000-0000-000000000005', 'certo@teste.local', '{"convite":"com-email"}')$$,
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000005'::uuid, 'certo@teste.local', '{"convite":"com-email"}'::jsonb)$$,
   'aceita convite com o e-mail correto');
 
 select lives_ok(
-  $$insert into auth.users (id, email, raw_user_meta_data)
-    values ('00000000-0000-0000-0000-000000000006', 'novo@teste.local', '{"convite":"valido"}')$$,
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000006'::uuid, 'novo@teste.local', '{"convite":"valido"}'::jsonb)$$,
   'aceita convite válido');
 
 select is(
@@ -54,7 +56,7 @@ select results_eq(
 -- Cadastro público ligado: aceita sem convite.
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
 select lives_ok(
-  $$insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000007', 'livre@teste.local')$$,
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000007'::uuid, 'livre@teste.local')$$,
   'com cadastro_publico=true aceita sem convite');
 
 select * from finish();

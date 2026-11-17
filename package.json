@@ -12,8 +12,9 @@
     "conteudo:validar": "tsx scripts/conteudo/validar.ts",
     "conteudo:compilar": "tsx scripts/conteudo/compilar.ts",
     "conteudo:pmids": "tsx scripts/conteudo/verificar-pmids.ts",
-    "test:db": "dotenv -e .env.local -- sh -c \"supabase test db --db-url \\\"$SUPABASE_DB_URL\\\"\"",
-    "db:push": "dotenv -e .env.local -- sh -c \"supabase db push --db-url \\\"$SUPABASE_DB_URL\\\"\""
+    "test:db": "dotenv -e .env.local -- tsx scripts/test-db.ts",
+    "db:push": "dotenv -e .env.local -- sh -c \"supabase db push --remote=\\\"$SUPABASE_DB_URL\\\"\"",
+    "convite:criar": "dotenv -e .env.local -- tsx scripts/criar-convite.ts"
   },
   "dependencies": {
     "@serwist/turbopack": "^9.5.15",
@@ -21,6 +22,7 @@
     "@supabase/supabase-js": "^2.119.0",
     "esbuild": "^0.28.2",
     "next": "16.4.6",
+    "postgres": "^4.1.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",
