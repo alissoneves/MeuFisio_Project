@@ -61,6 +61,20 @@ function maximo(pontos: Record<string, number>): number {
   return valores.length > 0 ? Math.max(...valores) : 0;
 }
 
+/**
+ * Respostas que valem agora: percorre as perguntas na ordem do YAML e mantém a
+ * resposta só se `mostrar_se` é verdadeiro frente às respostas efetivas já
+ * mantidas. Respostas de perguntas ocultas ficam no estado (voltam a valer se a
+ * resposta anterior for revertida), mas não pontuam, não geram alerta e não
+ * contam como respondidas.
+ */
+export function respostasEfetivas(regiao: Regiao, respostas: Record<string, string>): Record<string, string> {
+  const efetivas: Record<string, string> = {};
+  for (const p of regiao.perguntas)
+    if (p.id in respostas && avaliarExpressao(p.mostrar_se, efetivas)) efetivas[p.id] = respostas[p.id];
+  return efetivas;
+}
+
 /** Remove respostas cuja pergunta/opção não existe mais e testes inexistentes. Não muta a entrada. */
 export function limparOrfaos(
   estado: EstadoInvestigacao,
@@ -90,8 +104,9 @@ export function pontuar(estado: EstadoInvestigacao, pacote: PacoteConteudo): Rec
     for (const [condicaoId, peso] of Object.entries(pesos))
       if (condicaoId in pontos) pontos[condicaoId] += peso;
   };
+  const respostas = respostasEfetivas(regiao, estado.respostas);
   for (const p of regiao.perguntas) {
-    const opcao = p.opcoes.find((o) => o.id === estado.respostas[p.id]);
+    const opcao = p.opcoes.find((o) => o.id === respostas[p.id]);
     if (opcao) somar(opcao.pesos);
   }
   for (const [testeId, resultado] of Object.entries(estado.testes)) {
@@ -120,11 +135,12 @@ export function classificar(pontos: Record<string, number>, regiao: Regiao): Hip
     .map(({ c, p }) => ({ condicaoId: c.id, nome: c.nome, nivel: nivel(p), pontos: p }));
 }
 
-/** Red flags das respostas, na ordem das perguntas no YAML. */
+/** Red flags das respostas efetivas, na ordem das perguntas no YAML. */
 function alertasDe(estado: EstadoInvestigacao, regiao: Regiao): Alerta[] {
+  const respostas = respostasEfetivas(regiao, estado.respostas);
   const out: Alerta[] = [];
   for (const p of regiao.perguntas) {
-    const opcao = p.opcoes.find((o) => o.id === estado.respostas[p.id]);
+    const opcao = p.opcoes.find((o) => o.id === respostas[p.id]);
     if (opcao?.red_flag) out.push({ chave: `${p.id}.${opcao.id}`, ...opcao.red_flag });
   }
   return out;
@@ -153,8 +169,9 @@ export function proximoPasso(estado: EstadoInvestigacao, pacote: PacoteConteudo)
   const alerta = alertasDe(estado, regiao).find((a) => !estado.alertasVistos.includes(a.chave));
   if (alerta) return { tipo: "alerta", alerta };
   if (!estado.encerrado) {
+    const respostas = respostasEfetivas(regiao, estado.respostas);
     const pergunta = regiao.perguntas.find(
-      (p) => !(p.id in estado.respostas) && avaliarExpressao(p.mostrar_se, estado.respostas),
+      (p) => !(p.id in respostas) && avaliarExpressao(p.mostrar_se, respostas),
     );
     if (pergunta) return { tipo: "pergunta", pergunta };
     const testes = testesSugeridos(estado, pacote, regiao);

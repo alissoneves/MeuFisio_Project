@@ -11,6 +11,7 @@ import {
   limparOrfaos,
   pontuar,
   proximoPasso,
+  respostasEfetivas,
   resultadoInvestigacao,
   type EstadoInvestigacao,
   type ResultadoTeste,
@@ -231,6 +232,59 @@ describe("resultadoInvestigacao", () => {
     p2.regioes.ombro.condicoes[1].testes = testes;
     const p = proximoPasso(estado({ respostas: { local_dor: "nao_sei", irradia: "nao" } }), p2);
     expect(p.tipo === "testes" && p.testes.map((t) => t.id)).toEqual(["speed", "yergason", "t_a"]);
+  });
+});
+
+describe("respostas de perguntas ocultas (R11)", () => {
+  const completo = { local_dor: "lateral", dor_noturna: "sim", estalo: "sim", irradia: "nao" };
+
+  it("respostasEfetivas mantém só respostas de perguntas visíveis, na ordem do YAML", () => {
+    expect(respostasEfetivas(ombro, completo)).toEqual(completo);
+    // anterior: estalo (exige lateral) fica oculta
+    expect(respostasEfetivas(ombro, { ...completo, local_dor: "anterior" })).toEqual({
+      local_dor: "anterior",
+      dor_noturna: "sim",
+      irradia: "nao",
+    });
+    // nao_sei: dor_noturna some, e estalo também (cadeia)
+    expect(respostasEfetivas(ombro, { ...completo, local_dor: "nao_sei" })).toEqual({
+      local_dor: "nao_sei",
+      irradia: "nao",
+    });
+  });
+
+  it("mudar uma resposta anterior que oculta uma pergunta tira os pontos dela", () => {
+    expect(pontuar(estado({ respostas: completo }), pacote).slap).toBe(1 + 1 + 2);
+    expect(pontuar(estado({ respostas: { ...completo, local_dor: "nao_sei" } }), pacote).slap).toBe(0);
+    expect(pontuar(estado({ respostas: { ...completo, local_dor: "anterior" } }), pacote)).toEqual({
+      tendinopatia_biceps: 2,
+      slap: 1,
+    });
+  });
+
+  it("red flag em pergunta agora oculta não gera alerta", () => {
+    const p2 = structuredClone(pacote);
+    p2.regioes.ombro.perguntas[1].opcoes[0].red_flag = { motivo: "Dor noturna intensa", orientacao: "Investigar" };
+    const visivel = estado({ respostas: { local_dor: "anterior", dor_noturna: "sim" } });
+    expect(proximoPasso(visivel, p2).tipo).toBe("alerta");
+    expect(resultadoInvestigacao(visivel, p2).alertas.map((a) => a.chave)).toEqual(["dor_noturna.sim"]);
+
+    const oculta = estado({ respostas: { local_dor: "nao_sei", dor_noturna: "sim" } });
+    const passo = proximoPasso(oculta, p2);
+    expect(passo.tipo === "pergunta" && passo.pergunta.id).toBe("irradia");
+    const r = resultadoInvestigacao({ ...oculta, encerrado: true }, p2);
+    expect(r.alertas).toEqual([]);
+    expect(r.encaminhar).toBe(false);
+  });
+
+  it("a resposta oculta continua no estado e volta a valer ao reverter a resposta anterior", () => {
+    const e = estado({ respostas: { ...completo, local_dor: "nao_sei" } });
+    expect(limparOrfaos(e, pacote)).toEqual({ estado: e, removidos: 0 });
+    expect(e.respostas.estalo).toBe("sim");
+    // pergunta oculta respondida não volta a ser perguntada; revertendo, não é perguntada de novo
+    const revertido = { ...e, respostas: { ...e.respostas, local_dor: "lateral" } };
+    expect(proximoPasso(revertido, pacote).tipo).not.toBe("pergunta");
+    expect(pontuar(revertido, pacote).slap).toBe(4);
   });
 });
 
