@@ -112,7 +112,38 @@ describe("interpretarTexto", () => {
     expect(r.reconhecidos).toEqual(["ombro"]);
   });
   it("sem pré-respostas fora de investigar", () => {
-    expect(interpretarTexto("ombro e joelho na frente", pacote).preRespostas).toEqual({});
+    const r = interpretarTexto("ombro e joelho na frente", pacote);
+    expect(r.caminho).toBe("ambiguo");
+    expect(r.preRespostas).toEqual({});
+  });
+  it("reconhecidos lista todos os termos casados, em ordem", () => {
+    expect(interpretarTexto("dor no ombro e manguito, patela", pacote).reconhecidos).toEqual([
+      "ombro",
+      "manguito",
+      "patela",
+    ]);
+  });
+  it("lado esquerdo isolado", () => {
+    expect(interpretarTexto("ombro esquerdo", pacote).lado).toBe("esquerdo");
+  });
+  it("genéricos braco e pescoco, inclusive plural", () => {
+    const p = {
+      ...pacote,
+      regioes: { ...pacote.regioes, cervical: regiao("cervical", "Cervical", []) },
+    } as PacoteConteudo;
+    const b = interpretarTexto("dor no braço", pacote);
+    expect(b.caminho).toBe("investigar");
+    expect(b.regioes).toEqual(["ombro"]);
+    expect(interpretarTexto("dor nos braços", pacote).regioes).toEqual(["ombro"]);
+    expect(interpretarTexto("dor nas pernas", pacote).regioes).toEqual(["joelho"]);
+    const c = interpretarTexto("dor no pescoço", p);
+    expect(c.caminho).toBe("investigar");
+    expect(c.regioes).toEqual(["cervical"]);
+  });
+  it("genérico sem regiões-alvo no pacote → desconhecido", () => {
+    const r = interpretarTexto("dor no pescoço", pacote);
+    expect(r.caminho).toBe("desconhecido");
+    expect(r.reconhecidos).toEqual([]);
   });
   it("frase de várias palavras e região + diagnóstico", () => {
     expect(interpretarTexto("DOR TORÁCICA", pacote).regioes).toEqual(["toracica"]);

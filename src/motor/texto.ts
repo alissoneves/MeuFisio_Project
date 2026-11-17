@@ -16,11 +16,11 @@ export type ResultadoTexto = {
 };
 
 /** Termos genéricos → regiões (só as que existem no pacote entram). */
-const GENERICOS: ReadonlyArray<readonly [string, readonly string[]]> = [
-  ["perna", ["quadril", "joelho", "tornozelo_pe"]],
-  ["costas", ["toracica", "lombar"]],
-  ["braco", ["ombro", "cotovelo"]],
-  ["pescoco", ["cervical"]],
+const GENERICOS: ReadonlyArray<readonly [readonly string[], readonly string[]]> = [
+  [["perna", "pernas"], ["quadril", "joelho", "tornozelo_pe"]],
+  [["costas"], ["toracica", "lombar"]],
+  [["braco", "bracos"], ["ombro", "cotovelo"]],
+  [["pescoco"], ["cervical"]],
 ];
 
 export function normalizar(t: string): string {
@@ -42,14 +42,17 @@ function posicao(textoNorm: string, termo: string): number {
 
 type Achado = { termo: string; pos: number };
 
-function melhor(textoNorm: string, termos: string[]): Achado | null {
-  let achado: Achado | null = null;
+/** Todos os termos que casam, com suas posições. */
+function casados(textoNorm: string, termos: readonly string[]): Achado[] {
+  const out: Achado[] = [];
   for (const termo of termos) {
     const pos = posicao(textoNorm, termo);
-    if (pos >= 0 && (!achado || pos < achado.pos)) achado = { termo: normalizar(termo), pos };
+    if (pos >= 0) out.push({ termo: normalizar(termo), pos });
   }
-  return achado;
+  return out;
 }
+
+const primeiro = (as: Achado[]) => Math.min(...as.map((a) => a.pos));
 
 export function interpretarTexto(texto: string, pacote: PacoteConteudo): ResultadoTexto {
   const norm = normalizar(texto);
@@ -58,20 +61,21 @@ export function interpretarTexto(texto: string, pacote: PacoteConteudo): Resulta
   // Regiões específicas (palavras_chave + nome).
   const especificas = new Map<string, number>();
   for (const [id, regiao] of Object.entries(pacote.regioes)) {
-    const a = melhor(norm, [regiao.nome, ...regiao.palavras_chave]);
-    if (a) {
-      especificas.set(id, a.pos);
-      achados.push(a);
+    const as = casados(norm, [regiao.nome, ...regiao.palavras_chave]);
+    if (as.length) {
+      especificas.set(id, primeiro(as));
+      achados.push(...as);
     }
   }
 
   // Genéricas: ignoradas se alguma região mapeada já casou especificamente.
   const doGenerico = new Map<string, number>();
-  for (const [termo, ids] of GENERICOS) {
-    const pos = posicao(norm, termo);
+  for (const [termos, ids] of GENERICOS) {
+    const as = casados(norm, termos);
     const existentes = ids.filter((id) => Object.hasOwn(pacote.regioes, id));
-    if (pos < 0 || existentes.length === 0) continue;
-    achados.push({ termo, pos });
+    if (as.length === 0 || existentes.length === 0) continue;
+    const pos = primeiro(as);
+    achados.push(...as);
     if (existentes.some((id) => especificas.has(id))) continue;
     for (const id of existentes) if (!doGenerico.has(id)) doGenerico.set(id, pos);
   }
@@ -83,10 +87,10 @@ export function interpretarTexto(texto: string, pacote: PacoteConteudo): Resulta
   // Diagnósticos (nome + sinônimos).
   const dx: Array<[string, number]> = [];
   for (const [id, d] of Object.entries(pacote.diagnosticos)) {
-    const a = melhor(norm, [d.nome, ...d.sinonimos]);
-    if (a) {
-      dx.push([id, a.pos]);
-      achados.push(a);
+    const as = casados(norm, [d.nome, ...d.sinonimos]);
+    if (as.length) {
+      dx.push([id, primeiro(as)]);
+      achados.push(...as);
     }
   }
   const diagnosticos = dx.sort((a, b) => a[1] - b[1]).map(([id]) => id);
@@ -105,7 +109,7 @@ export function interpretarTexto(texto: string, pacote: PacoteConteudo): Resulta
   if (caminho === "investigar" && Object.hasOwn(pacote.regioes, regioes[0])) {
     for (const p of pacote.regioes[regioes[0]].perguntas) {
       const regra = (p.pre_resposta ?? []).find(
-        (r) => p.opcoes.some((o) => o.id === r.opcao) && melhor(norm, r.termos),
+        (r) => p.opcoes.some((o) => o.id === r.opcao) && casados(norm, r.termos).length > 0,
       );
       if (regra) preRespostas[p.id] = regra.opcao;
     }
