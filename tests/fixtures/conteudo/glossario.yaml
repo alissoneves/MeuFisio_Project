@@ -1,0 +1,3 @@
+- { id: adm, termo: ADM, sinonimos: ["amplitude de movimento"], definicao: "Amplitude de movimento de uma articulação.", contexto: "Avaliação articular" }
+- { id: slap, termo: SLAP, sinonimos: [], definicao: "Lesão do lábio superior da glenoide, de anterior para posterior." }
+- { id: avc, termo: AVC, sinonimos: [AVE, derrame], definicao: "Acidente vascular cerebral." }

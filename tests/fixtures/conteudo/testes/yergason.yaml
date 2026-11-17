@@ -1,0 +1,7 @@
+id: yergason
+nome: Teste de Yergason
+sinonimos: [Yergason]
+regiao: ombro
+como_fazer: "Supinação do antebraço contra resistência com o cotovelo fletido."
+interpretacao: "Dor no sulco bicipital sugere tendinopatia ou instabilidade do tendão."
+pesos: { positivo: { tendinopatia_biceps: 2 }, negativo: { tendinopatia_biceps: -1 } }

@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { local_dor: anterior }
+testes: { speed: positivo }
+espera: { primeira: tendinopatia_biceps, nivel: alta }

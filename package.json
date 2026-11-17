@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run conteudo:validar && npm run conteudo:compilar && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "conteudo:validar": "tsx scripts/conteudo/validar.ts",
+    "conteudo:compilar": "tsx scripts/conteudo/compilar.ts",
+    "conteudo:pmids": "tsx scripts/conteudo/verificar-pmids.ts"
   },
   "dependencies": {
     "@serwist/turbopack": "^9.5.15",
@@ -16,7 +19,9 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "serwist": "^9.5.15"
+    "serwist": "^9.5.15",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
@@ -32,6 +37,7 @@
     "eslint-config-next": "16.4.6",
     "jsdom": "^31.0.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.0"
   }
