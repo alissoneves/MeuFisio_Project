@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f8f6;
+  --fg: #10201a;
+  --muted: #5d6f67;
+  --card: #ffffff;
+  --borda: #e1e9e5;
+  --acento: #3ee6a8;
+  --acento-2: #1fb6d4;
+  --verde-agua: #0a8a5f;
+  --gradiente: linear-gradient(135deg, #3ee6a8, #1fb6d4);
+  --logo-marca-bg: #0a8a5f;
+  --logo-destaque: #0a8a5f;
+}
+
+/* Sistema escuro, a menos que o usuario tenha forcado claro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --bg: #0d1714;
+    --fg: #e8f2ee;
+    --muted: #9db0a8;
+    --card: rgba(255, 255, 255, 0.06);
+    --borda: rgba(255, 255, 255, 0.12);
+    --logo-marca-bg: linear-gradient(135deg, #3ee6a8, #1fb6d4);
+    --logo-destaque: #3ee6a8;
+  }
+}
+
+:root[data-tema="escuro"] {
+  --bg: #0d1714;
+  --fg: #e8f2ee;
+  --muted: #9db0a8;
+  --card: rgba(255, 255, 255, 0.06);
+  --borda: rgba(255, 255, 255, 0.12);
+  --logo-marca-bg: linear-gradient(135deg, #3ee6a8, #1fb6d4);
+  --logo-destaque: #3ee6a8;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-borda: var(--borda);
+  --color-acento: var(--acento);
+  --color-acento-2: var(--acento-2);
+  --color-verde-agua: var(--verde-agua);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.tema-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
