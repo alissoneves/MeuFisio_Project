@@ -19,7 +19,9 @@ export type EstadoAvaliacao = {
 export type StatusEtapa = "feita" | "atual" | "pendente";
 
 function diagnosticoDe(estado: EstadoAvaliacao, pacote: PacoteConteudo): Diagnostico {
-  const d = pacote.diagnosticos[estado.diagnosticoId];
+  const d = Object.hasOwn(pacote.diagnosticos, estado.diagnosticoId)
+    ? pacote.diagnosticos[estado.diagnosticoId]
+    : undefined;
   if (!d) throw new Error(`Diagnóstico inexistente: ${estado.diagnosticoId}`);
   return d;
 }
@@ -40,7 +42,7 @@ function etapaFeita(etapa: Etapa, estado: EstadoAvaliacao, pacote: PacoteConteud
     case "checklist":
       return Object.values(e.checklist ?? {}).some((v) => v === true);
     case "escala": {
-      const escala = pacote.escalas[etapa.escala];
+      const escala = Object.hasOwn(pacote.escalas, etapa.escala) ? pacote.escalas[etapa.escala] : undefined;
       if (!escala) return false;
       if (escala.licenca === "protegida") return numero(e.medida);
       return calcularEscala(escala, e.escala ?? {}).completo;
@@ -90,7 +92,7 @@ export function resumoAvaliacao(estado: EstadoAvaliacao, pacote: PacoteConteudo)
     if (et.tipo === "medida") {
       if (numero(e?.medida)) medidas.push({ rotulo: et.medida.rotulo, valor: e.medida, unidade: et.medida.unidade });
     } else if (et.tipo === "escala") {
-      const escala = pacote.escalas[et.escala];
+      const escala = Object.hasOwn(pacote.escalas, et.escala) ? pacote.escalas[et.escala] : undefined;
       if (!escala) continue;
       if (escala.licenca === "protegida") {
         // Só o total digitado pelo estudante; sem itens nem interpretação.
@@ -114,10 +116,13 @@ export function resumoAvaliacao(estado: EstadoAvaliacao, pacote: PacoteConteudo)
     escalas,
     medidas,
     objetivos: diag.objetivos,
-    conduta: diag.conduta.map((item) => ({
-      ...item,
-      artigos: item.pmids.flatMap((pmid) => (pmid in pacote.artigos ? [pacote.artigos[pmid]] : [])),
-    })),
+    // Conduta só com artigo listado: item sem nenhum PMID resolvido não é exibido.
+    conduta: diag.conduta
+      .map((item) => ({
+        ...item,
+        artigos: item.pmids.flatMap((pmid) => (Object.hasOwn(pacote.artigos, pmid) ? [pacote.artigos[pmid]] : [])),
+      }))
+      .filter((item) => item.artigos.length > 0),
     seguranca: diag.seguranca,
   };
 }

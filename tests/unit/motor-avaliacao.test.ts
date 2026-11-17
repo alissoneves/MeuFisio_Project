@@ -112,6 +112,26 @@ describe("resumoAvaliacao", () => {
   });
 });
 
+describe("robustez", () => {
+  it("omite conduta cujos PMIDs não resolvem", () => {
+    const d: Diagnostico = {
+      ...diag,
+      conduta: [
+        { id: "c1", descricao: "ok", pmids: ["1"] },
+        { id: "c2", descricao: "sem fonte", pmids: ["998", "999"] },
+        { id: "c3", descricao: "proto", pmids: ["constructor"] },
+      ],
+    };
+    const pk = { ...pacote, diagnosticos: { d } } as PacoteConteudo;
+    expect(resumoAvaliacao(vazio, pk).conduta.map((c) => c.id)).toEqual(["c1"]);
+  });
+  it("id herdado do protótipo é inexistente", () => {
+    const e = { ...vazio, diagnosticoId: "constructor" };
+    expect(() => progressoAvaliacao(e, pacote)).toThrow(/inexistente/);
+    expect(() => resumoAvaliacao(e, pacote)).toThrow(/inexistente/);
+  });
+});
+
 describe("escala protegida em etapa", () => {
   const d2: Diagnostico = { ...diag, etapas: [{ id: "p", titulo: "P", tipo: "escala", escala: "prot" }] };
   const pk = { ...pacote, diagnosticos: { d: d2 } } as PacoteConteudo;
