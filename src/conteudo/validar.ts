@@ -15,7 +15,7 @@ import {
   type ItemConduta,
   type PacoteConteudo,
 } from "./schema";
-import { montarPacote, type Analisado, type Arquivado } from "./pacote";
+import { listarHashes, montarPacote, type Analisado, type Arquivado } from "./pacote";
 
 /** Arquivos YAML já lidos: caminho relativo (com "/") -> conteúdo parseado. */
 export type BaseBruta = { arquivos: Record<string, unknown>; errosLeitura: string[] };
@@ -291,6 +291,14 @@ export function validarDados(base: BaseBruta, opts: OpcoesValidacao = {}): { err
   // 7. Casos de exemplo
   for (const { arquivo, item: c } of a.casos)
     if (!regioes.has(c.regiao)) erro(arquivo, null, `região inexistente: ${c.regiao}`);
+
+  if (erros.length === 0) {
+    const vistas = new Set<string>();
+    for (const [chave] of listarHashes(a)) {
+      if (vistas.has(chave)) erro("(base)", null, `chave de hash duplicada: ${chave}`);
+      vistas.add(chave);
+    }
+  }
 
   if (opts.avaliarCasoExemplo && erros.length === 0) {
     const pacote = montarPacote(a);

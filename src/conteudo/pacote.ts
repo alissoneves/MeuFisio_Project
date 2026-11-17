@@ -24,6 +24,34 @@ export type Analisado = {
 };
 
 /**
+ * Pares [chave global, hash] de todos os itens (pode repetir chaves se houver
+ * IDs duplicados; quem consome detecta). Conduta: `conduta:<regiao>.<condicao>.<id>`
+ * para condições de região e `conduta:<diagnostico>.<id>` para diagnósticos.
+ */
+export function listarHashes(a: Analisado): [string, string][] {
+  const out: [string, string][] = [];
+  for (const { item: t } of a.testes) out.push([`teste:${t.id}`, hashItem(t)]);
+  for (const { item: e } of a.escalas) out.push([`escala:${e.id}`, hashItem(e)]);
+  for (const { item: r } of a.regioes) {
+    const { perguntas, condicoes, ...resto } = r;
+    out.push([`regiao:${r.id}`, hashItem(resto)]);
+    for (const p of perguntas) out.push([`pergunta:${r.id}.${p.id}`, hashItem(p)]);
+    for (const c of condicoes) {
+      const { conduta, ...restoC } = c;
+      out.push([`condicao:${r.id}.${c.id}`, hashItem(restoC)]);
+      for (const i of conduta) out.push([`conduta:${r.id}.${c.id}.${i.id}`, hashItem(i)]);
+    }
+  }
+  for (const { item: d } of a.diagnosticos) {
+    const { conduta, ...restoD } = d;
+    out.push([`diagnostico:${d.id}`, hashItem(restoD)]);
+    for (const i of conduta) out.push([`conduta:${d.id}.${i.id}`, hashItem(i)]);
+  }
+  for (const t of a.glossario) out.push([`termo:${t.id}`, hashItem(t)]);
+  return out;
+}
+
+/**
  * Monta o pacote. Hashes são por item: itens "pai" (região, condição,
  * diagnóstico) são hasheados sem seus filhos (perguntas, condições, condutas),
  * que têm hash próprio — assim mudar um texto muda só o hash daquele item.
@@ -36,24 +64,10 @@ export function montarPacote(a: Analisado): PacoteConteudo {
     Object.fromEntries(l.map(({ item }) => [item.id, item]));
 
   const hashes: Record<string, string> = {};
-  for (const { item: t } of a.testes) hashes[`teste:${t.id}`] = hashItem(t);
-  for (const { item: e } of a.escalas) hashes[`escala:${e.id}`] = hashItem(e);
-  for (const { item: r } of a.regioes) {
-    const { perguntas, condicoes, ...resto } = r;
-    hashes[`regiao:${r.id}`] = hashItem(resto);
-    for (const p of perguntas) hashes[`pergunta:${r.id}.${p.id}`] = hashItem(p);
-    for (const c of condicoes) {
-      const { conduta, ...restoC } = c;
-      hashes[`condicao:${r.id}.${c.id}`] = hashItem(restoC);
-      for (const i of conduta) hashes[`conduta:${c.id}.${i.id}`] = hashItem(i);
-    }
+  for (const [chave, valor] of listarHashes(a)) {
+    if (chave in hashes) throw new Error(`Chave de hash duplicada: ${chave}`);
+    hashes[chave] = valor;
   }
-  for (const { item: d } of a.diagnosticos) {
-    const { conduta, ...restoD } = d;
-    hashes[`diagnostico:${d.id}`] = hashItem(restoD);
-    for (const i of conduta) hashes[`conduta:${d.id}.${i.id}`] = hashItem(i);
-  }
-  for (const t of a.glossario) hashes[`termo:${t.id}`] = hashItem(t);
 
   const semVersao = {
     artigos: ordenarChaves(a.artigos),

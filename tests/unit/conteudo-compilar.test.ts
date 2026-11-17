@@ -3,7 +3,8 @@ import { describe, it, expect } from "vitest";
 import { lerBase, type BaseBruta } from "@/conteudo/validar";
 import { compilarBase, compilarDados } from "@/conteudo/compilar";
 import { hashItem } from "@/conteudo/hash";
-import { normalizarTitulo, titulosIguais } from "@/conteudo/pmids";
+import { normalizarTitulo, titulosIguais, lotes } from "@/conteudo/pmids";
+import { montarPacote, type Analisado } from "@/conteudo/pacote";
 
 const FIXTURE = "tests/fixtures/conteudo";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -37,8 +38,8 @@ describe("compilarBase", () => {
         "pergunta:ombro.estalo",
         "condicao:ombro.tendinopatia_biceps",
         "condicao:ombro.slap",
-        "conduta:tendinopatia_biceps.excentrico_biceps",
-        "conduta:slap.estabilizacao_escapular",
+        "conduta:ombro.tendinopatia_biceps.excentrico_biceps",
+        "conduta:ombro.slap.estabilizacao_escapular",
         "diagnostico:avc_subagudo",
         "conduta:avc_subagudo.treino_marcha",
         "termo:adm",
@@ -69,6 +70,28 @@ describe("compilarBase", () => {
     expect(compilarDados(b).hashes["teste:speed"]).not.toBe(antes.hashes["teste:speed"]);
   });
 
+  it("mesma condição/conduta em duas regiões não colide", () => {
+    const b = structuredClone(lerBase(FIXTURE));
+    const joelho = structuredClone(b.arquivos["investigar/ombro.yaml"]) as Any;
+    joelho.id = "joelho";
+    b.arquivos["investigar/joelho.yaml"] = joelho;
+    const p = compilarDados(b);
+    expect(p.hashes["conduta:ombro.slap.estabilizacao_escapular"]).toBeDefined();
+    expect(p.hashes["conduta:joelho.slap.estabilizacao_escapular"]).toBeDefined();
+  });
+
+  it("compilar rejeita chave de hash duplicada citando a chave", () => {
+    const b = structuredClone(lerBase(FIXTURE));
+    const a: Analisado = {
+      artigos: {}, testes: [], escalas: [], diagnosticos: [], glossario: [], casos: [],
+      regioes: [
+        { arquivo: "x.yaml", item: (b.arquivos["investigar/ombro.yaml"] as Any) },
+        { arquivo: "y.yaml", item: (b.arquivos["investigar/ombro.yaml"] as Any) },
+      ],
+    };
+    expect(() => montarPacote(a)).toThrow(/regiao:ombro/);
+  });
+
   it("recusa compilar base inválida", () => {
     const b = structuredClone(lerBase(FIXTURE));
     (b.arquivos["testes/speed.yaml"] as Any).regiao = "regiao_fantasma";
@@ -77,6 +100,12 @@ describe("compilarBase", () => {
 });
 
 describe("pmids", () => {
+  it("lotes divide em grupos de no máximo N", () => {
+    expect(lotes([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+    expect(lotes([], 200)).toEqual([]);
+    expect(lotes(Array.from({ length: 401 }, (_, i) => i), 200).map((l) => l.length)).toEqual([200, 200, 1]);
+  });
+
   it("normaliza título sem pontuação/caixa/acentos", () => {
     expect(normalizarTitulo("  Gait Training: After Stroke -- A Review. ")).toBe(
       "gait training after stroke a review",
