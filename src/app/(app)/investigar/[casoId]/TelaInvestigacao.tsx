@@ -11,7 +11,8 @@ import { GavetaHipoteses } from "@/components/GavetaHipoteses";
 import { ResultadoInvestigacao } from "@/components/ResultadoInvestigacao";
 import { usePacoteConteudo } from "@/conteudo/carregar";
 import type { PacoteConteudo } from "@/conteudo/schema";
-import { enviarCaso, listarPendentes, obterLocal, salvarLocal, sincronizar } from "@/lib/casos/fila-offline";
+import { lerCaso, persistirCaso as persistir } from "@/lib/casos/abrir";
+import { enviarCaso, listarPendentes, salvarLocal, sincronizar } from "@/lib/casos/fila-offline";
 import type { CasoLocal, Sexo } from "@/lib/casos/tipos";
 import {
   limparOrfaos,
@@ -50,23 +51,6 @@ function comDerivados(c: CasoLocal, pacote: PacoteConteudo): CasoLocal {
 
 const chaveDerivados = (c: CasoLocal) =>
   JSON.stringify([c.resultado, c.principalId, c.redFlag, c.hipoteseFinal, c.versaoConteudo]);
-
-async function persistir(c: CasoLocal): Promise<void> {
-  await salvarLocal(c);
-  void sincronizar(enviarCaso).catch(() => undefined);
-}
-
-async function lerCaso(id: string): Promise<CasoLocal | null> {
-  const local = await obterLocal(id).catch(() => undefined);
-  if (local) return local;
-  try {
-    const r = await fetch(`/api/casos/${encodeURIComponent(id)}`);
-    if (r.ok) return ((await r.json()) as { caso: CasoLocal }).caso;
-  } catch {
-    /* offline e sem cópia local */
-  }
-  return null;
-}
 
 export function TelaInvestigacao({ casoId }: { casoId: string }) {
   const { pacote, carregando } = usePacoteConteudo();
