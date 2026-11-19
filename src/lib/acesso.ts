@@ -56,3 +56,12 @@ export function mensagemDeErroAuth(mensagem: string): string {
 export function caminhoInterno(next: string | null | undefined): string {
   return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/";
 }
+
+/** Linha de um convite novo (script `convite:criar`): código já no formato do formulário. */
+export function dadosNovoConvite(email: string | null, agora: Date = new Date(), dias = 14) {
+  return {
+    codigo: gerarCodigoConvite(),
+    email,
+    expira_em: new Date(agora.getTime() + dias * 24 * 60 * 60 * 1000).toISOString(),
+  };
+}

@@ -22,7 +22,7 @@ vi.mock("@/lib/supabase/admin", () => ({
   }),
 }));
 
-import { gerarCodigoConvite } from "@/lib/acesso";
+import { dadosNovoConvite, gerarCodigoConvite } from "@/lib/acesso";
 import { criarConvite, definirCadastroPublico, definirPapel, listarConvites } from "@/app/(app)/admin/convites/acoes";
 
 describe("gerarCodigoConvite", () => {
@@ -30,6 +30,22 @@ describe("gerarCodigoConvite", () => {
     for (let i = 0; i < 1000; i++) {
       expect(gerarCodigoConvite()).toMatch(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/);
     }
+  });
+});
+
+describe("dadosNovoConvite (script convite:criar)", () => {
+  it("gera código que sobrevive à normalização do formulário (trim + maiúsculas)", () => {
+    for (let i = 0; i < 200; i++) {
+      const { codigo } = dadosNovoConvite(null, new Date("2026-11-18T12:00:00Z"));
+      expect(codigo.trim().toUpperCase()).toBe(codigo);
+      expect(codigo).toMatch(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/);
+    }
+  });
+
+  it("expira em 14 dias e guarda o e-mail", () => {
+    const r = dadosNovoConvite("a@b.com", new Date("2026-11-18T12:00:00Z"));
+    expect(r.email).toBe("a@b.com");
+    expect(r.expira_em).toBe("2026-12-02T12:00:00.000Z");
   });
 });
 

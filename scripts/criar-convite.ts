@@ -1,5 +1,5 @@
-import { randomBytes } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { dadosNovoConvite } from "../src/lib/acesso";
 
 // Uso: npm run convite:criar -- [email]
 // Cria um convite válido por 14 dias (service role) e imprime o código.
@@ -8,12 +8,11 @@ async function main() {
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !chave) throw new Error("Defina NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (.env.local).");
   const email = process.argv[2] || null;
-  const codigo = randomBytes(9).toString("base64url");
-  const expira_em = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+  const convite = dadosNovoConvite(email);
   const supabase = createClient(url, chave, { auth: { persistSession: false } });
-  const { error } = await supabase.from("convites").insert({ codigo, email, expira_em });
+  const { error } = await supabase.from("convites").insert(convite);
   if (error) throw new Error(error.message);
-  console.log(codigo);
+  console.log(convite.codigo);
 }
 
 main().catch((e) => {

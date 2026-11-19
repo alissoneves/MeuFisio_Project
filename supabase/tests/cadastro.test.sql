@@ -9,7 +9,7 @@ language sql as $f$
   values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
 $f$;
 
-select plan(10);
+select plan(11);
 
 -- Usuário prévio (dono do convite "usado"), criado com cadastro público aberto.
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
@@ -22,6 +22,9 @@ insert into public.convites (codigo, email, usado_por, expira_em) values
   ('expirado',  null,              null, now() - interval '1 day'),
   ('usado',     null,              '00000000-0000-0000-0000-00000000dead', now() + interval '1 day'),
   ('com-email', 'certo@teste.local', null, now() + interval '1 day');
+-- Convite cujo usuário foi apagado: usado_por volta a null (on delete set null), usado_em fica.
+insert into public.convites (codigo, email, usado_por, usado_em, expira_em) values
+  ('liberado', null, null, now() - interval '1 hour', now() + interval '1 day');
 
 select throws_ok(
   $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000001'::uuid, 'x@teste.local')$$,
@@ -60,6 +63,10 @@ select results_eq(
   $$select plano, papel from public.perfis where id = '00000000-0000-0000-0000-000000000006'$$,
   $$values ('gratuito'::text, 'estudante'::text)$$,
   'perfil criado com plano gratuito e papel estudante');
+
+select throws_ok(
+  $$select pg_temp.novo_usuario('00000000-0000-0000-0000-000000000009'::uuid, 'y@teste.local', '{"convite":"liberado"}'::jsonb)$$,
+  'P0001', 'Cadastro apenas por convite.', 'rejeita convite já usado por usuário apagado');
 
 -- Cadastro público ligado: aceita sem convite.
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
