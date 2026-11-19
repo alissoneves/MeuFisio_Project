@@ -2,13 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { enviarCaso, limparLocal, listarPendentes, sincronizar } from "@/lib/casos/fila-offline";
+import { limparCachesPrivados } from "@/lib/caches";
+import { esquecerUsuario, limparLocal, listarPendentes, sincronizarAgora } from "@/lib/casos/fila-offline";
 import { limparCacheLiberacoes } from "@/lib/liberacoes";
 import { criarClienteNavegador } from "@/lib/supabase/navegador";
 
 /**
  * Sai da conta. Antes tenta enviar os casos pendentes; depois apaga os casos
- * guardados no aparelho, para não irem parar na conta de quem entrar em seguida.
+ * guardados no aparelho e os caches de páginas, para quem entrar em seguida
+ * não ver nem receber os casos desta conta.
  */
 export function BotaoSair() {
   const router = useRouter();
@@ -17,7 +19,7 @@ export function BotaoSair() {
   async function sair() {
     setSaindo(true);
     try {
-      await sincronizar(enviarCaso).catch(() => undefined);
+      await sincronizarAgora();
       const pendentes = await listarPendentes().catch(() => []);
       if (
         pendentes.length > 0 &&
@@ -29,6 +31,8 @@ export function BotaoSair() {
       }
       await criarClienteNavegador().auth.signOut();
       await limparLocal().catch(() => undefined);
+      await limparCachesPrivados().catch(() => undefined);
+      esquecerUsuario();
       limparCacheLiberacoes();
       router.replace("/entrar");
       router.refresh();

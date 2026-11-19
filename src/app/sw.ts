@@ -2,7 +2,8 @@
 /// <reference lib="webworker" />
 import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { CacheFirst, ExpirationPlugin, NetworkFirst, Serwist } from "serwist";
+import { CacheFirst, ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist } from "serwist";
+import { ehApiPrivada } from "@/lib/caches";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -19,6 +20,12 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: true,
   runtimeCaching: [
+    {
+      // Dados do usuário: sempre rede. Uma resposta velha em cache, offline,
+      // faria a tela mostrar e regravar uma versão antiga do caso.
+      matcher: ({ url, sameOrigin }) => ehApiPrivada(url, sameOrigin),
+      handler: new NetworkOnly(),
+    },
     {
       // Ponteiro da versão atual: rede primeiro (para receber versões novas), cache offline.
       matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname === "/conteudo/atual.json",

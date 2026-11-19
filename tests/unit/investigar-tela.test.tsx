@@ -5,7 +5,7 @@ import { clear, createStore } from "idb-keyval";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { compilarBase } from "@/conteudo/compilar";
 import type { CasoLocal } from "@/lib/casos/tipos";
-import { listarPendentes, obterLocal, salvarLocal } from "@/lib/casos/fila-offline";
+import { listarPendentes, obterLocal, salvarLocal, sincronizarAgora } from "@/lib/casos/fila-offline";
 import type { EstadoInvestigacao } from "@/motor/investigacao";
 import { TelaInvestigacao } from "@/app/(app)/investigar/[casoId]/TelaInvestigacao";
 import { NovaInvestigacao } from "@/app/(app)/investigar/novo/NovaInvestigacao";
@@ -99,6 +99,19 @@ describe("Tela Investigar caso", () => {
     expect(await screen.findByText("Onde a dor é mais forte?")).toBeInTheDocument();
     const salvo = await obterLocal(ID);
     expect(salvo).toMatchObject({ sexo: "F", idade: 42 });
+  });
+
+  it("conflito com outro aparelho: avisa, recarrega a versão vencedora e o próximo toque parte dela", async () => {
+    await salvarLocal(caso());
+    render(<TelaInvestigacao casoId={ID} />);
+    await screen.findByText("Onde a dor é mais forte?");
+    const vencedora = caso({ respostas: { local_dor: "anterior" } }, { revisao: 9, anotacoes: "do outro aparelho" });
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ atual: vencedora }), { status: 409 })));
+    await sincronizarAgora();
+    expect(await screen.findByText(/alterado em outro aparelho/)).toBeInTheDocument();
+    expect(await screen.findByText("A dor piora à noite?")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Sim" }));
+    await waitFor(async () => expect(await obterLocal(ID)).toMatchObject({ revisao: 10, anotacoes: "do outro aparelho" }));
   });
 
   it("responder uma opção grava localmente e avança", async () => {

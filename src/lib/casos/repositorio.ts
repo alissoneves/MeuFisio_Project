@@ -13,8 +13,9 @@ export type ResultadoGravar =
 export class ErroRepositorio extends Error {}
 
 /**
- * Upsert de um caso vindo do aparelho. Se o servidor já tem `revisao` maior,
- * não grava e devolve o atual (conflito). Caso de outro usuário é invisível
+ * Upsert de um caso vindo do aparelho. Se o servidor já tem `revisao` maior
+ * ou igual (outro aparelho ou edição no detalhe chegou antes), não grava e
+ * devolve o atual (conflito). Caso de outro usuário é invisível
  * pela RLS: o insert colide na chave primária → `nao_encontrado`.
  */
 export async function gravarCaso(
@@ -28,15 +29,15 @@ export async function gravarCaso(
   const existente = lido.data as LinhaCaso | null;
 
   if (existente) {
-    if ((existente.revisao as number) > caso.revisao) {
+    if ((existente.revisao as number) >= caso.revisao) {
       return { tipo: "conflito", atual: deLinha(existente) };
     }
-    // `lte` protege contra outra gravação mais nova entre a leitura e o update.
+    // `lt` protege contra outra gravação (mesma revisao ou mais nova) entre a leitura e o update.
     const atualizado = await supabase
       .from("casos")
       .update(paraLinha(caso))
       .eq("id", caso.id)
-      .lte("revisao", caso.revisao)
+      .lt("revisao", caso.revisao)
       .select("*")
       .maybeSingle();
     if (atualizado.error) throw new ErroRepositorio(atualizado.error.message);

@@ -8,7 +8,7 @@ import { MapaCorpo, type LadoMapa, type SelecaoMapa } from "@/components/MapaCor
 import { NavInferior } from "@/components/NavInferior";
 import { usePacoteConteudo } from "@/conteudo/carregar";
 import type { PacoteConteudo } from "@/conteudo/schema";
-import { enviarCaso, salvarLocal, sincronizar } from "@/lib/casos/fila-offline";
+import { salvarLocal, sincronizarAgora } from "@/lib/casos/fila-offline";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import { useLiberacoes } from "@/lib/liberacoes";
 import { interpretarTexto } from "@/motor/texto";
@@ -48,7 +48,7 @@ function novoCaso(pacote: PacoteConteudo, texto: string, regiaoId: string, ladoP
 async function gravarNovo(pacote: PacoteConteudo, q: string, regiaoId: string, l: LadoMapa | null): Promise<string> {
   const c = novoCaso(pacote, q, regiaoId, l);
   await salvarLocal(c);
-  void sincronizar(enviarCaso).catch(() => undefined);
+  void sincronizarAgora();
   return c.id;
 }
 

@@ -42,6 +42,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
         insert: (v: Linha) => ((op = "insert"), (valores = v), b),
         eq: (c: string, v: unknown) => (filtros.push((l) => l[c] === v), b),
         lte: (c: string, v: number) => (filtros.push((l) => (l[c] as number) <= v), b),
+        lt: (c: string, v: number) => (filtros.push((l) => (l[c] as number) < v), b),
         maybeSingle: async () => resolver(),
         single: async () => resolver(),
       };
@@ -147,7 +148,14 @@ describe("PUT /api/casos/:id", () => {
     expect(db.visiveis.get(ID)?.anotacoes).toBe("");
   });
 
-  it("revisao maior ou igual → grava com a revisao enviada", async () => {
+  it("revisao igual à do servidor (outro aparelho ou edição no detalhe) → 409 e não grava", async () => {
+    db.visiveis.set(ID, linhaServidor({ revisao: 3, anotacoes: "do laptop" }));
+    const r = await put(caso({ revisao: 3, anotacoes: "do celular" }));
+    expect(r.status).toBe(409);
+    expect(db.visiveis.get(ID)?.anotacoes).toBe("do laptop");
+  });
+
+  it("revisao maior → grava com a revisao enviada", async () => {
     db.visiveis.set(ID, linhaServidor({ revisao: 3 }));
     const r = await put(caso({ revisao: 4, anotacoes: "nova" }));
     expect(r.status).toBe(200);

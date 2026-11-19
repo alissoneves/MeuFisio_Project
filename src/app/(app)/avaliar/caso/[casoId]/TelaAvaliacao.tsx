@@ -13,7 +13,8 @@ import { RoteiroEtapas } from "@/components/RoteiroEtapas";
 import { usePacoteConteudo } from "@/conteudo/carregar";
 import type { PacoteConteudo } from "@/conteudo/schema";
 import { lerCaso, persistirCaso } from "@/lib/casos/abrir";
-import { enviarCaso, listarPendentes, salvarLocal, sincronizar } from "@/lib/casos/fila-offline";
+import { listarPendentes, salvarLocal, sincronizarAgora } from "@/lib/casos/fila-offline";
+import { AVISO_CONFLITO, useRecargaPorConflito } from "@/lib/casos/useConflito";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import { progressoAvaliacao, resumoAvaliacao, type EstadoAvaliacao } from "@/motor/avaliacao";
 
@@ -38,6 +39,7 @@ export function TelaAvaliacao({ casoId }: { casoId: string }) {
   const [aberta, setAberta] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const ultimo = useRef<CasoLocal | null>(null);
+  const recarga = useRecargaPorConflito(casoId, () => setAviso(AVISO_CONFLITO));
 
   useEffect(() => {
     if (!pacote) return;
@@ -72,7 +74,7 @@ export function TelaAvaliacao({ casoId }: { casoId: string }) {
     return () => {
       vivo = false;
     };
-  }, [pacote, casoId]);
+  }, [pacote, casoId, recarga]);
 
   function alterar(fn: (c: CasoLocal) => CasoLocal) {
     if (!ultimo.current || !pacote) return;
@@ -91,7 +93,8 @@ export function TelaAvaliacao({ casoId }: { casoId: string }) {
     if (!ultimo.current) return;
     try {
       await salvarLocal(ultimo.current);
-      await sincronizar(enviarCaso).catch(() => undefined);
+      const { conflitos } = await sincronizarAgora();
+      if (conflitos.some((c) => c.id === casoId)) return; // a tela recarrega e avisa
       const pendente = (await listarPendentes()).some((p) => p.id === casoId);
       setAviso(pendente ? "Salvo no aparelho. Será enviado quando houver conexão." : "Salvo em Meus casos.");
     } catch {
