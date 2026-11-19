@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
@@ -6,6 +7,7 @@ import { listarConvites } from "./acoes";
 import { PainelConvites } from "./PainelConvites";
 
 async function Conteudo() {
+  await connection(); // dados do usuário: só na requisição (lê relógio/cookies)
   let convites;
   try {
     convites = await listarConvites();

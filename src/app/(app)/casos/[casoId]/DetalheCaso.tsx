@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AvisoPrivacidade } from "@/components/AvisoPrivacidade";
 import { Icone } from "@/components/icones/Icone";
 import { ResultadoInvestigacao } from "@/components/ResultadoInvestigacao";
+import { useAgora } from "@/components/TempoRelativo";
 import { usePacoteConteudo } from "@/conteudo/carregar";
 import type { PacoteConteudo } from "@/conteudo/schema";
 import {
@@ -131,6 +132,7 @@ const ehResumo = (r: unknown): r is ResumoAvaliacao =>
 /** Detalhe do caso salvo: ficha, hipótese final, status, respostas/testes ou escalas, resultado e anotações. */
 export function DetalheCaso({ caso: inicial, outros }: { caso: CasoSalvo; outros: OutroCaso[] }) {
   const { pacote } = usePacoteConteudo();
+  const agora = useAgora();
   const [caso, setCaso] = useState(inicial);
   const [hipotese, setHipotese] = useState(inicial.hipoteseFinal ?? "");
   const [anotacoes, setAnotacoes] = useState(inicial.anotacoes);
@@ -191,7 +193,8 @@ export function DetalheCaso({ caso: inicial, outros }: { caso: CasoSalvo; outros
           <h1 className="titulo-pagina">Caso #{caso.numero}</h1>
           <p className="subtitulo-caso">{ficha}</p>
           <p className="vazio">
-            {tituloDoCaso(caso, pacote)} · {tempoRelativo(caso.criadoEm)}
+            {tituloDoCaso(caso, pacote)}
+            {agora === null ? null : ` · ${tempoRelativo(caso.criadoEm, agora)}`}
           </p>
         </div>
       </div>

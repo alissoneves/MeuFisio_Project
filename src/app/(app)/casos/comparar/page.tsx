@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { z } from "zod";
@@ -14,6 +15,7 @@ async function ler(id: string | null) {
 }
 
 async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
+  await connection(); // dados do usuário: só na requisição (lê relógio/cookies)
   const qs = await searchParams;
   const [a, b] = await Promise.all([ler(um(qs.a)), ler(um(qs.b))]);
   const texto = (um(qs.texto) ?? "").trim().slice(0, 1000);

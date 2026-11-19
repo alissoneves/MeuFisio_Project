@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
@@ -8,6 +9,7 @@ import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { ListaSugestoes, type Sugestao } from "./ListaSugestoes";
 
 async function Conteudo() {
+  await connection(); // dados do usuário: só na requisição (lê relógio/cookies)
   const u = await usuarioComPapel();
   if (u?.papel !== "admin") notFound();
   const supabase = await criarClienteServidor();

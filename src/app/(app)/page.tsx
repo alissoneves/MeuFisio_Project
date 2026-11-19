@@ -1,8 +1,10 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { Inicio, Saudacao } from "./Inicio";
 
 async function SaudacaoUsuario() {
+  await connection(); // dados do usuário: só na requisição (lê relógio/cookies)
   const supabase = await criarClienteServidor();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return <Saudacao nome={null} />;

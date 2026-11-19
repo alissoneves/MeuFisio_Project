@@ -18,6 +18,7 @@ import { listarPendentes } from "@/lib/casos/fila-offline";
 import type { CasoLocal, CasoSalvo } from "@/lib/casos/tipos";
 import { normalizar } from "@/motor/texto";
 import { Icone } from "./icones/Icone";
+import { useAgora } from "./TempoRelativo";
 
 type Item = { caso: CasoLocal; numero: number | null; criadoEm: string | null; pendente: boolean };
 type FiltroTipo = "todos" | "investigacao" | "avaliacao";
@@ -61,6 +62,7 @@ function textoBusca(c: CasoLocal, pacote: PacoteConteudo | null): string {
 /** Meus casos: busca, filtros por tipo e região/área, cartões com etiquetas. */
 export function ListaCasos({ casos }: { casos: CasoSalvo[] }) {
   const { pacote } = usePacoteConteudo();
+  const agora = useAgora();
   const [pendentes, setPendentes] = useState<CasoLocal[]>([]);
   const [tipo, setTipo] = useState<FiltroTipo>("todos");
   const [local, setLocal] = useState<string | null>(null);
@@ -161,7 +163,7 @@ export function ListaCasos({ casos }: { casos: CasoSalvo[] }) {
               i.numero === null ? "Caso novo" : `Caso #${i.numero}`,
               fichaDoCaso(c),
               localDoCaso(c, pacote),
-              tempoRelativo(i.criadoEm ?? c.atualizadoEm),
+              agora === null ? null : tempoRelativo(i.criadoEm ?? c.atualizadoEm, agora),
             ]
               .filter(Boolean)
               .join(" · ");

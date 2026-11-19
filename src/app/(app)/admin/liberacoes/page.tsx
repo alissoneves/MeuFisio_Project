@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
@@ -6,6 +7,7 @@ import { usuarioComPapel } from "@/lib/papel";
 import { PainelLiberacoes } from "./PainelLiberacoes";
 
 async function Conteudo() {
+  await connection(); // dados do usuário: só na requisição (lê relógio/cookies)
   const u = await usuarioComPapel();
   if (u?.papel !== "admin") notFound();
   return <PainelLiberacoes />;

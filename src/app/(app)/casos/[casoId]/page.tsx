@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { z } from "zod";
@@ -7,6 +8,7 @@ import { listarCasos, obterCaso } from "@/lib/casos/repositorio";
 import { DetalheCaso } from "./DetalheCaso";
 
 async function Conteudo({ params }: { params: Promise<{ casoId: string }> }) {
+  await connection(); // dados do usuário: só na requisição (lê relógio/cookies)
   const { casoId } = await params;
   const caso = z.uuid().safeParse(casoId).success ? await obterCaso(casoId).catch(() => null) : null;
   if (!caso) {

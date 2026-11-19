@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
@@ -9,6 +10,7 @@ import { BotaoSair } from "./BotaoSair";
 const PLANOS: Record<string, string> = { gratuito: "Gratuito" };
 
 async function DadosPerfil() {
+  await connection(); // dados do usuário: só na requisição (lê relógio/cookies)
   const supabase = await criarClienteServidor();
   const { data } = await supabase.auth.getUser();
   const { data: perfil } = data.user

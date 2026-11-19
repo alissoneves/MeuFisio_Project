@@ -1,6 +1,7 @@
 .superpowers/
 node_modules/
 .env*
+!.env.example
 .next/
 .claude/worktrees/
 
