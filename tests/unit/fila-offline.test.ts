@@ -3,6 +3,7 @@ import { clear, createStore } from "idb-keyval";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import {
+  limparLocal,
   listarPendentes,
   obterLocal,
   registrarSincronizacaoAutomatica,
@@ -131,5 +132,15 @@ describe("registrarSincronizacaoAutomatica", () => {
     window.dispatchEvent(new Event("online"));
     await new Promise((r) => setTimeout(r, 20));
     expect(enviar).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("limparLocal", () => {
+  it("apaga todos os casos guardados no aparelho", async () => {
+    await salvarLocal(novoCaso("44444444-4444-4444-8444-444444444444"));
+    expect(await listarPendentes()).toHaveLength(1);
+    await limparLocal();
+    expect(await listarPendentes()).toHaveLength(0);
+    expect(await obterLocal("44444444-4444-4444-8444-444444444444")).toBeUndefined();
   });
 });

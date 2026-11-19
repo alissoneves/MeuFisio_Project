@@ -1,4 +1,4 @@
-import { createStore, entries, get, set, update } from "idb-keyval";
+import { clear, createStore, entries, get, set, update } from "idb-keyval";
 import type { CasoLocal } from "./tipos";
 
 /** Registro no IndexedDB: a cópia local do caso e se ainda falta enviá-la. */
@@ -39,6 +39,11 @@ export async function listarPendentes(): Promise<CasoLocal[]> {
     .filter((r) => r.pendente)
     .sort((a, b) => a.ordem - b.ordem)
     .map((r) => r.caso);
+}
+
+/** Apaga todos os casos do aparelho (ao sair da conta). */
+export async function limparLocal(): Promise<void> {
+  await clear(store());
 }
 
 /**

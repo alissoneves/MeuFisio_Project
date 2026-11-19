@@ -2,7 +2,7 @@
 /// <reference lib="webworker" />
 import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { CacheFirst, ExpirationPlugin, Serwist } from "serwist";
+import { CacheFirst, ExpirationPlugin, NetworkFirst, Serwist } from "serwist";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -20,7 +20,12 @@ const serwist = new Serwist({
   navigationPreload: true,
   runtimeCaching: [
     {
-      // Base de conhecimento: cache primeiro, funciona offline.
+      // Ponteiro da versão atual: rede primeiro (para receber versões novas), cache offline.
+      matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname === "/conteudo/atual.json",
+      handler: new NetworkFirst({ cacheName: "meufisio-conteudo-atual", networkTimeoutSeconds: 4 }),
+    },
+    {
+      // Pacotes versionados (imutáveis): cache primeiro, funciona offline.
       matcher: ({ url, sameOrigin }) =>
         sameOrigin && /^\/conteudo\/.+\.json$/.test(url.pathname),
       handler: new CacheFirst({
