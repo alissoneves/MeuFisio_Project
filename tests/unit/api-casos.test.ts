@@ -50,7 +50,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
   }),
 }));
 
-import { PUT } from "@/app/api/casos/[casoId]/route";
+import { GET, PUT } from "@/app/api/casos/[casoId]/route";
 import { GET as GET_PARECIDOS } from "@/app/api/casos/parecidos/route";
 import type { CasoLocal } from "@/lib/casos/tipos";
 
@@ -202,5 +202,32 @@ describe("GET /api/casos/parecidos", () => {
 
   it("excluir inválido → 400", async () => {
     expect((await get("texto=dor%20no%20ombro&excluir=xyz")).status).toBe(400);
+  });
+});
+
+describe("GET /api/casos/:id", () => {
+  const get = (id = ID) =>
+    GET(new Request(`http://localhost/api/casos/${id}`), { params: Promise.resolve({ casoId: id }) });
+
+  it("sem sessão → 401", async () => {
+    db.usuario = null;
+    expect((await get()).status).toBe(401);
+  });
+
+  it("id inválido → 400", async () => {
+    expect((await get("abc")).status).toBe(400);
+  });
+
+  it("caso visível → 200 com o caso em camelCase", async () => {
+    db.visiveis.set(ID, linhaServidor());
+    const r = await get();
+    expect(r.status).toBe(200);
+    const { caso: c } = await r.json();
+    expect(c).toMatchObject({ id: ID, numero: 7, regiaoId: "ombro", revisao: 3, hipoteseFinal: "Tendinopatia do supraespinal" });
+  });
+
+  it("caso inexistente ou de outro usuário → 404", async () => {
+    db.ocultos.add(ID);
+    expect((await get()).status).toBe(404);
   });
 });
