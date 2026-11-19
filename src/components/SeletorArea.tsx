@@ -1,15 +1,9 @@
 import { AREAS, type AreaId } from "@/conteudo/schema";
+import { NOMES_AREAS } from "@/lib/casos/apresentacao";
 import { EmBreve } from "./EmBreve";
 import { Icone, type NomeIcone } from "./icones/Icone";
 
-export const NOMES_AREAS: Record<AreaId, string> = {
-  ortopedia: "Ortopedia",
-  neurologica: "Neurológica",
-  cardiorrespiratoria: "Cardiorrespiratória",
-  pelvica: "Pélvica",
-  pediatrica: "Pediátrica",
-  geriatria: "Geriatria",
-};
+export { NOMES_AREAS };
 
 const ICONES: Record<AreaId, NomeIcone> = {
   ortopedia: "ortopedia",

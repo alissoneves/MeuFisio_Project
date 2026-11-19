@@ -1,17 +1,25 @@
-import { enviarCaso, obterLocal, salvarLocal, sincronizar } from "./fila-offline";
+import { enviarCaso, guardarDoServidor, obterRegistroLocal, salvarLocal, sincronizar } from "./fila-offline";
 import type { CasoLocal } from "./tipos";
 
-/** Cópia do aparelho; se não houver, tenta o servidor (caso salvo em outro aparelho). */
+/**
+ * Caso para abrir: cópia pendente do aparelho (edição ainda não enviada) vence;
+ * senão a versão do servidor (pode ter sido editada no detalhe ou em outro
+ * aparelho), que também atualiza a cópia local; offline, a cópia local.
+ */
 export async function lerCaso(id: string): Promise<CasoLocal | null> {
-  const local = await obterLocal(id).catch(() => undefined);
-  if (local) return local;
+  const local = await obterRegistroLocal(id).catch(() => undefined);
+  if (local?.pendente) return local.caso;
   try {
     const r = await fetch(`/api/casos/${encodeURIComponent(id)}`);
-    if (r.ok) return ((await r.json()) as { caso: CasoLocal }).caso;
+    if (r.ok) {
+      const { caso } = (await r.json()) as { caso: CasoLocal };
+      await guardarDoServidor(caso).catch(() => undefined);
+      return caso;
+    }
   } catch {
-    /* offline e sem cópia local */
+    /* offline */
   }
-  return null;
+  return local?.caso ?? null;
 }
 
 /** Grava no aparelho e dispara o envio (sem esperar a rede). */

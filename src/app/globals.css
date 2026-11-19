@@ -1184,3 +1184,225 @@ button.botao-primario {
   font-weight: 400;
   resize: vertical;
 }
+
+/* ---------- Meus casos, comparar e glossário (Task 12) ---------- */
+.lista-casos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 99px;
+  padding: 6px 12px;
+  min-height: 36px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip.on {
+  background: var(--hero-escuro);
+  color: #fff;
+  border-color: var(--hero-escuro);
+}
+.cartoes-casos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cartao-caso {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 12px;
+  color: var(--fg);
+  text-decoration: none;
+}
+.cartao-caso:hover {
+  border-color: var(--acento);
+}
+.cartao-caso-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cartao-caso-corpo b {
+  overflow-wrap: anywhere;
+}
+.meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-right: 4px;
+}
+.tag.ok {
+  background: var(--nivel-alta-bg);
+  color: var(--nivel-alta-fg);
+}
+.tag.pend {
+  background: var(--nivel-media-bg);
+  color: var(--nivel-media-fg);
+}
+.tag.alerta {
+  background: var(--perigo-bg);
+  color: var(--perigo-fg);
+}
+.tag.sync {
+  background: var(--nivel-baixa-bg);
+  color: var(--nivel-baixa-fg);
+}
+.pos {
+  color: var(--nivel-alta-fg);
+  font-weight: 800;
+}
+.neg {
+  color: var(--perigo-fg);
+  font-weight: 800;
+}
+.nf {
+  color: var(--muted);
+}
+
+.detalhe-caso {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.detalhe-topo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.detalhe-topo p {
+  margin: 0;
+}
+.acoes-linha {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.campo select {
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+}
+.comparar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.pagina-larga {
+  max-width: 900px;
+}
+.comparar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 600px) {
+  .comparar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.coluna-comparar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.coluna-comparar p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.indice-letras {
+  position: sticky;
+  top: 68px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px 0;
+}
+.indice-letras a {
+  min-width: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  color: var(--verde-agua);
+  font-weight: 800;
+  text-decoration: none;
+}
+.lista-termos,
+.lista-termos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.grupo-letra {
+  scroll-margin-top: 120px;
+}
+.letra {
+  margin: 4px 0;
+  font-weight: 800;
+  color: var(--muted);
+}
+.termo {
+  scroll-margin-top: 120px;
+}
+.termo h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+.termo p {
+  margin: 4px 0;
+  line-height: 1.4;
+}
+.contexto {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.termo:target {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(62, 230, 168, 0.18);
+}

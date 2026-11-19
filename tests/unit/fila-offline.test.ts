@@ -3,7 +3,9 @@ import { clear, createStore } from "idb-keyval";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import {
+  guardarDoServidor,
   limparLocal,
+  obterRegistroLocal,
   listarPendentes,
   obterLocal,
   registrarSincronizacaoAutomatica,
@@ -142,5 +144,27 @@ describe("limparLocal", () => {
     await limparLocal();
     expect(await listarPendentes()).toHaveLength(0);
     expect(await obterLocal("44444444-4444-4444-8444-444444444444")).toBeUndefined();
+  });
+});
+
+describe("guardarDoServidor / obterRegistroLocal", () => {
+  const id = "55555555-5555-4555-8555-555555555555";
+
+  it("guarda a versão do servidor como não pendente", async () => {
+    await guardarDoServidor(novoCaso(id, { revisao: 4, anotacoes: "do servidor" }));
+    expect(await obterRegistroLocal(id)).toMatchObject({ pendente: false, caso: { revisao: 4, anotacoes: "do servidor" } });
+    expect(await listarPendentes()).toHaveLength(0);
+  });
+
+  it("substitui cópia local não pendente mais antiga", async () => {
+    await guardarDoServidor(novoCaso(id, { revisao: 2 }));
+    await guardarDoServidor(novoCaso(id, { revisao: 5, anotacoes: "nova" }));
+    expect((await obterLocal(id))).toMatchObject({ revisao: 5, anotacoes: "nova" });
+  });
+
+  it("não sobrescreve cópia pendente (a fila resolve o conflito)", async () => {
+    await salvarLocal(novoCaso(id, { anotacoes: "local" }));
+    await guardarDoServidor(novoCaso(id, { revisao: 9, anotacoes: "servidor" }));
+    expect(await obterRegistroLocal(id)).toMatchObject({ pendente: true, caso: { anotacoes: "local" } });
   });
 });

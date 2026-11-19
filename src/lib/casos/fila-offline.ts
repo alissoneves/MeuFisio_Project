@@ -31,6 +31,29 @@ export async function obterLocal(id: string): Promise<CasoLocal | undefined> {
   return (await get<Registro>(id, store()))?.caso;
 }
 
+/** Cópia local com a indicação de pendência de envio. */
+export async function obterRegistroLocal(id: string): Promise<{ caso: CasoLocal; pendente: boolean } | undefined> {
+  const r = await get<Registro>(id, store());
+  return r ? { caso: r.caso, pendente: r.pendente } : undefined;
+}
+
+/**
+ * Atualiza a cópia do aparelho com a versão do servidor (não pendente).
+ * Se houver cópia pendente, não mexe: o envio da fila resolve o conflito (409).
+ */
+export async function guardarDoServidor(caso: CasoLocal): Promise<void> {
+  await update<Registro>(
+    caso.id,
+    (anterior) =>
+      anterior?.pendente
+        ? anterior
+        : anterior && anterior.caso.revisao > caso.revisao
+          ? anterior
+          : { caso, pendente: false, ordem: 0 },
+    store(),
+  );
+}
+
 /** Casos ainda não enviados, na ordem em que foram salvos. */
 export async function listarPendentes(): Promise<CasoLocal[]> {
   const todos = await entries<string, Registro>(store());
