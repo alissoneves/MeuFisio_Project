@@ -7,8 +7,6 @@ import { salvarLocal, sincronizarAgora } from "@/lib/casos/fila-offline";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import { SincronizarCasos } from "@/components/SincronizarCasos";
 
-const rota = vi.hoisted(() => ({ atual: "/casos" }));
-vi.mock("next/navigation", () => ({ usePathname: () => rota.atual }));
 
 const caso = (id: string, extra: Partial<CasoLocal> = {}): CasoLocal => ({
   id,
@@ -47,7 +45,7 @@ async function conflitar() {
 
 describe("SincronizarCasos", () => {
   it("avisa quando um caso foi substituído pela versão de outro aparelho; Ok fecha", async () => {
-    rota.atual = "/casos";
+    window.history.replaceState(null, "", "/casos");
     render(<SincronizarCasos />);
     await conflitar();
     expect(await screen.findByText(/1 caso foi alterado em outro aparelho/)).toBeInTheDocument();
@@ -56,7 +54,7 @@ describe("SincronizarCasos", () => {
   });
 
   it("não repete o aviso do caso que já está aberto na tela (a tela avisa)", async () => {
-    rota.atual = `/investigar/${A}`;
+    window.history.replaceState(null, "", `/investigar/${A}`);
     render(<SincronizarCasos />);
     await conflitar();
     await new Promise((r) => setTimeout(r, 20));
