@@ -60,7 +60,15 @@ async function buscar(): Promise<DadosLiberacoes> {
   };
 }
 
-type EstadoLiberacoes = Verificadores & { carregando: boolean };
+export type EstadoLiberacoes = Verificadores & {
+  carregando: boolean;
+  papel: Papel;
+  revisoes: Record<string, string>;
+  liberacoes: Record<string, boolean>;
+  /** Atualiza a leitura local após marcar/desmarcar (hash null = desmarcado). */
+  atualizarRevisao(item: string, hash: string | null): void;
+  atualizarLiberacao(item: string, liberado: boolean): void;
+};
 
 /** Lê do Supabase (se `ativo`), usando a última leitura salva enquanto carrega ou offline. */
 function useCarregar(ativo: boolean): EstadoLiberacoes {
@@ -91,7 +99,26 @@ function useCarregar(ativo: boolean): EstadoLiberacoes {
     };
   }, [ativo]);
 
-  return useMemo(() => ({ ...criarVerificadores(dados ?? VAZIO), carregando }), [dados, carregando]);
+  return useMemo(() => {
+    const d = dados ?? VAZIO;
+    const alterar = (fn: (x: DadosLiberacoes) => DadosLiberacoes) => setDados((atual) => fn(atual ?? VAZIO));
+    return {
+      ...criarVerificadores(d),
+      carregando,
+      papel: d.papel,
+      revisoes: d.revisoes,
+      liberacoes: d.liberacoes,
+      atualizarRevisao: (item, hash) =>
+        alterar((x) => {
+          const revisoes = { ...x.revisoes };
+          if (hash === null) delete revisoes[item];
+          else revisoes[item] = hash;
+          return { ...x, revisoes };
+        }),
+      atualizarLiberacao: (item, liberado) =>
+        alterar((x) => ({ ...x, liberacoes: { ...x.liberacoes, [item]: liberado } })),
+    };
+  }, [dados, carregando]);
 }
 
 const Contexto = createContext<EstadoLiberacoes | null>(null);
