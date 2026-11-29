@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { faixa_etaria: de_9_16, local_dor: virilha }
+testes: { drehmann: positivo }
+espera: { primeira: epifisiolise, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { faixa_etaria: mais_60, local_dor: virilha }
+testes: { rotacao_interna_quadril: positivo }
+espera: { primeira: artrose_quadril, nivel: alta }

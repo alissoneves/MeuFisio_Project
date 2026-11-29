@@ -1,0 +1,9 @@
+id: thompson
+nome: "Teste de Thompson"
+sinonimos: ["Thompson", "Simmonds"]
+regiao: tornozelo_pe
+como_fazer: "Paciente de barriga para baixo, p\u00e9s para fora da maca. Aperte a panturrilha e observe o p\u00e9."
+interpretacao: "Positivo se o p\u00e9 n\u00e3o faz flex\u00e3o plantar ao apertar a panturrilha. Muito preciso para ruptura completa do tend\u00e3o de Aquiles."
+pesos:
+  positivo: { ruptura_aquiles: 5 }
+  negativo: { ruptura_aquiles: -3 }

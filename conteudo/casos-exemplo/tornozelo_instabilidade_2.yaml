@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { entorses_repetidas: sim, local_dor: lateral }
+testes: { equilibrio_unipodal_tornozelo: positivo }
+espera: { primeira: instabilidade_cronica_tornozelo, nivel: alta }

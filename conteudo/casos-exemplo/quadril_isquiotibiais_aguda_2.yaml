@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { local_dor: posterior_coxa, inicio: subito_corrida }
+testes: {}
+espera: { primeira: lesao_isquiotibiais_aguda, nivel: alta }

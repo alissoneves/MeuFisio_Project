@@ -1,0 +1,9 @@
+id: apoio_unipodal_30s
+nome: "Apoio unipodal por 30 segundos"
+sinonimos: ["single leg stance test", "apoio numa perna"]
+regiao: quadril
+como_fazer: "O paciente fica em p\u00e9 apoiado s\u00f3 na perna do lado doloroso por 30 segundos, com um dedo na parede para equil\u00edbrio."
+interpretacao: "Positivo se reproduz a dor lateral do quadril nos 30 segundos. Sugere tendinopatia gl\u00fatea."
+pesos:
+  positivo: { dor_trocanterica: 3 }
+  negativo: { dor_trocanterica: -1 }

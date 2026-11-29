@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { faixa_etaria: de_41_60, local_dor: entre_dedos, piora: sapato_apertado }
+testes: { teste_mulder: positivo }
+espera: { primeira: neuroma_morton, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { inicio: torcao, entorses_repetidas: nao, local_dor: lateral }
+testes: { palpacao_ligamento_talofibular: positivo }
+espera: { primeira: entorse_lateral, nivel: alta }

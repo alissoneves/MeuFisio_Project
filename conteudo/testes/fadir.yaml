@@ -1,0 +1,9 @@
+id: fadir
+nome: "Teste FADIR (impacto anterior)"
+sinonimos: ["FADIR", "teste de impacto anterior", "FADDIR"]
+regiao: quadril
+como_fazer: "Paciente deitado de costas. O examinador flexiona o quadril a 90\u00b0, aduz e roda para dentro."
+interpretacao: "Positivo se reproduz a dor conhecida na virilha. Muito sens\u00edvel para impacto femoroacetabular e les\u00e3o labral: negativo ajuda a afast\u00e1-los."
+pesos:
+  positivo: { sindrome_ifa: 3 }
+  negativo: { sindrome_ifa: -3 }

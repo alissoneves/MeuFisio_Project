@@ -1,0 +1,9 @@
+id: compressao_calcaneo
+nome: "Compress\u00e3o lateral do calc\u00e2neo"
+sinonimos: ["squeeze test do calc\u00e2neo", "teste de Sever"]
+regiao: tornozelo_pe
+como_fazer: "Comprima o calcanhar com as duas m\u00e3os, de um lado ao outro, na parte de tr\u00e1s do calc\u00e2neo."
+interpretacao: "Positivo se provoca dor na parte de tr\u00e1s do calcanhar. Em crian\u00e7a ativa de 8 a 14 anos, sugere apofisite (doen\u00e7a de Sever)."
+pesos:
+  positivo: { apofisite_calcaneo: 4 }
+  negativo: { apofisite_calcaneo: -2 }

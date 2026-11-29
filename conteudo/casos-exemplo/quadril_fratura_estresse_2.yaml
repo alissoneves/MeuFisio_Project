@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { inicio: aumento_treino, piora: impacto }
+testes: { teste_fulcro: positivo }
+espera: { primeira: fratura_estresse_femur, nivel: alta }

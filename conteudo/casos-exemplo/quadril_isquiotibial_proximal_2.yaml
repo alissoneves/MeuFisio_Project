@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { local_dor: nadega_sentar }
+testes: { teste_puranen_orava: positivo }
+espera: { primeira: tendinopatia_isquiotibial_proximal, nivel: alta }

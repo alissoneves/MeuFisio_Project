@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { inicio: estalo_panturrilha, faixa_etaria: de_41_60, local_dor: atras }
+testes: { thompson: positivo }
+espera: { primeira: ruptura_aquiles, nivel: alta }

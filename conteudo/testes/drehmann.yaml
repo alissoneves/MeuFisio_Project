@@ -1,0 +1,9 @@
+id: drehmann
+nome: "Sinal de Drehmann"
+sinonimos: ["Drehmann"]
+regiao: quadril
+como_fazer: "Paciente deitado de costas. O examinador flexiona passivamente o quadril e observa a coxa."
+interpretacao: "Positivo se o quadril roda obrigatoriamente para fora ao ser flexionado. Muito sugestivo de epifisi\u00f3lise em adolescente."
+pesos:
+  positivo: { epifisiolise: 4 }
+  negativo: { epifisiolise: -1 }

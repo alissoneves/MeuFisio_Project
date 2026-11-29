@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { local_dor: lateral, inicio: gradual }
+testes: { apoio_unipodal_30s: positivo }
+espera: { primeira: dor_trocanterica, nivel: alta }

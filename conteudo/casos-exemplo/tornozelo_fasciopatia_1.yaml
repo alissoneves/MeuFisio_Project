@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { faixa_etaria: de_41_60, local_dor: calcanhar_embaixo, piora: primeiros_passos }
+testes: { palpacao_calcaneo_medial: positivo }
+espera: { primeira: fasciopatia_plantar, nivel: alta }

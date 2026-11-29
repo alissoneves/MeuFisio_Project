@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { faixa_etaria: de_8_14, local_dor: calcanhar_embaixo, piora: correr_saltar }
+testes: { compressao_calcaneo: positivo }
+espera: { primeira: apofisite_calcaneo, nivel: alta }

@@ -1,0 +1,9 @@
+id: gaveta_anterior_tornozelo
+nome: "Gaveta anterior do tornozelo"
+sinonimos: ["anterior drawer do tornozelo"]
+regiao: tornozelo_pe
+como_fazer: "Paciente sentado com o p\u00e9 relaxado em leve flex\u00e3o plantar. Estabilize a t\u00edbia e puxe o calcanhar para a frente. Mais confi\u00e1vel 4 a 5 dias ap\u00f3s a entorse."
+interpretacao: "Positivo se o t\u00e1lus desliza para a frente mais que no outro lado, \u00e0s vezes com uma covinha na pele. Sugere ruptura do talofibular anterior."
+pesos:
+  positivo: { entorse_lateral: 2, instabilidade_cronica_tornozelo: 2 }
+  negativo: {}

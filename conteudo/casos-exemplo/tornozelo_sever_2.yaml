@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { faixa_etaria: de_8_14 }
+testes: { compressao_calcaneo: positivo }
+espera: { primeira: apofisite_calcaneo, nivel: alta }

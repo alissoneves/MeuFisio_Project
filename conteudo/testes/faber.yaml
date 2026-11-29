@@ -1,0 +1,9 @@
+id: faber
+nome: "Teste de FABER (Patrick)"
+sinonimos: ["Patrick", "FABER", "figura de quatro"]
+regiao: quadril
+como_fazer: "Paciente deitado de costas, com o p\u00e9 da perna testada apoiado no joelho oposto (flex\u00e3o, abdu\u00e7\u00e3o e rota\u00e7\u00e3o externa). O examinador pressiona o joelho em dire\u00e7\u00e3o \u00e0 maca."
+interpretacao: "Positivo se reproduz a dor na virilha (quadril) ou fica bem mais limitado que o outro lado. Dor atr\u00e1s, na n\u00e1dega, aponta mais para a sacroil\u00edaca."
+pesos:
+  positivo: { sindrome_ifa: 2, artrose_quadril: 1 }
+  negativo: { sindrome_ifa: -1 }

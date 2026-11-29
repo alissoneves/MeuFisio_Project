@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { sinais_alarme: febre, faixa_etaria: de_9_16 }
+testes: {}
+espera: { primeira: epifisiolise, nivel: alta }
