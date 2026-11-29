@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { local_dor: posterior, inicio: apoio, inchaco_ponta: sim }
+testes: { flutuacao_olecrano: positivo }
+espera: { primeira: bursite_olecraniana, nivel: alta }

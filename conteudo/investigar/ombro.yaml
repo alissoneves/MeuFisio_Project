@@ -31,7 +31,7 @@ perguntas:
       - { id: rigidez_progressiva, rotulo: "Dor e rigidez que pioram semana a semana, sem trauma", pesos: { capsulite_adesiva: 4 } }
       - { id: nao_sei, rotulo: "Não sei", pesos: {} }
     pre_resposta:
-      - { termos: [caiu, queda, tombo, pancada, trauma, acidente], opcao: trauma }
+      - { termos: [caiu, cair, queda, tombo, pancada, trauma, acidente], opcao: trauma }
       - { termos: [academia, musculacao, natacao, nadar, arremesso, volei, handebol], opcao: repetitivo }
   - id: deformidade
     texto: "Depois do trauma houve deformidade, o ombro saiu do lugar ou o braço ficou dormente?"

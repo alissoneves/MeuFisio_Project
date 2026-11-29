@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { faixa_etaria: de_21_60, local_dor: lateral, inicio: repetitivo, piora: segurar }
+testes: { cozen: positivo }
+espera: { primeira: epicondilalgia_lateral, nivel: alta }

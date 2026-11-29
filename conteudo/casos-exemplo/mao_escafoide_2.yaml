@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { inicio: queda_mao }
+testes: { palpacao_tabaqueira: positivo }
+espera: { primeira: fratura_escafoide, nivel: alta }

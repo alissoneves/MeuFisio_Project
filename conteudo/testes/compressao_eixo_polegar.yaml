@@ -1,0 +1,9 @@
+id: compressao_eixo_polegar
+nome: "Compress\u00e3o axial do polegar"
+sinonimos: ["scaphoid compression test", "compress\u00e3o do escafoide"]
+regiao: punho_mao
+como_fazer: "Segure o polegar do paciente e comprima no eixo do primeiro metacarpo, em dire\u00e7\u00e3o ao punho."
+interpretacao: "Positivo se provoca dor no punho, na regi\u00e3o do escafoide. Refor\u00e7a a suspeita de fratura do escafoide."
+pesos:
+  positivo: { fratura_escafoide: 2 }
+  negativo: { fratura_escafoide: -1 }

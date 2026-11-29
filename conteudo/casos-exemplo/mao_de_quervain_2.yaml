@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { inicio: repetitivo, local_queixa: punho_lado_polegar }
+testes: { finkelstein: positivo }
+espera: { primeira: de_quervain, nivel: alta }

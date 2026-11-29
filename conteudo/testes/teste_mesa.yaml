@@ -1,0 +1,9 @@
+id: teste_mesa
+nome: "Teste da mesa (Hueston)"
+sinonimos: ["tabletop test", "Hueston"]
+regiao: punho_mao
+como_fazer: "Pe\u00e7a ao paciente que apoie a palma da m\u00e3o totalmente aberta sobre uma mesa."
+interpretacao: "Positivo se n\u00e3o consegue apoiar a palma e os dedos totalmente no plano. Indica contratura em flex\u00e3o, como na doen\u00e7a de Dupuytren."
+pesos:
+  positivo: { contratura_dupuytren: 4 }
+  negativo: { contratura_dupuytren: -2 }

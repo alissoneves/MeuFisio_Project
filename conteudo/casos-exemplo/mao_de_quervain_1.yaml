@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { inicio: gestacao_bebe, local_queixa: punho_lado_polegar, piora: desviar_punho, noturno: nao }
+testes: { finkelstein: positivo }
+espera: { primeira: de_quervain, nivel: alta }

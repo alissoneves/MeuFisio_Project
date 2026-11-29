@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { inicio: gestacao_bebe, local_queixa: formigamento_dedos, noturno: sim }
+testes: { tinel_carpo: positivo }
+espera: { primeira: tunel_carpo, nivel: alta }

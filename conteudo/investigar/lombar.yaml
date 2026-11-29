@@ -32,7 +32,7 @@ perguntas:
       - { id: nao_sei, rotulo: "Não sei", pesos: {} }
     pre_resposta:
       - { termos: ["levantar peso", "pegar peso", "carregar peso"], opcao: subito_esforco }
-      - { termos: [caiu, queda, tombo], opcao: queda }
+      - { termos: [caiu, cair, queda, tombo], opcao: queda }
       - { termos: [ginastica, danca, bale], opcao: esporte_extensao }
   - id: risco_fratura
     texto: "O paciente tem mais de 65 anos, osteoporose ou usa corticoide há muito tempo?"

@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { local_queixa: dedo_trava }
+testes: { nodulo_polia_a1: positivo }
+espera: { primeira: dedo_gatilho, nivel: alta }

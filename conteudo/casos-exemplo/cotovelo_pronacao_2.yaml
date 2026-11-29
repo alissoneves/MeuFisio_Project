@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { faixa_etaria: ate_6, inicio: puxao }
+testes: {}
+espera: { primeira: pronacao_dolorosa, nivel: alta }

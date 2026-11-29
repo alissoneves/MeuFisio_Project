@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { inicio: queda_mao, faixa_etaria: ate_40, local_queixa: punho_lado_polegar }
+testes: { palpacao_tabaqueira: positivo, compressao_eixo_polegar: positivo }
+espera: { primeira: fratura_escafoide, nivel: alta }

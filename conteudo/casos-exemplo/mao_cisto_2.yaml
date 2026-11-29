@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { local_queixa: caroco, inicio: gradual }
+testes: {}
+espera: { primeira: cisto_sinovial, nivel: alta }

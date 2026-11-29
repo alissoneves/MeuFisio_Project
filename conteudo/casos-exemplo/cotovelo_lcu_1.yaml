@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { faixa_etaria: de_7_20, local_dor: medial, inicio: arremesso }
+testes: { estresse_valgo_cotovelo: positivo }
+espera: { primeira: lesao_lcu, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { faixa_etaria: de_21_60, local_dor: anterior, inicio: esforco_subito }
+testes: { hook_test: positivo }
+espera: { primeira: ruptura_biceps_distal, nivel: alta }

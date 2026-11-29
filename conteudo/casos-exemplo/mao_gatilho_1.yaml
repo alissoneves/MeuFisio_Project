@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { faixa_etaria: de_40_60, local_queixa: dedo_trava }
+testes: { nodulo_polia_a1: positivo }
+espera: { primeira: dedo_gatilho, nivel: alta }

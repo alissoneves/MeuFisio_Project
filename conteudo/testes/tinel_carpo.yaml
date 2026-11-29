@@ -1,0 +1,9 @@
+id: tinel_carpo
+nome: "Sinal de Tinel no punho"
+sinonimos: ["Tinel no carpo"]
+regiao: punho_mao
+como_fazer: "Percuta levemente sobre o nervo mediano, na face palmar do punho, na prega distal."
+interpretacao: "Positivo se provoca formigamento nos dedos do territ\u00f3rio do mediano. Refor\u00e7a o t\u00fanel do carpo; isolado tem precis\u00e3o limitada."
+pesos:
+  positivo: { tunel_carpo: 2 }
+  negativo: { tunel_carpo: -1 }

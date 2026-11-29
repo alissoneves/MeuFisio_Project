@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { local_dor: medial, piora: flexionar_punho }
+testes: { teste_golfista: positivo }
+espera: { primeira: epicondilalgia_medial, nivel: alta }

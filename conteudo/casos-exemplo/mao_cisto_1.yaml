@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { faixa_etaria: ate_40, local_queixa: caroco }
+testes: { transiluminacao_cisto: positivo }
+espera: { primeira: cisto_sinovial, nivel: alta }

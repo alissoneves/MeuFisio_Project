@@ -1,0 +1,124 @@
+id: punho_mao
+nome: Punho e mão
+lados: true
+palavras_chave: [punho, punhos, mao, maos, dedo, dedos, polegar, "tunel do carpo", carpo]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a queixa na mão ou no punho?"
+    porque: "Deformidade ou mão fria após queda, infecção na mão e várias articulações inflamadas precisam de avaliação médica antes de qualquer tratamento."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: deformidade
+        rotulo: "Após queda: deformidade, ou mão ou dedo frio e pálido"
+        pesos: {}
+        red_flag: { motivo: "Possível fratura, luxação ou lesão vascular.", orientacao: "Imobilize e encaminhe com urgência para avaliação médica." }
+      - id: infeccao
+        rotulo: "Mão ou dedo vermelho, quente e inchado, com febre ou após mordida ou ferida"
+        pesos: {}
+        red_flag: { motivo: "Possível infecção da mão (pode se espalhar rápido pelas bainhas dos tendões).", orientacao: "Encaminhe hoje para avaliação médica." }
+      - id: inflamatoria
+        rotulo: "Várias articulações inchadas dos dois lados, com rigidez matinal longa"
+        pesos: {}
+        red_flag: { motivo: "Possível artrite inflamatória (como a artrite reumatoide).", orientacao: "Encaminhe para avaliação médica (reumatologia)." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: inicio
+    texto: "Como começou?"
+    porque: "Queda com a mão espalmada aponta fratura do escafoide e lesão do complexo da fibrocartilagem triangular; gestação e cuidar de bebê, De Quervain e túnel do carpo; uso repetido, tendinopatias e nervos."
+    opcoes:
+      - { id: queda_mao, rotulo: "Queda com a mão espalmada", pesos: { fratura_escafoide: 4, lesao_tfcc: 2 } }
+      - { id: repetitivo, rotulo: "Aos poucos, com uso repetido da mão", pesos: { de_quervain: 2, tunel_carpo: 2, dedo_gatilho: 1, rizartrose: 1 } }
+      - { id: gestacao_bebe, rotulo: "Na gestação, depois do parto ou cuidando de bebê", pesos: { de_quervain: 3, tunel_carpo: 2 } }
+      - { id: gradual, rotulo: "Aos poucos, sem causa clara", pesos: { tunel_carpo: 1, rizartrose: 1, cisto_sinovial: 1, contratura_dupuytren: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [caiu, cair, queda, tombo], opcao: queda_mao }
+      - { termos: [gravida, gestacao, bebe, "pos parto"], opcao: gestacao_bebe }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Cisto sinovial e lesões traumáticas são mais comuns em jovens; túnel do carpo e dedo em gatilho, na meia-idade; artrose da base do polegar e Dupuytren, depois dos 60."
+    opcoes:
+      - { id: ate_40, rotulo: "Até 40 anos", pesos: { cisto_sinovial: 2, fratura_escafoide: 1, lesao_tfcc: 1 } }
+      - { id: de_40_60, rotulo: "De 40 a 60 anos", pesos: { tunel_carpo: 2, dedo_gatilho: 2, de_quervain: 1 } }
+      - { id: mais_60, rotulo: "Mais de 60 anos", pesos: { rizartrose: 3, contratura_dupuytren: 2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: local_queixa
+    texto: "Onde fica a queixa principal?"
+    porque: "Cada local aponta uma estrutura: lado do polegar no punho (De Quervain, escafoide), base do polegar na mão (artrose), lado do dedo mínimo (fibrocartilagem triangular), formigamento do polegar ao anelar (nervo mediano), dedo que trava (polia), caroço (cisto), dedos que não esticam (Dupuytren)."
+    opcoes:
+      - { id: punho_lado_polegar, rotulo: "No punho, do lado do polegar", pesos: { de_quervain: 3, fratura_escafoide: 2, rizartrose: 2 } }
+      - { id: base_polegar, rotulo: "Na base do polegar, dentro da mão", pesos: { rizartrose: 3 } }
+      - { id: punho_lado_minimo, rotulo: "No punho, do lado do dedo mínimo", pesos: { lesao_tfcc: 4 } }
+      - { id: formigamento_dedos, rotulo: "Formigamento do polegar ao anelar", pesos: { tunel_carpo: 4 } }
+      - { id: dedo_trava, rotulo: "Num dedo que trava ou estala ao dobrar", pesos: { dedo_gatilho: 5 } }
+      - { id: caroco, rotulo: "Um caroço no punho", pesos: { cisto_sinovial: 5 } }
+      - { id: dedos_nao_esticam, rotulo: "Dedos que não esticam totalmente, com cordões na palma", pesos: { contratura_dupuytren: 5 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [formigamento, formiga, dormencia], opcao: formigamento_dedos }
+      - { termos: [gatilho, "dedo trava", "dedo travando"], opcao: dedo_trava }
+      - { termos: [caroco, cisto, bolinha], opcao: caroco }
+  - id: noturno
+    texto: "Os sintomas acordam o paciente à noite ou melhoram ao sacudir a mão?"
+    porque: "Formigamento noturno que alivia ao sacudir a mão é muito característico da síndrome do túnel do carpo."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { tunel_carpo: 4 } }
+      - { id: nao, rotulo: "Não", pesos: { tunel_carpo: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: piora
+    texto: "O que mais piora?"
+    porque: "Pinça e abrir potes carregam a base do polegar; desviar o punho para o lado do dedo mínimo com o polegar fechado tensiona os tendões do De Quervain; girar o antebraço com força carrega a fibrocartilagem triangular."
+    opcoes:
+      - { id: pinca, rotulo: "Fazer pinça ou abrir potes", pesos: { rizartrose: 3, de_quervain: 1 } }
+      - { id: desviar_punho, rotulo: "Desviar o punho com o polegar fechado (ex.: pegar o bebê)", pesos: { de_quervain: 3 } }
+      - { id: girar_antebraco, rotulo: "Girar o antebraço com força (torcer pano, girar chave)", pesos: { lesao_tfcc: 3 } }
+      - { id: apoio_mao, rotulo: "Apoiar o peso do corpo na mão", pesos: { fratura_escafoide: 2, lesao_tfcc: 2, cisto_sinovial: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: tunel_carpo
+    nome: "Síndrome do túnel do carpo"
+    descricao: "Compressão do nervo mediano no punho, com formigamento do polegar ao anelar, que acorda à noite e alivia ao sacudir a mão."
+    testes: [phalen, tinel_carpo]
+    conduta:
+      - { id: tala_noturna_tunel, descricao: "A tala noturna pode aumentar a melhora geral no curto prazo, mas traz pouco ou nenhum benefício nos sintomas e na função; não acrescenta à infiltração nem à reabilitação.", pmids: ["36848651"] }
+  - id: de_quervain
+    nome: "Tenossinovite de De Quervain"
+    descricao: "Inflamação dos tendões do polegar no lado radial do punho, comum na gestação, no pós-parto e em quem cuida de bebê."
+    testes: [finkelstein]
+    conduta:
+      - { id: ortese_infiltracao_dq, descricao: "Órtese de polegar associada à infiltração de corticoide (indicação médica) foi mais eficaz que cada uma isolada.", pmids: ["26705671"] }
+  - id: rizartrose
+    nome: "Artrose da base do polegar (rizartrose)"
+    descricao: "Desgaste da articulação trapeziometacarpal, com dor na base do polegar ao fazer pinça e abrir potes, mais comum depois dos 60."
+    testes: [grind_trapeziometacarpal]
+    conduta:
+      - { id: reabilitacao_rizartrose, descricao: "Intervenções de reabilitação (órtese, exercícios e mobilização neural) foram eficazes; infiltração de corticoide não foi melhor que soro. Os estudos têm limitações.", pmids: ["31600038"] }
+  - id: dedo_gatilho
+    nome: "Dedo em gatilho"
+    descricao: "Espessamento do tendão flexor ou da polia A1, com dedo que trava ou estala ao dobrar e nódulo doloroso na palma."
+    testes: [nodulo_polia_a1]
+    conduta:
+      - { id: infiltracao_gatilho, descricao: "A infiltração de corticoide (indicação médica) tem efeito no curtíssimo prazo (evidência moderada); faltam estudos de qualidade sobre os tratamentos conservadores.", pmids: ["28860097"] }
+  - id: fratura_escafoide
+    nome: "Fratura do escafoide"
+    descricao: "Fratura do osso carpal mais atingido, após queda com a mão espalmada; a radiografia inicial pode ser normal."
+    testes: [palpacao_tabaqueira, compressao_eixo_polegar]
+    conduta:
+      - { id: encaminhar_escafoide, descricao: "Na suspeita, imobilize e encaminhe para imagem. No tratamento conservador, o acompanhamento recomendado inclui exame clínico e tomografia em 3 meses, com encaminhamento precoce se não consolidar.", pmids: ["37880341"] }
+  - id: lesao_tfcc
+    nome: "Lesão do complexo da fibrocartilagem triangular (CFCT)"
+    descricao: "Dor no lado do dedo mínimo do punho, pior ao girar o antebraço com força e ao apoiar o peso na mão."
+    testes: [sinal_fovea_ulnar]
+    conduta:
+      - { id: imobilizacao_tfcc, descricao: "Lesão traumática: imobilização por 6 semanas com tala acima do cotovelo teve bom resultado em 76% dos punhos, contra 29% com tala curta.", pmids: ["34334041"] }
+  - id: cisto_sinovial
+    nome: "Cisto sinovial (gânglio)"
+    descricao: "Caroço liso e firme no dorso ou na face palmar do punho, que pode variar de tamanho."
+    testes: [transiluminacao_cisto]
+    conduta:
+      - { id: orientacao_cisto, descricao: "Explique a evolução: em 2 e 5 anos, os sintomas foram iguais com retirada cirúrgica, aspiração ou apenas observação.", pmids: ["12631492"] }
+  - id: contratura_dupuytren
+    nome: "Contratura de Dupuytren"
+    descricao: "Espessamento da fáscia da palma, com nódulos e cordões que puxam os dedos (geralmente o anelar e o mínimo) para dentro da mão."
+    testes: [teste_mesa]
+    conduta:
+      - { id: ortese_pos_dupuytren, descricao: "O tratamento da contratura é médico; depois da cirurgia, a órtese teve efeito no curto prazo (evidência moderada).", pmids: ["28860097"] }

@@ -1,0 +1,9 @@
+id: uso_espontaneo_braco
+nome: "Observa\u00e7\u00e3o do uso espont\u00e2neo do bra\u00e7o"
+sinonimos: ["pseudoparalisia do bra\u00e7o"]
+regiao: cotovelo
+como_fazer: "Ofere\u00e7a um brinquedo \u00e0 crian\u00e7a e observe se ela usa o bra\u00e7o afetado; palpe com cuidado a cabe\u00e7a do r\u00e1dio e o restante do membro."
+interpretacao: "Positivo se a crian\u00e7a n\u00e3o usa o bra\u00e7o, que fica junto ao corpo com o cotovelo pouco dobrado e a palma para baixo, sem deformidade nem incha\u00e7o. Sugere prona\u00e7\u00e3o dolorosa."
+pesos:
+  positivo: { pronacao_dolorosa: 4 }
+  negativo: { pronacao_dolorosa: -2 }

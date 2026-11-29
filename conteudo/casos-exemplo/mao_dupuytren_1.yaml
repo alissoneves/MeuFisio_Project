@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { faixa_etaria: mais_60, local_queixa: dedos_nao_esticam }
+testes: { teste_mesa: positivo }
+espera: { primeira: contratura_dupuytren, nivel: alta }
