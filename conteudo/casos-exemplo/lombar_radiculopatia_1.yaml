@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { inicio: subito_esforco, faixa_etaria: de_20_45, irradiacao: abaixo_joelho, piora: flexao_sentado, neurologico: formigamento }
+testes: { slr: positivo }
+espera: { primeira: radiculopatia_lombar, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: acidente, regra_canadense: sim }
+testes: {}
+espera: { primeira: lesao_chicote, nivel: alta }

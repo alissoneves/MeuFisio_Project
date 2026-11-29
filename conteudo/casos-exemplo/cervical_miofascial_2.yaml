@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: acordou, piora: estresse }
+testes: { ponto_gatilho_trapezio: positivo }
+espera: { primeira: dor_miofascial_cervical, nivel: alta }

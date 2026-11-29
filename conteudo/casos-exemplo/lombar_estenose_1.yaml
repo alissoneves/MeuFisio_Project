@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { inicio: gradual, faixa_etaria: mais_65, irradiacao: duas_pernas_andar, alivio: sentar_inclinar, piora: andar }
+testes: {}
+espera: { primeira: estenose_lombar, nivel: alta }

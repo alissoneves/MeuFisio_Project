@@ -1,0 +1,9 @@
+id: rotacao_cervical_reduzida
+nome: "Rota\u00e7\u00e3o cervical ativa"
+sinonimos: ["ADM de rota\u00e7\u00e3o cervical", "rota\u00e7\u00e3o cervical"]
+regiao: cervical
+como_fazer: "Paciente sentado gira a cabe\u00e7a para cada lado at\u00e9 o m\u00e1ximo; me\u00e7a com goni\u00f4metro ou inclin\u00f4metro."
+interpretacao: "Positivo se a rota\u00e7\u00e3o \u00e9 menor que 60\u00b0 para o lado afetado ou bem menor que a do outro lado. Indica perda de mobilidade e entra no conjunto cl\u00ednico da radiculopatia."
+pesos:
+  positivo: { cervicalgia_mobilidade: 3, radiculopatia_cervical: 1 }
+  negativo: { cervicalgia_mobilidade: -2 }

@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: trabalho, faixa_etaria: ate_40, piora: postura, movimento: dor_manter }
+testes: {}
+espera: { primeira: cervicalgia_ocupacional, nivel: alta }

@@ -21,9 +21,6 @@ perguntas:
         pesos: {}
         red_flag: { motivo: "Possível tumor ou metástase.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
       - { id: nao_sei, rotulo: "Não sei", pesos: {} }
-    pre_resposta:
-      - { termos: [febre], opcao: febre }
-      - { termos: ["dor no peito", "falta de ar"], opcao: toracica }
   - id: inicio
     texto: "Como a dor começou?"
     porque: "O jeito como começou separa lesões traumáticas (luxação, ruptura) de quadros por sobrecarga ou desgaste."

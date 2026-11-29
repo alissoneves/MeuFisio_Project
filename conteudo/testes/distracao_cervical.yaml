@@ -1,0 +1,9 @@
+id: distracao_cervical
+nome: "Teste de distra\u00e7\u00e3o cervical"
+sinonimos: ["distraction test", "tra\u00e7\u00e3o cervical manual"]
+regiao: cervical
+como_fazer: "Paciente deitado de costas. O examinador segura o occipital e o queixo e traciona a cabe\u00e7a suavemente no eixo do corpo."
+interpretacao: "Positivo se os sintomas no bra\u00e7o diminuem. Refor\u00e7a a radiculopatia cervical."
+pesos:
+  positivo: { radiculopatia_cervical: 3 }
+  negativo: {}

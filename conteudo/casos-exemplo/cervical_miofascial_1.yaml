@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: trabalho, piora: estresse, irradiacao: ombro_escapula }
+testes: { ponto_gatilho_trapezio: positivo }
+espera: { primeira: dor_miofascial_cervical, nivel: alta }

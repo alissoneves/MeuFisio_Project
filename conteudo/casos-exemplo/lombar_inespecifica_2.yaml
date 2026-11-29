@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { inicio: subito_esforco, irradiacao: nao, piora: flexao_sentado, neurologico: nao }
+testes: { slr: negativo }
+espera: { primeira: lombalgia_inespecifica, nivel: alta }

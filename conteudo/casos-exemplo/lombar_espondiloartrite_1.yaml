@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { inicio: gradual, faixa_etaria: de_20_45, rigidez_matinal: sim, alivio: movimentar }
+testes: { schober: positivo }
+espera: { primeira: espondiloartrite_axial, nivel: alta }

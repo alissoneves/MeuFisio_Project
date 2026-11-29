@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: trabalho, piora: postura }
+testes: { ponto_gatilho_trapezio: negativo }
+espera: { primeira: cervicalgia_ocupacional, nivel: alta }

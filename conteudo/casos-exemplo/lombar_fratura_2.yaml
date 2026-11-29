@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { inicio: queda, risco_fratura: sim, alivio: deitar }
+testes: {}
+espera: { primeira: fratura_vertebral_osteoporotica, nivel: alta }

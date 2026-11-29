@@ -1,0 +1,9 @@
+id: percussao_espinhosa
+nome: "Dor \u00e0 percuss\u00e3o dos processos espinhosos"
+sinonimos: ["percuss\u00e3o da coluna", "spinal percussion"]
+regiao: lombar
+como_fazer: "Paciente sentado ou em p\u00e9, levemente inclinado para a frente. Percuta suavemente cada processo espinhoso lombar com o punho fechado ou com o martelo."
+interpretacao: "Positivo se provoca dor aguda e localizada numa v\u00e9rtebra. Em idoso com osteoporose, sugere fratura vertebral e pede avalia\u00e7\u00e3o m\u00e9dica."
+pesos:
+  positivo: { fratura_vertebral_osteoporotica: 3 }
+  negativo: { fratura_vertebral_osteoporotica: -1 }

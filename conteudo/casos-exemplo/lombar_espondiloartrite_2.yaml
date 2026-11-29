@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { faixa_etaria: de_20_45, rigidez_matinal: sim, alivio: movimentar, local_dor: nadega }
+testes: {}
+espera: { primeira: espondiloartrite_axial, nivel: alta }

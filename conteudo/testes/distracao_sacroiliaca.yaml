@@ -1,0 +1,9 @@
+id: distracao_sacroiliaca
+nome: "Distra\u00e7\u00e3o sacroil\u00edaca"
+sinonimos: ["gapping test", "distra\u00e7\u00e3o das sacroil\u00edacas"]
+regiao: lombar
+como_fazer: "Paciente deitado de costas. O examinador apoia as m\u00e3os nas espinhas il\u00edacas anterossuperiores e empurra para fora e para baixo por alguns segundos."
+interpretacao: "Positivo se reproduz a dor na n\u00e1dega. Faz parte do conjunto de Laslett: 3 ou mais testes positivos sugerem dor sacroil\u00edaca."
+pesos:
+  positivo: { dor_sacroiliaca: 2 }
+  negativo: { dor_sacroiliaca: -1 }

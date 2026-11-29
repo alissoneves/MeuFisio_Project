@@ -21,9 +21,6 @@ perguntas:
         pesos: {}
         red_flag: { motivo: "Possível tumor.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
       - { id: nao_sei, rotulo: "Não sei", pesos: {} }
-    pre_resposta:
-      - { termos: [febre], opcao: febre_calor }
-      - { termos: [panturrilha], opcao: panturrilha }
   - id: inicio
     texto: "Como a dor começou?"
     porque: "Torção com o pé fixo aponta ligamento cruzado anterior e menisco; pancada direta, colaterais e cruzado posterior; início aos poucos, sobrecarga ou desgaste."

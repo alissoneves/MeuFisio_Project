@@ -1,0 +1,9 @@
+id: lhermitte
+nome: "Sinal de Lhermitte"
+sinonimos: ["Lhermitte"]
+regiao: cervical
+como_fazer: "Paciente sentado. O examinador flexiona o pesco\u00e7o do paciente de forma ativa ou passiva."
+interpretacao: "Positivo se provoca sensa\u00e7\u00e3o de choque descendo pela coluna ou pelos membros. Sugere comprometimento da medula (mielopatia)."
+pesos:
+  positivo: { mielopatia_cervical: 3 }
+  negativo: {}

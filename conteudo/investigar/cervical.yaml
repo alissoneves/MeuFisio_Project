@@ -1,0 +1,147 @@
+id: cervical
+nome: Coluna cervical
+lados: false
+palavras_chave: [pescoco, cervical, cervicalgia, nuca, torcicolo, trapezio, "coluna cervical"]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a dor no pescoço?"
+    porque: "Estes sinais apontam para problema nas artérias do pescoço, compressão da medula, infecção ou tumor, e mudam a conduta: avaliação médica antes de qualquer técnica no pescoço."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: arterial
+        rotulo: "Tontura, visão dupla, dificuldade para falar ou engolir, ou queda súbita"
+        pesos: {}
+        red_flag: { motivo: "Possível disfunção das artérias cervicais ou AVC.", orientacao: "Urgência: não faça técnicas no pescoço e encaminhe ao pronto-socorro." }
+      - id: medular
+        rotulo: "Desequilíbrio ao andar, mãos desajeitadas ou dormência nas duas mãos"
+        pesos: { mielopatia_cervical: 5 }
+        red_flag: { motivo: "Sinais de compressão da medula (mielopatia).", orientacao: "Encaminhe para avaliação médica (especialista em coluna) antes de seguir." }
+      - id: sistemica
+        rotulo: "Febre, perda de peso sem explicação, história de câncer ou dor noturna constante"
+        pesos: {}
+        red_flag: { motivo: "Possível infecção ou tumor.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: inicio
+    texto: "Como a dor começou?"
+    porque: "Acidente de carro aponta para lesão em chicote; acordar com o pescoço travado, para dor com perda de mobilidade; trabalho no computador, para sobrecarga postural."
+    opcoes:
+      - { id: acidente, rotulo: "Depois de acidente de carro ou impacto que jogou a cabeça", pesos: { lesao_chicote: 5 } }
+      - { id: acordou, rotulo: "Acordou com dor e o pescoço travado", pesos: { cervicalgia_mobilidade: 3, dor_miofascial_cervical: 1 } }
+      - { id: trabalho, rotulo: "Aos poucos, ligada ao computador, celular ou postura no trabalho", pesos: { cervicalgia_ocupacional: 4, dor_miofascial_cervical: 2, cervicalgia_controle_motor: 1 } }
+      - { id: gradual, rotulo: "Aos poucos, sem causa clara", pesos: { cervicalgia_mobilidade: 1, radiculopatia_cervical: 1, mielopatia_cervical: 1, cervicalgia_controle_motor: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: ["acidente de carro", batida, colisao, chicote], opcao: acidente }
+      - { termos: [acordou, travado, torcicolo], opcao: acordou }
+      - { termos: [computador, celular, escritorio], opcao: trabalho }
+  - id: regra_canadense
+    texto: "Depois do trauma: o paciente tem 65 anos ou mais, sentiu formigamento nos braços ou não consegue girar a cabeça 45° para cada lado?"
+    porque: "Pela Regra Canadense da Coluna Cervical, qualquer um desses achados após trauma indica exame de imagem para descartar fratura antes de mexer no pescoço."
+    mostrar_se: { resposta: { pergunta: inicio, em: [acidente] } }
+    opcoes:
+      - id: sim
+        rotulo: "Sim, algum deles"
+        pesos: {}
+        red_flag: { motivo: "A Regra Canadense da Coluna Cervical indica exame de imagem para descartar fratura.", orientacao: "Mantenha a cabeça estável e encaminhe para avaliação médica e imagem." }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Radiculopatia é mais comum entre 40 e 60 anos; mielopatia degenerativa, depois dos 60; dor por sobrecarga e síndrome do desfiladeiro, em adultos jovens."
+    opcoes:
+      - { id: ate_40, rotulo: "Até 40 anos", pesos: { lesao_chicote: 1, cervicalgia_ocupacional: 1, dor_miofascial_cervical: 1, sindrome_desfiladeiro_toracico: 1 } }
+      - { id: de_40_60, rotulo: "De 40 a 60 anos", pesos: { radiculopatia_cervical: 2, cervicalgia_mobilidade: 1, cervicalgia_controle_motor: 1 } }
+      - { id: mais_60, rotulo: "Mais de 60 anos", pesos: { mielopatia_cervical: 3, cervicalgia_mobilidade: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: irradiacao
+    texto: "A dor ou o formigamento desce para o braço?"
+    porque: "Dor abaixo do cotovelo em faixa sugere raiz nervosa; no braço todo com os braços elevados, desfiladeiro torácico; nas duas mãos, medula; só até o ombro e a escápula, dor referida muscular ou articular."
+    opcoes:
+      - { id: abaixo_cotovelo, rotulo: "Sim, abaixo do cotovelo, numa faixa", pesos: { radiculopatia_cervical: 4 } }
+      - { id: braco_todo, rotulo: "No braço todo, pior com os braços elevados ou carregando peso", pesos: { sindrome_desfiladeiro_toracico: 4 } }
+      - { id: ombro_escapula, rotulo: "Só até o ombro ou a escápula", pesos: { dor_miofascial_cervical: 2, cervicalgia_mobilidade: 1, cervicalgia_ocupacional: 1 } }
+      - { id: duas_maos, rotulo: "Nas duas mãos", pesos: { mielopatia_cervical: 3 } }
+      - { id: nao, rotulo: "Não", pesos: { radiculopatia_cervical: -2, cervicalgia_mobilidade: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: alivio_mao_cabeca
+    texto: "Colocar a mão sobre a cabeça alivia a dor no braço?"
+    porque: "O alívio com o ombro abduzido (mão sobre a cabeça) diminui a tensão na raiz nervosa e é um sinal clássico de radiculopatia cervical."
+    mostrar_se: { resposta: { pergunta: irradiacao, em: [abaixo_cotovelo] } }
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { radiculopatia_cervical: 3 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: movimento
+    texto: "Como está o movimento do pescoço?"
+    porque: "Movimento limitado e doloroso aponta para déficit de mobilidade; movimento normal que dói ao manter posições aponta para sobrecarga e controle motor."
+    opcoes:
+      - { id: limitado, rotulo: "Limitado e dolorido para girar ou inclinar", pesos: { cervicalgia_mobilidade: 3, radiculopatia_cervical: 1 } }
+      - { id: dor_manter, rotulo: "Movimento normal, dói ao manter posições", pesos: { cervicalgia_ocupacional: 2, cervicalgia_controle_motor: 2, dor_miofascial_cervical: 1 } }
+      - { id: normal, rotulo: "Normal", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: piora
+    texto: "O que mais piora a dor?"
+    porque: "Olhar para cima e para o lado do braço dolorido fecha o forame da raiz nervosa; braços elevados comprimem o desfiladeiro torácico; postura mantida sobrecarrega músculos e articulações."
+    opcoes:
+      - { id: olhar_cima_lado, rotulo: "Olhar para cima e para o lado do braço dolorido", pesos: { radiculopatia_cervical: 3 } }
+      - { id: braco_elevado, rotulo: "Manter os braços elevados (pentear, trabalhar acima da cabeça)", pesos: { sindrome_desfiladeiro_toracico: 3 } }
+      - { id: postura, rotulo: "Ficar muito tempo na mesma postura (computador, celular)", pesos: { cervicalgia_ocupacional: 3, cervicalgia_controle_motor: 1, dor_miofascial_cervical: 1 } }
+      - { id: estresse, rotulo: "Estresse e cansaço, com nós dolorosos no trapézio", pesos: { dor_miofascial_cervical: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: duracao
+    texto: "Há quanto tempo dói?"
+    porque: "Dor recente com perda de movimento costuma melhorar logo; dor por mais de 3 meses está ligada a déficit de controle motor e a fatores de sobrecarga."
+    opcoes:
+      - { id: ate_6_semanas, rotulo: "Menos de 6 semanas", pesos: { cervicalgia_mobilidade: 2, lesao_chicote: 1 } }
+      - { id: de_6_semanas_3_meses, rotulo: "De 6 semanas a 3 meses", pesos: {} }
+      - { id: mais_3_meses, rotulo: "Mais de 3 meses", pesos: { cervicalgia_controle_motor: 3, cervicalgia_ocupacional: 1, dor_miofascial_cervical: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: cervicalgia_mobilidade
+    nome: "Dor cervical com perda de mobilidade"
+    descricao: "Dor no pescoço com movimento limitado e doloroso, geralmente recente, sem sinais neurológicos."
+    testes: [rotacao_cervical_reduzida]
+    conduta:
+      - { id: orientacao_mobilizacao_exercicio, descricao: "Na recuperação normal, orientação e exercícios simples para seguir a vida normalmente; se a recuperação atrasar, mobilização ou manipulação combinadas com exercício.", pmids: ["29228289"] }
+  - id: radiculopatia_cervical
+    nome: "Radiculopatia cervical"
+    descricao: "Dor que desce abaixo do cotovelo em faixa, com formigamento, por compressão de uma raiz nervosa cervical; um conjunto de testes positivos (Spurling, distração, tensão neural, rotação menor que 60°) aumenta a confiança."
+    testes: [spurling, distracao_cervical, ultt_mediano]
+    conduta:
+      - { id: mobilizacao_neural, descricao: "Mobilização neural, mais eficaz que tração, exercício ou fisioterapia padrão isolados em pacientes com o conjunto clínico de radiculopatia.", pmids: ["37870223"] }
+  - id: mielopatia_cervical
+    nome: "Mielopatia cervical degenerativa"
+    descricao: "Compressão da medula no pescoço, com mãos desajeitadas, dormência nas duas mãos e desequilíbrio ao andar, mais comum depois dos 60 anos."
+    testes: [hoffmann, lhermitte]
+    conduta:
+      - { id: encaminhar_mielopatia, descricao: "Encaminhe ao especialista em coluna: nos casos moderados e graves a cirurgia é recomendada; nos leves, cirurgia ou reabilitação estruturada supervisionada, com acompanhamento.", pmids: ["29164035"] }
+  - id: lesao_chicote
+    nome: "Lesão em chicote (distúrbio associado ao whiplash)"
+    descricao: "Dor no pescoço depois de acidente de carro ou impacto que jogou a cabeça para trás e para a frente."
+    testes: [flexao_craniocervical]
+    conduta:
+      - { id: exercicio_chicote, descricao: "Exercício terapêutico pode reduzir a dor e a incapacidade cervical; a evidência ainda é fraca. Oriente a retomar as atividades.", pmids: ["34561976"] }
+  - id: sindrome_desfiladeiro_toracico
+    nome: "Síndrome do desfiladeiro torácico (neurogênica)"
+    descricao: "Compressão do plexo braquial entre o pescoço e a axila, com formigamento no braço todo que piora com os braços elevados."
+    testes: [roos, adson]
+    conduta:
+      - { id: conservador_desfiladeiro, descricao: "Tratamento conservador primeiro; a cirurgia fica para quem não melhora (56 a 90% desses melhoram depois dela).", pmids: ["35978467"] }
+  - id: dor_miofascial_cervical
+    nome: "Dor miofascial do trapézio superior"
+    descricao: "Dor no pescoço e no trapézio com pontos-gatilho (nós dolorosos) que reproduzem a dor e a irradiam para a cabeça ou o ombro."
+    testes: [ponto_gatilho_trapezio]
+    conduta:
+      - { id: compressao_isquemica, descricao: "Compressão isquêmica ou agulhamento a seco dos pontos-gatilho do trapézio superior reduzem a dor e aumentam a inclinação lateral do pescoço.", pmids: ["25768071"] }
+  - id: cervicalgia_ocupacional
+    nome: "Dor cervical relacionada ao trabalho"
+    descricao: "Dor no pescoço e nos ombros ligada a postura mantida e sobrecarga no trabalho (computador, celular)."
+    testes: [flexao_craniocervical]
+    conduta:
+      - { id: fortalecimento_ajuste_posto, descricao: "Fortalecimento do pescoço e ajuste do posto de trabalho reduzem a dor em trabalhadores de escritório (evidência de baixa qualidade).", pmids: ["32657531"] }
+  - id: cervicalgia_controle_motor
+    nome: "Dor cervical crônica com déficit de controle motor"
+    descricao: "Dor no pescoço há mais de 3 meses, pior ao manter posições, com baixo desempenho dos flexores profundos do pescoço."
+    testes: [flexao_craniocervical]
+    conduta:
+      - { id: flexores_profundos, descricao: "Treino de controle motor dos flexores profundos do pescoço com biofeedback de pressão, melhor que o treino de força e resistência para dor e incapacidade.", pmids: ["32827852"] }

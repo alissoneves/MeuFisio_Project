@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: gradual, duracao: mais_3_meses, movimento: dor_manter }
+testes: { flexao_craniocervical: positivo }
+espera: { primeira: cervicalgia_controle_motor, nivel: alta }

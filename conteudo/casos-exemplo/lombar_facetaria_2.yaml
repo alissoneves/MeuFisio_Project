@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { faixa_etaria: de_45_65, local_dor: lado, piora: extensao }
+testes: { slr: negativo }
+espera: { primeira: dor_facetaria, nivel: alta }

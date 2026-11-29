@@ -1,0 +1,161 @@
+id: lombar
+nome: Coluna lombar
+lados: false
+palavras_chave: [lombar, lombalgia, "coluna lombar", cintura, ciatico, ciatica, sacroiliaca, sacro]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a dor lombar?"
+    porque: "Poucos casos de dor lombar têm causa grave, mas estes sinais indicam síndrome da cauda equina, infecção ou tumor e precisam de avaliação médica antes de qualquer tratamento."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: cauda_equina
+        rotulo: "Perda de controle da urina ou das fezes, ou dormência na região genital"
+        pesos: {}
+        red_flag: { motivo: "Possível síndrome da cauda equina.", orientacao: "Urgência: encaminhe imediatamente ao pronto-socorro." }
+      - id: infeccao
+        rotulo: "Febre, infecção recente ou uso de drogas injetáveis"
+        pesos: {}
+        red_flag: { motivo: "Possível infecção na coluna.", orientacao: "Encaminhe hoje para avaliação médica." }
+      - id: cancer
+        rotulo: "História de câncer ou perda de peso sem explicação"
+        pesos: {}
+        red_flag: { motivo: "Possível tumor ou metástase na coluna.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: inicio
+    texto: "Como a dor começou?"
+    porque: "Dor súbita ao levantar peso é típica da lombalgia mecânica e da hérnia de disco; após queda em pessoa idosa, pense em fratura; em jovem que faz extensão repetida da coluna, em espondilólise."
+    opcoes:
+      - { id: subito_esforco, rotulo: "De repente, ao levantar peso ou girar o tronco", pesos: { lombalgia_inespecifica: 2, radiculopatia_lombar: 2, dor_facetaria: 1 } }
+      - { id: gradual, rotulo: "Aos poucos, sem causa clara", pesos: { estenose_lombar: 2, espondiloartrite_axial: 1, lombalgia_inespecifica: 1, dor_facetaria: 1 } }
+      - { id: queda, rotulo: "Depois de uma queda, mesmo leve", pesos: { fratura_vertebral_osteoporotica: 3, lombalgia_inespecifica: 1 } }
+      - { id: esporte_extensao, rotulo: "Em esporte com extensão repetida da coluna (ginástica, dança, futebol)", pesos: { espondilolise: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: ["levantar peso", "pegar peso", "carregar peso"], opcao: subito_esforco }
+      - { termos: [caiu, queda, tombo], opcao: queda }
+      - { termos: [ginastica, danca, bale], opcao: esporte_extensao }
+  - id: risco_fratura
+    texto: "O paciente tem mais de 65 anos, osteoporose ou usa corticoide há muito tempo?"
+    porque: "Depois de uma queda, mesmo pequena, esses fatores aumentam muito a chance de fratura vertebral por osteoporose."
+    mostrar_se: { resposta: { pergunta: inicio, em: [queda] } }
+    opcoes:
+      - id: sim
+        rotulo: "Sim"
+        pesos: { fratura_vertebral_osteoporotica: 4 }
+        red_flag: { motivo: "Possível fratura vertebral por osteoporose.", orientacao: "Encaminhe para avaliação médica e exame de imagem antes de exercícios com carga na coluna." }
+      - { id: nao, rotulo: "Não", pesos: { fratura_vertebral_osteoporotica: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Espondilólise é típica de adolescentes atletas; dor inflamatória (espondiloartrite) começa antes dos 45; estenose e fratura por osteoporose são mais comuns depois dos 65."
+    opcoes:
+      - { id: ate_20, rotulo: "Até 20 anos", pesos: { espondilolise: 3 } }
+      - { id: de_20_45, rotulo: "De 20 a 45 anos", pesos: { radiculopatia_lombar: 2, espondiloartrite_axial: 2, lombalgia_inespecifica: 1, dor_sacroiliaca: 1 } }
+      - { id: de_45_65, rotulo: "De 45 a 65 anos", pesos: { dor_facetaria: 2, lombalgia_inespecifica: 1, radiculopatia_lombar: 1 } }
+      - { id: mais_65, rotulo: "Mais de 65 anos", pesos: { estenose_lombar: 3, fratura_vertebral_osteoporotica: 2, dor_facetaria: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: irradiacao
+    texto: "A dor desce para a perna?"
+    porque: "Dor abaixo do joelho, em faixa, sugere compressão de raiz nervosa; dor só até a nádega ou a coxa costuma ser referida (articulações facetárias ou sacroilíaca); dor nas duas pernas ao andar sugere estenose do canal."
+    opcoes:
+      - { id: abaixo_joelho, rotulo: "Sim, abaixo do joelho, às vezes até o pé", pesos: { radiculopatia_lombar: 4, estenose_lombar: 1 } }
+      - { id: ate_coxa, rotulo: "Só até a nádega ou a coxa", pesos: { dor_sacroiliaca: 2, dor_facetaria: 2, lombalgia_inespecifica: 1 } }
+      - { id: duas_pernas_andar, rotulo: "Nas duas pernas, ao andar ou ficar em pé", pesos: { estenose_lombar: 4 } }
+      - { id: nao, rotulo: "Não, fica só nas costas", pesos: { lombalgia_inespecifica: 2, radiculopatia_lombar: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [ciatico, ciatica, "desce para a perna", "ate o pe"], opcao: abaixo_joelho }
+  - id: local_dor
+    texto: "Onde a dor é mais forte?"
+    porque: "Dor sobre a coluna, no centro, aparece na fratura e na espondilólise; de um lado da coluna, nas facetárias; na nádega, perto da covinha abaixo da cintura, na sacroilíaca."
+    opcoes:
+      - { id: centro, rotulo: "No centro, sobre a coluna", pesos: { fratura_vertebral_osteoporotica: 2, lombalgia_inespecifica: 1, dor_facetaria: 1, espondilolise: 1 } }
+      - { id: lado, rotulo: "De um lado da coluna", pesos: { dor_facetaria: 2, lombalgia_inespecifica: 1 } }
+      - { id: nadega, rotulo: "Na nádega, perto da covinha abaixo da cintura", pesos: { dor_sacroiliaca: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [nadega, gluteo, bumbum], opcao: nadega }
+  - id: piora
+    texto: "O que mais piora a dor?"
+    porque: "Flexão, tosse e espirro aumentam a pressão no disco; extensão e rotação carregam facetárias e o istmo vertebral; andar piora a estenose; apoio numa perna só carrega a sacroilíaca."
+    opcoes:
+      - { id: flexao_sentado, rotulo: "Sentar muito tempo, dobrar o tronco, tossir ou espirrar", pesos: { radiculopatia_lombar: 2, lombalgia_inespecifica: 1 } }
+      - { id: extensao, rotulo: "Inclinar o tronco para trás ou girar", pesos: { dor_facetaria: 3, espondilolise: 2, estenose_lombar: 1 } }
+      - { id: andar, rotulo: "Andar ou ficar muito tempo em pé", pesos: { estenose_lombar: 3 } }
+      - { id: apoio_uma_perna, rotulo: "Ficar apoiado numa perna só ou subir escada", pesos: { dor_sacroiliaca: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: alivio
+    texto: "O que alivia a dor?"
+    porque: "Alívio ao sentar ou inclinar para a frente é muito característico da estenose do canal; melhora com movimento e piora em repouso sugere dor inflamatória."
+    opcoes:
+      - { id: sentar_inclinar, rotulo: "Sentar ou inclinar o tronco para a frente", pesos: { estenose_lombar: 3 } }
+      - { id: movimentar, rotulo: "Movimentar-se; piora em repouso", pesos: { espondiloartrite_axial: 3 } }
+      - { id: deitar, rotulo: "Deitar e repousar", pesos: { lombalgia_inespecifica: 1, radiculopatia_lombar: 1, fratura_vertebral_osteoporotica: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: rigidez_matinal
+    texto: "Há rigidez ao acordar por mais de 30 minutos, que melhora com o movimento?"
+    porque: "Rigidez matinal longa que melhora com exercício, em pessoa com menos de 45 anos e dor há mais de 3 meses, é o padrão da dor lombar inflamatória (espondiloartrite)."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { espondiloartrite_axial: 4 } }
+      - { id: nao, rotulo: "Não", pesos: { espondiloartrite_axial: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: neurologico
+    texto: "Há formigamento, dormência ou fraqueza na perna?"
+    porque: "Formigamento em faixa reforça a radiculopatia; fraqueza que vai piorando (por exemplo, pé caído) é déficit neurológico progressivo e precisa de avaliação médica."
+    opcoes:
+      - { id: formigamento, rotulo: "Formigamento ou dormência", pesos: { radiculopatia_lombar: 3, estenose_lombar: 1 } }
+      - id: fraqueza_progressiva
+        rotulo: "Fraqueza que está piorando"
+        pesos: { radiculopatia_lombar: 2 }
+        red_flag: { motivo: "Déficit neurológico progressivo.", orientacao: "Encaminhe para avaliação médica com urgência." }
+      - { id: nao, rotulo: "Não", pesos: { radiculopatia_lombar: -1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: lombalgia_inespecifica
+    nome: "Dor lombar inespecífica (mecânica)"
+    descricao: "Dor lombar sem causa específica identificável, que varia com posição e movimento; é a forma mais comum de dor lombar."
+    testes: [slr, slump]
+    conduta:
+      - { id: educacao_ativo_exercicio, descricao: "Educação, orientação para se manter ativo e exercício como primeira linha; terapia manual pode ser associada.", pmids: ["27712027"] }
+  - id: radiculopatia_lombar
+    nome: "Radiculopatia lombar (dor ciática por hérnia de disco)"
+    descricao: "Dor que desce abaixo do joelho em faixa, com formigamento, por compressão ou irritação de uma raiz nervosa lombar."
+    testes: [slr, slr_cruzado, slump]
+    conduta:
+      - { id: ativo_exercicio_ciatica, descricao: "Orientação para se manter ativo, com exercício supervisionado: o exercício teve pequena vantagem na dor na perna no curto prazo e resultado igual a longo prazo.", pmids: ["26165218"] }
+  - id: estenose_lombar
+    nome: "Estenose do canal lombar"
+    descricao: "Estreitamento do canal vertebral, com dor e cansaço nas pernas ao andar ou ficar em pé, que alivia ao sentar ou inclinar o tronco para a frente."
+    testes: [kemp]
+    conduta:
+      - { id: conservador_estenose, descricao: "Tratamento conservador (exercício e fisioterapia) é uma opção legítima: a cirurgia não mostrou benefício claro e os tratamentos conservadores não tiveram efeitos adversos relatados.", pmids: ["26824399"] }
+  - id: dor_sacroiliaca
+    nome: "Dor na articulação sacroilíaca"
+    descricao: "Dor na nádega, perto da covinha abaixo da cintura, que piora com apoio numa perna só; confirmada por um conjunto de testes de provocação positivos."
+    testes: [thigh_thrust, distracao_sacroiliaca, compressao_sacroiliaca]
+    conduta:
+      - { id: terapia_manual_si, descricao: "Terapia manual da sacroilíaca melhora a incapacidade; o efeito sobre a dor é incerto. Associe exercícios.", pmids: ["38353102"] }
+  - id: espondilolise
+    nome: "Espondilólise (fratura por estresse do istmo vertebral)"
+    descricao: "Dor lombar em jovem atleta, que piora com extensão da coluna, por fratura por estresse da parte interarticular, geralmente em L5."
+    testes: [stork]
+    conduta:
+      - { id: conservador_espondilolise, descricao: "Afastamento do esporte, imobilização conforme indicação médica e depois reabilitação progressiva, com ótimo retorno ao esporte.", pmids: ["35504566"] }
+  - id: dor_facetaria
+    nome: "Dor de origem facetária"
+    descricao: "Dor lombar de um lado, que piora com extensão e rotação e pode irradiar até a nádega ou a coxa, sem sinais de raiz nervosa."
+    testes: [kemp]
+    conduta:
+      - { id: educacao_exercicio_facetaria, descricao: "Trate como dor lombar mecânica: educação, manter-se ativo e exercício como primeira linha; terapia manual pode ser associada.", pmids: ["27712027"] }
+  - id: espondiloartrite_axial
+    nome: "Espondiloartrite axial (dor lombar inflamatória)"
+    descricao: "Dor lombar inflamatória que começa antes dos 45 anos, com rigidez matinal longa que melhora com o movimento; precisa de diagnóstico e tratamento médico (reumatologia)."
+    testes: [schober]
+    conduta:
+      - { id: exercicio_espondiloartrite, descricao: "Exercício terapêutico regular melhora a atividade da doença, a mobilidade, a capacidade física, a dor e a fadiga; o diagnóstico e os remédios ficam com o reumatologista.", pmids: ["38942347"] }
+  - id: fratura_vertebral_osteoporotica
+    nome: "Fratura vertebral por osteoporose"
+    descricao: "Dor central súbita após queda leve (ou sem trauma) em pessoa idosa, com osteoporose ou uso prolongado de corticoide."
+    testes: [percussao_espinhosa]
+    conduta:
+      - { id: exercicio_fratura_vertebral, descricao: "Depois da avaliação médica, o exercício é usado com frequência, mas a evidência de melhora da dor e da função ainda é incerta; o tratamento da osteoporose fica com o médico.", pmids: ["31273764"] }

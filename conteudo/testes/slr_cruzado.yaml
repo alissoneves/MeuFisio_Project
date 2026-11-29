@@ -1,0 +1,9 @@
+id: slr_cruzado
+nome: "Eleva\u00e7\u00e3o da perna estendida cruzada"
+sinonimos: ["SLR cruzado", "crossed SLR", "Las\u00e8gue cruzado"]
+regiao: lombar
+como_fazer: "Mesma manobra do SLR, mas elevando a perna sem dor."
+interpretacao: "Positivo se a eleva\u00e7\u00e3o da perna boa reproduz a dor na perna afetada. Pouco sens\u00edvel, mas muito espec\u00edfico para h\u00e9rnia de disco com radiculopatia."
+pesos:
+  positivo: { radiculopatia_lombar: 4 }
+  negativo: {}
