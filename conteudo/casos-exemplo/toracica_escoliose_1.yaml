@@ -1,0 +1,4 @@
+regiao: toracica
+respostas: { faixa_etaria: ate_18, queixa: assimetria }
+testes: { teste_adams: positivo }
+espera: { primeira: escoliose_idiopatica, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: tontura, tontura_tipo: posicional_curta, faixa_etaria: mais_60 }
+testes: {}
+espera: { primeira: vppb, nivel: alta }

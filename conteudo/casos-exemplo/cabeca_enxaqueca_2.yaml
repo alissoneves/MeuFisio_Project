@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: cabeca, cefaleia_tipo: pulsatil_unilateral }
+testes: { flexao_rotacao_cervical: negativo }
+espera: { primeira: enxaqueca, nivel: alta }

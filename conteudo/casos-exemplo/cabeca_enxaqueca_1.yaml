@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: cabeca, cefaleia_tipo: pulsatil_unilateral, gatilho_cefaleia: ciclo_alimentos, aura: sim }
+testes: {}
+espera: { primeira: enxaqueca, nivel: alta }

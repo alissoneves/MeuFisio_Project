@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: tontura, tontura_tipo: continua }
+testes: {}
+espera: { primeira: vppb, nivel: alta }

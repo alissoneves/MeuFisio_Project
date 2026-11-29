@@ -1,0 +1,9 @@
+id: estalido_reciproco
+nome: "Estalido rec\u00edproco da ATM"
+sinonimos: ["estalo rec\u00edproco", "click rec\u00edproco"]
+regiao: cabeca_atm
+como_fazer: "Com os dedos sobre as ATMs, pe\u00e7a ao paciente que abra e feche a boca devagar algumas vezes, observando o momento do estalo."
+interpretacao: "Positivo se h\u00e1 estalo na abertura e outro no fechamento (o do fechamento mais pr\u00f3ximo da boca fechada). Sugere deslocamento de disco com redu\u00e7\u00e3o."
+pesos:
+  positivo: { deslocamento_disco_com_reducao: 4 }
+  negativo: { deslocamento_disco_com_reducao: -2 }

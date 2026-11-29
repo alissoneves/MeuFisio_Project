@@ -1,0 +1,9 @@
+id: desvio_abertura
+nome: "Deflex\u00e3o da mand\u00edbula na abertura"
+sinonimos: ["deflex\u00e3o mandibular", "desvio sem corre\u00e7\u00e3o"]
+regiao: cabeca_atm
+como_fazer: "Observe de frente a linha m\u00e9dia da mand\u00edbula enquanto o paciente abre a boca devagar at\u00e9 o m\u00e1ximo."
+interpretacao: "Positivo se a mand\u00edbula desvia para um lado e n\u00e3o volta ao centro no fim da abertura (deflex\u00e3o). Sugere bloqueio do c\u00f4ndilo do lado do desvio."
+pesos:
+  positivo: { deslocamento_disco_sem_reducao: 3 }
+  negativo: {}

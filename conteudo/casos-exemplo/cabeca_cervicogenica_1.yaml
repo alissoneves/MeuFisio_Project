@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: cabeca, cefaleia_tipo: nuca_um_lado, gatilho_cefaleia: pescoco }
+testes: { flexao_rotacao_cervical: positivo }
+espera: { primeira: cefaleia_cervicogenica, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: mandibula, mandibula_sintoma: dor_articulacao }
+testes: { palpacao_atm: positivo }
+espera: { primeira: artralgia_atm, nivel: alta }

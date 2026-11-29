@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: tontura, tontura_tipo: posicional_curta }
+testes: { dix_hallpike: positivo }
+espera: { primeira: vppb, nivel: alta }

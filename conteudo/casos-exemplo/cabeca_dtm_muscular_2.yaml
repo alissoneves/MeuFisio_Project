@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: mandibula, mandibula_sintoma: dor_musculo }
+testes: { palpacao_masseter_temporal: positivo }
+espera: { primeira: dtm_muscular, nivel: alta }

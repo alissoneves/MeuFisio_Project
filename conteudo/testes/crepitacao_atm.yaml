@@ -1,0 +1,9 @@
+id: crepitacao_atm
+nome: "Crepita\u00e7\u00e3o da ATM"
+sinonimos: ["crepita\u00e7\u00e3o", "rangido da ATM"]
+regiao: cabeca_atm
+como_fazer: "Com os dedos sobre as ATMs (ou com estetosc\u00f3pio), pe\u00e7a movimentos de abertura, fechamento e lateralidade."
+interpretacao: "Positivo se h\u00e1 rangido \u00e1spero (crepita\u00e7\u00e3o), diferente de um estalo \u00fanico. Sugere altera\u00e7\u00e3o degenerativa da articula\u00e7\u00e3o."
+pesos:
+  positivo: { artralgia_atm: 3 }
+  negativo: {}

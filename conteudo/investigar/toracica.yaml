@@ -1,0 +1,89 @@
+id: toracica
+nome: Coluna torácica
+lados: false
+palavras_chave: [toracica, "coluna toracica", dorsal, corcunda, cifose, escoliose, "meio das costas"]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a dor nas costas (meio das costas)?"
+    porque: "A dor torácica pode vir do coração, da aorta, do pulmão ou de um tumor. Esses sinais exigem avaliação médica antes de tratar como dor da coluna."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: cardiaca
+        rotulo: "Dor que piora com esforço, aperto no peito, falta de ar ou suor frio"
+        pesos: {}
+        red_flag: { motivo: "Possível origem cardíaca.", orientacao: "Interrompa a avaliação e acione atendimento de urgência." }
+      - id: aorta
+        rotulo: "Dor súbita, como se rasgasse, em pessoa com pressão alta"
+        pesos: {}
+        red_flag: { motivo: "Possível dissecção da aorta.", orientacao: "Urgência: acione atendimento de emergência imediatamente." }
+      - id: pulmonar
+        rotulo: "Dor ao respirar fundo, com febre ou tosse"
+        pesos: {}
+        red_flag: { motivo: "Possível origem pulmonar (pneumonia, pleurite, embolia).", orientacao: "Encaminhe hoje para avaliação médica." }
+      - id: sistemica
+        rotulo: "Perda de peso sem explicação, história de câncer ou dor noturna constante"
+        pesos: {}
+        red_flag: { motivo: "Possível tumor ou metástase na coluna.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Escoliose idiopática e doença de Scheuermann aparecem na adolescência, durante o crescimento; hipercifose e fratura vertebral por osteoporose aumentam depois dos 50 anos."
+    opcoes:
+      - { id: ate_18, rotulo: "Até 18 anos", pesos: { escoliose_idiopatica: 3, doenca_scheuermann: 3 } }
+      - { id: de_18_50, rotulo: "De 18 a 50 anos", pesos: { hipercifose_postural: 1 } }
+      - { id: mais_50, rotulo: "Mais de 50 anos", pesos: { fratura_vertebral_toracica: 3, hipercifose_postural: 2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: queixa
+    texto: "O que mais chama a atenção?"
+    porque: "Costas arredondadas apontam para cifose (postural ou de Scheuermann); assimetria de ombros, quadris ou costelas, para escoliose; dor súbita no meio das costas em idoso, para fratura."
+    opcoes:
+      - { id: corcunda, rotulo: "Costas arredondadas (corcunda)", pesos: { hipercifose_postural: 3, doenca_scheuermann: 3 } }
+      - { id: assimetria, rotulo: "Ombros ou quadris desnivelados, ou costela saliente de um lado", pesos: { escoliose_idiopatica: 5 } }
+      - { id: dor_subita, rotulo: "Dor súbita no meio das costas", pesos: { fratura_vertebral_toracica: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [corcunda, cifose, "costas arredondadas"], opcao: corcunda }
+      - { termos: [escoliose, desnivelado, desnivelados], opcao: assimetria }
+  - id: curva_corrige
+    texto: "A curva desaparece quando a pessoa endireita as costas ou deita de barriga para baixo?"
+    porque: "Cifose que corrige ativamente é postural; cifose rígida, que não corrige, sugere doença de Scheuermann (alteração estrutural das vértebras)."
+    mostrar_se: { resposta: { pergunta: queixa, em: [corcunda] } }
+    opcoes:
+      - { id: corrige, rotulo: "Sim, corrige", pesos: { hipercifose_postural: 3 } }
+      - { id: rigida, rotulo: "Não, a curva continua", pesos: { doenca_scheuermann: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: risco_fratura
+    texto: "Houve queda leve, ou a pessoa tem osteoporose ou usa corticoide há muito tempo?"
+    porque: "Com osteoporose, a fratura vertebral pode acontecer com trauma mínimo, ou até sem trauma, e precisa de confirmação por imagem."
+    opcoes:
+      - id: sim
+        rotulo: "Sim"
+        pesos: { fratura_vertebral_toracica: 4 }
+        red_flag: { motivo: "Possível fratura vertebral por osteoporose.", orientacao: "Encaminhe para avaliação médica e exame de imagem antes de exercícios com carga na coluna." }
+      - { id: nao, rotulo: "Não", pesos: { fratura_vertebral_toracica: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: hipercifose_postural
+    nome: "Hipercifose postural"
+    descricao: "Aumento da curvatura torácica que corrige ativamente, ligado a postura e fraqueza dos extensores; comum com a idade."
+    testes: [correcao_cifose, distancia_occipicio_parede]
+    conduta:
+      - { id: exercicio_hipercifose, descricao: "Exercícios direcionados à hipercifose (fortalecimento dos extensores do tronco e mobilidade torácica) podem diminuir a cifose em adultos a partir dos 45 anos.", pmids: ["34546447"] }
+  - id: fratura_vertebral_toracica
+    nome: "Fratura vertebral torácica por osteoporose"
+    descricao: "Dor súbita no meio das costas após queda leve, ou sem trauma, em pessoa com osteoporose; pode aumentar a corcunda."
+    testes: [percussao_espinhosa_toracica, distancia_occipicio_parede]
+    conduta:
+      - { id: exercicio_fratura_toracica, descricao: "Depois da avaliação médica, o exercício é usado com frequência, mas a evidência de melhora da dor e da função ainda é incerta; o tratamento da osteoporose fica com o médico.", pmids: ["31273764"] }
+  - id: doenca_scheuermann
+    nome: "Doença de Scheuermann (cifose juvenil)"
+    descricao: "Cifose torácica rígida que aparece na adolescência, por vértebras em cunha; não corrige ao endireitar as costas."
+    testes: [correcao_cifose]
+    conduta:
+      - { id: acompanhamento_scheuermann, descricao: "Acompanhe com o médico: o colete parece funcionar melhor com diagnóstico precoce, antes de 50° e enquanto o adolescente ainda cresce. O efeito dos exercícios ainda precisa de bons estudos.", pmids: ["24898440"] }
+  - id: escoliose_idiopatica
+    nome: "Escoliose idiopática do adolescente"
+    descricao: "Curvatura lateral com rotação da coluna, sem causa conhecida, que aparece entre 10 e 18 anos; a gibosidade aparece ao inclinar o tronco para a frente."
+    testes: [teste_adams]
+    conduta:
+      - { id: exercicios_especificos_escoliose, descricao: "Exercícios fisioterapêuticos específicos para escoliose (PSSE) melhoraram o ângulo de Cobb, a rotação do tronco e a cifose em comparação a outras abordagens não cirúrgicas; o acompanhamento da curva é médico.", pmids: ["38719166"] }

@@ -1,0 +1,9 @@
+id: teste_adams
+nome: "Teste de inclina\u00e7\u00e3o de Adams"
+sinonimos: ["Adams", "forward bend test", "escoli\u00f4metro"]
+regiao: toracica
+como_fazer: "Paciente em p\u00e9, p\u00e9s juntos, inclina o tronco para a frente com os bra\u00e7os pendentes. Observe por tr\u00e1s a altura das costelas e da regi\u00e3o lombar; me\u00e7a com escoli\u00f4metro se tiver."
+interpretacao: "Positivo se aparece gibosidade (um lado mais alto), ou rota\u00e7\u00e3o do tronco de 5\u00b0 a 7\u00b0 ou mais no escoli\u00f4metro. Sugere escoliose estrutural; a confirma\u00e7\u00e3o \u00e9 pela radiografia (\u00e2ngulo de Cobb)."
+pesos:
+  positivo: { escoliose_idiopatica: 4 }
+  negativo: { escoliose_idiopatica: -3 }

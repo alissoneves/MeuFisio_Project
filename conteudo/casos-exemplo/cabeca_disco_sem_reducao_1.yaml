@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: mandibula, mandibula_sintoma: travou }
+testes: { abertura_boca: positivo, desvio_abertura: positivo }
+espera: { primeira: deslocamento_disco_sem_reducao, nivel: alta }
