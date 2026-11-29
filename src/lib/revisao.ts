@@ -1,5 +1,6 @@
 import { AREAS, type PacoteConteudo } from "@/conteudo/schema";
 import { NOMES_AREAS } from "@/lib/casos/apresentacao";
+import { rotaNovaAvaliacao, rotaNovaInvestigacao } from "@/lib/rotas";
 
 const ID_YOUTUBE = /^[A-Za-z0-9_-]{11}$/;
 const HOSTS_YOUTUBE = new Set(["youtube.com", "www.youtube.com", "m.youtube.com"]);
@@ -48,8 +49,8 @@ function classificar(item: string, p: PacoteConteudo): { grupo: string; rotulo: 
   const resto = i >= 0 ? item.slice(i + 1) : "";
   const partes = resto.split(".");
   const tem = <T,>(o: Record<string, T>, k: string | undefined): k is string => !!k && Object.hasOwn(o, k);
-  const investigar = (r: string) => `/investigar/novo?regiao=${encodeURIComponent(r)}`;
-  const avaliar = (d: string) => `/avaliar/${encodeURIComponent(d)}`;
+  const investigar = (r: string) => rotaNovaInvestigacao({ regiao: r });
+  const avaliar = (d: string) => rotaNovaAvaliacao(d);
 
   if (tipo === "regiao" && tem(p.regioes, resto))
     return { grupo: `regiao:${resto}`, rotulo: `Região: ${p.regioes[resto].nome}`, href: investigar(resto) };

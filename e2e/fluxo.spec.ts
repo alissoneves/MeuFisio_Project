@@ -135,8 +135,8 @@ test.describe("fluxo principal", () => {
     await expect(page.getByRole("button", { name: "Buscar" })).toBeEnabled();
     await busca.fill("dor no ombro direito");
     await busca.press("Enter");
-    await page.waitForURL(/\/investigar\/[0-9a-f-]{36}$/);
-    const casoId = page.url().split("/").pop()!;
+    await page.waitForURL(/\/investigar\/caso\?id=[0-9a-f-]{36}$/);
+    const casoId = new URL(page.url()).searchParams.get("id")!;
 
     await page.getByRole("button", { name: "Feminino" }).click();
     await page.getByLabel("Idade", { exact: true }).fill("30");
@@ -185,7 +185,7 @@ test.describe("fluxo principal", () => {
     const busca2 = page.getByRole("searchbox", { name: "Queixa ou diagnóstico" });
     await busca2.fill("AVC");
     await busca2.press("Enter");
-    await page.waitForURL(/\/avaliar\/caso\/[0-9a-f-]{36}$/);
+    await page.waitForURL(/\/avaliar\/caso\?id=[0-9a-f-]{36}$/);
     await page.getByRole("button", { name: "Pular" }).click();
     await expect(page.getByRole("note", { name: "Segurança" })).toContainText("PA > 180/110 mmHg");
     await page.getByRole("button", { name: /Equilíbrio/ }).click();

@@ -10,6 +10,7 @@ import type { PacoteConteudo } from "@/conteudo/schema";
 import { persistirCaso } from "@/lib/casos/abrir";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import { useLiberacoes } from "@/lib/liberacoes";
+import { rotaAvaliacao } from "@/lib/rotas";
 
 async function gravarNova(pacote: PacoteConteudo, diagnosticoId: string, texto: string): Promise<string> {
   const c: CasoLocal = {
@@ -36,7 +37,7 @@ async function gravarNova(pacote: PacoteConteudo, diagnosticoId: string, texto: 
   return c.id;
 }
 
-/** `/avaliar/<diagnosticoId>`: cria o caso de avaliação e abre a tela guiada. */
+/** `/avaliar/nova?diagnostico=…`: cria o caso de avaliação e abre a tela guiada. */
 export function NovaAvaliacao({ diagnosticoId, texto }: { diagnosticoId: string; texto: string }) {
   const router = useRouter();
   const { pacote, carregando } = usePacoteConteudo();
@@ -52,7 +53,7 @@ export function NovaAvaliacao({ diagnosticoId, texto }: { diagnosticoId: string;
     if (!pronto || !pacote || !diag || !liberado || criando.current) return;
     criando.current = true;
     gravarNova(pacote, diag.id, texto).then(
-      (id) => router.replace(`/avaliar/caso/${id}`),
+      (id) => router.replace(rotaAvaliacao(id)),
       () => {
         criando.current = false;
         setErro("Não foi possível criar o caso neste aparelho.");

@@ -7,7 +7,7 @@ import { compilarBase } from "@/conteudo/compilar";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import { listarPendentes, obterLocal, salvarLocal, sincronizarAgora } from "@/lib/casos/fila-offline";
 import type { EstadoInvestigacao } from "@/motor/investigacao";
-import { TelaInvestigacao } from "@/app/(app)/investigar/[casoId]/TelaInvestigacao";
+import { TelaInvestigacao } from "@/app/(app)/investigar/caso/TelaInvestigacao";
 import { NovaInvestigacao } from "@/app/(app)/investigar/novo/NovaInvestigacao";
 
 const pacote = compilarBase("tests/fixtures/conteudo");
@@ -15,7 +15,7 @@ const pacote = compilarBase("tests/fixtures/conteudo");
 const replace = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace, back: vi.fn(), prefetch: vi.fn() }),
-  usePathname: () => "/investigar/x",
+  usePathname: () => "/investigar/caso",
 }));
 vi.mock("@/conteudo/carregar", () => ({
   usePacoteConteudo: () => ({ pacote, carregando: false }),
@@ -213,8 +213,8 @@ describe("/investigar/novo", () => {
     render(<NovaInvestigacao texto="dor na frente do ombro" regiao="ombro" lado="direito" />);
     await waitFor(() => expect(replace).toHaveBeenCalledTimes(1));
     const destino = String(replace.mock.calls[0][0]);
-    expect(destino).toMatch(/^\/investigar\/[0-9a-f-]{36}$/);
-    const c = (await obterLocal(destino.split("/").pop()!))!;
+    expect(destino).toMatch(/^\/investigar\/caso\?id=[0-9a-f-]{36}$/);
+    const c = (await obterLocal(new URL(destino, "http://x").searchParams.get("id")!))!;
     expect(c).toMatchObject({
       tipo: "investigacao",
       queixa: "dor na frente do ombro",
@@ -232,7 +232,7 @@ describe("/investigar/novo", () => {
     expect(replace).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Ombro esquerdo" }));
     await waitFor(() => expect(replace).toHaveBeenCalledTimes(1));
-    const c = (await obterLocal(String(replace.mock.calls[0][0]).split("/").pop()!))!;
+    const c = (await obterLocal(new URL(String(replace.mock.calls[0][0]), "http://x").searchParams.get("id")!))!;
     expect(c).toMatchObject({ regiaoId: "ombro", lado: "esquerdo" });
   });
 

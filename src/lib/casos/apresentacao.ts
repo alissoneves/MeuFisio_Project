@@ -1,6 +1,7 @@
 import type { AreaId, PacoteConteudo } from "@/conteudo/schema";
 import type { NomeIcone } from "@/components/icones/Icone";
 import type { CasoLocal } from "./tipos";
+import { rotaAvaliacao, rotaInvestigacao } from "@/lib/rotas";
 
 const DIA = 86_400_000;
 
@@ -65,4 +66,4 @@ export function iconeDoCaso(c: CasoLocal, pacote: PacoteConteudo | null): NomeIc
 
 /** Rota para continuar o caso no caminho certo. */
 export const rotaContinuar = (c: CasoLocal) =>
-  c.tipo === "avaliacao" ? `/avaliar/caso/${c.id}` : `/investigar/${c.id}`;
+  c.tipo === "avaliacao" ? rotaAvaliacao(c.id) : rotaInvestigacao(c.id);

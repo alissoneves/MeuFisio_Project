@@ -3,7 +3,7 @@
 import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
 import { CacheFirst, ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist } from "serwist";
-import { ehApiPrivada } from "@/lib/caches";
+import { CACHE_TELAS, chaveDaTela, ehApiPrivada, ehTelaOffline, respostaDeTelaGuardavel } from "@/lib/caches";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -14,7 +14,7 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 const serwist = new Serwist({
-  // App shell: assets de build + paginas listadas no manifesto injetado.
+  // Assets de build. As páginas (HTML com a sessão) ficam no cache de telas, abaixo.
   precacheEntries: self.__SW_MANIFEST,
   skipWaiting: true,
   clientsClaim: true,
@@ -25,6 +25,23 @@ const serwist = new Serwist({
       // faria a tela mostrar e regravar uma versão antiga do caso.
       matcher: ({ url, sameOrigin }) => ehApiPrivada(url, sameOrigin),
       handler: new NetworkOnly(),
+    },
+    {
+      // Telas de início e de criar/abrir caso (I7): rede primeiro (cada visita
+      // atualiza a cópia); offline, a cópia guardada serve para qualquer query
+      // (o id do caso é lido no navegador). Guardadas após o login (AquecerTelas);
+      // redirecionamento para /entrar ou erro nunca entram no cache.
+      matcher: ehTelaOffline,
+      handler: new NetworkFirst({
+        cacheName: CACHE_TELAS,
+        networkTimeoutSeconds: 4,
+        plugins: [
+          {
+            cacheKeyWillBeUsed: async ({ request }) => chaveDaTela(request.url),
+            cacheWillUpdate: async ({ response }) => (respostaDeTelaGuardavel(response) ? response : null),
+          },
+        ],
+      }),
     },
     {
       // Ponteiro da versão atual: rede primeiro (para receber versões novas), cache offline.

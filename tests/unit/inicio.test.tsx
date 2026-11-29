@@ -127,11 +127,11 @@ describe("Página inicial", () => {
     expect(push).toHaveBeenCalledWith("/investigar/novo?texto=dor+nas+costas&regiao=toracica");
   });
 
-  it('"pós AVC" navega para /avaliar/avc_subagudo com o texto', async () => {
+  it('"pós AVC" navega para a nova avaliação de avc_subagudo com o texto', async () => {
     const { user, campo, botao } = await montar();
     await user.type(campo, "pós AVC");
     await user.click(botao);
-    expect(push).toHaveBeenCalledWith("/avaliar/avc_subagudo?texto=p%C3%B3s+AVC");
+    expect(push).toHaveBeenCalledWith("/avaliar/nova?diagnostico=avc_subagudo&texto=p%C3%B3s+AVC");
   });
 
   it("queixa com região e lado vai direto para investigar", async () => {

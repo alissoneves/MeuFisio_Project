@@ -1,18 +1,26 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { NovaInvestigacao } from "./NovaInvestigacao";
 
-type Busca = Record<string, string | string[] | undefined>;
-const um = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
-
-async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
-  const qs = await searchParams;
-  return <NovaInvestigacao texto={um(qs.texto) ?? ""} regiao={um(qs.regiao)} lado={um(qs.lado)} />;
+/** `/investigar/novo?texto=…&regiao=…&lado=…`: página fixa (abre offline); parâmetros lidos no navegador. */
+function Leitor() {
+  const qs = useSearchParams();
+  return (
+    <NovaInvestigacao
+      key={qs.toString()}
+      texto={qs.get("texto") ?? ""}
+      regiao={qs.get("regiao")}
+      lado={qs.get("lado")}
+    />
+  );
 }
 
-export default function NovaInvestigacaoPage({ searchParams }: { searchParams: Promise<Busca> }) {
+export default function NovaInvestigacaoPage() {
   return (
     <Suspense>
-      <Conteudo searchParams={searchParams} />
+      <Leitor />
     </Suspense>
   );
 }

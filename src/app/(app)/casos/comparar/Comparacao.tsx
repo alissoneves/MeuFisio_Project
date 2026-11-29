@@ -9,6 +9,7 @@ import type { CasoSalvo } from "@/lib/casos/tipos";
 import type { ResumoAvaliacao } from "@/motor/avaliacao";
 import type { EstadoInvestigacao, ResultadoInvestigacao } from "@/motor/investigacao";
 import { interpretarTexto } from "@/motor/texto";
+import { rotaNovaAvaliacao, rotaNovaInvestigacao } from "@/lib/rotas";
 
 const ROTULO_TESTE = { positivo: "Positivo", negativo: "Negativo", nao_realizado: "Não fiz" } as const;
 const CLASSE_TESTE = { positivo: "pos", negativo: "neg", nao_realizado: "nf" } as const;
@@ -67,14 +68,11 @@ function ColunaCaso({ caso, pacote }: { caso: CasoSalvo; pacote: PacoteConteudo 
 
 function ColunaNova({ texto, pacote }: { texto: string; pacote: PacoteConteudo | null }) {
   const r = pacote ? interpretarTexto(texto, pacote) : null;
-  const qs = new URLSearchParams({ texto });
-  let href = `/investigar/novo?${qs}`;
+  let href = rotaNovaInvestigacao({ texto });
   if (r?.caminho === "investigar") {
-    qs.set("regiao", r.regioes[0]);
-    if (r.lado) qs.set("lado", r.lado);
-    href = `/investigar/novo?${qs}`;
+    href = rotaNovaInvestigacao({ texto, regiao: r.regioes[0], lado: r.lado });
   } else if (r?.caminho === "avaliar") {
-    href = `/avaliar/${encodeURIComponent(r.diagnosticos[0])}?${new URLSearchParams({ texto })}`;
+    href = rotaNovaAvaliacao(r.diagnosticos[0], texto);
   }
   const regioes = r?.regioes.map((id) => pacote?.regioes[id]?.nome ?? id) ?? [];
   return (

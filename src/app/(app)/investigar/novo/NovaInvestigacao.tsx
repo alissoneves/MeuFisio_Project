@@ -12,6 +12,7 @@ import { salvarLocal, sincronizarAgora } from "@/lib/casos/fila-offline";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import { useLiberacoes } from "@/lib/liberacoes";
 import { interpretarTexto } from "@/motor/texto";
+import { rotaInvestigacao } from "@/lib/rotas";
 
 const LADOS: readonly LadoMapa[] = ["direito", "esquerdo", "central"];
 
@@ -69,7 +70,7 @@ export function NovaInvestigacao({ texto, regiao, lado }: Props) {
     if (!pacote || criando.current) return;
     criando.current = true;
     gravarNovo(pacote, q, regiaoId, l).then(
-      (id) => router.replace(`/investigar/${id}`),
+      (id) => router.replace(rotaInvestigacao(id)),
       () => {
         criando.current = false;
         setErro("Não foi possível criar o caso neste aparelho.");
@@ -81,7 +82,7 @@ export function NovaInvestigacao({ texto, regiao, lado }: Props) {
     if (!direto || !regiao || !pacote || criando.current) return;
     criando.current = true;
     gravarNovo(pacote, texto, regiao, ladoPedido).then(
-      (id) => router.replace(`/investigar/${id}`),
+      (id) => router.replace(rotaInvestigacao(id)),
       () => {
         criando.current = false;
         setErro("Não foi possível criar o caso neste aparelho.");

@@ -12,23 +12,16 @@ import { TemaToggle } from "@/components/TemaToggle";
 import { usePacoteConteudo } from "@/conteudo/carregar";
 import type { CasoParecido } from "@/lib/casos/tipos";
 import { interpretarTexto, type ResultadoTexto } from "@/motor/texto";
+import { rotaNovaAvaliacao, rotaNovaInvestigacao } from "@/lib/rotas";
 
 const ESPERA_PARECIDOS_MS = 400;
 
 function urlInvestigar(texto: string, regiao?: string, lado?: string | null): string {
-  const qs = new URLSearchParams();
-  if (texto) qs.set("texto", texto);
-  if (regiao) qs.set("regiao", regiao);
-  if (regiao && lado) qs.set("lado", lado);
-  const s = qs.toString();
-  return s ? `/investigar/novo?${s}` : "/investigar/novo";
+  return rotaNovaInvestigacao({ texto, regiao, lado: regiao ? lado : null });
 }
 
 function urlAvaliar(texto: string, diagnosticoId: string): string {
-  const qs = new URLSearchParams();
-  if (texto) qs.set("texto", texto);
-  const s = qs.toString();
-  return `/avaliar/${encodeURIComponent(diagnosticoId)}${s ? `?${s}` : ""}`;
+  return rotaNovaAvaliacao(diagnosticoId, texto);
 }
 
 /** `saudacao` (do servidor, em streaming) substitui o "Olá, {nome}" padrão. */

@@ -146,7 +146,7 @@ describe("Lista de casos", () => {
     render(<ListaCasos casos={[salvo(12)]} />);
     const cartao = await screen.findByRole("link", { name: /Caso offline/ });
     expect(within(cartao).getByText("não sincronizado")).toBeInTheDocument();
-    expect(cartao).toHaveAttribute("href", `/investigar/${local.id}`);
+    expect(cartao).toHaveAttribute("href", `/investigar/caso?id=${local.id}`);
   });
 });
 
@@ -172,7 +172,7 @@ describe("Detalhe do caso", () => {
     expect(within(testes).getByText("Teste de Speed")).toBeInTheDocument();
     expect(within(testes).getByText("Positivo")).toHaveClass("pos");
     expect(within(testes).getByText("Negativo")).toHaveClass("neg");
-    expect(screen.getByRole("link", { name: "Continuar" })).toHaveAttribute("href", `/investigar/${salvo(12).id}`);
+    expect(screen.getByRole("link", { name: "Continuar" })).toHaveAttribute("href", `/investigar/caso?id=${salvo(12).id}`);
   });
 
   it("status alternável chama alterarStatus", async () => {

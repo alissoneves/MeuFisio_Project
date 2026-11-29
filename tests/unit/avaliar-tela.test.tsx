@@ -9,8 +9,8 @@ import { obterLocal, salvarLocal } from "@/lib/casos/fila-offline";
 import type { CasoLocal } from "@/lib/casos/tipos";
 import type { EstadoAvaliacao } from "@/motor/avaliacao";
 import { EscolherAvaliacao } from "@/app/(app)/avaliar/EscolherAvaliacao";
-import { NovaAvaliacao } from "@/app/(app)/avaliar/[diagnosticoId]/NovaAvaliacao";
-import { TelaAvaliacao } from "@/app/(app)/avaliar/caso/[casoId]/TelaAvaliacao";
+import { NovaAvaliacao } from "@/app/(app)/avaliar/nova/NovaAvaliacao";
+import { TelaAvaliacao } from "@/app/(app)/avaliar/caso/TelaAvaliacao";
 
 // Fixture ampliada só neste teste: Berg com 3 itens e uma etapa com escala protegida.
 const pacote: PacoteConteudo = structuredClone(compilarBase("tests/fixtures/conteudo"));
@@ -104,7 +104,7 @@ describe("/avaliar — área e diagnóstico", () => {
     render(<EscolherAvaliacao />);
     await userEvent.type(screen.getByRole("searchbox", { name: "Buscar diagnóstico" }), "avc");
     const link = await screen.findByRole("link", { name: /AVC — fase subaguda/ });
-    expect(link).toHaveAttribute("href", "/avaliar/avc_subagudo");
+    expect(link).toHaveAttribute("href", "/avaliar/nova?diagnostico=avc_subagudo");
   });
 
   it("escolher a área lista seus diagnósticos", async () => {
@@ -115,13 +115,13 @@ describe("/avaliar — área e diagnóstico", () => {
   });
 });
 
-describe("/avaliar/<diagnostico>", () => {
+describe("/avaliar/nova?diagnostico=", () => {
   it("cria o caso de avaliação e redireciona", async () => {
     render(<NovaAvaliacao diagnosticoId="avc_subagudo" texto="pós AVC" />);
     await waitFor(() => expect(replace).toHaveBeenCalledTimes(1));
     const destino = String(replace.mock.calls[0][0]);
-    expect(destino).toMatch(/^\/avaliar\/caso\/[0-9a-f-]{36}$/);
-    const c = (await obterLocal(destino.split("/").pop()!))!;
+    expect(destino).toMatch(/^\/avaliar\/caso\?id=[0-9a-f-]{36}$/);
+    const c = (await obterLocal(new URL(destino, "http://x").searchParams.get("id")!))!;
     expect(c).toMatchObject({ tipo: "avaliacao", diagnosticoId: "avc_subagudo", queixa: "pós AVC", revisao: 1 });
     expect(c.estado).toEqual({ diagnosticoId: "avc_subagudo", etapas: {}, concluido: false });
   });

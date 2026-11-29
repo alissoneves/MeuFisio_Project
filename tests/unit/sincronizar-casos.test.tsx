@@ -54,7 +54,7 @@ describe("SincronizarCasos", () => {
   });
 
   it("não repete o aviso do caso que já está aberto na tela (a tela avisa)", async () => {
-    window.history.replaceState(null, "", `/investigar/${A}`);
+    window.history.replaceState(null, "", `/investigar/caso?id=${A}`);
     render(<SincronizarCasos />);
     await conflitar();
     await new Promise((r) => setTimeout(r, 20));
