@@ -2,8 +2,8 @@ id: gaveta_posterior
 nome: "Gaveta posterior"
 sinonimos: ["posterior drawer"]
 regiao: joelho
-como_fazer: "Mesma posi\u00e7\u00e3o da gaveta anterior (joelho a 90\u00b0). O examinador empurra a t\u00edbia para tr\u00e1s."
-interpretacao: "Positivo se a t\u00edbia se desloca para tr\u00e1s mais que no outro lado. \u00c9 o teste cl\u00ednico mais preciso para les\u00e3o do LCP."
+como_fazer: "Mesma posição da gaveta anterior (joelho a 90°). O examinador empurra a tíbia para trás."
+interpretacao: "Positivo se a tíbia se desloca para trás mais que no outro lado. É o teste clínico mais preciso para lesão do LCP."
 pesos:
   positivo: { lesao_lcp: 4 }
   negativo: { lesao_lcp: -3 }

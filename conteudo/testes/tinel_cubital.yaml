@@ -1,9 +1,9 @@
 id: tinel_cubital
-nome: "Sinal de Tinel no t\u00fanel cubital"
+nome: "Sinal de Tinel no túnel cubital"
 sinonimos: ["Tinel no cotovelo"]
 regiao: cotovelo
-como_fazer: "Percuta levemente o nervo ulnar no sulco atr\u00e1s do epic\u00f4ndilo medial."
-interpretacao: "Positivo se provoca formigamento no dedo m\u00ednimo e no anelar. Sugere neuropatia ulnar (pode ser positivo em pessoas sem sintomas)."
+como_fazer: "Percuta levemente o nervo ulnar no sulco atrás do epicôndilo medial."
+interpretacao: "Positivo se provoca formigamento no dedo mínimo e no anelar. Sugere neuropatia ulnar (pode ser positivo em pessoas sem sintomas)."
 pesos:
   positivo: { neuropatia_ulnar: 2 }
   negativo: { neuropatia_ulnar: -1 }

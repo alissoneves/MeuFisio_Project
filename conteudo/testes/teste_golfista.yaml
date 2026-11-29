@@ -1,9 +1,9 @@
 id: teste_golfista
-nome: "Teste do golfista (flex\u00e3o-prona\u00e7\u00e3o resistida)"
+nome: "Teste do golfista (flexão-pronação resistida)"
 sinonimos: ["golfer's elbow test", "epicondilite medial"]
 regiao: cotovelo
-como_fazer: "Cotovelo estendido e antebra\u00e7o supinado. O paciente flexiona o punho e prona o antebra\u00e7o contra a resist\u00eancia do examinador, que palpa o epic\u00f4ndilo medial."
-interpretacao: "Positivo se reproduz a dor no epic\u00f4ndilo medial. Sugere epicondilalgia medial."
+como_fazer: "Cotovelo estendido e antebraço supinado. O paciente flexiona o punho e prona o antebraço contra a resistência do examinador, que palpa o epicôndilo medial."
+interpretacao: "Positivo se reproduz a dor no epicôndilo medial. Sugere epicondilalgia medial."
 pesos:
   positivo: { epicondilalgia_medial: 3 }
   negativo: { epicondilalgia_medial: -2 }

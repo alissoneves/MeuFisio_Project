@@ -1,9 +1,9 @@
 id: palpacao_pericraniana
 nome: "Sensibilidade pericraniana"
-sinonimos: ["palpa\u00e7\u00e3o pericraniana", "pericranial tenderness"]
+sinonimos: ["palpação pericraniana", "pericranial tenderness"]
 regiao: cabeca_atm
-como_fazer: "Palpe com pequenos movimentos circulares e press\u00e3o firme os m\u00fasculos frontal, temporal, masseter, esternocleidomastoideo, trap\u00e9zio e suboccipitais."
-interpretacao: "Positivo se v\u00e1rias regi\u00f5es est\u00e3o dolorosas. A sensibilidade pericraniana aumentada \u00e9 o achado mais t\u00edpico da cefaleia tensional."
+como_fazer: "Palpe com pequenos movimentos circulares e pressão firme os músculos frontal, temporal, masseter, esternocleidomastoideo, trapézio e suboccipitais."
+interpretacao: "Positivo se várias regiões estão dolorosas. A sensibilidade pericraniana aumentada é o achado mais típico da cefaleia tensional."
 pesos:
   positivo: { cefaleia_tensional: 3, cefaleia_cervicogenica: 1 }
   negativo: { cefaleia_tensional: -1 }

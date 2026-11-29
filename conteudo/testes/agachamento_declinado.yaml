@@ -2,8 +2,8 @@ id: agachamento_declinado
 nome: "Agachamento unipodal no plano declinado"
 sinonimos: ["single leg decline squat", "decline squat"]
 regiao: joelho
-como_fazer: "Apoio sobre uma perna numa prancha inclinada a 25\u00b0, com o calcanhar mais alto. O paciente agacha devagar com o tronco ereto."
-interpretacao: "Positivo se provoca dor no tend\u00e3o patelar. \u00c9 o teste de carga mais usado para a tendinopatia patelar."
+como_fazer: "Apoio sobre uma perna numa prancha inclinada a 25°, com o calcanhar mais alto. O paciente agacha devagar com o tronco ereto."
+interpretacao: "Positivo se provoca dor no tendão patelar. É o teste de carga mais usado para a tendinopatia patelar."
 pesos:
   positivo: { tendinopatia_patelar: 3, dor_patelofemoral: 1 }
   negativo: { tendinopatia_patelar: -1 }

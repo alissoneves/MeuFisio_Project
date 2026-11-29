@@ -1,9 +1,9 @@
 id: sinal_fovea_ulnar
-nome: "Sinal da f\u00f3vea ulnar"
+nome: "Sinal da fóvea ulnar"
 sinonimos: ["ulnar fovea sign"]
 regiao: punho_mao
-como_fazer: "Com o antebra\u00e7o em rota\u00e7\u00e3o neutra, pressione a \u00e1rea mole entre o processo estiloide da ulna e o tend\u00e3o flexor ulnar do carpo."
-interpretacao: "Positivo se reproduz a dor conhecida no lado do dedo m\u00ednimo do punho. Sugere les\u00e3o da fibrocartilagem triangular (inser\u00e7\u00e3o na f\u00f3vea) ou do ligamento ulnotriquetral."
+como_fazer: "Com o antebraço em rotação neutra, pressione a área mole entre o processo estiloide da ulna e o tendão flexor ulnar do carpo."
+interpretacao: "Positivo se reproduz a dor conhecida no lado do dedo mínimo do punho. Sugere lesão da fibrocartilagem triangular (inserção na fóvea) ou do ligamento ulnotriquetral."
 pesos:
   positivo: { lesao_tfcc: 4 }
   negativo: { lesao_tfcc: -2 }

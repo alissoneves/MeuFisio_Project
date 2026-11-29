@@ -2,8 +2,8 @@ id: dix_hallpike
 nome: "Manobra de Dix-Hallpike"
 sinonimos: ["Dix-Hallpike", "Hallpike"]
 regiao: cabeca_atm
-como_fazer: "Paciente sentado, cabe\u00e7a girada 45\u00b0 para um lado. Deite-o rapidamente de costas com a cabe\u00e7a 20\u00b0 abaixo do plano da maca e observe os olhos por 30 segundos; repita do outro lado."
-interpretacao: "Positivo se surgem vertigem e nistagmo para cima e torcional, com lat\u00eancia de alguns segundos e dura\u00e7\u00e3o menor que 1 minuto. Confirma VPPB do canal posterior. Cuidado em quem tem problema cervical ou vascular."
+como_fazer: "Paciente sentado, cabeça girada 45° para um lado. Deite-o rapidamente de costas com a cabeça 20° abaixo do plano da maca e observe os olhos por 30 segundos; repita do outro lado."
+interpretacao: "Positivo se surgem vertigem e nistagmo para cima e torcional, com latência de alguns segundos e duração menor que 1 minuto. Confirma VPPB do canal posterior. Cuidado em quem tem problema cervical ou vascular."
 pesos:
   positivo: { vppb: 5 }
   negativo: { vppb: -3 }

@@ -1,9 +1,9 @@
 id: palpacao_trocanter
-nome: "Palpa\u00e7\u00e3o do trocanter maior"
-sinonimos: ["palpa\u00e7\u00e3o trocant\u00e9rica"]
+nome: "Palpação do trocanter maior"
+sinonimos: ["palpação trocantérica"]
 regiao: quadril
-como_fazer: "Paciente deitado de lado, sobre o lado n\u00e3o doloroso. Palpe o trocanter maior e a regi\u00e3o logo acima dele."
-interpretacao: "Positivo se reproduz a dor lateral conhecida. Sens\u00edvel para dor trocant\u00e9rica: negativo ajuda a afast\u00e1-la."
+como_fazer: "Paciente deitado de lado, sobre o lado não doloroso. Palpe o trocanter maior e a região logo acima dele."
+interpretacao: "Positivo se reproduz a dor lateral conhecida. Sensível para dor trocantérica: negativo ajuda a afastá-la."
 pesos:
   positivo: { dor_trocanterica: 3 }
   negativo: { dor_trocanterica: -3 }

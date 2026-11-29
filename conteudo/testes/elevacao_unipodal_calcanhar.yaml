@@ -1,9 +1,9 @@
 id: elevacao_unipodal_calcanhar
-nome: "Eleva\u00e7\u00e3o unipodal do calcanhar"
-sinonimos: ["single heel rise", "ficar na ponta de um p\u00e9"]
+nome: "Elevação unipodal do calcanhar"
+sinonimos: ["single heel rise", "ficar na ponta de um pé"]
 regiao: tornozelo_pe
-como_fazer: "O paciente fica numa perna s\u00f3, apoiando as m\u00e3os na parede, e sobe na ponta do p\u00e9 v\u00e1rias vezes."
-interpretacao: "Positivo se n\u00e3o consegue subir, sobe muito pouco, ou o calcanhar n\u00e3o vira para dentro ao subir. Sugere disfun\u00e7\u00e3o do tibial posterior (ou falha do tr\u00edceps sural)."
+como_fazer: "O paciente fica numa perna só, apoiando as mãos na parede, e sobe na ponta do pé várias vezes."
+interpretacao: "Positivo se não consegue subir, sobe muito pouco, ou o calcanhar não vira para dentro ao subir. Sugere disfunção do tibial posterior (ou falha do tríceps sural)."
 pesos:
   positivo: { disfuncao_tibial_posterior: 3, ruptura_aquiles: 1 }
   negativo: { disfuncao_tibial_posterior: -2 }

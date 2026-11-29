@@ -1,0 +1,10 @@
+id: oswestry
+nome: "Índice de Incapacidade de Oswestry"
+referencia: "Fairbank JC et al., 1980; versão brasileira: Vigatto R et al., 2007"
+licenca: protegida
+faixas:
+  - { min: 0, max: 20, nivel: baixo, interpretacao: "Incapacidade mínima" }
+  - { min: 21, max: 40, nivel: moderado, interpretacao: "Incapacidade moderada" }
+  - { min: 41, max: 60, nivel: alto, interpretacao: "Incapacidade grave" }
+  - { min: 61, max: 80, nivel: alto, interpretacao: "Incapacidade muito grave" }
+  - { min: 81, max: 100, nivel: alto, interpretacao: "Restrito ao leito, ou sintomas superestimados" }

@@ -2,8 +2,8 @@ id: agachamento_doloroso
 nome: "Agachamento doloroso"
 sinonimos: ["teste do agachamento", "squat test"]
 regiao: joelho
-como_fazer: "O paciente agacha devagar, at\u00e9 onde tolerar, com os p\u00e9s afastados na largura dos quadris."
-interpretacao: "Positivo se reproduz a dor ao redor ou atr\u00e1s da patela. \u00datil para dor patelofemoral, sobretudo quando n\u00e3o reproduz a dor."
+como_fazer: "O paciente agacha devagar, até onde tolerar, com os pés afastados na largura dos quadris."
+interpretacao: "Positivo se reproduz a dor ao redor ou atrás da patela. Útil para dor patelofemoral, sobretudo quando não reproduz a dor."
 pesos:
   positivo: { dor_patelofemoral: 3, tendinopatia_patelar: 1 }
   negativo: { dor_patelofemoral: -2 }

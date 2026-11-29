@@ -1,0 +1,21 @@
+id: pos_reparo_manguito
+area: ortopedia
+nome: "Pós-operatório de reparo do manguito rotador"
+sinonimos: ["reparo do manguito", "cirurgia do manguito rotador", "pós-operatório de ombro"]
+seguranca:
+  - "Febre, vermelhidão, calor ou secreção na ferida (possível infecção): encaminhe hoje"
+  - "Siga o tempo de tipoia e as restrições de movimento ativo do cirurgião"
+  - "Dor súbita com perda do movimento ativo (possível nova ruptura): avise o cirurgião"
+etapas:
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: flexao_passiva, titulo: "Flexão passiva do ombro", tipo: medida, medida: { rotulo: "Flexão passiva", unidade: "graus" } }
+  - { id: rotacao_externa, titulo: "Rotação externa passiva", tipo: medida, medida: { rotulo: "Rotação externa com o braço junto ao corpo", unidade: "graus" } }
+  - { id: flexao_ativa, titulo: "Flexão ativa do ombro (quando liberada)", tipo: medida, medida: { rotulo: "Flexão ativa", unidade: "graus" } }
+  - { id: forca, titulo: "Força do manguito (quando liberada)", tipo: escala, escala: mrc_forca }
+  - { id: funcao, titulo: "Atividades", tipo: checklist, itens: ["Higiene e vestir-se", "Alcançar uma prateleira na altura dos ombros", "Dormir sem acordar pela dor"] }
+objetivos:
+  - { fase: "Proteção (0–6 semanas)", texto: "Proteger o reparo com tipoia e movimento passivo, controlando a dor" }
+  - { fase: "Movimento ativo (6–12 semanas)", texto: "Recuperar a amplitude ativa" }
+  - { fase: "Fortalecimento (a partir de 12 semanas)", texto: "Recuperar a força e voltar às atividades" }
+conduta:
+  - { id: mobilizacao_precoce_tardia, descricao: "Mobilização precoce (principalmente passiva) e reabilitação tardia tiveram resultados parecidos na maioria dos desfechos; a precoce ganhou um pouco de flexão nas primeiras semanas.", pmids: ["34048450"] }

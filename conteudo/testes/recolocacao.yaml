@@ -1,9 +1,9 @@
 id: recolocacao
-nome: "Teste de recoloca\u00e7\u00e3o (relocation)"
+nome: "Teste de recolocação (relocation)"
 sinonimos: ["relocation test", "Jobe relocation"]
 regiao: ombro
-como_fazer: "Logo ap\u00f3s uma apreens\u00e3o positiva, na mesma posi\u00e7\u00e3o, o examinador empurra a cabe\u00e7a do \u00famero para tr\u00e1s com a m\u00e3o sobre a frente do ombro."
-interpretacao: "Positivo se a apreens\u00e3o diminui e o paciente tolera mais rota\u00e7\u00e3o externa. Confirma a instabilidade anterior."
+como_fazer: "Logo após uma apreensão positiva, na mesma posição, o examinador empurra a cabeça do úmero para trás com a mão sobre a frente do ombro."
+interpretacao: "Positivo se a apreensão diminui e o paciente tolera mais rotação externa. Confirma a instabilidade anterior."
 pesos:
   positivo: { instabilidade_anterior: 3 }
   negativo: { instabilidade_anterior: -1 }

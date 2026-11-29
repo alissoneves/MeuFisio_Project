@@ -2,8 +2,8 @@ id: lachman
 nome: "Teste de Lachman"
 sinonimos: ["Lachman"]
 regiao: joelho
-como_fazer: "Paciente deitado de costas, joelho a 20\u201330\u00b0 de flex\u00e3o. Uma m\u00e3o segura a coxa e a outra puxa a t\u00edbia para a frente."
-interpretacao: "Positivo se a t\u00edbia anterioriza mais que no outro lado ou sem um batente firme no fim. \u00c9 o teste cl\u00ednico mais preciso para les\u00e3o do LCA."
+como_fazer: "Paciente deitado de costas, joelho a 20–30° de flexão. Uma mão segura a coxa e a outra puxa a tíbia para a frente."
+interpretacao: "Positivo se a tíbia anterioriza mais que no outro lado ou sem um batente firme no fim. É o teste clínico mais preciso para lesão do LCA."
 pesos:
   positivo: { lesao_lca: 4 }
   negativo: { lesao_lca: -3 }

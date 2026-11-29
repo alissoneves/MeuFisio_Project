@@ -1,9 +1,9 @@
 id: flexao_cotovelo_ulnar
-nome: "Teste de flex\u00e3o do cotovelo (nervo ulnar)"
-sinonimos: ["elbow flexion test", "flex\u00e3o m\u00e1xima do cotovelo"]
+nome: "Teste de flexão do cotovelo (nervo ulnar)"
+sinonimos: ["elbow flexion test", "flexão máxima do cotovelo"]
 regiao: cotovelo
-como_fazer: "O paciente mant\u00e9m o cotovelo totalmente dobrado, com o punho estendido, por at\u00e9 1 minuto (pode associar press\u00e3o sobre o nervo ulnar)."
-interpretacao: "Positivo se reproduz o formigamento no dedo m\u00ednimo e no anelar. Sugere compress\u00e3o do nervo ulnar no t\u00fanel cubital."
+como_fazer: "O paciente mantém o cotovelo totalmente dobrado, com o punho estendido, por até 1 minuto (pode associar pressão sobre o nervo ulnar)."
+interpretacao: "Positivo se reproduz o formigamento no dedo mínimo e no anelar. Sugere compressão do nervo ulnar no túnel cubital."
 pesos:
   positivo: { neuropatia_ulnar: 3 }
   negativo: { neuropatia_ulnar: -2 }

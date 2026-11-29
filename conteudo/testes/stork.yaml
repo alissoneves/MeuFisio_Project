@@ -1,9 +1,9 @@
 id: stork
-nome: "Teste da cegonha (extens\u00e3o unipodal)"
+nome: "Teste da cegonha (extensão unipodal)"
 sinonimos: ["stork test", "one-legged hyperextension test", "teste da cegonha"]
 regiao: lombar
-como_fazer: "Paciente em p\u00e9 sobre uma perna faz extens\u00e3o da coluna lombar; repita do outro lado."
-interpretacao: "Positivo se reproduz a dor lombar. Sugere espondil\u00f3lise em jovens atletas, mas n\u00e3o confirma: o diagn\u00f3stico \u00e9 por imagem."
+como_fazer: "Paciente em pé sobre uma perna faz extensão da coluna lombar; repita do outro lado."
+interpretacao: "Positivo se reproduz a dor lombar. Sugere espondilólise em jovens atletas, mas não confirma: o diagnóstico é por imagem."
 pesos:
   positivo: { espondilolise: 3, dor_facetaria: 1 }
   negativo: { espondilolise: -2 }

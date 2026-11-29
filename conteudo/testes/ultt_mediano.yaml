@@ -1,9 +1,9 @@
 id: ultt_mediano
-nome: "Teste de tens\u00e3o neural do membro superior (nervo mediano)"
+nome: "Teste de tensão neural do membro superior (nervo mediano)"
 sinonimos: ["ULTT A", "ULTT1", "ULNT1", "teste de Elvey"]
 regiao: cervical
-como_fazer: "Paciente deitado de costas. O examinador deprime a esc\u00e1pula, abduz o ombro, roda para fora, supina o antebra\u00e7o, estende punho e dedos e por \u00faltimo estende o cotovelo; depois inclina o pesco\u00e7o para os dois lados."
-interpretacao: "Positivo se reproduz os sintomas e eles mudam com a inclina\u00e7\u00e3o do pesco\u00e7o. Muito sens\u00edvel: negativo ajuda a afastar a radiculopatia cervical."
+como_fazer: "Paciente deitado de costas. O examinador deprime a escápula, abduz o ombro, roda para fora, supina o antebraço, estende punho e dedos e por último estende o cotovelo; depois inclina o pescoço para os dois lados."
+interpretacao: "Positivo se reproduz os sintomas e eles mudam com a inclinação do pescoço. Muito sensível: negativo ajuda a afastar a radiculopatia cervical."
 pesos:
   positivo: { radiculopatia_cervical: 2, sindrome_desfiladeiro_toracico: 1 }
   negativo: { radiculopatia_cervical: -3 }

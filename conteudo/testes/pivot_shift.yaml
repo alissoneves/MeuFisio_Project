@@ -2,8 +2,8 @@ id: pivot_shift
 nome: "Pivot shift"
 sinonimos: ["pivot shift", "ressalto"]
 regiao: joelho
-como_fazer: "Paciente deitado e relaxado. Com o joelho estendido, o examinador aplica rota\u00e7\u00e3o interna da t\u00edbia e valgo e vai flexionando o joelho."
-interpretacao: "Positivo se, por volta de 20\u201330\u00b0 de flex\u00e3o, a t\u00edbia subluxada volta ao lugar com um ressalto. Muito espec\u00edfico para les\u00e3o do LCA; dif\u00edcil com o paciente tenso."
+como_fazer: "Paciente deitado e relaxado. Com o joelho estendido, o examinador aplica rotação interna da tíbia e valgo e vai flexionando o joelho."
+interpretacao: "Positivo se, por volta de 20–30° de flexão, a tíbia subluxada volta ao lugar com um ressalto. Muito específico para lesão do LCA; difícil com o paciente tenso."
 pesos:
   positivo: { lesao_lca: 4 }
   negativo: {}

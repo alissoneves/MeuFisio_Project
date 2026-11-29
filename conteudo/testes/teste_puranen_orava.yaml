@@ -1,9 +1,9 @@
 id: teste_puranen_orava
 nome: "Teste de Puranen-Orava"
-sinonimos: ["Puranen-Orava", "teste de alongamento dos isquiotibiais em p\u00e9"]
+sinonimos: ["Puranen-Orava", "teste de alongamento dos isquiotibiais em pé"]
 regiao: quadril
-como_fazer: "Em p\u00e9, com o p\u00e9 apoiado numa superf\u00edcie \u00e0 altura do quadril e o joelho estendido, o paciente inclina o tronco para a frente."
-interpretacao: "Positivo se reproduz a dor na n\u00e1dega, perto do osso de sentar. Sugere tendinopatia proximal dos isquiotibiais."
+como_fazer: "Em pé, com o pé apoiado numa superfície à altura do quadril e o joelho estendido, o paciente inclina o tronco para a frente."
+interpretacao: "Positivo se reproduz a dor na nádega, perto do osso de sentar. Sugere tendinopatia proximal dos isquiotibiais."
 pesos:
   positivo: { tendinopatia_isquiotibial_proximal: 3 }
   negativo: { tendinopatia_isquiotibial_proximal: -1 }

@@ -1,0 +1,23 @@
+id: fratura_radio_distal
+area: ortopedia
+nome: "Fratura do rádio distal"
+sinonimos: ["fratura do punho", "fratura de Colles", "fratura de rádio"]
+seguranca:
+  - "Dedos frios, arroxeados ou muito inchados dentro do gesso (compressão): encaminhe hoje"
+  - "Dor desproporcional com pele brilhante, suor e mudança de cor (possível síndrome dolorosa regional complexa)"
+  - "Formigamento que piora do polegar ao anelar (compressão do nervo mediano): encaminhe"
+etapas:
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: edema, titulo: "Edema e pele", tipo: checklist, itens: ["Edema da mão e dos dedos", "Cor e temperatura da pele", "Sensibilidade dos dedos"] }
+  - { id: extensao_punho, titulo: "Extensão do punho", tipo: medida, medida: { rotulo: "Extensão ativa do punho", unidade: "graus" } }
+  - { id: flexao_punho, titulo: "Flexão do punho", tipo: medida, medida: { rotulo: "Flexão ativa do punho", unidade: "graus" } }
+  - { id: supinacao, titulo: "Supinação", tipo: medida, medida: { rotulo: "Supinação ativa do antebraço", unidade: "graus" } }
+  - { id: preensao, titulo: "Força de preensão", tipo: medida, medida: { rotulo: "Força de preensão (dinamômetro), comparada ao outro lado", unidade: "kgf" } }
+  - { id: quedas_osteoporose, titulo: "Quedas e osteoporose", tipo: checklist, itens: ["Investigar o motivo da queda e o risco de novas quedas", "Sugerir avaliação de osteoporose ao médico (fratura por fragilidade)"] }
+  - { id: mobilidade, titulo: "Mobilidade (idosos)", tipo: escala, escala: tug }
+objetivos:
+  - { fase: "Durante a imobilização", texto: "Movimentar ombro, cotovelo e dedos e controlar o edema" }
+  - { fase: "Após a imobilização", texto: "Recuperar a amplitude do punho e do antebraço" }
+  - { fase: "Final", texto: "Recuperar a força de preensão e o uso da mão nas atividades" }
+conduta:
+  - { id: evidencia_radio_distal, descricao: "Os ensaios clínicos ainda não permitem dizer qual intervenção de reabilitação é a melhor depois da fratura do rádio distal.", pmids: ["26403335"] }

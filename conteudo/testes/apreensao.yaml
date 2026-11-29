@@ -1,9 +1,9 @@
 id: apreensao
-nome: "Teste de apreens\u00e3o anterior"
-sinonimos: ["apprehension test", "apreens\u00e3o"]
+nome: "Teste de apreensão anterior"
+sinonimos: ["apprehension test", "apreensão"]
 regiao: ombro
-como_fazer: "Paciente deitado de costas, ombro a 90\u00b0 de abdu\u00e7\u00e3o e cotovelo a 90\u00b0. O examinador roda o ombro lentamente para fora."
-interpretacao: "Positivo se o paciente sente que o ombro vai sair do lugar (apreens\u00e3o), n\u00e3o apenas dor. Sugere instabilidade anterior."
+como_fazer: "Paciente deitado de costas, ombro a 90° de abdução e cotovelo a 90°. O examinador roda o ombro lentamente para fora."
+interpretacao: "Positivo se o paciente sente que o ombro vai sair do lugar (apreensão), não apenas dor. Sugere instabilidade anterior."
 pesos:
   positivo: { instabilidade_anterior: 3 }
   negativo: { instabilidade_anterior: -2 }

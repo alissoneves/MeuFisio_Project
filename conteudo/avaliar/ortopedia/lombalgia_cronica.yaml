@@ -1,0 +1,20 @@
+id: lombalgia_cronica
+area: ortopedia
+nome: "Dor lombar crônica"
+sinonimos: ["lombalgia crônica", "dor nas costas crônica", "dor lombar há mais de 3 meses"]
+seguranca:
+  - "Perda de controle da urina ou das fezes, ou dormência genital (cauda equina): urgência"
+  - "Febre, história de câncer ou perda de peso sem explicação: encaminhe"
+  - "Fraqueza nas pernas que vem piorando: encaminhe"
+etapas:
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: incapacidade, titulo: "Incapacidade", tipo: escala, escala: oswestry }
+  - { id: bandeiras_amarelas, titulo: "Fatores psicossociais (bandeiras amarelas)", tipo: checklist, itens: ["Medo de se movimentar (cinesiofobia)", "Catastrofização da dor", "Problemas ou afastamento do trabalho", "Humor deprimido ou ansiedade"] }
+  - { id: atividade, titulo: "Atividade física", tipo: checklist, itens: ["Nível de atividade física atual", "Atividades que deixou de fazer por causa da dor"] }
+  - { id: sentar_levantar, titulo: "Sentar e levantar", tipo: medida, medida: { rotulo: "Repetições de sentar e levantar em 30 segundos", unidade: "repetições" } }
+objetivos:
+  - { fase: "Curto prazo", texto: "Entender a dor, reduzir o medo de se movimentar e retomar atividades" }
+  - { fase: "Médio prazo", texto: "Programa de exercícios regular e progressivo" }
+  - { fase: "Longo prazo", texto: "Manter-se ativo com autonomia, sem depender de tratamento passivo" }
+conduta:
+  - { id: exercicio_lombalgia_cronica, descricao: "Exercício terapêutico reduz um pouco a dor e a incapacidade; provavelmente é melhor que só orientação ou eletroterapia, e semelhante à terapia manual.", pmids: ["34580864"] }

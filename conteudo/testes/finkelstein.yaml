@@ -2,7 +2,7 @@ id: finkelstein
 nome: "Teste de Finkelstein (Eichhoff)"
 sinonimos: ["Finkelstein", "Eichhoff", "WHAT test"]
 regiao: punho_mao
-como_fazer: "O paciente fecha a m\u00e3o com o polegar dentro dos dedos e o examinador desvia o punho para o lado do dedo m\u00ednimo."
+como_fazer: "O paciente fecha a mão com o polegar dentro dos dedos e o examinador desvia o punho para o lado do dedo mínimo."
 interpretacao: "Positivo se reproduz a dor intensa no lado do polegar do punho (primeiro compartimento extensor). Sugere De Quervain."
 pesos:
   positivo: { de_quervain: 4 }

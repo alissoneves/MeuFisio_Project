@@ -2,8 +2,8 @@ id: adson
 nome: "Teste de Adson"
 sinonimos: ["Adson"]
 regiao: cervical
-como_fazer: "Paciente sentado, bra\u00e7o estendido ao lado do corpo. O examinador palpa o pulso radial enquanto o paciente inspira fundo, estende o pesco\u00e7o e gira a cabe\u00e7a para o lado testado."
-interpretacao: "Positivo se reproduz os sintomas no bra\u00e7o (a queda do pulso sozinha \u00e9 pouco espec\u00edfica). Sugere desfiladeiro tor\u00e1cico."
+como_fazer: "Paciente sentado, braço estendido ao lado do corpo. O examinador palpa o pulso radial enquanto o paciente inspira fundo, estende o pescoço e gira a cabeça para o lado testado."
+interpretacao: "Positivo se reproduz os sintomas no braço (a queda do pulso sozinha é pouco específica). Sugere desfiladeiro torácico."
 pesos:
   positivo: { sindrome_desfiladeiro_toracico: 2 }
   negativo: { sindrome_desfiladeiro_toracico: -1 }

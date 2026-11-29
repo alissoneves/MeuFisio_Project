@@ -2,8 +2,8 @@ id: mcmurray
 nome: "Teste de McMurray"
 sinonimos: ["McMurray"]
 regiao: joelho
-como_fazer: "Paciente deitado, joelho totalmente flexionado. O examinador roda a t\u00edbia para fora (menisco medial) ou para dentro (menisco lateral) enquanto estende o joelho."
-interpretacao: "Positivo se surge estalo doloroso na linha articular. Sugere les\u00e3o de menisco; um resultado negativo n\u00e3o a afasta."
+como_fazer: "Paciente deitado, joelho totalmente flexionado. O examinador roda a tíbia para fora (menisco medial) ou para dentro (menisco lateral) enquanto estende o joelho."
+interpretacao: "Positivo se surge estalo doloroso na linha articular. Sugere lesão de menisco; um resultado negativo não a afasta."
 pesos:
   positivo: { lesao_meniscal: 3 }
   negativo: { lesao_meniscal: -1 }

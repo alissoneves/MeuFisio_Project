@@ -1,9 +1,9 @@
 id: abertura_boca
-nome: "Abertura m\u00e1xima da boca"
-sinonimos: ["abertura bucal m\u00e1xima", "medida interincisal"]
+nome: "Abertura máxima da boca"
+sinonimos: ["abertura bucal máxima", "medida interincisal"]
 regiao: cabeca_atm
-como_fazer: "Pe\u00e7a ao paciente que abra a boca o m\u00e1ximo poss\u00edvel e me\u00e7a com r\u00e9gua a dist\u00e2ncia entre as bordas dos incisivos superiores e inferiores."
-interpretacao: "Positivo se a abertura m\u00e1xima, mesmo com ajuda, \u00e9 menor que 40 mm (incluindo o trespasse vertical). Sugere travamento por deslocamento de disco sem redu\u00e7\u00e3o."
+como_fazer: "Peça ao paciente que abra a boca o máximo possível e meça com régua a distância entre as bordas dos incisivos superiores e inferiores."
+interpretacao: "Positivo se a abertura máxima, mesmo com ajuda, é menor que 40 mm (incluindo o trespasse vertical). Sugere travamento por deslocamento de disco sem redução."
 pesos:
   positivo: { deslocamento_disco_sem_reducao: 3, dtm_muscular: 1 }
   negativo: { deslocamento_disco_sem_reducao: -3 }

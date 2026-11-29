@@ -1,9 +1,9 @@
 id: estresse_valgo
 nome: "Estresse em valgo"
-sinonimos: ["valgus stress test", "abdu\u00e7\u00e3o do joelho"]
+sinonimos: ["valgus stress test", "abdução do joelho"]
 regiao: joelho
-como_fazer: "Paciente deitado. O examinador empurra o joelho para dentro e a perna para fora, com o joelho estendido e depois a 30\u00b0 de flex\u00e3o."
-interpretacao: "Positivo se d\u00f3i no lado de dentro ou abre mais que no outro lado. A 30\u00b0 testa o LCM; abertura tamb\u00e9m em extens\u00e3o sugere les\u00e3o associada (cruzados, c\u00e1psula)."
+como_fazer: "Paciente deitado. O examinador empurra o joelho para dentro e a perna para fora, com o joelho estendido e depois a 30° de flexão."
+interpretacao: "Positivo se dói no lado de dentro ou abre mais que no outro lado. A 30° testa o LCM; abertura também em extensão sugere lesão associada (cruzados, cápsula)."
 pesos:
   positivo: { lesao_lcm: 4 }
   negativo: { lesao_lcm: -2 }

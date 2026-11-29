@@ -1,9 +1,9 @@
 id: palpacao_tabaqueira
-nome: "Palpa\u00e7\u00e3o da tabaqueira anat\u00f4mica"
-sinonimos: ["anatomical snuffbox tenderness", "tabaqueira anat\u00f4mica"]
+nome: "Palpação da tabaqueira anatômica"
+sinonimos: ["anatomical snuffbox tenderness", "tabaqueira anatômica"]
 regiao: punho_mao
-como_fazer: "Com o punho em leve desvio para o lado do dedo m\u00ednimo, palpe a tabaqueira anat\u00f4mica (entre os tend\u00f5es do polegar, na base do punho)."
-interpretacao: "Positivo se h\u00e1 dor localizada. Muito sens\u00edvel para fratura do escafoide: negativo ajuda a afast\u00e1-la; positivo exige imagem."
+como_fazer: "Com o punho em leve desvio para o lado do dedo mínimo, palpe a tabaqueira anatômica (entre os tendões do polegar, na base do punho)."
+interpretacao: "Positivo se há dor localizada. Muito sensível para fratura do escafoide: negativo ajuda a afastá-la; positivo exige imagem."
 pesos:
   positivo: { fratura_escafoide: 3 }
   negativo: { fratura_escafoide: -3 }

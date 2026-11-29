@@ -1,9 +1,9 @@
 id: transiluminacao_cisto
-nome: "Palpa\u00e7\u00e3o e transilumina\u00e7\u00e3o do caro\u00e7o"
-sinonimos: ["transilumina\u00e7\u00e3o"]
+nome: "Palpação e transiluminação do caroço"
+sinonimos: ["transiluminação"]
 regiao: punho_mao
-como_fazer: "Palpe o caro\u00e7o (liso, firme, pouco m\u00f3vel) e aproxime uma lanterna em ambiente escuro."
-interpretacao: "Positivo se o caro\u00e7o \u00e9 bem delimitado e deixa a luz passar (conte\u00fado l\u00edquido). Sugere cisto sinovial; caro\u00e7o duro, que cresce r\u00e1pido ou d\u00f3i muito deve ser avaliado pelo m\u00e9dico."
+como_fazer: "Palpe o caroço (liso, firme, pouco móvel) e aproxime uma lanterna em ambiente escuro."
+interpretacao: "Positivo se o caroço é bem delimitado e deixa a luz passar (conteúdo líquido). Sugere cisto sinovial; caroço duro, que cresce rápido ou dói muito deve ser avaliado pelo médico."
 pesos:
   positivo: { cisto_sinovial: 4 }
   negativo: { cisto_sinovial: -2 }

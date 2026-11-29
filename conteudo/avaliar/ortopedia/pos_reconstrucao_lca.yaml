@@ -1,0 +1,25 @@
+id: pos_reconstrucao_lca
+area: ortopedia
+nome: "Pós-operatório de reconstrução do LCA"
+sinonimos: ["LCA", "reconstrução do LCA", "ligamento cruzado anterior", "pós-operatório de LCA"]
+seguranca:
+  - "Panturrilha inchada, dolorida e quente (possível trombose): encaminhe com urgência"
+  - "Febre, vermelhidão, calor ou secreção na ferida (possível infecção): encaminhe hoje"
+  - "Joelho cada vez mais inchado e quente"
+  - "Siga as restrições de carga e de amplitude do cirurgião"
+etapas:
+  - { id: ferida_edema, titulo: "Ferida e inchaço", tipo: checklist, itens: ["Ferida cirúrgica sem sinais de infecção", "Derrame articular (teste do abaulamento)", "Panturrilha sem sinais de trombose"] }
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: extensao, titulo: "Extensão do joelho", tipo: medida, medida: { rotulo: "Déficit de extensão em relação ao outro lado", unidade: "graus" } }
+  - { id: flexao, titulo: "Flexão do joelho", tipo: medida, medida: { rotulo: "Flexão ativa do joelho", unidade: "graus" } }
+  - { id: quadriceps, titulo: "Ativação do quadríceps", tipo: checklist, itens: ["Contração do quadríceps visível e palpável", "Eleva a perna estendida sem perder a extensão do joelho"] }
+  - { id: forca_quadriceps, titulo: "Força do quadríceps", tipo: escala, escala: mrc_forca }
+  - { id: marcha, titulo: "Marcha e escadas", tipo: checklist, itens: ["Anda sem muletas e sem mancar", "Sobe e desce escada alternando os pés"] }
+  - { id: retorno_esporte, titulo: "Critérios de retorno ao esporte", tipo: checklist, itens: ["Força do quadríceps de pelo menos 90% do outro lado", "Testes de salto (hop tests) de pelo menos 90% do outro lado", "Boa qualidade de movimento no agachamento e na aterrissagem"] }
+objetivos:
+  - { fase: "Inicial (0–2 semanas)", texto: "Controlar dor e inchaço, recuperar a extensão completa e ativar o quadríceps" }
+  - { fase: "Intermediária (2–12 semanas)", texto: "Flexão completa, marcha normal, força e controle neuromuscular" }
+  - { fase: "Avançada (3–9 meses)", texto: "Corrida, saltos e treino específico do esporte" }
+  - { fase: "Retorno ao esporte (9–12 meses)", texto: "Passar na bateria de testes de força, salto e qualidade de movimento" }
+conduta:
+  - { id: reabilitacao_por_criterios, descricao: "Reabilitação progressiva guiada por critérios clínicos (não só pelo tempo), por 9 a 12 meses; o retorno ao esporte depende de uma bateria de testes de força, salto e qualidade de movimento.", pmids: ["27539507"] }

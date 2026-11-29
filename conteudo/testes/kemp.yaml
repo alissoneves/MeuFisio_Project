@@ -1,9 +1,9 @@
 id: kemp
-nome: "Teste de Kemp (extens\u00e3o com rota\u00e7\u00e3o)"
+nome: "Teste de Kemp (extensão com rotação)"
 sinonimos: ["Kemp", "teste do quadrante lombar", "extension-rotation test"]
 regiao: lombar
-como_fazer: "Paciente em p\u00e9. O examinador conduz o tronco em extens\u00e3o, inclina\u00e7\u00e3o e rota\u00e7\u00e3o para o mesmo lado, aplicando leve press\u00e3o para baixo."
-interpretacao: "Positivo se reproduz a dor lombar localizada (facet\u00e1ria) ou a dor na perna (estenose do forame). Pouco espec\u00edfico: use junto com a hist\u00f3ria."
+como_fazer: "Paciente em pé. O examinador conduz o tronco em extensão, inclinação e rotação para o mesmo lado, aplicando leve pressão para baixo."
+interpretacao: "Positivo se reproduz a dor lombar localizada (facetária) ou a dor na perna (estenose do forame). Pouco específico: use junto com a história."
 pesos:
   positivo: { dor_facetaria: 2, estenose_lombar: 2 }
   negativo: { dor_facetaria: -1 }

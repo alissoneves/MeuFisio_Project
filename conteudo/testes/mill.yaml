@@ -2,8 +2,8 @@ id: mill
 nome: "Teste de Mill"
 sinonimos: ["Mill"]
 regiao: cotovelo
-como_fazer: "O examinador prona o antebra\u00e7o, flexiona totalmente o punho e depois estende o cotovelo do paciente, palpando o epic\u00f4ndilo lateral."
-interpretacao: "Positivo se reproduz a dor no epic\u00f4ndilo lateral (alongamento dos extensores). Sugere epicondilalgia lateral."
+como_fazer: "O examinador prona o antebraço, flexiona totalmente o punho e depois estende o cotovelo do paciente, palpando o epicôndilo lateral."
+interpretacao: "Positivo se reproduz a dor no epicôndilo lateral (alongamento dos extensores). Sugere epicondilalgia lateral."
 pesos:
   positivo: { epicondilalgia_lateral: 2 }
   negativo: { epicondilalgia_lateral: -1 }

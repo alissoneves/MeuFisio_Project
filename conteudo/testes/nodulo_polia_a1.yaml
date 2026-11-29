@@ -1,9 +1,9 @@
 id: nodulo_polia_a1
-nome: "Palpa\u00e7\u00e3o da polia A1 com flex\u00e3o e extens\u00e3o do dedo"
-sinonimos: ["n\u00f3dulo na polia A1", "gatilho palp\u00e1vel"]
+nome: "Palpação da polia A1 com flexão e extensão do dedo"
+sinonimos: ["nódulo na polia A1", "gatilho palpável"]
 regiao: punho_mao
-como_fazer: "Palpe a palma sobre a cabe\u00e7a do metacarpo do dedo afetado enquanto o paciente dobra e estica o dedo."
-interpretacao: "Positivo se h\u00e1 n\u00f3dulo doloroso que se move com o tend\u00e3o, com estalo ou travamento palp\u00e1vel. Sugere dedo em gatilho."
+como_fazer: "Palpe a palma sobre a cabeça do metacarpo do dedo afetado enquanto o paciente dobra e estica o dedo."
+interpretacao: "Positivo se há nódulo doloroso que se move com o tendão, com estalo ou travamento palpável. Sugere dedo em gatilho."
 pesos:
   positivo: { dedo_gatilho: 4 }
   negativo: { dedo_gatilho: -2 }
