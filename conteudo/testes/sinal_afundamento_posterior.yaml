@@ -1,0 +1,9 @@
+id: sinal_afundamento_posterior
+nome: "Sinal do afundamento posterior (posterior sag)"
+sinonimos: ["posterior sag", "sinal de Godfrey", "afundamento posterior"]
+regiao: joelho
+como_fazer: "Paciente deitado, quadris e joelhos a 90\u00b0, com o examinador segurando os calcanhares. Observe o contorno da t\u00edbia de lado, comparando os dois joelhos."
+interpretacao: "Positivo se a t\u00edbia afunda para tr\u00e1s em rela\u00e7\u00e3o ao f\u00eamur. Sugere les\u00e3o do LCP."
+pesos:
+  positivo: { lesao_lcp: 3 }
+  negativo: { lesao_lcp: -1 }

@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: torcao, apoio_apos_trauma: nao_apoia }
+testes: {}
+espera: { primeira: lesao_lca, nivel: alta }

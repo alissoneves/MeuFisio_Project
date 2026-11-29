@@ -1,0 +1,9 @@
+id: palpacao_tendao_patelar
+nome: "Palpa\u00e7\u00e3o do tend\u00e3o patelar"
+sinonimos: ["palpa\u00e7\u00e3o do polo inferior da patela"]
+regiao: joelho
+como_fazer: "Joelho estendido e relaxado. Palpe o tend\u00e3o patelar logo abaixo do polo inferior da patela."
+interpretacao: "Positivo se a dor localizada no tend\u00e3o reproduz a queixa. Sugere tendinopatia patelar (sozinha, tem baixa especificidade)."
+pesos:
+  positivo: { tendinopatia_patelar: 3 }
+  negativo: { tendinopatia_patelar: -2 }

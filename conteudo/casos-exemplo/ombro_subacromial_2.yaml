@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: gradual, local_dor: lateral, elevacao: arco_meio }
+testes: { neer: positivo, jobe: negativo }
+espera: { primeira: dor_subacromial, nivel: alta }

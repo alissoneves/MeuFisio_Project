@@ -1,0 +1,9 @@
+id: neer
+nome: "Teste de Neer"
+sinonimos: ["Neer", "sinal do impacto de Neer"]
+regiao: ombro
+como_fazer: "Paciente sentado. O examinador estabiliza a esc\u00e1pula e eleva passivamente o bra\u00e7o em flex\u00e3o m\u00e1xima, com o bra\u00e7o rodado para dentro."
+interpretacao: "Positivo se reproduz a dor no ombro no fim da eleva\u00e7\u00e3o. Sugere dor subacromial; isolado tem baixa especificidade."
+pesos:
+  positivo: { dor_subacromial: 2 }
+  negativo: { dor_subacromial: -1 }

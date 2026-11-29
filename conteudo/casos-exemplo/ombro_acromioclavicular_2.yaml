@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: gradual, faixa_etaria: de_40_60, local_dor: superior, elevacao: dor_final }
+testes: { aducao_horizontal: positivo, obrien: positivo }
+espera: { primeira: disfuncao_acromioclavicular, nivel: alta }

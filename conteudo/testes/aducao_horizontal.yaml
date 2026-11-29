@@ -1,0 +1,9 @@
+id: aducao_horizontal
+nome: "Teste de adu\u00e7\u00e3o horizontal (cross-body)"
+sinonimos: ["cross-body adduction", "cross arm test", "adu\u00e7\u00e3o cruzada"]
+regiao: ombro
+como_fazer: "Bra\u00e7o a 90\u00b0 de flex\u00e3o. O examinador leva o bra\u00e7o passivamente por cima do corpo, em dire\u00e7\u00e3o ao ombro oposto."
+interpretacao: "Positivo se d\u00f3i em cima do ombro, na articula\u00e7\u00e3o acromioclavicular. Dor na parte de tr\u00e1s do ombro n\u00e3o conta."
+pesos:
+  positivo: { disfuncao_acromioclavicular: 3 }
+  negativo: { disfuncao_acromioclavicular: -2 }

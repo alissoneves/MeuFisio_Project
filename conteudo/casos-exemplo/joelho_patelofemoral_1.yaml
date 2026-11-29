@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: sobrecarga, faixa_etaria: ate_35, local_dor: patela, piora: escadas_agachar }
+testes: { agachamento_doloroso: positivo }
+espera: { primeira: dor_patelofemoral, nivel: alta }

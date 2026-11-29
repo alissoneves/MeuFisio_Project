@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: gradual, faixa_etaria: mais_60, fraqueza: sim }
+testes: { lag_rotacao_externa: positivo, jobe: positivo }
+espera: { primeira: ruptura_manguito, nivel: alta }

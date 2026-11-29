@@ -1,0 +1,9 @@
+id: arco_doloroso
+nome: "Arco doloroso"
+sinonimos: ["painful arc", "arco doloroso de abdu\u00e7\u00e3o"]
+regiao: ombro
+como_fazer: "Paciente em p\u00e9 eleva ativamente o bra\u00e7o para o lado (abdu\u00e7\u00e3o) at\u00e9 o m\u00e1ximo e depois desce devagar."
+interpretacao: "Positivo se d\u00f3i entre cerca de 60\u00b0 e 120\u00b0 e alivia acima disso. \u00c9 um dos achados mais \u00fateis para dor subacromial."
+pesos:
+  positivo: { dor_subacromial: 3, ruptura_manguito: 1 }
+  negativo: { dor_subacromial: -2 }

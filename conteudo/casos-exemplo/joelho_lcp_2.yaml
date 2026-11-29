@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: impacto_direto }
+testes: { sinal_afundamento_posterior: positivo, gaveta_posterior: positivo, estresse_valgo: negativo }
+espera: { primeira: lesao_lcp, nivel: alta }

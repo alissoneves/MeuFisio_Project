@@ -1,0 +1,9 @@
+id: lag_rotacao_externa
+nome: "Sinal de d\u00e9ficit da rota\u00e7\u00e3o externa (lag sign)"
+sinonimos: ["external rotation lag sign", "lag sign", "ERLS"]
+regiao: ombro
+como_fazer: "Cotovelo a 90\u00b0, bra\u00e7o ao lado do corpo. O examinador leva o ombro passivamente \u00e0 rota\u00e7\u00e3o externa quase m\u00e1xima e pede ao paciente que mantenha a posi\u00e7\u00e3o ao soltar o punho."
+interpretacao: "Positivo se o bra\u00e7o volta em dire\u00e7\u00e3o \u00e0 rota\u00e7\u00e3o interna (n\u00e3o sustenta). Sugere ruptura do infraespinhal ou supraespinhal."
+pesos:
+  positivo: { ruptura_manguito: 4 }
+  negativo: { ruptura_manguito: -1 }

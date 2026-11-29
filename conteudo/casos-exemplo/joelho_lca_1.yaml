@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: torcao, apoio_apos_trauma: sim, estalo_inchaco: sim, faixa_etaria: ate_35, falseio: sim }
+testes: { lachman: positivo }
+espera: { primeira: lesao_lca, nivel: alta }

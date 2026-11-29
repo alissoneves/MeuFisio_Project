@@ -1,0 +1,9 @@
+id: crepitacao_joelho
+nome: "Crepita\u00e7\u00e3o ao movimento ativo"
+sinonimos: ["crepita\u00e7\u00e3o", "crepitus"]
+regiao: joelho
+como_fazer: "Com a m\u00e3o sobre a patela, pe\u00e7a ao paciente que dobre e estique o joelho algumas vezes."
+interpretacao: "Positivo se h\u00e1 rangido palp\u00e1vel. \u00c9 um dos crit\u00e9rios cl\u00ednicos de artrose; pode aparecer na dor patelofemoral."
+pesos:
+  positivo: { artrose_joelho: 2, dor_patelofemoral: 1 }
+  negativo: { artrose_joelho: -1 }

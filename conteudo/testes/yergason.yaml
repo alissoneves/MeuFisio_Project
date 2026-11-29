@@ -1,0 +1,9 @@
+id: yergason
+nome: "Teste de Yergason"
+sinonimos: ["Yergason"]
+regiao: ombro
+como_fazer: "Cotovelo a 90\u00b0 junto ao corpo, antebra\u00e7o em prona\u00e7\u00e3o. O paciente faz supina\u00e7\u00e3o contra a resist\u00eancia do examinador."
+interpretacao: "Positivo se d\u00f3i no sulco do b\u00edceps ou o tend\u00e3o parece deslizar. Sugere tendinopatia ou instabilidade do tend\u00e3o do b\u00edceps."
+pesos:
+  positivo: { tendinopatia_biceps: 3, lesao_slap: 1 }
+  negativo: { tendinopatia_biceps: -1 }

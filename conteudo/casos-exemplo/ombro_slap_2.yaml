@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: trauma, deformidade: nao, faixa_etaria: ate_40, estalo: estalo_doloroso, instabilidade: nao }
+testes: { crank: positivo }
+espera: { primeira: lesao_slap, nivel: alta }

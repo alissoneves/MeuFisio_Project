@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: sobrecarga, faixa_etaria: ate_35, local_dor: abaixo_patela, piora: saltar }
+testes: { palpacao_tendao_patelar: positivo }
+espera: { primeira: tendinopatia_patelar, nivel: alta }

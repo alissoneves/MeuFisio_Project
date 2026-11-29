@@ -1,0 +1,9 @@
+id: crank
+nome: "Teste de Crank"
+sinonimos: ["crank test"]
+regiao: ombro
+como_fazer: "Paciente sentado ou deitado, bra\u00e7o a 160\u00b0 de eleva\u00e7\u00e3o no plano da esc\u00e1pula. O examinador comprime o \u00famero contra a glenoide e roda o bra\u00e7o para dentro e para fora."
+interpretacao: "Positivo se reproduz dor com estalo ou travamento. Sugere les\u00e3o do l\u00e1bio glenoidal (SLAP)."
+pesos:
+  positivo: { lesao_slap: 3 }
+  negativo: { lesao_slap: -1 }

@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: sobrecarga, local_dor: patela, piora: escadas_agachar, travamento: estalo }
+testes: { crepitacao_joelho: positivo }
+espera: { primeira: dor_patelofemoral, nivel: alta }

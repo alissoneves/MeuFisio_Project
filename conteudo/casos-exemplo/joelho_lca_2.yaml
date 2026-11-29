@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: torcao, estalo_inchaco: sim, falseio: sim }
+testes: { pivot_shift: positivo, gaveta_anterior: positivo }
+espera: { primeira: lesao_lca, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: desgaste, faixa_etaria: mais_50, local_dor: medial, rigidez_matinal: curta }
+testes: { dor_linha_articular: positivo }
+espera: { primeira: artrose_joelho, nivel: alta }

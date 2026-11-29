@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: impacto_direto, apoio_apos_trauma: sim, estalo_inchaco: nao, local_dor: medial, falseio: nao }
+testes: { estresse_valgo: positivo }
+espera: { primeira: lesao_lcm, nivel: alta }

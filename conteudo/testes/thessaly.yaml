@@ -1,0 +1,9 @@
+id: thessaly
+nome: "Teste de Thessaly"
+sinonimos: ["Thessaly"]
+regiao: joelho
+como_fazer: "Paciente em apoio unipodal, joelho a 20\u00b0 de flex\u00e3o, segurando as m\u00e3os do examinador. Gira o corpo para dentro e para fora tr\u00eas vezes."
+interpretacao: "Positivo se provoca dor na linha articular ou sensa\u00e7\u00e3o de travamento. Sugere les\u00e3o de menisco."
+pesos:
+  positivo: { lesao_meniscal: 3 }
+  negativo: { lesao_meniscal: -2 }
