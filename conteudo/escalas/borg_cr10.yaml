@@ -1,0 +1,9 @@
+id: borg_cr10
+nome: Escala de Borg CR10 (dispneia / fadiga)
+referencia: "Borg GA, 1982 — direitos autorais de Gunnar Borg (BorgPerception); use a folha oficial da escala"
+licenca: protegida
+faixas:
+  - { min: 0, max: 0, nivel: neutro, interpretacao: "Nenhuma" }
+  - { min: 1, max: 3, nivel: baixo, interpretacao: "Leve" }
+  - { min: 4, max: 6, nivel: moderado, interpretacao: "Moderada" }
+  - { min: 7, max: 10, nivel: alto, interpretacao: "Intensa" }

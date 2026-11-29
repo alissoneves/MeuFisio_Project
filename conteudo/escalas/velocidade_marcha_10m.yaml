@@ -1,0 +1,16 @@
+id: velocidade_marcha_10m
+nome: Velocidade de marcha (teste de caminhada de 10 m)
+referencia: "Perry J et al., 1995 (categorias de deambulação após AVC)"
+licenca: livre
+fonte_licenca: "Shirley Ryan AbilityLab, Rehabilitation Measures Database (sralab.org/rehabilitation-measures/10-meter-walk-test): custo 'Free' — verificado em 29/11/2026"
+itens:
+  - id: velocidade
+    texto: "Velocidade nos 6 m centrais (distância ÷ tempo, em m/s)"
+    opcoes:
+      - { valor: 0, rotulo: "Acima de 0,8 m/s" }
+      - { valor: 1, rotulo: "De 0,4 a 0,8 m/s" }
+      - { valor: 2, rotulo: "Abaixo de 0,4 m/s" }
+faixas:
+  - { min: 0, max: 0, nivel: baixo, interpretacao: "Deambulação comunitária" }
+  - { min: 1, max: 1, nivel: moderado, interpretacao: "Deambulação comunitária limitada" }
+  - { min: 2, max: 2, nivel: alto, interpretacao: "Deambulação domiciliar" }

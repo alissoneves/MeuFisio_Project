@@ -1,0 +1,122 @@
+id: berg
+nome: Escala de Equilíbrio de Berg
+referencia: "Berg KO et al., 1992; versão brasileira: Miyamoto ST et al., 2004"
+licenca: livre
+fonte_licenca: "Shirley Ryan AbilityLab, Rehabilitation Measures Database (sralab.org/rehabilitation-measures/berg-balance-scale): custo 'Free'; NINDS CDE: 'Available in the public domain' — verificado em 29/11/2026"
+itens:
+  - id: sentado_para_em_pe
+    texto: "Da posição sentada para em pé"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de ajuda moderada ou máxima para levantar" }
+      - { valor: 1, rotulo: "Precisa de ajuda mínima para levantar ou se estabilizar" }
+      - { valor: 2, rotulo: "Levanta usando as mãos, após várias tentativas" }
+      - { valor: 3, rotulo: "Levanta sozinho usando as mãos" }
+      - { valor: 4, rotulo: "Levanta sem usar as mãos e se estabiliza sozinho" }
+  - id: em_pe_sem_apoio
+    texto: "Permanecer em pé sem apoio (2 minutos)"
+    opcoes:
+      - { valor: 0, rotulo: "Não fica 30 s sem apoio" }
+      - { valor: 1, rotulo: "Precisa de várias tentativas para ficar 30 s" }
+      - { valor: 2, rotulo: "Fica 30 s sem apoio" }
+      - { valor: 3, rotulo: "Fica 2 min com supervisão" }
+      - { valor: 4, rotulo: "Fica 2 min com segurança" }
+  - id: sentado_sem_apoio
+    texto: "Sentado sem apoio nas costas, pés no chão (2 minutos)"
+    opcoes:
+      - { valor: 0, rotulo: "Não fica sentado sem apoio por 10 s" }
+      - { valor: 1, rotulo: "Fica sentado por 10 s" }
+      - { valor: 2, rotulo: "Fica sentado por 30 s" }
+      - { valor: 3, rotulo: "Fica 2 min com supervisão" }
+      - { valor: 4, rotulo: "Fica 2 min com segurança" }
+  - id: em_pe_para_sentado
+    texto: "Da posição em pé para sentada"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de ajuda para sentar" }
+      - { valor: 1, rotulo: "Senta sozinho, mas a descida é sem controle" }
+      - { valor: 2, rotulo: "Apoia a parte de trás das pernas na cadeira para controlar" }
+      - { valor: 3, rotulo: "Controla a descida usando as mãos" }
+      - { valor: 4, rotulo: "Senta com segurança, quase sem usar as mãos" }
+  - id: transferencias
+    texto: "Transferências (de uma cadeira para outra)"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de duas pessoas ou de supervisão para segurança" }
+      - { valor: 1, rotulo: "Precisa de uma pessoa para ajudar" }
+      - { valor: 2, rotulo: "Transfere com orientação verbal ou supervisão" }
+      - { valor: 3, rotulo: "Transfere com segurança, usando bem as mãos" }
+      - { valor: 4, rotulo: "Transfere com segurança, quase sem usar as mãos" }
+  - id: em_pe_olhos_fechados
+    texto: "Em pé sem apoio, olhos fechados (10 segundos)"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de ajuda para não cair" }
+      - { valor: 1, rotulo: "Não mantém os olhos fechados por 3 s, mas fica em pé" }
+      - { valor: 2, rotulo: "Fica 3 s" }
+      - { valor: 3, rotulo: "Fica 10 s com supervisão" }
+      - { valor: 4, rotulo: "Fica 10 s com segurança" }
+  - id: pes_juntos
+    texto: "Em pé sem apoio, pés juntos (1 minuto)"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de ajuda para posicionar e não fica 15 s" }
+      - { valor: 1, rotulo: "Precisa de ajuda para posicionar, mas fica 15 s" }
+      - { valor: 2, rotulo: "Junta os pés sozinho, mas não fica 30 s" }
+      - { valor: 3, rotulo: "Junta os pés sozinho e fica 1 min com supervisão" }
+      - { valor: 4, rotulo: "Junta os pés sozinho e fica 1 min com segurança" }
+  - id: alcancar_frente
+    texto: "Alcançar à frente com o braço estendido, em pé"
+    opcoes:
+      - { valor: 0, rotulo: "Perde o equilíbrio ao tentar ou precisa de apoio externo" }
+      - { valor: 1, rotulo: "Alcança à frente, mas precisa de supervisão" }
+      - { valor: 2, rotulo: "Alcança mais de 5 cm com segurança" }
+      - { valor: 3, rotulo: "Alcança mais de 12,5 cm com segurança" }
+      - { valor: 4, rotulo: "Alcança mais de 25 cm com segurança" }
+  - id: pegar_objeto_chao
+    texto: "Pegar um objeto do chão, a partir da posição em pé"
+    opcoes:
+      - { valor: 0, rotulo: "Não consegue tentar ou precisa de ajuda para não cair" }
+      - { valor: 1, rotulo: "Não pega e precisa de supervisão ao tentar" }
+      - { valor: 2, rotulo: "Não pega, chega a 2–5 cm do objeto e mantém o equilíbrio" }
+      - { valor: 3, rotulo: "Pega o objeto, mas precisa de supervisão" }
+      - { valor: 4, rotulo: "Pega o objeto com facilidade e segurança" }
+  - id: olhar_para_tras
+    texto: "Virar-se para olhar para trás, por cima dos ombros (direita e esquerda)"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de ajuda para não perder o equilíbrio ou cair" }
+      - { valor: 1, rotulo: "Precisa de supervisão ao virar" }
+      - { valor: 2, rotulo: "Vira só para os lados, mas mantém o equilíbrio" }
+      - { valor: 3, rotulo: "Olha bem para um lado; para o outro, transfere menos o peso" }
+      - { valor: 4, rotulo: "Olha para os dois lados, transferindo bem o peso" }
+  - id: girar_360
+    texto: "Girar 360 graus"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de ajuda ao girar" }
+      - { valor: 1, rotulo: "Precisa de supervisão próxima ou de dicas verbais" }
+      - { valor: 2, rotulo: "Gira com segurança, mas devagar" }
+      - { valor: 3, rotulo: "Gira com segurança para um lado só, em até 4 s" }
+      - { valor: 4, rotulo: "Gira com segurança para os dois lados, em até 4 s cada" }
+  - id: pe_no_degrau
+    texto: "Colocar os pés alternadamente num degrau ou banquinho, em pé sem apoio"
+    opcoes:
+      - { valor: 0, rotulo: "Precisa de ajuda para não cair ou não consegue tentar" }
+      - { valor: 1, rotulo: "Faz mais de 2 toques com ajuda mínima" }
+      - { valor: 2, rotulo: "Faz 4 toques sem ajuda, com supervisão" }
+      - { valor: 3, rotulo: "Faz 8 toques sozinho, em mais de 20 s" }
+      - { valor: 4, rotulo: "Faz 8 toques sozinho e com segurança, em até 20 s" }
+  - id: pe_a_frente
+    texto: "Em pé sem apoio, com um pé à frente do outro (30 segundos)"
+    opcoes:
+      - { valor: 0, rotulo: "Perde o equilíbrio ao dar o passo ou ficar em pé" }
+      - { valor: 1, rotulo: "Precisa de ajuda para dar o passo, mas fica 15 s" }
+      - { valor: 2, rotulo: "Dá um pequeno passo sozinho e fica 30 s" }
+      - { valor: 3, rotulo: "Coloca um pé um pouco à frente do outro e fica 30 s" }
+      - { valor: 4, rotulo: "Coloca um pé logo à frente do outro (em linha) e fica 30 s" }
+  - id: apoio_unipodal
+    texto: "Ficar em pé sobre uma perna"
+    opcoes:
+      - { valor: 0, rotulo: "Não consegue tentar ou precisa de ajuda para não cair" }
+      - { valor: 1, rotulo: "Tenta, não fica 3 s, mas continua em pé sozinho" }
+      - { valor: 2, rotulo: "Levanta a perna sozinho e fica 3 s ou mais" }
+      - { valor: 3, rotulo: "Levanta a perna sozinho e fica 5 a 10 s" }
+      - { valor: 4, rotulo: "Levanta a perna sozinho e fica mais de 10 s" }
+faixas:
+  - { min: 0, max: 20, nivel: alto, interpretacao: "Alto risco de queda (geralmente usa cadeira de rodas)" }
+  - { min: 21, max: 40, nivel: moderado, interpretacao: "Risco moderado de queda (geralmente caminha com ajuda)" }
+  - { min: 41, max: 56, nivel: baixo, interpretacao: "Baixo risco de queda (geralmente caminha sozinho)" }

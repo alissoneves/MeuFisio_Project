@@ -1,0 +1,10 @@
+id: barthel
+nome: Índice de Barthel
+referencia: "Mahoney FI, Barthel DW, 1965 — direitos autorais da Maryland State Medical Society; faixas: Shah S et al., 1989"
+licenca: protegida
+faixas:
+  - { min: 0, max: 20, nivel: alto, interpretacao: "Dependência total" }
+  - { min: 21, max: 60, nivel: alto, interpretacao: "Dependência grave" }
+  - { min: 61, max: 90, nivel: moderado, interpretacao: "Dependência moderada" }
+  - { min: 91, max: 99, nivel: baixo, interpretacao: "Dependência leve" }
+  - { min: 100, max: 100, nivel: neutro, interpretacao: "Independente" }

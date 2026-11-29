@@ -1,0 +1,20 @@
+id: ashworth_modificada
+nome: Escala de Ashworth Modificada
+referencia: "Bohannon RW, Smith MB, 1987"
+licenca: livre
+fonte_licenca: "Shirley Ryan AbilityLab, Rehabilitation Measures Database (sralab.org/rehabilitation-measures/ashworth-scale-modified-ashworth-scale): custo 'Free' — verificado em 29/11/2026"
+itens:
+  - id: grau
+    texto: "Resistência ao movimento passivo no grupo muscular avaliado (registre o músculo nas anotações)"
+    opcoes:
+      - { valor: 0, rotulo: "0 — Sem aumento do tônus" }
+      - { valor: 1, rotulo: "1 — Leve aumento: resistência mínima no fim da amplitude" }
+      - { valor: 2, rotulo: "1+ — Leve aumento: resistência mínima em menos da metade da amplitude" }
+      - { valor: 3, rotulo: "2 — Aumento mais marcado na maior parte da amplitude, mas o movimento é fácil" }
+      - { valor: 4, rotulo: "3 — Aumento considerável: o movimento passivo é difícil" }
+      - { valor: 5, rotulo: "4 — Parte rígida em flexão ou extensão" }
+faixas:
+  - { min: 0, max: 0, nivel: neutro, interpretacao: "Sem espasticidade" }
+  - { min: 1, max: 2, nivel: baixo, interpretacao: "Espasticidade leve (graus 1 e 1+)" }
+  - { min: 3, max: 3, nivel: moderado, interpretacao: "Espasticidade moderada (grau 2)" }
+  - { min: 4, max: 5, nivel: alto, interpretacao: "Espasticidade grave (graus 3 e 4)" }

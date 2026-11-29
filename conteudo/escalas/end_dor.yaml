@@ -1,0 +1,25 @@
+id: end_dor
+nome: Escala Numérica de Dor (END) / Escala Visual Analógica (EVA)
+referencia: "Hawker GA et al., 2011 (medidas de dor em adultos)"
+licenca: livre
+fonte_licenca: "Shirley Ryan AbilityLab, Rehabilitation Measures Database (sralab.org/rehabilitation-measures/numeric-pain-rating-scale): custo 'Free' — verificado em 29/11/2026"
+itens:
+  - id: intensidade
+    texto: "De 0 a 10, quanto dói agora? (0 = sem dor; 10 = pior dor imaginável)"
+    opcoes:
+      - { valor: 0, rotulo: "0" }
+      - { valor: 1, rotulo: "1" }
+      - { valor: 2, rotulo: "2" }
+      - { valor: 3, rotulo: "3" }
+      - { valor: 4, rotulo: "4" }
+      - { valor: 5, rotulo: "5" }
+      - { valor: 6, rotulo: "6" }
+      - { valor: 7, rotulo: "7" }
+      - { valor: 8, rotulo: "8" }
+      - { valor: 9, rotulo: "9" }
+      - { valor: 10, rotulo: "10" }
+faixas:
+  - { min: 0, max: 0, nivel: neutro, interpretacao: "Sem dor" }
+  - { min: 1, max: 3, nivel: baixo, interpretacao: "Dor leve" }
+  - { min: 4, max: 6, nivel: moderado, interpretacao: "Dor moderada" }
+  - { min: 7, max: 10, nivel: alto, interpretacao: "Dor intensa" }

@@ -1,0 +1,8 @@
+id: borg_rpe
+nome: Escala de Borg de Percepção de Esforço (6–20)
+referencia: "Borg GA, 1982 — direitos autorais de Gunnar Borg (BorgPerception); use a folha oficial da escala"
+licenca: protegida
+faixas:
+  - { min: 0, max: 11, nivel: baixo, interpretacao: "Esforço leve" }
+  - { min: 12, max: 14, nivel: moderado, interpretacao: "Esforço moderado" }
+  - { min: 15, max: 20, nivel: alto, interpretacao: "Esforço intenso" }
