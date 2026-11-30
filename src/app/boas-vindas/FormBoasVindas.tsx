@@ -1,28 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { CampoTexto as Campo } from "@/components/CampoForm";
 import { rotulos, SEGMENTOS } from "@/lib/segmento";
 import { criarOrganizacao } from "./acoes";
 
-type Erros = Record<string, string>;
-
-function Campo({ rotulo, nome, erros, ...resto }: { rotulo: string; nome: string; erros: Erros } & React.InputHTMLAttributes<HTMLInputElement>) {
-  const erro = erros[nome];
-  return (
-    <label className="campo">
-      {rotulo}
-      <input name={nome} aria-invalid={erro ? true : undefined} aria-describedby={erro ? `erro-${nome}` : undefined} {...resto} />
-      {erro ? (
-        <p role="alert" id={`erro-${nome}`} className="erro-campo">
-          {erro}
-        </p>
-      ) : null}
-    </label>
-  );
-}
-
 export function FormBoasVindas() {
-  const [erros, setErros] = useState<Erros>({});
+  const [erros, setErros] = useState<Record<string, string>>({});
   const [enviando, setEnviando] = useState(false);
 
   async function enviar(e: FormEvent<HTMLFormElement>) {

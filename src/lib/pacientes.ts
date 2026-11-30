@@ -124,3 +124,44 @@ export function dadosDoFormulario(form: FormData): Record<string, unknown> {
   dados.consentimento = form.get("consentimento") === "on";
   return dados;
 }
+
+/** "5511987654321" vira "(11) 98765-4321". Fora do padrão, devolve a entrada; sem valor, vazio. */
+export function formatarTelefone(telefone: string | null): string {
+  if (!telefone) return "";
+  const d = telefone.startsWith("55") && telefone.length >= 12 ? telefone.slice(2) : telefone;
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return telefone;
+}
+
+export function urlWhatsApp(telefone: string): string {
+  return `https://wa.me/${telefone}`;
+}
+
+type Endereco = {
+  logradouro: string | null;
+  numero: string | null;
+  bairro: string | null;
+  cidade: string | null;
+  uf: string | null;
+};
+
+/** Endereço em uma linha para rota e exibição; null se não houver logradouro. */
+export function enderecoCompleto(p: Endereco): string | null {
+  if (!p.logradouro) return null;
+  const cidadeUf = [p.cidade, p.uf].filter(Boolean).join(" - ");
+  return [p.logradouro, p.numero, p.bairro, cidadeUf].filter(Boolean).join(", ");
+}
+
+export function urlRota(endereco: string): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(endereco)}`;
+}
+
+/** Primeira e última inicial do nome, em maiúsculas. */
+export function iniciais(nome: string): string {
+  const palavras = nome.trim().split(/\s+/).filter(Boolean);
+  if (palavras.length === 0) return "";
+  const primeira = palavras[0][0];
+  const ultima = palavras.length > 1 ? palavras[palavras.length - 1][0] : "";
+  return (primeira + ultima).toUpperCase();
+}

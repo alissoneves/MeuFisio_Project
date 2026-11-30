@@ -1,0 +1,142 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { CabecalhoApp } from "@/components/CabecalhoApp";
+import { NavApp } from "@/components/NavApp";
+import { idadeEm } from "@/lib/datas";
+import { exigirOrganizacao } from "@/lib/organizacao";
+import {
+  enderecoCompleto,
+  formatarTelefone,
+  urlRota,
+  urlWhatsApp,
+  type Paciente,
+} from "@/lib/pacientes";
+import { rotulos } from "@/lib/segmento";
+import { arquivarPaciente, obterPaciente } from "../acoes";
+import { BotaoArquivar } from "./BotaoArquivar";
+
+const ABAS = [
+  { id: "resumo", rotulo: "Resumo" },
+  { id: "agenda", rotulo: "Agenda" },
+  { id: "prontuario", rotulo: "Prontuário" },
+  { id: "avaliacoes", rotulo: "Avaliações" },
+  { id: "exercicios", rotulo: "Exercícios" },
+  { id: "financeiro", rotulo: "Financeiro" },
+] as const;
+
+function Resumo({ p }: { p: Paciente }) {
+  const endereco = enderecoCompleto(p);
+  const linhas: [string, string | null][] = [
+    ["Telefone", p.telefone ? formatarTelefone(p.telefone) : null],
+    ["E-mail", p.email],
+    ["Endereço", endereco ? [endereco, p.complemento].filter(Boolean).join(", ") : null],
+    ["Referência", p.referencia],
+    [
+      "Contato de emergência",
+      p.contato_emergencia_nome
+        ? [p.contato_emergencia_nome, p.contato_emergencia_telefone].filter(Boolean).join(" · ")
+        : null,
+    ],
+    ["Convênio", p.convenio],
+    ["Queixa principal", p.queixa_principal],
+    ["Diagnóstico clínico", p.diagnostico_clinico],
+    ["Observações", p.observacoes],
+    [
+      "Consentimento (LGPD)",
+      new Date(p.consentimento_em).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }),
+    ],
+  ];
+  return (
+    <dl className="cartao lista-dados">
+      {linhas
+        .filter(([, valor]) => valor)
+        .map(([rotulo, valor]) => (
+          <div key={rotulo}>
+            <dt>{rotulo}</dt>
+            <dd>{valor}</dd>
+          </div>
+        ))}
+    </dl>
+  );
+}
+
+async function Ficha({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ aba?: string | string[] }>;
+}) {
+  const { id } = await params;
+  const { aba: abaBruta } = await searchParams;
+  const aba = ABAS.find((a) => a.id === abaBruta)?.id ?? "resumo";
+  const org = await exigirOrganizacao();
+  const paciente = await obterPaciente(id);
+  if (!paciente) notFound();
+  const { pessoa } = rotulos(org.segmento);
+  const endereco = enderecoCompleto(paciente);
+
+  return (
+    <>
+      <div>
+        <h1 className="titulo-pagina">{paciente.nome}</h1>
+        <p className="saudacao">
+          {[paciente.nascimento ? `${idadeEm(paciente.nascimento, new Date())} anos` : null, paciente.queixa_principal]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      </div>
+
+      <div className="ficha-acoes">
+        {paciente.telefone ? (
+          <a className="botao-secundario" href={urlWhatsApp(paciente.telefone)} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+        ) : null}
+        {endereco ? (
+          <a className="botao-secundario" href={urlRota(endereco)} target="_blank" rel="noopener noreferrer">
+            Ir
+          </a>
+        ) : null}
+        <Link className="botao-secundario" href={`/pacientes/${id}/editar`}>
+          Editar
+        </Link>
+      </div>
+
+      <nav className="abas-ficha" aria-label="Seções da ficha">
+        {ABAS.map((a) => (
+          <Link
+            key={a.id}
+            href={`/pacientes/${id}?aba=${a.id}`}
+            className={a.id === aba ? "on" : undefined}
+            aria-current={a.id === aba ? "page" : undefined}
+          >
+            {a.rotulo}
+          </Link>
+        ))}
+      </nav>
+
+      {aba === "resumo" ? <Resumo p={paciente} /> : <p className="vazio">Disponível em breve.</p>}
+
+      <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />
+    </>
+  );
+}
+
+export default function PaginaFicha(props: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ aba?: string | string[] }>;
+}) {
+  return (
+    <>
+      <CabecalhoApp />
+      <main className="pagina">
+        <Suspense fallback={<p className="vazio">Carregando…</p>}>
+          <Ficha params={props.params} searchParams={props.searchParams} />
+        </Suspense>
+      </main>
+      <NavApp ativa="pacientes" />
+    </>
+  );
+}

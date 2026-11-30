@@ -1714,3 +1714,64 @@ button.botao-primario {
   flex: 1;
   margin: 0;
 }
+
+/* Pacientes: lista, busca, ficha e formulários */
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.campo textarea {
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+}
+.titulo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.busca-pacientes {
+  width: 100%;
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font: inherit;
+}
+.lista-pacientes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ficha-acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.abas-ficha {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--borda);
+}
+.abas-ficha a {
+  padding: 6px 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.abas-ficha a.on {
+  color: var(--fg);
+  border-bottom: 2px solid var(--verde);
+}
