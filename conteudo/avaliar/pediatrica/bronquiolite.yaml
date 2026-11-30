@@ -1,0 +1,17 @@
+id: bronquiolite
+area: pediatrica
+nome: "Bronquiolite viral aguda"
+sinonimos: ["bronquiolite", "VSR", "bronquiolite do bebê"]
+seguranca:
+  - "Sinais de gravidade (tiragem importante, gemência, apneia, SpO₂ baixa, recusa alimentar): avise a equipe médica imediatamente"
+  - "Não use técnicas expiratórias forçadas: não ajudam e podem causar efeitos adversos graves"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["FR", "FC", "SpO₂", "Temperatura"] }
+  - { id: desconforto, titulo: "Desconforto respiratório", tipo: checklist, itens: ["Tiragem", "Batimento de asa do nariz", "Gemência", "Sibilos ou crepitações na ausculta"] }
+  - { id: alimentacao_hidratacao, titulo: "Alimentação e hidratação", tipo: checklist, itens: ["Aceita o peito ou a mamadeira", "Fraldas molhadas"] }
+  - { id: vias_aereas, titulo: "Vias aéreas superiores", tipo: checklist, itens: ["Obstrução nasal", "Necessidade de aspiração nasal"] }
+objetivos:
+  - { fase: "Internação", texto: "Manter as vias aéreas superiores livres e o conforto respiratório" }
+  - { fase: "Alta", texto: "Orientar a família sobre sinais de piora" }
+conduta:
+  - { id: tecnicas_expiratorias_lentas, descricao: "Técnicas expiratórias lentas e passivas podem melhorar um pouco a gravidade da bronquiolite (evidência baixa); técnicas forçadas não melhoram o estado de saúde e podem causar efeitos adversos graves.", pmids: ["37010196"] }

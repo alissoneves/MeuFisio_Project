@@ -1,0 +1,17 @@
+id: pe_torto_congenito
+area: pediatrica
+nome: "Pé torto congênito"
+sinonimos: ["pé torto congênito", "pé torto", "talipes equinovaro"]
+seguranca:
+  - "Sinais de lesão de pele, dedos frios ou arroxeados no gesso ou na órtese: avise o ortopedista"
+  - "Volta da deformidade (recidiva): avise o ortopedista"
+etapas:
+  - { id: tratamento, titulo: "Fase do tratamento", tipo: checklist, itens: ["Gessos seriados", "Tenotomia do tendão de Aquiles", "Uso da órtese de abdução (horas por dia)"] }
+  - { id: pe, titulo: "Exame do pé", tipo: checklist, itens: ["Flexibilidade do pé", "Dorsiflexão do tornozelo", "Pele na área da órtese"] }
+  - { id: marcos, titulo: "Desenvolvimento motor", tipo: checklist, itens: ["Fica em pé com apoio", "Anda sozinho"] }
+  - { id: desenvolvimento_motor, titulo: "Desenvolvimento motor", tipo: escala, escala: aims }
+objetivos:
+  - { fase: "Durante o tratamento", texto: "Apoiar a família no uso da órtese e acompanhar o desenvolvimento" }
+  - { fase: "Longo prazo", texto: "Pé funcional e marcha normal" }
+conduta:
+  - { id: metodo_ponseti, descricao: "O método de Ponseti é o tratamento de referência e corrige o pé na grande maioria dos casos; a recidiva aumenta com o tempo de acompanhamento, então mantenha o seguimento.", pmids: ["31154846"] }

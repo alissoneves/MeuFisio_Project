@@ -1,0 +1,17 @@
+id: prematuro_risco_desenvolvimento
+area: pediatrica
+nome: "Prematuro com risco de atraso do desenvolvimento motor"
+sinonimos: ["prematuro", "prematuridade", "atraso do desenvolvimento motor", "atraso motor"]
+seguranca:
+  - "Perda de habilidades, assimetria persistente ou alteração importante do tônus: encaminhe ao pediatra ou neuropediatra"
+  - "Use a idade corrigida até cerca de 2 anos"
+etapas:
+  - { id: historia, titulo: "História", tipo: checklist, itens: ["Idade gestacional e peso ao nascer", "Intercorrências na UTI neonatal", "Idade corrigida"] }
+  - { id: desenvolvimento_motor, titulo: "Desenvolvimento motor grosso", tipo: escala, escala: aims }
+  - { id: marcos, titulo: "Marcos motores", tipo: checklist, itens: ["Controle da cabeça", "Rolar", "Sentar sem apoio", "Engatinhar", "Andar"] }
+  - { id: tonus_simetria, titulo: "Tônus e simetria", tipo: checklist, itens: ["Tônus global", "Assimetria de movimentos"] }
+objetivos:
+  - { fase: "Primeiros meses", texto: "Orientar a família e estimular o desenvolvimento nas rotinas" }
+  - { fase: "Primeiro ano", texto: "Alcançar os marcos motores esperados para a idade corrigida" }
+conduta:
+  - { id: intervencao_precoce_prematuro, descricao: "Programas de intervenção precoce após a alta provavelmente melhoram o desenvolvimento motor e cognitivo no primeiro ano; na idade pré-escolar, o efeito persiste na cognição, mas não claramente no motor.", pmids: ["38348930"] }
