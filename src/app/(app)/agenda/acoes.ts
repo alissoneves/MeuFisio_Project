@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import {
   conflitosCom,
+  dataDoInstante,
   gerarOcorrencias,
   horaCurta,
   limitesDoDia,
@@ -25,6 +26,7 @@ import { criarLinkConfirmacao } from "@/lib/links-servidor";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { enderecoCompleto, errosPorCampo, type ResultadoAcao } from "@/lib/pacientes";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
+import { candidatasReposicao, vagasLivres, type AulaComVagas } from "@/lib/turmas";
 import { TIPOS_MENSAGEM, type TipoMensagem } from "@/lib/whatsapp";
 
 export type ConflitoInfo = { id: string; hora: string; nome: string };
@@ -321,4 +323,112 @@ export async function pedidosDeRemarcacao(): Promise<number> {
     .not("remarcacao_pedida_em", "is", null)
     .gte("inicio", new Date().toISOString());
   return (data ?? []).length;
+}
+
+/** Próximas aulas (30 dias) de outras turmas ativas com vaga, onde o aluno da aula perdida pode repor. */
+export async function aulasComVaga(atendimentoId: string): Promise<AulaComVagas[]> {
+  const org = await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  const { data: origem } = await supabase
+    .from("atendimentos")
+    .select("id, paciente_id, turma_id, inicio")
+    .eq("id", atendimentoId)
+    .eq("org_id", org.id)
+    .maybeSingle();
+  const o = origem as { paciente_id: string; turma_id: string | null; inicio: string } | null;
+  if (!o || !o.turma_id) return [];
+  const agora = new Date();
+  const { data } = await supabase
+    .from("atendimentos")
+    .select("turma_id, paciente_id, inicio, status, turmas(nome, capacidade, ativa)")
+    .eq("org_id", org.id)
+    .not("turma_id", "is", null)
+    .neq("status", "cancelado")
+    .gte("inicio", agora.toISOString())
+    .lt("inicio", new Date(agora.getTime() + 30 * 86_400_000).toISOString())
+    .order("inicio");
+  type Linha = {
+    turma_id: string;
+    paciente_id: string;
+    inicio: string;
+    status: string;
+    turmas: { nome: string; capacidade: number; ativa: boolean };
+  };
+  const grupos = new Map<string, { aula: AulaComVagas; capacidade: number; ocupadas: number; alunos: Set<string> }>();
+  for (const l of (data ?? []) as unknown as Linha[]) {
+    if (!l.turmas.ativa || l.status === "cancelado") continue;
+    const chave = `${l.turma_id}|${new Date(l.inicio).getTime()}`;
+    const g = grupos.get(chave) ?? {
+      aula: { turma_id: l.turma_id, turma_nome: l.turmas.nome, inicio: new Date(l.inicio), vagas: 0 },
+      capacidade: l.turmas.capacidade,
+      ocupadas: 0,
+      alunos: new Set<string>(),
+    };
+    g.ocupadas += 1;
+    g.alunos.add(l.paciente_id);
+    grupos.set(chave, g);
+  }
+  const aulas = [...grupos.values()]
+    .filter((g) => !g.alunos.has(o.paciente_id))
+    .map((g) => ({ ...g.aula, vagas: vagasLivres(g.capacidade, g.ocupadas) }));
+  return candidatasReposicao(aulas, { turma_id: o.turma_id, inicio: new Date(o.inicio) }, agora);
+}
+
+/** Marca a reposição: o aluno da aula perdida entra numa aula de outra turma com vaga. */
+export async function marcarReposicao(origemId: string, turmaId: string, inicioISO: string): Promise<ResultadoAcao> {
+  const org = await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  const falha = (texto: string): ResultadoAcao => ({ ok: false, erros: { _form: texto } });
+
+  const { data: origem } = await supabase
+    .from("atendimentos")
+    .select("id, paciente_id, turma_id, status")
+    .eq("id", origemId)
+    .eq("org_id", org.id)
+    .maybeSingle();
+  const o = origem as { paciente_id: string; turma_id: string | null; status: string } | null;
+  if (!o) return falha("Aula não encontrada.");
+  if (!o.turma_id || !["faltou", "cancelado"].includes(o.status)) {
+    return falha("Só uma aula perdida (falta ou cancelamento) pode ter reposição.");
+  }
+  if (turmaId === o.turma_id) return falha("Escolha a aula de outra turma.");
+
+  const { data: jaTem } = await supabase
+    .from("atendimentos")
+    .select("id")
+    .eq("org_id", org.id)
+    .eq("reposicao_de", origemId)
+    .neq("status", "cancelado")
+    .limit(1);
+  if (((jaTem ?? []) as unknown[]).length > 0) return falha("Essa aula já tem reposição.");
+
+  const inicio = new Date(inicioISO);
+  const { data: existentes } = await supabase
+    .from("atendimentos")
+    .select("id, duracao_min, profissional_id")
+    .eq("org_id", org.id)
+    .eq("turma_id", turmaId)
+    .eq("inicio", inicio.toISOString())
+    .limit(1);
+  const destino = ((existentes ?? []) as { duracao_min: number; profissional_id: string | null }[])[0];
+  if (!destino || Number.isNaN(inicio.getTime()) || inicio.getTime() <= Date.now()) return falha("Essa aula não existe mais.");
+
+  const { error } = await supabase.from("atendimentos").insert({
+    org_id: org.id,
+    paciente_id: o.paciente_id,
+    turma_id: turmaId,
+    tipo: "aula",
+    local: "consultorio",
+    status: "agendado",
+    duracao_min: destino.duracao_min,
+    profissional_id: destino.profissional_id,
+    reposicao_de: origemId,
+    inicio: inicio.toISOString(),
+  });
+  if (error) {
+    if (error.code === "P0001") return falha("Essa aula ficou sem vaga.");
+    if (error.code === "23505") return falha("O aluno já está nessa aula.");
+    return falha(ERRO_GERAL);
+  }
+  redirect(`/agenda?d=${dataDoInstante(inicio)}`);
 }
