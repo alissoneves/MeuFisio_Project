@@ -6,8 +6,8 @@ import { Icone, NOMES_ICONES } from "@/components/icones/Icone";
 import { IconeGradiente } from "@/components/icones/IconeGradiente";
 
 describe("icones", () => {
-  it("lista os 18 nomes", () => {
-    expect(NOMES_ICONES).toHaveLength(18);
+  it("lista os 23 nomes", () => {
+    expect(NOMES_ICONES).toHaveLength(23);
   });
 
   it.each(NOMES_ICONES)("Icone %s renderiza svg aria-hidden", (nome) => {

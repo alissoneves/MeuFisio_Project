@@ -38,7 +38,7 @@ export default function CasoPage({ params }: { params: Promise<{ casoId: string 
           <Conteudo params={params} />
         </Suspense>
       </main>
-      <NavInferior ativa="casos" />
+      <NavInferior />
     </>
   );
 }

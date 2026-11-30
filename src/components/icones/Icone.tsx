@@ -18,7 +18,12 @@ export type NomeIcone =
   | "geriatria"
   | "alerta"
   | "video"
-  | "check";
+  | "check"
+  | "hoje"
+  | "agenda"
+  | "pacientes"
+  | "mais"
+  | "adicionar";
 
 export const CAMINHOS: Record<NomeIcone, ReactNode> = {
   logo: (
@@ -139,6 +144,33 @@ export const CAMINHOS: Record<NomeIcone, ReactNode> = {
     </>
   ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  hoje: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  agenda: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
+  pacientes: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2" />
+    </>
+  ),
+  mais: (
+    <>
+      <circle cx="6" cy="12" r="1.3" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+      <circle cx="18" cy="12" r="1.3" fill="currentColor" />
+    </>
+  ),
+  adicionar: <path d="M12 5v14M5 12h14" />,
 };
 
 export const NOMES_ICONES = Object.keys(CAMINHOS) as NomeIcone[];

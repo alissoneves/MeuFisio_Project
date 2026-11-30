@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
-import { NavInferior } from "@/components/NavInferior";
+import { NavApp } from "@/components/NavApp";
 import { usuarioComPapel } from "@/lib/papel";
 import { PainelLiberacoes } from "./PainelLiberacoes";
 
@@ -23,7 +23,7 @@ export default function LiberacoesPage() {
           <Conteudo />
         </Suspense>
       </main>
-      <NavInferior ativa="perfil" />
+      <NavApp ativa="mais" />
     </>
   );
 }

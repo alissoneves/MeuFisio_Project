@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
-import { NavInferior } from "@/components/NavInferior";
+import { NavApp } from "@/components/NavApp";
 import { TemaToggle } from "@/components/TemaToggle";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { BotaoSair } from "./BotaoSair";
@@ -74,7 +74,7 @@ export default function PaginaPerfil() {
           <DadosPerfil />
         </Suspense>
       </main>
-      <NavInferior ativa="perfil" />
+      <NavApp ativa="mais" />
     </>
   );
 }

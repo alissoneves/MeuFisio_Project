@@ -30,7 +30,7 @@ export default function CasosPage() {
           <Casos />
         </Suspense>
       </main>
-      <NavInferior ativa="casos" />
+      <NavInferior />
     </>
   );
 }

@@ -106,7 +106,7 @@ export default function PaginaBuscar() {
           </>
         ) : null}
       </main>
-      <NavInferior ativa="buscar" />
+      <NavInferior />
     </>
   );
 }

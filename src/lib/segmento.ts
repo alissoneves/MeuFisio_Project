@@ -42,3 +42,7 @@ const ROTULOS: Record<Segmento, Rotulos> = {
 export function rotulos(s: Segmento): Rotulos {
   return ROTULOS[s];
 }
+
+export function capitalizar(texto: string): string {
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}

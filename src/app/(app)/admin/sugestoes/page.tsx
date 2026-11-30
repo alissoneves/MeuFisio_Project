@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
-import { NavInferior } from "@/components/NavInferior";
+import { NavApp } from "@/components/NavApp";
 import { usuarioComPapel } from "@/lib/papel";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -46,7 +46,7 @@ export default function SugestoesPage() {
           <Conteudo />
         </Suspense>
       </main>
-      <NavInferior ativa="perfil" />
+      <NavApp ativa="mais" />
     </>
   );
 }

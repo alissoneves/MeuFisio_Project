@@ -1,34 +1,36 @@
 import Link from "next/link";
 import { Icone, type NomeIcone } from "./icones/Icone";
 
-export type AbaNav = "inicio" | "buscar" | "casos" | "perfil";
+export type AbaNav = "hoje" | "agenda" | "pacientes" | "mais";
 
-const ABAS: { id: AbaNav; rotulo: string; href: string; icone: NomeIcone }[] = [
-  { id: "inicio", rotulo: "Início", href: "/", icone: "inicio" },
-  { id: "buscar", rotulo: "Buscar", href: "/buscar", icone: "buscar" },
-  { id: "casos", rotulo: "Casos", href: "/casos", icone: "casos" },
-  { id: "perfil", rotulo: "Perfil", href: "/perfil", icone: "perfil" },
-];
+type Aba = { id: AbaNav; rotulo: string; href: string; icone: NomeIcone };
 
-/** Barra inferior (opção A): aba ativa numa bolha com gradiente que salta da barra. */
-export function NavInferior({ ativa }: { ativa?: AbaNav }) {
+/** Barra inferior: Hoje, Agenda, botão central "+", Pacientes (ou Alunos) e Mais. */
+export function NavInferior({ ativa, rotuloPessoas = "Pacientes" }: { ativa?: AbaNav; rotuloPessoas?: string }) {
+  const antes: Aba[] = [
+    { id: "hoje", rotulo: "Hoje", href: "/", icone: "hoje" },
+    { id: "agenda", rotulo: "Agenda", href: "/agenda", icone: "agenda" },
+  ];
+  const depois: Aba[] = [
+    { id: "pacientes", rotulo: rotuloPessoas, href: "/pacientes", icone: "pacientes" },
+    { id: "mais", rotulo: "Mais", href: "/mais", icone: "mais" },
+  ];
+  const link = (a: Aba) => {
+    const on = a.id === ativa;
+    return (
+      <Link key={a.id} href={a.href} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>
+        <Icone nome={a.icone} tamanho={22} />
+        {a.rotulo}
+      </Link>
+    );
+  };
   return (
     <nav className="nav-inferior" aria-label="Navegação principal">
-      {ABAS.map((a) => {
-        const on = a.id === ativa;
-        return (
-          <Link key={a.id} href={a.href} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>
-            {on ? (
-              <span className="bolha">
-                <Icone nome={a.icone} tamanho={22} />
-              </span>
-            ) : (
-              <Icone nome={a.icone} tamanho={22} />
-            )}
-            {a.rotulo}
-          </Link>
-        );
-      })}
+      {antes.map(link)}
+      <Link href="/novo" className="nav-adicionar" aria-label="Adicionar">
+        <Icone nome="adicionar" tamanho={26} strokeWidth={2.4} />
+      </Link>
+      {depois.map(link)}
     </nav>
   );
 }

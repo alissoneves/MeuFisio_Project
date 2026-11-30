@@ -44,7 +44,7 @@ export default function CompararPage({ searchParams }: { searchParams: Promise<B
           <Conteudo searchParams={searchParams} />
         </Suspense>
       </main>
-      <NavInferior ativa="casos" />
+      <NavInferior />
     </>
   );
 }

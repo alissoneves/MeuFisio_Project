@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ehSegmento, rotulos, SEGMENTOS } from "@/lib/segmento";
+import { capitalizar, ehSegmento, rotulos, SEGMENTOS } from "@/lib/segmento";
 
 describe("segmento", () => {
   it("lista os três segmentos na ordem do onboarding", () => {
@@ -25,5 +25,10 @@ describe("segmento", () => {
     expect(ehSegmento("clinica")).toBe(true);
     expect(ehSegmento("academia")).toBe(false);
     expect(ehSegmento(undefined)).toBe(false);
+  });
+
+  it("capitaliza a primeira letra", () => {
+    expect(capitalizar("alunos")).toBe("Alunos");
+    expect(capitalizar("")).toBe("");
   });
 });
