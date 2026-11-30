@@ -32,6 +32,8 @@ export async function exportarPaciente(pacienteId: string): Promise<ExportacaoPa
     TABELAS.map((t) => supabase.from(t.tabela).select(t.selecao).eq("org_id", org.id).eq("paciente_id", pacienteId)),
   );
   TABELAS.forEach((t, i) => {
+    // Um arquivo incompleto não pode passar por "todos os dados": qualquer falha derruba a exportação.
+    if (consultas[i].error) throw new Error(`Falha ao ler ${t.tabela}.`);
     resultado[t.chave] = consultas[i].data ?? [];
   });
   return resultado;

@@ -5,6 +5,11 @@
  * depois não ver, offline, os casos da conta anterior.
  */
 
+/** Exportação e PDF do relatório de um paciente: dados de saúde baixados; nunca ficam em cache do aparelho. */
+export function ehDownloadPrivado(url: URL, sameOrigin: boolean): boolean {
+  return sameOrigin && /^\/pacientes\/[^/]+\/(exportar|relatorio\/pdf)$/.test(url.pathname);
+}
+
 /** `/api/*` da própria origem: só rede (sem cache em runtime). */
 export function ehApiPrivada(url: URL, sameOrigin: boolean): boolean {
   return sameOrigin && url.pathname.startsWith("/api/");

@@ -108,7 +108,17 @@ export async function programasDoPaciente(pacienteId: string): Promise<ProgramaD
 export async function encerrarPrograma(id: string): Promise<void> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  await supabase.from("programas").update({ ativo: false }).eq("id", id).eq("org_id", org.id);
+  const { data: programa } = await supabase.from("programas").select("inicio, fim").eq("id", id).eq("org_id", org.id).maybeSingle();
+  if (!programa) return;
+  // O fim fica em hoje (ou no que já era antes), nunca antes do início: a adesão não cai depois de encerrar.
+  const { inicio, fim } = programa as { inicio: string; fim: string | null };
+  const hoje = hojeSP(new Date());
+  const fimFinal = [fim ?? hoje, hoje].sort()[0];
+  await supabase
+    .from("programas")
+    .update({ ativo: false, fim: fimFinal < inicio ? inicio : fimFinal })
+    .eq("id", id)
+    .eq("org_id", org.id);
   revalidatePath("/pacientes");
 }
 

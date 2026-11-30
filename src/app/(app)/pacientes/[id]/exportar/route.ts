@@ -6,7 +6,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const org = await organizacaoAtual();
   if (!org) return Response.json({ erro: "Entre na sua conta." }, { status: 401 });
   const { id } = await params;
-  const dados = await exportarPaciente(id);
+  let dados;
+  try {
+    dados = await exportarPaciente(id);
+  } catch {
+    return Response.json({ erro: "Não foi possível exportar agora. Tente de novo." }, { status: 500 });
+  }
   if (!dados) return Response.json({ erro: "Paciente não encontrado." }, { status: 404 });
   return new Response(JSON.stringify(dados, null, 2), {
     headers: {

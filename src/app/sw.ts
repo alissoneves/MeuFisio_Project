@@ -8,6 +8,7 @@ import {
   chaveDaTela,
   descartarTelasDeOutraVersao,
   ehApiPrivada,
+  ehDownloadPrivado,
   ehTelaOffline,
   respostaDeTelaGuardavel,
 } from "@/lib/caches";
@@ -35,6 +36,11 @@ const serwist = new Serwist({
       // Dados do usuário: sempre rede. Uma resposta velha em cache, offline,
       // faria a tela mostrar e regravar uma versão antiga do caso.
       matcher: ({ url, sameOrigin }) => ehApiPrivada(url, sameOrigin),
+      handler: new NetworkOnly(),
+    },
+    {
+      // Exportação e PDF do paciente: dados de saúde baixados, nunca guardados em cache.
+      matcher: ({ url, sameOrigin }) => ehDownloadPrivado(url, sameOrigin),
       handler: new NetworkOnly(),
     },
     {

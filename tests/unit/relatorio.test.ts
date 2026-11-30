@@ -105,6 +105,11 @@ describe("montarRelatorio", () => {
     expect(r.proximos).toBe("Manter exercícios.");
   });
 
+  it("sem a seção de identificação, idade e queixa não saem (o nome identifica o relatório)", () => {
+    const r = montarRelatorio(entrada({ secoes: ["sessoes"] }));
+    expect(r.paciente).toEqual({ nome: "Lourdes Pereira", idade: null, queixa: null });
+  });
+
   it("só inclui as seções pedidas", () => {
     const r = montarRelatorio(entrada({ secoes: ["sessoes"] }));
     expect(r.sessoes).toBe(9);

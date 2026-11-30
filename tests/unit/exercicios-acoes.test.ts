@@ -130,12 +130,31 @@ describe("programasDoPaciente e encerrarPrograma", () => {
     expect(f).toContainEqual(["eq", "org_id", "org1"]);
     expect(f).toContainEqual(["eq", "paciente_id", "p1"]);
   });
-  it("encerrar só desativa o programa da organização", async () => {
+  it("encerrar desativa o programa da organização e grava o fim em hoje (a adesão não cai depois)", async () => {
+    estado.fila.programas = [{ data: { inicio: "2026-11-01", fim: null } }];
     await encerrarPrograma("g1");
     const u = ops("programas", "update")[0];
-    expect(u.args[0]).toEqual({ ativo: false });
+    expect(u.args[0]).toEqual({ ativo: false, fim: "2026-12-09" });
     expect(u.filtros).toContainEqual(["eq", "id", "g1"]);
     expect(u.filtros).toContainEqual(["eq", "org_id", "org1"]);
+  });
+});
+
+describe("encerrarPrograma: o fim", () => {
+  it("mantém um fim que já era anterior a hoje", async () => {
+    estado.fila.programas = [{ data: { inicio: "2026-11-01", fim: "2026-11-20" } }];
+    await encerrarPrograma("g1");
+    expect(ops("programas", "update")[0].args[0]).toEqual({ ativo: false, fim: "2026-11-20" });
+  });
+  it("programa que ainda não começou termina no próprio início (o fim nunca vem antes)", async () => {
+    estado.fila.programas = [{ data: { inicio: "2026-12-20", fim: null } }];
+    await encerrarPrograma("g1");
+    expect(ops("programas", "update")[0].args[0]).toEqual({ ativo: false, fim: "2026-12-20" });
+  });
+  it("programa inexistente não grava nada", async () => {
+    estado.fila.programas = [{ data: null }];
+    await encerrarPrograma("g1");
+    expect(ops("programas", "update")).toHaveLength(0);
   });
 });
 

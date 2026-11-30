@@ -28,7 +28,10 @@ export default function PrivacidadePage() {
             Dos pacientes: identificação, contato e endereço, queixa e diagnóstico, atendimentos, evoluções e adendos, avaliações e
             questionários, programas de exercícios e registros de execução, pacotes e lançamentos financeiros.
           </li>
-          <li>Registros de uso: quem alterou prontuário, paciente e lançamentos, e quando (trilha de auditoria).</li>
+          <li>
+            Registros de uso: quem alterou os prontuários, os pacientes, os lançamentos e os atendimentos, turmas e pacotes, e quando
+            (trilha de auditoria).
+          </li>
         </ul>
 
         <h2 style={h2}>Com quem os dados passam</h2>
@@ -43,9 +46,10 @@ export default function PrivacidadePage() {
             enviado ao fornecedor do navegador para virar texto, e o MeuFisio não recebe nem guarda o áudio.
           </li>
           <li>
-            <strong>Organizar com IA (opcional):</strong> se você usar, o texto do ditado é enviado à Anthropic (Claude) para virar uma
-            evolução. O pedido não leva nome, CPF, telefone nem endereço do paciente, e o texto não é guardado por nós além da evolução
-            que você revisar e salvar. Nunca digite no ditado dados que identifiquem o paciente. A decisão clínica é sempre sua.
+            <strong>Organizar com IA (opcional):</strong> se você usar, o texto do ditado, a queixa principal, o diagnóstico clínico e a última evolução assinada
+            do paciente são enviados à Anthropic (Claude) para virar uma evolução. O pedido não leva nome, CPF, telefone nem endereço
+            do cadastro do paciente, mas esses textos foram escritos por você e podem conter nomes: evite escrevê-los. Não guardamos
+            o que foi enviado além da evolução que você revisar e salvar. A decisão clínica é sempre sua.
           </li>
           <li>
             <strong>WhatsApp:</strong> os botões abrem o seu WhatsApp com a mensagem pronta. A mensagem passa pelo WhatsApp (Meta), e o
@@ -56,6 +60,18 @@ export default function PrivacidadePage() {
             YouTube, em modo sem cookies de rastreamento.
           </li>
         </ul>
+
+        <p>
+          Alguns desses fornecedores processam dados fora do Brasil (a Anthropic e o reconhecimento de voz do navegador, por exemplo).
+          Ao usar esses recursos, você concorda com essa transferência.
+        </p>
+
+        <h2 style={h2}>Dados guardados no seu aparelho</h2>
+        <p>
+          O aplicativo guarda cópias de telas no aparelho para abrir mais rápido, inclusive telas de pacientes. Elas são apagadas quando
+          você sai da conta. Em aparelho compartilhado, saia da conta ao terminar. Arquivos baixados, como o relatório em PDF e a
+          exportação de dados, ficam na pasta de downloads do aparelho, e a guarda deles é sua responsabilidade.
+        </p>
 
         <h2 style={h2}>Links enviados ao paciente</h2>
         <p>

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-type Resp = { data?: unknown };
+type Resp = { data?: unknown; error?: unknown };
 const estado = vi.hoisted(() => ({
   org: { id: "org1" } as unknown,
   fila: {} as Record<string, Resp[]>,
@@ -18,7 +18,10 @@ vi.mock("@/lib/supabase/servidor", () => ({
     from: (tabela: string) => {
       const c = { tabela, selecao: "", filtros: [] as unknown[][] };
       estado.consultas.push(c);
-      const terminal = async () => ({ data: estado.fila[tabela]?.shift()?.data ?? null, error: null });
+      const terminal = async () => {
+        const r = estado.fila[tabela]?.shift();
+        return { data: r?.data ?? null, error: r?.error ?? null };
+      };
       const cadeia: Record<string, unknown> = {
         select: (s: string) => ((c.selecao = s), cadeia),
         eq: (...a: unknown[]) => (c.filtros.push(["eq", ...a]), cadeia),
@@ -60,6 +63,21 @@ describe("exportarPaciente", () => {
     estado.fila.pacientes = [{ data: null }];
     expect(await exportarPaciente("x")).toBeNull();
     expect(estado.consultas).toHaveLength(1);
+  });
+});
+
+describe("exportação incompleta", () => {
+  it("se uma consulta falha, não entrega um arquivo que parece completo", async () => {
+    estado.fila.pacientes = [{ data: { id: "p1", nome: "Lourdes" } }];
+    estado.fila.evolucoes = [{ error: { code: "XX000" } }];
+    await expect(exportarPaciente("p1")).rejects.toThrow(/evolucoes/);
+  });
+  it("a rota responde 500 em vez de um JSON incompleto", async () => {
+    estado.fila.pacientes = [{ data: { id: "p1", nome: "Lourdes" } }];
+    estado.fila.avaliacoes = [{ error: { code: "XX000" } }];
+    const r = await GET(new Request("http://x"), ctx);
+    expect(r.status).toBe(500);
+    expect((await r.json()).erro).toMatch(/exportar/i);
   });
 });
 

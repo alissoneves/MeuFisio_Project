@@ -89,8 +89,9 @@ export function montarRelatorio(e: EntradaRelatorio): Relatorio {
     org: e.org,
     paciente: {
       nome: e.paciente.nome,
-      idade: e.paciente.nascimento ? idadeEm(e.paciente.nascimento, new Date(`${e.hoje}T12:00:00Z`)) : null,
-      queixa: e.paciente.queixa_principal,
+      // O nome sempre sai (identifica o relatório); idade e queixa só com a seção de identificação.
+      idade: pediu("identificacao") && e.paciente.nascimento ? idadeEm(e.paciente.nascimento, new Date(`${e.hoje}T12:00:00Z`)) : null,
+      queixa: pediu("identificacao") ? e.paciente.queixa_principal : null,
     },
     periodo: { de: e.de, ate: e.ate },
     geradoEm: e.hoje,

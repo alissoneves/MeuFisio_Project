@@ -17,11 +17,23 @@ describe("política de privacidade", () => {
   it("avisa que ditado e IA enviam dados a terceiros, e o que não vai", () => {
     render(<PrivacidadePage />);
     expect(screen.getByText(/enviado ao fornecedor do navegador/)).toBeInTheDocument();
-    expect(screen.getByText(/enviado à Anthropic/)).toBeInTheDocument();
+    expect(screen.getByText(/enviados à Anthropic/)).toBeInTheDocument();
     expect(screen.getByText(/não leva nome, CPF, telefone nem endereço/)).toBeInTheDocument();
     expect(screen.getByText(/Supabase/)).toBeInTheDocument();
     expect(screen.getByText(/WhatsApp \(Meta\)/)).toBeInTheDocument();
     expect(screen.getByText(/YouTube/, { selector: "strong" })).toBeInTheDocument();
+  });
+
+  it("diz tudo o que a IA recebe, não só o ditado", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/queixa principal, o diagnóstico clínico e a última evolução assinada/)).toBeInTheDocument();
+  });
+
+  it("fala de transferência para fora do Brasil, dos dados guardados no aparelho e da trilha de auditoria", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/fora do Brasil/)).toBeInTheDocument();
+    expect(screen.getByText(/guarda cópias de telas no aparelho/)).toBeInTheDocument();
+    expect(screen.getByText(/atendimentos, turmas e pacotes/)).toBeInTheDocument();
   });
 
   it("explica a guarda do prontuário, os links do paciente e a exportação de dados", () => {

@@ -116,7 +116,7 @@ test.describe("relatório e exportação", () => {
 
     // 5. A política de privacidade nova avisa sobre ditado e IA.
     await page.goto("/privacidade");
-    await expect(page.getByText(/enviado à Anthropic/)).toBeVisible();
+    await expect(page.getByText(/enviados à Anthropic/)).toBeVisible();
     await expect(page.getByText(/enviado ao fornecedor do navegador/)).toBeVisible();
   });
 });

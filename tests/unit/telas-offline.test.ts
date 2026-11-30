@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { chaveDaTela, CACHE_TELAS, descartarTelasDeOutraVersao, ehTelaOffline, limparCachesPrivados, respostaDeTelaGuardavel, TELAS_OFFLINE } from "@/lib/caches";
+import { ehDownloadPrivado, chaveDaTela, CACHE_TELAS, descartarTelasDeOutraVersao, ehTelaOffline, limparCachesPrivados, respostaDeTelaGuardavel, TELAS_OFFLINE } from "@/lib/caches";
 import { rotaAvaliacao, rotaInvestigacao, rotaNovaAvaliacao, rotaNovaInvestigacao } from "@/lib/rotas";
 
 /*
@@ -91,5 +91,17 @@ describe("ehTelaOffline (regra do SW)", () => {
     const api = { delete: async (n: string) => (apagados.push(n), true) };
     await descartarTelasDeOutraVersao(api);
     expect(apagados).toEqual([CACHE_TELAS]);
+  });
+});
+
+describe("ehDownloadPrivado", () => {
+  it("exportação e PDF do relatório do paciente só vão pela rede", () => {
+    expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/exportar"), true)).toBe(true);
+    expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/relatorio/pdf"), true)).toBe(true);
+  });
+  it("não pega outras páginas nem outras origens", () => {
+    expect(ehDownloadPrivado(new URL("https://x/pacientes/abc"), true)).toBe(false);
+    expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/relatorio"), true)).toBe(false);
+    expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/exportar"), false)).toBe(false);
   });
 });
