@@ -1775,3 +1775,27 @@ button.botao-primario {
   color: var(--fg);
   border-bottom: 2px solid var(--verde);
 }
+
+/* Páginas públicas do paciente (confirmação): letras grandes, botões para o polegar */
+.pagina-publica {
+  padding-top: 20px;
+  gap: 16px;
+}
+.grande-titulo {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.grande-aviso {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.botao-grande {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.05rem;
+  border-radius: 16px;
+  justify-content: center;
+}

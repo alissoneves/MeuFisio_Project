@@ -50,6 +50,18 @@ describe("destinoDeAcesso: organização", () => {
   });
 });
 
+describe("link público de confirmação", () => {
+  it("/c/... é público: anônimo e logado sem organização seguem sem redirecionar", () => {
+    expect(destinoDeAcesso(anonimo, "/c/abc")).toBeNull();
+    expect(destinoDeAcesso({ ...completo, temOrganizacao: false }, "/c/abc")).toBeNull();
+    expect(destinoDeAcesso(completo, "/c/abc")).toBeNull();
+  });
+  it("não torna públicas rotas que só começam com c", () => {
+    expect(destinoDeAcesso(anonimo, "/casos")).toBe("/entrar");
+    expect(destinoDeAcesso(anonimo, "/configuracoes")).toBe("/entrar");
+  });
+});
+
 describe("resolverTemOrganizacao", () => {
   it("há vínculo: tem organização", () => {
     expect(resolverTemOrganizacao([{ org_id: "o1" }], null)).toBe(true);
