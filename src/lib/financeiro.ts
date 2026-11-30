@@ -108,13 +108,14 @@ export function parcelar(total: number, n: number, primeiroVencimento: string): 
 }
 
 function celulaCsv(valor: string): string {
-  const seguro = /^[=+\-@]/.test(valor) ? `'${valor}` : valor; // evita que a planilha execute como fórmula
+  const seguro = /^[=+\-@\t\r]/.test(valor) ? `'${valor}` : valor; // evita que a planilha execute como fórmula
   return /[;"\r\n]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro;
 }
 
 export function paraCsv(l: Lancamento[]): string {
   const cabecalho = "Vencimento;Tipo;Descrição;Categoria;Paciente;Valor;Pago em;Forma;Situação";
-  const linhas = l.map((x) =>
+  // Cancelados ficam de fora: quem soma a coluna Valor não pode errar o total.
+  const linhas = l.filter((x) => !x.cancelado_em).map((x) =>
     [
       x.vencimento,
       x.tipo === "receita" ? "Receita" : "Despesa",

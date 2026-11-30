@@ -102,9 +102,9 @@ export async function pacientesParaAgendar(incluirId?: string): Promise<{ id: st
 }
 
 export async function obterPaciente(id: string): Promise<Paciente | null> {
-  await exigirOrganizacao();
+  const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  const { data, error } = await supabase.from("pacientes").select("*").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("pacientes").select("*").eq("id", id).eq("org_id", org.id).maybeSingle();
   if (error || !data) return null;
   return data as unknown as Paciente;
 }

@@ -51,7 +51,7 @@ describe("exportarPaciente", () => {
     estado.fila.lancamentos = [{ data: [{ id: "l1" }] }];
     const r = await exportarPaciente("p1");
     expect(r).toMatchObject({ versao: 1, paciente: { nome: "Lourdes" }, evolucoes: [{ id: "e1", adendos: [{ id: "a1" }] }], lancamentos: [{ id: "l1" }], atendimentos: [] });
-    for (const t of ["atendimentos", "evolucoes", "avaliacoes", "programas", "pacotes", "lancamentos", "mensagens_enviadas"]) {
+    for (const t of ["atendimentos", "evolucoes", "avaliacoes", "questionarios_enviados", "programas", "turma_alunos", "pacotes", "lancamentos", "mensagens_enviadas"]) {
       const c = estado.consultas.find((x) => x.tabela === t)!;
       expect(c.filtros).toContainEqual(["eq", "org_id", "org1"]);
       expect(c.filtros).toContainEqual(["eq", "paciente_id", "p1"]);

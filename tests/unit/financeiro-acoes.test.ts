@@ -148,6 +148,7 @@ describe("pagamento e cancelamento", () => {
   });
 
   it("marcarPago grava só a data e a forma, dentro da organização e sem tocar nos cancelados", async () => {
+    estado.fila.lancamentos = [{ data: [{ id: "l1" }] }];
     expect(await marcarPago("l1", formulario({ forma: "pix", pago_em: "2026-12-06" }))).toEqual({ ok: true, id: "l1" });
     const u = ops("lancamentos", "update")[0];
     expect(u.args[0]).toEqual({ pago_em: "2026-12-06", forma: "pix" });
@@ -156,12 +157,33 @@ describe("pagamento e cancelamento", () => {
     expect(u.filtros).toContainEqual(["is", "cancelado_em", null]);
   });
 
+  it("marcarPago não finge sucesso: lançamento cancelado/inexistente ou erro do banco viram mensagem", async () => {
+    estado.fila.lancamentos = [{ data: [] }];
+    expect(await marcarPago("l1", formulario({ forma: "pix", pago_em: "2026-12-06" }))).toEqual({
+      ok: false,
+      erros: { _form: "Lançamento não encontrado ou já cancelado." },
+    });
+    estado.fila.lancamentos = [{ error: { code: "XX000" } }];
+    expect(await marcarPago("l1", formulario({ forma: "pix", pago_em: "2026-12-06" }))).toMatchObject({ ok: false });
+  });
+
+  it("desfazer e cancelar devolvem o erro em vez de ignorar", async () => {
+    estado.fila.lancamentos = [{ error: { code: "XX000" } }, { data: [] }];
+    expect(await desfazerPagamento("l1")).toEqual({ erro: "Não foi possível desfazer. Tente novamente." });
+    expect(await cancelarLancamento("l2")).toEqual({ erro: "Lançamento não encontrado ou já cancelado." });
+    estado.fila.lancamentos = [{ data: [{ id: "l1" }] }, { data: [{ id: "l2" }] }];
+    expect(await desfazerPagamento("l1")).toBeUndefined();
+    expect(await cancelarLancamento("l2")).toBeUndefined();
+  });
+
   it("sem data informada, marcarPago usa hoje em São Paulo", async () => {
+    estado.fila.lancamentos = [{ data: [{ id: "l1" }] }];
     await marcarPago("l1", formulario({ forma: "dinheiro" }));
     expect(ops("lancamentos", "update")[0].args[0]).toEqual({ pago_em: "2026-12-10", forma: "dinheiro" });
   });
 
   it("desfazerPagamento limpa data e forma; cancelar grava a data do cancelamento", async () => {
+    estado.fila.lancamentos = [{ data: [{ id: "l1" }] }, { data: [{ id: "l2" }] }];
     await desfazerPagamento("l1");
     await cancelarLancamento("l2");
     const [a, b] = ops("lancamentos", "update");

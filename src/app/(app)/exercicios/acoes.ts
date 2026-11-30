@@ -155,9 +155,10 @@ export async function alertasDeMonitoramento(): Promise<AlertaMonitoramento[]> {
   const hoje = hojeSP(new Date());
   const { data } = await supabase
     .from("programas")
-    .select("id, paciente_id, inicio, fim, dias_semana, pacientes(nome), registros_execucao(data, dor)")
+    .select("id, paciente_id, inicio, fim, dias_semana, pacientes!inner(nome), registros_execucao(data, dor)")
     .eq("org_id", org.id)
     .eq("ativo", true)
+    .eq("pacientes.ativo", true) // paciente arquivado não gera alerta
     .gte("registros_execucao.data", somarDias(hoje, -14));
   const programas = (data ?? []) as unknown as {
     id: string;

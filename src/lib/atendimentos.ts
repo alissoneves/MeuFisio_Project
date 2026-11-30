@@ -67,10 +67,12 @@ function horaValida(v: string): boolean {
 /** "120", "120,50", "1.234,50" ou "120.5". Devolve null se não for um valor válido. */
 export function lerValor(texto: string): number | null {
   let t = texto.trim();
+  if (!/^\d[\d.,]*$/.test(t)) return null; // só dígitos, ponto e vírgula: nada de "1e3", "0x10" ou sinal
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ""); // "1.500" é mil e quinhentos
   const n = Number(t);
-  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+  // numeric(12,2) vai até 9.999.999.999,99
+  return Number.isFinite(n) && n >= 0 && n <= 9_999_999_999.99 ? Math.round(n * 100) / 100 : null;
 }
 
 const MSG_DATA = "Informe a data.";

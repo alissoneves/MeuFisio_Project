@@ -52,7 +52,7 @@ const programa = (extra: Record<string, unknown> = {}) => ({
     fim: null,
     dias_semana: [1, 3, 5],
     ativo: true,
-    pacientes: { nome: "Lourdes Pereira" },
+    pacientes: { nome: "Lourdes Pereira", ativo: true },
     programa_itens: [
       { id: "i2", ordem: 1, series: null, repeticoes: null, tempo_seg: 30, carga: null, observacao: null, exercicios: { nome: "Prancha", instrucoes: null, cuidados: null, youtube_id: null } },
       { id: "i1", ordem: 0, series: 3, repeticoes: 10, tempo_seg: null, carga: "2 kg", observacao: "devagar", exercicios: { nome: "Ponte", instrucoes: "Suba o quadril", cuidados: "Sem dor", youtube_id: "dQw4w9WgXcQ" } },
@@ -95,6 +95,28 @@ describe("buscarPrograma", () => {
     expect(r!.itens).toEqual([]);
   });
 
+  it("pede ao banco só o registro de hoje, não o histórico inteiro", async () => {
+    estado.fila.links_publicos = [link()];
+    estado.fila.programas = [programa()];
+    await buscarPrograma("tok");
+    expect(estado.filtros).toContainEqual(["programas", "eq", "registros_execucao.data", "2026-12-09"]);
+  });
+
+  it("programa que começa no futuro informa quando começa, sem mandar exercícios", async () => {
+    estado.fila.links_publicos = [link()];
+    estado.fila.programas = [programa({ inicio: "2026-12-14" })];
+    const r = await buscarPrograma("tok");
+    expect(r!.comecaEm).toBe("2026-12-14");
+    expect(r!.diaDeTreino).toBe(false);
+    expect(r!.itens).toEqual([]);
+  });
+
+  it("programa em andamento não tem data de começo", async () => {
+    estado.fila.links_publicos = [link()];
+    estado.fila.programas = [programa()];
+    expect((await buscarPrograma("tok"))!.comecaEm).toBeNull();
+  });
+
   it("traz o registro de hoje para o paciente ver o que já marcou", async () => {
     estado.fila.links_publicos = [link()];
     estado.fila.programas = [programa({ registros_execucao: [{ data: "2026-12-09", itens_feitos: ["i1"], dor: 4, comentario: "ok" }] })];
@@ -107,6 +129,7 @@ describe("buscarPrograma", () => {
     ["link expirado", { links_publicos: [link(new Date(Date.now() - 1000).toISOString())] }],
     ["programa encerrado", { links_publicos: [link()], programas: [programa({ ativo: false })] }],
     ["programa já terminou", { links_publicos: [link()], programas: [programa({ fim: "2026-12-08" })] }],
+    ["paciente arquivado", { links_publicos: [link()], programas: [programa({ pacientes: { nome: "Lourdes Pereira", ativo: false } })] }],
     ["programa de outra organização", { links_publicos: [link()], programas: [programa({ org_id: "outra" })] }],
   ])("%s: nega sem revelar nada", async (_n, fila) => {
     estado.fila = fila as Record<string, Resp[]>;

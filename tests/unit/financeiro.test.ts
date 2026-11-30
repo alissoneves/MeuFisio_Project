@@ -39,6 +39,15 @@ describe("lerValor e somar", () => {
     expect(lerValor("abc")).toBeNull();
   });
 
+  it("recusa notação científica, hexadecimal e valor maior que o banco comporta", () => {
+    expect(lerValor("1e3")).toBeNull();
+    expect(lerValor("0x10")).toBeNull();
+    expect(lerValor("1_000")).toBeNull();
+    expect(lerValor("-5")).toBeNull();
+    expect(lerValor("10000000000")).toBeNull(); // numeric(12,2) vai até 9.999.999.999,99
+    expect(lerValor("9999999999,99")).toBe(9999999999.99);
+  });
+
   it("soma em centavos, sem erro de ponto flutuante", () => {
     expect(somar([0.1, 0.2])).toBe(0.3);
     expect(somar(Array.from({ length: 10 }, () => 0.1))).toBe(1);
@@ -263,7 +272,13 @@ describe("paraCsv", () => {
     expect(csv.startsWith("﻿" + cab)).toBe(true);
     const linhas = csv.replace("﻿", "").split("\r\n");
     expect(linhas[1]).toBe("2026-12-01;Receita;Atendimento;Atendimentos;Lourdes;120,00;2026-12-02;Pix;Pago");
-    expect(linhas[2]).toBe("2026-12-03;Despesa;Gasolina;;;85,50;;;Cancelado");
+    expect(linhas).toHaveLength(2); // o cancelado fica fora: quem soma a coluna Valor não erra o total
+  });
+
+  it("protege também células que começam com tab ou retorno de carro", () => {
+    const csv = paraCsv([lanc({ descricao: "\tcmd" }), lanc({ descricao: "\rcmd" })]);
+    expect(csv).toContain("'\tcmd");
+    expect(csv).toContain("\"'\rcmd\"");
   });
 
   it("protege separador, aspas, quebra de linha e fórmulas", () => {

@@ -31,7 +31,7 @@ type Props = {
   /** Programas de exercícios com 7 dias sem registro ou dor subindo. */
   alertasExercicios?: { programaId: string; pacienteId: string; paciente: string; tipo: "sem_registro" | "dor_subiu" }[];
   /** Questionários que pacientes responderam na última semana. */
-  respostasQuestionarios?: { id: string; paciente: string; escala: string; total: number; antes: number | null }[];
+  respostasQuestionarios?: { id: string; pacienteId: string; paciente: string; escala: string; total: number; antes: number | null }[];
   /** Receitas abertas com vencimento antes de hoje. */
   atrasoFinanceiro?: { quantidade: number; total: number };
   modelos?: Record<TipoMensagem, string>;
@@ -175,6 +175,9 @@ export function TelaHoje({
           {respostasQuestionarios.map((r) => (
             <div className="pendencia" key={r.id}>
               <span>{`${r.paciente} respondeu a ${r.escala}: ${r.total}${r.antes !== null ? ` (antes ${r.antes})` : ""}`}</span>
+              <Link className="botao-secundario" href={`/pacientes/${r.pacienteId}?aba=avaliacoes`}>
+                Ver
+              </Link>
             </div>
           ))}
           {atrasoFinanceiro.quantidade > 0 ? (

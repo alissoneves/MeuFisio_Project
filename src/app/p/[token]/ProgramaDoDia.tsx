@@ -49,7 +49,7 @@ export function ProgramaDoDia({ token, primeiroNome, nomePrograma, itens, inicia
             <p>{descreverPrescricao(i)}</p>
             {i.observacao ? <p className="vazio">{i.observacao}</p> : null}
             {i.instrucoes ? <p>{i.instrucoes}</p> : null}
-            {i.cuidados ? <p className="vazio">{i.cuidados}</p> : null}
+            {i.cuidados ? <p>{i.cuidados}</p> : null}
             {i.youtube_id ? <VideoYoutube youtubeId={i.youtube_id} titulo={i.nome} /> : null}
             <button
               type="button"
@@ -58,7 +58,7 @@ export function ProgramaDoDia({ token, primeiroNome, nomePrograma, itens, inicia
               aria-label={`Fiz: ${i.nome}`}
               onClick={() => alternar(i.id)}
             >
-              {feitos.includes(i.id) ? "Feito" : "Fiz"}
+              Fiz
             </button>
           </li>
         ))}

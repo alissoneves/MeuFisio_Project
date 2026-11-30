@@ -142,6 +142,13 @@ describe("obterPaciente", () => {
     expect(await obterPaciente("de-outra-org")).toBeNull();
   });
 
+  it("consulta sempre dentro da organização do usuário, além da RLS", async () => {
+    estado.consultas.length = 0;
+    estado.resposta = { data: { id: "p1" }, error: null };
+    await obterPaciente("p1");
+    expect(estado.consultas.some((c) => c[0] === "eq" && c[1] === "org_id")).toBe(true);
+  });
+
   it("devolve null quando o id não é um uuid válido (erro do banco)", async () => {
     estado.resposta = { data: null, error: { code: "22P02" } };
     expect(await obterPaciente("abc")).toBeNull();

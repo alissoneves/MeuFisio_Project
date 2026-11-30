@@ -95,7 +95,7 @@ export async function avaliacoesDoPaciente(pacienteId: string): Promise<LinhaAva
   return (data ?? []) as LinhaAvaliacao[];
 }
 
-export type RespostaRecente = { id: string; paciente: string; escala: string; total: number; antes: number | null };
+export type RespostaRecente = { id: string; pacienteId: string; paciente: string; escala: string; total: number; antes: number | null };
 
 /** Questionários que pacientes responderam na última semana, com o escore anterior da mesma escala. */
 export async function respostasRecentes(): Promise<RespostaRecente[]> {
@@ -134,8 +134,10 @@ export async function respostasRecentes(): Promise<RespostaRecente[]> {
         .sort((a, b) => b.criado_em.localeCompare(a.criado_em));
       return {
         id: r.id,
+        pacienteId: r.paciente_id,
         paciente: r.pacientes?.nome ?? "Paciente",
-        escala: (await obterEscala(r.escala_id))?.nome ?? r.escala_id,
+        // Se o conteúdo das escalas não carregar, a tela Hoje continua abrindo (mostra o id da escala).
+        escala: (await obterEscala(r.escala_id).catch(() => null))?.nome ?? r.escala_id,
         total: r.total,
         antes: anteriores[0]?.total ?? null,
       };

@@ -10,8 +10,8 @@ type Props = {
   lancamentos: Lancamento[];
   hoje: string;
   marcarPago: (id: string, form: FormData) => Promise<ResultadoAcao>;
-  desfazer: (id: string) => Promise<void>;
-  cancelar: (id: string) => Promise<void>;
+  desfazer: (id: string) => Promise<{ erro: string } | void>;
+  cancelar: (id: string) => Promise<{ erro: string } | void>;
 };
 
 const diaMes = (d: string) => d.slice(8, 10) + "/" + d.slice(5, 7);
@@ -34,14 +34,19 @@ export function ListaLancamentos({ lancamentos, hoje, marcarPago, desfazer, canc
   async function executar(id: string, tarefa: () => Promise<{ erro?: string } | void>) {
     setOcupado(true);
     setErro(null);
-    const r = await tarefa();
-    if (r && r.erro) setErro({ id, texto: r.erro });
-    else {
-      setModo(null);
-      setForma("");
-      router.refresh();
+    try {
+      const r = await tarefa();
+      if (r && r.erro) setErro({ id, texto: r.erro });
+      else {
+        setModo(null);
+        setForma("");
+        router.refresh();
+      }
+    } catch {
+      setErro({ id, texto: "Não foi possível concluir. Tente novamente." });
+    } finally {
+      setOcupado(false);
     }
-    setOcupado(false);
   }
 
   if (lancamentos.length === 0) return <p className="vazio">Nenhum lançamento neste mês.</p>;

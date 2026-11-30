@@ -17,7 +17,12 @@ vi.mock("@/lib/escalas-servidor", () => {
     itens: [{ id: "intensidade", texto: "Dor?", opcoes: [{ valor: 0, rotulo: "0" }, { valor: 5, rotulo: "5" }] }],
     faixas: [{ min: 0, max: 5, nivel: "baixo", interpretacao: "Faixa" }],
   });
-  return { obterEscala: async (id: string) => (id === "end_dor" || id === "berg" ? escala(id) : null) };
+  return {
+    obterEscala: async (id: string) => {
+      if (id === "quebra") throw new Error("pacote ilegível");
+      return id === "end_dor" || id === "berg" ? escala(id) : null;
+    },
+  };
 });
 
 function cliente(quem: string) {
@@ -130,10 +135,18 @@ describe("consultas", () => {
         ],
       },
     ];
-    expect(await respostasRecentes()).toEqual([{ id: "a2", paciente: "Maria Souza", escala: "END", total: 6, antes: 3 }]);
+    expect(await respostasRecentes()).toEqual([{ id: "a2", pacienteId: "p1", paciente: "Maria Souza", escala: "END", total: 6, antes: 3 }]);
     const f = ops("avaliacoes", "select")[0].filtros;
     expect(f).toContainEqual(["eq", "origem", "paciente"]);
     expect(f).toContainEqual(["eq", "org_id", "org1"]);
+  });
+
+  it("se o conteúdo das escalas não carrega, mostra o id da escala em vez de derrubar a tela Hoje", async () => {
+    estado.fila.avaliacoes = [
+      { data: [{ id: "a9", paciente_id: "p1", escala_id: "quebra", total: 2, criado_em: "2026-12-03T12:00:00Z", pacientes: { nome: "Maria" } }] },
+      { data: [] },
+    ];
+    expect(await respostasRecentes()).toEqual([{ id: "a9", pacienteId: "p1", paciente: "Maria", escala: "quebra", total: 2, antes: null }]);
   });
 
   it("sem respostas recentes não faz a segunda consulta", async () => {

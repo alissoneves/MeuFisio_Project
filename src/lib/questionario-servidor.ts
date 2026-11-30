@@ -12,7 +12,7 @@ type Questionario = {
   escala_id: string;
   expira_em: string;
   respondido_em: string | null;
-  pacientes: { nome: string } | null;
+  pacientes: { nome: string; ativo: boolean } | null;
 };
 
 export type DadosQuestionario = { questionarioId: string; orgId: string; pacienteId: string; primeiroNome: string; escala: Escala };
@@ -34,12 +34,12 @@ export async function buscarQuestionario(token: string): Promise<DadosQuestionar
 
   const { data } = await admin
     .from("questionarios_enviados")
-    .select("id, org_id, paciente_id, escala_id, expira_em, respondido_em, pacientes(nome)")
+    .select("id, org_id, paciente_id, escala_id, expira_em, respondido_em, pacientes(nome, ativo)")
     .eq("id", link.alvo_id)
     .eq("org_id", link.org_id)
     .maybeSingle();
   const q = data as unknown as Questionario | null;
-  if (!q || q.respondido_em || new Date(q.expira_em).getTime() <= Date.now() || !q.pacientes) return null;
+  if (!q || q.respondido_em || new Date(q.expira_em).getTime() <= Date.now() || !q.pacientes || !q.pacientes.ativo) return null;
   if (!ESCALAS_PACIENTE.includes(q.escala_id)) return null;
   const escala = await obterEscala(q.escala_id);
   if (!escala) return null;

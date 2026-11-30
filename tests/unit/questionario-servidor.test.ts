@@ -66,7 +66,7 @@ const futuro = () => new Date(Date.now() + 3600_000).toISOString();
 const passado = () => new Date(Date.now() - 3600_000).toISOString();
 const link = (expira = futuro()) => ({ data: { alvo_id: "q1", org_id: "org1", expira_em: expira } });
 const questionario = (extra: Record<string, unknown> = {}) => ({
-  data: { id: "q1", org_id: "org1", paciente_id: "p1", escala_id: "end_dor", expira_em: futuro(), respondido_em: null, pacientes: { nome: "Maria Souza" }, ...extra },
+  data: { id: "q1", org_id: "org1", paciente_id: "p1", escala_id: "end_dor", expira_em: futuro(), respondido_em: null, pacientes: { nome: "Maria Souza", ativo: true }, ...extra },
 });
 const ops = (tabela: string, op: string) => estado.ops.filter((o) => o.tabela === tabela && o.op === op);
 
@@ -94,6 +94,7 @@ describe("buscarQuestionario", () => {
     ["questionário já respondido", { links_publicos: [link()], questionarios_enviados: [questionario({ respondido_em: passado() })] }],
     ["questionário expirado", { links_publicos: [link()], questionarios_enviados: [questionario({ expira_em: passado() })] }],
     ["escala que o paciente não responde", { links_publicos: [link()], questionarios_enviados: [questionario({ escala_id: "berg" })] }],
+    ["paciente arquivado", { links_publicos: [link()], questionarios_enviados: [questionario({ pacientes: { nome: "Maria Souza", ativo: false } })] }],
     ["escala inexistente", { links_publicos: [link()], questionarios_enviados: [questionario({ escala_id: "nada" })] }],
   ])("%s: nega sem revelar nada", async (_nome, fila) => {
     estado.fila = fila as Record<string, Resp[]>;

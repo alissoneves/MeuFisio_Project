@@ -208,4 +208,11 @@ describe("alertasDeMonitoramento", () => {
     expect(f).toContainEqual(["eq", "ativo", true]);
     expect(f).toContainEqual(["eq", "org_id", "org1"]);
   });
+
+  it("não alerta sobre paciente arquivado", async () => {
+    estado.fila.programas = [{ data: [] }];
+    await alertasDeMonitoramento();
+    const o = ops("programas", "select")[0];
+    expect(o.filtros).toContainEqual(["eq", "pacientes.ativo", true]);
+  });
 });

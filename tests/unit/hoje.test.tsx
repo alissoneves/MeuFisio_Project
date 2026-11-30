@@ -173,13 +173,16 @@ describe("TelaHoje com atendimentos", () => {
       <TelaHoje
         {...comAgenda}
         respostasQuestionarios={[
-          { id: "a1", paciente: "Maria Souza", escala: "END", total: 6, antes: 3 },
-          { id: "a2", paciente: "João Lima", escala: "END", total: 4, antes: null },
+          { id: "a1", pacienteId: "p1", paciente: "Maria Souza", escala: "END", total: 6, antes: 3 },
+          { id: "a2", pacienteId: "p2", paciente: "João Lima", escala: "END", total: 4, antes: null },
         ]}
       />,
     );
     expect(screen.getByText("Maria Souza respondeu a END: 6 (antes 3)")).toBeInTheDocument();
     expect(screen.getByText("João Lima respondeu a END: 4")).toBeInTheDocument();
+    const links = screen.getAllByRole("link", { name: "Ver" });
+    expect(links[0]).toHaveAttribute("href", "/pacientes/p1?aba=avaliacoes");
+    expect(links[1]).toHaveAttribute("href", "/pacientes/p2?aba=avaliacoes");
   });
 
   it("sem respostas de questionário não mostra o aviso", () => {

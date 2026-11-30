@@ -18,6 +18,7 @@ import { errosPorCampo, type ResultadoAcao } from "@/lib/pacientes";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 const ERRO_GERAL = "Não foi possível salvar. Tente novamente.";
+const NAO_ENCONTRADO = "Lançamento não encontrado ou já cancelado.";
 const TAMANHO_PAGINA = 1000;
 const MAX_PAGINAS = 100;
 const COLUNAS = "id, tipo, descricao, valor, vencimento, pago_em, forma, cancelado_em";
@@ -76,31 +77,44 @@ export async function marcarPago(id: string, form: FormData): Promise<ResultadoA
     return { ok: false, erros: { forma: "Escolha a forma de pagamento." } };
   }
   const supabase = await criarClienteServidor();
-  const { error } = await supabase
+  const { data: linhas, error } = await supabase
     .from("lancamentos")
     .update({ pago_em: data, forma })
     .eq("id", id)
     .eq("org_id", org.id)
-    .is("cancelado_em", null);
+    .is("cancelado_em", null)
+    .select("id");
   if (error) return { ok: false, erros: { _form: ERRO_GERAL } };
+  if (!linhas || linhas.length === 0) return { ok: false, erros: { _form: NAO_ENCONTRADO } };
   return { ok: true, id };
 }
 
-export async function desfazerPagamento(id: string): Promise<void> {
+export async function desfazerPagamento(id: string): Promise<{ erro: string } | void> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  await supabase.from("lancamentos").update({ pago_em: null, forma: null }).eq("id", id).eq("org_id", org.id);
+  const { data, error } = await supabase
+    .from("lancamentos")
+    .update({ pago_em: null, forma: null })
+    .eq("id", id)
+    .eq("org_id", org.id)
+    .is("cancelado_em", null)
+    .select("id");
+  if (error) return { erro: "Não foi possível desfazer. Tente novamente." };
+  if (!data || data.length === 0) return { erro: NAO_ENCONTRADO };
 }
 
-export async function cancelarLancamento(id: string): Promise<void> {
+export async function cancelarLancamento(id: string): Promise<{ erro: string } | void> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  await supabase
+  const { data, error } = await supabase
     .from("lancamentos")
     .update({ cancelado_em: new Date().toISOString() })
     .eq("id", id)
     .eq("org_id", org.id)
-    .is("cancelado_em", null);
+    .is("cancelado_em", null)
+    .select("id");
+  if (error) return { erro: "Não foi possível cancelar. Tente novamente." };
+  if (!data || data.length === 0) return { erro: NAO_ENCONTRADO };
 }
 
 /** Vende o pacote: cria o saldo de sessões e a cobrança (à vista ou parcelada; marcar "pago" quita a primeira). */

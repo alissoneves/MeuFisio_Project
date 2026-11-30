@@ -9,6 +9,15 @@ async function Conteudo({ params }: { params: Promise<{ token: string }> }) {
   const dados = await buscarPrograma(token);
   // Link inexistente, expirado ou de programa encerrado: a mesma resposta, sem dados.
   if (!dados) return <p className="grande-aviso">Link inválido ou expirado.</p>;
+  if (dados.comecaEm) {
+    const [a, m, d] = dados.comecaEm.split("-");
+    return (
+      <>
+        <h1 className="grande-titulo">Olá, {dados.primeiroNome}!</h1>
+        <p className="grande-aviso">{`Seu programa começa em ${d}/${m}/${a}. Volte nessa data.`}</p>
+      </>
+    );
+  }
   if (!dados.diaDeTreino) {
     return (
       <>

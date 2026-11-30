@@ -32,6 +32,21 @@ describe("ProgramaDoDia", () => {
     expect(screen.getByText("Pare se doer")).toBeInTheDocument();
   });
 
+  it("o botão mantém o texto visível 'Fiz' (o nome acessível o contém) e o estado vai em aria-pressed", async () => {
+    const usuario = userEvent.setup();
+    render(<ProgramaDoDia token="t" primeiroNome="Lourdes" nomePrograma="Fase 1" itens={itens} inicial={null} enviar={vi.fn()} />);
+    const botao = screen.getByRole("button", { name: "Fiz: Ponte" });
+    expect(botao).toHaveTextContent(/^Fiz$/);
+    await usuario.click(botao);
+    expect(screen.getByRole("button", { name: "Fiz: Ponte" })).toHaveTextContent(/^Fiz$/);
+    expect(screen.getByRole("button", { name: "Fiz: Ponte" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("os cuidados aparecem em destaque, não em texto apagado", () => {
+    render(<ProgramaDoDia token="t" primeiroNome="Lourdes" nomePrograma="Fase 1" itens={itens} inicial={null} enviar={vi.fn()} />);
+    expect(screen.getByText("Pare se doer")).not.toHaveClass("vazio");
+  });
+
   it("marca o que foi feito, pergunta a dor e envia o dia", async () => {
     const usuario = userEvent.setup();
     const enviar = vi.fn().mockResolvedValue("ok");

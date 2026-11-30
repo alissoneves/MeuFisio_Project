@@ -23,7 +23,7 @@ type LinhaPrograma = {
   fim: string | null;
   dias_semana: number[];
   ativo: boolean;
-  pacientes: { nome: string } | null;
+  pacientes: { nome: string; ativo: boolean } | null;
   programa_itens: LinhaItem[];
   registros_execucao: { data: string; itens_feitos: string[]; dor: number | null; comentario: string | null }[];
 };
@@ -48,6 +48,8 @@ export type DadosPrograma = {
   nome: string;
   hoje: string;
   diaDeTreino: boolean;
+  /** Data de início quando o programa ainda não começou (senão null). */
+  comecaEm: string | null;
   itens: ItemDoDia[];
   registroHoje: { itens_feitos: string[]; dor: number | null; comentario: string | null } | null;
 };
@@ -66,19 +68,20 @@ export async function buscarPrograma(token: string): Promise<DadosPrograma | nul
     .maybeSingle();
   if (!link || new Date(link.expira_em as string).getTime() <= Date.now()) return null;
 
+  const hoje = hojeSP(new Date());
   const { data } = await admin
     .from("programas")
     .select(
-      "id, org_id, nome, inicio, fim, dias_semana, ativo, pacientes(nome), " +
+      "id, org_id, nome, inicio, fim, dias_semana, ativo, pacientes(nome, ativo), " +
         "programa_itens(id, ordem, series, repeticoes, tempo_seg, carga, observacao, exercicios(nome, instrucoes, cuidados, youtube_id)), " +
         "registros_execucao(data, itens_feitos, dor, comentario)",
     )
     .eq("id", link.alvo_id)
     .eq("org_id", link.org_id)
+    .eq("registros_execucao.data", hoje) // só o registro de hoje: o histórico não precisa ir para a página pública
     .maybeSingle();
   const p = data as unknown as LinhaPrograma | null;
-  const hoje = hojeSP(new Date());
-  if (!p || !p.ativo || p.org_id !== link.org_id || !p.pacientes || (p.fim && p.fim < hoje)) return null;
+  if (!p || !p.ativo || p.org_id !== link.org_id || !p.pacientes || !p.pacientes.ativo || (p.fim && p.fim < hoje)) return null;
 
   const diaDeTreino = diasPrescritos(p, hoje, hoje).length === 1;
   const itens: ItemDoDia[] = diaDeTreino
@@ -106,6 +109,7 @@ export async function buscarPrograma(token: string): Promise<DadosPrograma | nul
     nome: p.nome,
     hoje,
     diaDeTreino,
+    comecaEm: p.inicio > hoje ? p.inicio : null,
     itens,
     registroHoje: reg ? { itens_feitos: reg.itens_feitos, dor: reg.dor, comentario: reg.comentario } : null,
   };

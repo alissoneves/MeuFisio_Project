@@ -77,6 +77,26 @@ describe("ListaLancamentos", () => {
     return { marcarPago, desfazer, cancelar };
   };
 
+  it("se a ação falha com exceção ou erro, mostra a mensagem e destrava os botões", async () => {
+    const usuario = userEvent.setup();
+    const { desfazer } = montar([lanc({ pago_em: "2026-12-02", forma: "pix" })], {
+      desfazer: vi.fn().mockRejectedValue(new Error("offline")),
+    });
+    expect(desfazer).toBeDefined();
+    await usuario.click(screen.getByRole("button", { name: "Desfazer pagamento" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível concluir. Tente novamente.");
+    expect(screen.getByRole("button", { name: "Desfazer pagamento" })).toBeEnabled();
+  });
+
+  it("mostra o erro devolvido por desfazer", async () => {
+    const usuario = userEvent.setup();
+    montar([lanc({ pago_em: "2026-12-02", forma: "pix" })], {
+      desfazer: vi.fn().mockResolvedValue({ erro: "Não foi possível desfazer. Tente novamente." }),
+    });
+    await usuario.click(screen.getByRole("button", { name: "Desfazer pagamento" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível desfazer.");
+  });
+
   it("sem lançamentos orienta", () => {
     montar([]);
     expect(screen.getByText("Nenhum lançamento neste mês.")).toBeInTheDocument();
