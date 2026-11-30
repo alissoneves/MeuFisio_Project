@@ -1,0 +1,21 @@
+id: pos_operatorio_cardiaco
+area: cardiorrespiratoria
+nome: "Cirurgia cardíaca (pré e pós-operatório)"
+sinonimos: ["cirurgia cardíaca", "revascularização do miocárdio", "ponte de safena", "troca de válvula", "pós-operatório cardíaco"]
+seguranca:
+  - "Esternotomia: siga as restrições de carga nos braços definidas pelo cirurgião"
+  - "Dor ou aperto no peito, tontura forte ou arritmia durante o esforço: interrompa e avalie"
+  - "Febre, vermelhidão ou secreção na ferida do esterno, ou esterno instável (estalo ao tossir): avise a equipe"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais em repouso", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: pulmonar, titulo: "Avaliação respiratória", tipo: checklist, itens: ["Ausculta pulmonar", "Tosse eficaz", "Expansão torácica", "Sinais de atelectasia ou derrame pleural no exame de imagem"] }
+  - { id: mobilidade, titulo: "Mobilidade no hospital", tipo: checklist, itens: ["Senta fora do leito", "Anda no corredor", "Sobe um lance de escada antes da alta"] }
+  - { id: esforco, titulo: "Percepção de esforço", tipo: escala, escala: borg_rpe }
+  - { id: capacidade, titulo: "Capacidade de exercício (após a alta)", tipo: escala, escala: tc6m }
+objetivos:
+  - { fase: "Pré-operatório", texto: "Treino dos músculos inspiratórios e orientação" }
+  - { fase: "Internação", texto: "Prevenir complicações pulmonares e retomar a marcha" }
+  - { fase: "Reabilitação cardíaca (após a alta)", texto: "Treino aeróbico e de força progressivo e controle dos fatores de risco" }
+conduta:
+  - { id: treino_inspiratorio_pre, descricao: "Treino dos músculos inspiratórios antes da cirurgia reduziu atelectasia, pneumonia e o tempo de internação.", pmids: ["26436600"] }
+  - { id: reabilitacao_cardiaca, descricao: "Reabilitação cardíaca baseada em exercício reduz o risco de infarto e de internações e provavelmente reduz um pouco a mortalidade.", pmids: ["34741536"] }

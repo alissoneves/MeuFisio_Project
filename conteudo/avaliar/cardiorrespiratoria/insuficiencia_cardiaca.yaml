@@ -1,0 +1,19 @@
+id: insuficiencia_cardiaca
+area: cardiorrespiratoria
+nome: "Insuficiência cardíaca"
+sinonimos: ["insuficiência cardíaca", "IC", "insuficiência cardíaca congestiva"]
+seguranca:
+  - "Ganho de peso rápido (mais de 2 kg em 3 dias), piora do inchaço ou falta de ar deitado (possível descompensação): encaminhe ao médico"
+  - "Falta de ar em repouso ou PA e FC fora dos limites da equipe: não faça o treino"
+  - "Dor ou aperto no peito, tontura forte ou arritmia durante o esforço: interrompa e avalie"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais em repouso", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: classe_funcional, titulo: "Classe funcional (NYHA)", tipo: checklist, itens: ["I: sem limitação", "II: limitação leve nas atividades comuns", "III: limitação importante com pouco esforço", "IV: sintomas em repouso"] }
+  - { id: congestao, titulo: "Sinais de congestão", tipo: checklist, itens: ["Peso de hoje comparado ao habitual", "Edema nas pernas", "Falta de ar ao deitar"] }
+  - { id: capacidade, titulo: "Capacidade de exercício", tipo: escala, escala: tc6m }
+  - { id: esforco, titulo: "Percepção de esforço", tipo: escala, escala: borg_rpe }
+objetivos:
+  - { fase: "Curto prazo", texto: "Ensinar a reconhecer sinais de descompensação e iniciar o treino com segurança" }
+  - { fase: "Longo prazo", texto: "Melhorar a capacidade de exercício e reduzir as internações" }
+conduta:
+  - { id: reabilitacao_cardiaca_ic, descricao: "Reabilitação cardíaca baseada em exercício provavelmente reduz as internações (por qualquer causa e por insuficiência cardíaca) e pode melhorar a qualidade de vida; não mudou a mortalidade.", pmids: ["38451843"] }

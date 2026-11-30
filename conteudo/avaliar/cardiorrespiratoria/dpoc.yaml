@@ -1,0 +1,21 @@
+id: dpoc
+area: cardiorrespiratoria
+nome: "Doença pulmonar obstrutiva crônica (DPOC)"
+sinonimos: ["DPOC", "enfisema", "bronquite crônica"]
+seguranca:
+  - "Piora da falta de ar, mudança na cor ou na quantidade do catarro, ou febre (possível exacerbação): encaminhe ao médico"
+  - "SpO₂ caindo abaixo do alvo definido pela equipe durante o exercício: reduza a carga e siga a prescrição de oxigênio"
+  - "Dor ou aperto no peito, tontura forte ou arritmia durante o esforço: interrompa e avalie"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais em repouso", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: dispneia_dia_a_dia, titulo: "Falta de ar no dia a dia", tipo: escala, escala: mmrc }
+  - { id: capacidade, titulo: "Capacidade de exercício", tipo: escala, escala: tc6m }
+  - { id: dispneia_esforco, titulo: "Falta de ar no esforço", tipo: escala, escala: borg_cr10 }
+  - { id: forca_quadriceps, titulo: "Força do quadríceps", tipo: escala, escala: mrc_forca }
+  - { id: autocuidado, titulo: "Autocuidado", tipo: checklist, itens: ["Técnica correta da bombinha", "Plano de ação para exacerbações", "Tabagismo"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Aprender a controlar a falta de ar (respiração e pausas) e iniciar o treino" }
+  - { fase: "Médio prazo (8–12 semanas)", texto: "Aumentar a distância no TC6M e a força dos membros inferiores" }
+  - { fase: "Longo prazo", texto: "Manter-se ativo e reduzir as exacerbações e internações" }
+conduta:
+  - { id: reabilitacao_pulmonar, descricao: "Reabilitação pulmonar (exercício e educação) alivia a falta de ar e a fadiga, melhora o estado emocional e aumenta a sensação de controle sobre a doença.", pmids: ["25705944"] }

@@ -1,0 +1,18 @@
+id: asma
+area: cardiorrespiratoria
+nome: "Asma"
+sinonimos: ["asma", "bronquite asmática", "broncoespasmo"]
+seguranca:
+  - "Crise: fala entrecortada, uso de musculatura acessória ou SpO₂ baixa: use o broncodilatador de resgate e acione urgência se não melhorar"
+  - "Broncoespasmo induzido pelo exercício: faça aquecimento e deixe o broncodilatador de resgate ao alcance"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais em repouso", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: controle_asma, titulo: "Controle da asma (últimas 4 semanas)", tipo: checklist, itens: ["Sintomas durante o dia mais de 2 vezes por semana", "Acorda à noite por causa da asma", "Usa o broncodilatador de resgate mais de 2 vezes por semana", "Limitação nas atividades por causa da asma"] }
+  - { id: padrao_respiratorio, titulo: "Padrão respiratório", tipo: checklist, itens: ["Respiração pela boca ou apical", "Sinais de hiperventilação (suspiros, formigamento)"] }
+  - { id: dispneia_esforco, titulo: "Falta de ar no esforço", tipo: escala, escala: borg_cr10 }
+  - { id: capacidade, titulo: "Capacidade de exercício", tipo: escala, escala: tc6m }
+objetivos:
+  - { fase: "Curto prazo", texto: "Reconhecer a piora e usar corretamente a medicação de resgate" }
+  - { fase: "Longo prazo", texto: "Manter a asma controlada e a atividade física regular" }
+conduta:
+  - { id: exercicios_respiratorios_asma, descricao: "Exercícios respiratórios podem ter algum efeito positivo na qualidade de vida, nos sintomas de hiperventilação e na função pulmonar.", pmids: ["32212422"] }
