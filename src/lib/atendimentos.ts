@@ -64,7 +64,7 @@ function horaValida(v: string): boolean {
 }
 
 /** "120", "120,50", "1.234,50" ou "120.5". Devolve null se não for um valor válido. */
-function lerValor(texto: string): number | null {
+export function lerValor(texto: string): number | null {
   let t = texto.trim();
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ""); // "1.500" é mil e quinhentos
