@@ -124,6 +124,12 @@ async function Detalhe({ params }: { params: Promise<{ id: string }> }) {
         </section>
       ) : null}
 
+      {a.status !== "cancelado" ? (
+        <Link className="botao-forte" href={`/agenda/${id}/evolucao`}>
+          {a.status === "realizado" ? "Registrar evolução" : "Evolução"}
+        </Link>
+      ) : null}
+
       {a.turma_id && ["faltou", "cancelado"].includes(a.status) ? (
         <Link className="botao-forte" href={`/agenda/${id}/reposicao`}>
           Marcar reposição

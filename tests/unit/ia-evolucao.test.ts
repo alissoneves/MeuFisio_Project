@@ -54,8 +54,7 @@ describe("lerSaidaIA", () => {
 
   it("recusa dor 11, campo faltando, texto que não é JSON e texto gigante", () => {
     expect(lerSaidaIA(JSON.stringify({ ...valida, dor: 11 })).ok).toBe(false);
-    const { plano: _plano, ...semPlano } = valida;
-    expect(lerSaidaIA(JSON.stringify(semPlano)).ok).toBe(false);
+    expect(lerSaidaIA(JSON.stringify({ ...valida, plano: undefined })).ok).toBe(false);
     expect(lerSaidaIA("Claro! Aqui está sua evolução.").ok).toBe(false);
     expect(lerSaidaIA(JSON.stringify({ ...valida, plano: "a".repeat(4001) })).ok).toBe(false);
   });
