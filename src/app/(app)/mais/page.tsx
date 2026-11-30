@@ -4,9 +4,21 @@ import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
 import { EmBreve } from "@/components/EmBreve";
 import { NavApp } from "@/components/NavApp";
+import { exigirOrganizacao } from "@/lib/organizacao";
 import { usuarioComPapel } from "@/lib/papel";
 
 const EM_BREVE = ["Financeiro", "Exercícios", "Avaliações", "Relatórios"];
+
+async function LinkTurmas() {
+  await connection(); // segmento da organização: só na requisição
+  const org = await exigirOrganizacao();
+  if (org.segmento !== "pilates") return null;
+  return (
+    <li>
+      <Link href="/turmas">Turmas</Link>
+    </li>
+  );
+}
 
 async function Administracao() {
   await connection(); // papel do usuário: só na requisição
@@ -45,6 +57,9 @@ export default function PaginaMais() {
                 <EmBreve />
               </li>
             ))}
+            <Suspense fallback={null}>
+              <LinkTurmas />
+            </Suspense>
             <li>
               <Link href="/mais/mensagens">Mensagens do WhatsApp</Link>
             </li>

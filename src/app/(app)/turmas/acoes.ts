@@ -1,11 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { hojeSP, paraInstante } from "@/lib/agenda";
+import { dataDoInstante, horaCurta, hojeSP, limitesDoDia, paraInstante, mesDe } from "@/lib/agenda";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { errosPorCampo, type ResultadoAcao } from "@/lib/pacientes";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
-import { datasDoMes, esquemaTurma, mesValido } from "@/lib/turmas";
+import { datasDoMes, esquemaTurma, mesValido, type DadosTurma } from "@/lib/turmas";
 
 const ERRO_GERAL = "Não foi possível salvar. Tente novamente.";
 const SO_PILATES = "Turmas existem só no Pilates.";
@@ -135,4 +135,91 @@ export async function gerarAulasDoMes(
     if (!um.error) criadas += um.data?.length ?? 0;
   }
   return { ok: true, criadas };
+}
+
+export type TurmaResumo = DadosTurma & { id: string; ativa: boolean; alunos_ativos: number };
+export type TurmaDetalhe = { turma: DadosTurma & { id: string; ativa: boolean }; alunos: { id: string; nome: string }[] };
+export type AulaDaTurma = { data: string; hora: string; alunos: number };
+
+const COLUNAS_TURMA = "id, nome, dia_semana, hora, duracao_min, capacidade, ativa";
+
+export async function listarTurmas(incluirArquivadas = false): Promise<TurmaResumo[]> {
+  const org = await organizacaoPilates();
+  if (!org) return [];
+  const supabase = await criarClienteServidor();
+  let consulta = supabase.from("turmas").select(COLUNAS_TURMA).eq("org_id", org.id);
+  if (!incluirArquivadas) consulta = consulta.eq("ativa", true);
+  const { data } = await consulta.order("dia_semana").order("hora");
+  const { data: vinculos } = await supabase.from("turma_alunos").select("turma_id").eq("org_id", org.id).is("ate", null);
+  const contagem = new Map<string, number>();
+  for (const v of (vinculos ?? []) as { turma_id: string }[]) contagem.set(v.turma_id, (contagem.get(v.turma_id) ?? 0) + 1);
+  return ((data ?? []) as unknown as Omit<TurmaResumo, "alunos_ativos">[]).map((t) => ({ ...t, alunos_ativos: contagem.get(t.id) ?? 0 }));
+}
+
+export async function obterTurma(id: string): Promise<TurmaDetalhe | null> {
+  const org = await organizacaoPilates();
+  if (!org) return null;
+  const supabase = await criarClienteServidor();
+  const { data } = await supabase.from("turmas").select(COLUNAS_TURMA).eq("id", id).eq("org_id", org.id).maybeSingle();
+  if (!data) return null;
+  const { data: vinculos } = await supabase
+    .from("turma_alunos")
+    .select("paciente_id, pacientes(id, nome)")
+    .eq("turma_id", id)
+    .is("ate", null);
+  const alunos = ((vinculos ?? []) as unknown as { pacientes: { id: string; nome: string } }[])
+    .map((v) => ({ id: v.pacientes.id, nome: v.pacientes.nome }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  return { turma: data as unknown as TurmaDetalhe["turma"], alunos };
+}
+
+/** As aulas geradas no mês (uma linha por horário), com quantos alunos vão. */
+export async function aulasDaTurmaNoMes(turmaId: string, mes: string): Promise<AulaDaTurma[]> {
+  const org = await organizacaoPilates();
+  if (!org || !mesValido(mes)) return [];
+  const { primeiro, ultimo } = mesDe(`${mes}-01`);
+  const supabase = await criarClienteServidor();
+  const { data } = await supabase
+    .from("atendimentos")
+    .select("inicio, status")
+    .eq("org_id", org.id)
+    .eq("turma_id", turmaId)
+    .gte("inicio", limitesDoDia(primeiro).inicio.toISOString())
+    .lt("inicio", limitesDoDia(ultimo).fim.toISOString())
+    .order("inicio");
+  const porHorario = new Map<string, number>();
+  for (const a of (data ?? []) as { inicio: string; status: string }[]) {
+    const chave = a.inicio.replace(/\.\d+Z$/, "Z");
+    porHorario.set(chave, (porHorario.get(chave) ?? 0) + (a.status === "cancelado" ? 0 : 1));
+  }
+  return [...porHorario].map(([inicio, alunos]) => {
+    const d = new Date(inicio);
+    return { data: dataDoInstante(d), hora: horaCurta(d), alunos };
+  });
+}
+
+export async function editarTurma(id: string, form: FormData): Promise<ResultadoAcao> {
+  const org = await organizacaoPilates();
+  if (!org) return { ok: false, erros: { _form: SO_PILATES } };
+  const lido = esquemaTurma().safeParse(dadosDoFormulario(form));
+  if (!lido.success) return { ok: false, erros: errosPorCampo(lido.error) };
+  const supabase = await criarClienteServidor();
+  const { error } = await supabase.from("turmas").update(lido.data).eq("id", id).eq("org_id", org.id);
+  if (error) return { ok: false, erros: { _form: ERRO_GERAL } };
+  return { ok: true, id };
+}
+
+async function marcarAtiva(id: string, ativa: boolean): Promise<void> {
+  const org = await organizacaoPilates();
+  if (!org) return;
+  const supabase = await criarClienteServidor();
+  await supabase.from("turmas").update({ ativa }).eq("id", id).eq("org_id", org.id);
+}
+
+export async function arquivarTurma(id: string): Promise<void> {
+  await marcarAtiva(id, false);
+}
+
+export async function reativarTurma(id: string): Promise<void> {
+  await marcarAtiva(id, true);
 }

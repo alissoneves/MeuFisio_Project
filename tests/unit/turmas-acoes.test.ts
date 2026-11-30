@@ -64,8 +64,14 @@ vi.mock("@/lib/supabase/servidor", () => ({
 
 import {
   adicionarAluno,
+  arquivarTurma,
+  aulasDaTurmaNoMes,
   criarTurma,
+  editarTurma,
   gerarAulasDoMes,
+  listarTurmas,
+  obterTurma,
+  reativarTurma,
   removerAluno,
 } from "@/app/(app)/turmas/acoes";
 
@@ -218,5 +224,61 @@ describe("removerAluno", () => {
     expect(cancel.filtros).toContainEqual(["eq", "paciente_id", "p1"]);
     expect(cancel.filtros).toContainEqual(["gte", "inicio", "2026-12-10T15:00:00.000Z"]);
     expect(cancel.filtros).toContainEqual(["in", "status", ["agendado", "confirmado"]]);
+  });
+});
+
+describe("listagens e edição", () => {
+  it("listarTurmas conta os alunos ativos de cada turma e esconde as arquivadas por padrão", async () => {
+    estado.lista = {
+      turmas: [{ id: "t1", nome: "Terça", dia_semana: 2, hora: "18:00", duracao_min: 50, capacidade: 3, ativa: true }],
+      turma_alunos: [{ turma_id: "t1" }, { turma_id: "t1" }],
+    };
+    const r = await listarTurmas();
+    expect(r).toEqual([expect.objectContaining({ id: "t1", alunos_ativos: 2 })]);
+    expect(ops("turmas", "select")[0].filtros).toContainEqual(["eq", "ativa", true]);
+    estado.ops.length = 0;
+    await listarTurmas(true);
+    expect(ops("turmas", "select")[0].filtros).not.toContainEqual(["eq", "ativa", true]);
+  });
+
+  it("obterTurma devolve a turma com os alunos ativos, ou nulo se não for da organização", async () => {
+    estado.lista = { turma_alunos: [{ paciente_id: "p1", pacientes: { id: "p1", nome: "Lourdes" } }] };
+    const r = await obterTurma("t1");
+    expect(r?.alunos).toEqual([{ id: "p1", nome: "Lourdes" }]);
+    expect(ops("turmas", "select")[0].filtros).toContainEqual(["eq", "org_id", "org1"]);
+    estado.unico.turmas = null;
+    expect(await obterTurma("t1")).toBeNull();
+  });
+
+  it("aulasDaTurmaNoMes agrupa por horário e não conta cancelados", async () => {
+    estado.lista = {
+      atendimentos: [
+        { inicio: "2026-12-15T21:00:00Z", status: "agendado" },
+        { inicio: "2026-12-15T21:00:00Z", status: "cancelado" },
+        { inicio: "2026-12-15T21:00:00Z", status: "confirmado" },
+        { inicio: "2026-12-22T21:00:00Z", status: "agendado" },
+      ],
+    };
+    expect(await aulasDaTurmaNoMes("t1", "2026-12")).toEqual([
+      { data: "2026-12-15", hora: "18:00", alunos: 2 },
+      { data: "2026-12-22", hora: "18:00", alunos: 1 },
+    ]);
+    expect(await aulasDaTurmaNoMes("t1", "2026-13")).toEqual([]);
+  });
+
+  it("editarTurma valida e grava só na turma da organização", async () => {
+    const f = formulario({ nome: "Quarta", dia_semana: "3", hora: "19:00", capacidade: "5" });
+    expect(await editarTurma("t1", f)).toEqual({ ok: true, id: "t1" });
+    const u = ops("turmas", "update")[0];
+    expect(u.args[0]).toMatchObject({ nome: "Quarta", dia_semana: 3, capacidade: 5 });
+    expect(u.filtros).toContainEqual(["eq", "org_id", "org1"]);
+    const ruim = await editarTurma("t1", formulario({ nome: "", dia_semana: "3", hora: "19:00", capacidade: "5" }));
+    expect(ruim).toMatchObject({ ok: false, erros: { nome: "Informe o nome da turma." } });
+  });
+
+  it("arquivar e reativar mudam só o campo ativa", async () => {
+    await arquivarTurma("t1");
+    await reativarTurma("t1");
+    expect(ops("turmas", "update").map((o) => o.args[0])).toEqual([{ ativa: false }, { ativa: true }]);
   });
 });
