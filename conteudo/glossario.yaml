@@ -1,1 +1,181 @@
-[]
+- { id: adm, termo: "ADM", sinonimos: ["amplitude de movimento", "amplitude articular"], definicao: "Quanto uma articulação se move, medida em graus com goniômetro.", contexto: "Avaliação" }
+- { id: adm_ativa, termo: "ADM ativa", sinonimos: ["movimento ativo"], definicao: "Amplitude que o paciente alcança sozinho, com a própria força.", contexto: "Avaliação" }
+- { id: adm_passiva, termo: "ADM passiva", sinonimos: ["movimento passivo"], definicao: "Amplitude obtida quando o examinador move a articulação, com o paciente relaxado.", contexto: "Avaliação" }
+- { id: goniometria, termo: "Goniometria", sinonimos: ["goniômetro"], definicao: "Medida dos ângulos articulares com um goniômetro.", contexto: "Avaliação" }
+- { id: forca_muscular, termo: "Força muscular", sinonimos: ["teste muscular manual", "TMM"], definicao: "Capacidade do músculo de gerar tensão; na clínica, graduada de 0 a 5 pela escala do MRC.", contexto: "Avaliação" }
+- { id: dinamometria, termo: "Dinamometria", sinonimos: ["dinamômetro", "força de preensão"], definicao: "Medida objetiva da força com aparelho; a força de preensão é usada como marcador de saúde no idoso.", contexto: "Avaliação" }
+- { id: sensibilidade_teste, termo: "Sensibilidade de um teste", sinonimos: ["sensibilidade"], definicao: "Capacidade de um teste dar positivo em quem tem a condição. Um teste muito sensível, quando negativo, ajuda a descartar.", contexto: "Avaliação" }
+- { id: especificidade_teste, termo: "Especificidade de um teste", sinonimos: ["especificidade"], definicao: "Capacidade de um teste dar negativo em quem não tem a condição. Um teste muito específico, quando positivo, ajuda a confirmar.", contexto: "Avaliação" }
+- { id: razao_verossimilhanca, termo: "Razão de verossimilhança", sinonimos: ["RV", "likelihood ratio", "LR"], definicao: "Quanto o resultado de um teste muda a chance da hipótese; RV positiva acima de 10 ou negativa abaixo de 0,1 mudam muito a chance.", contexto: "Avaliação" }
+- { id: sinal_alerta, termo: "Sinal de alerta (red flag)", sinonimos: ["red flag", "bandeira vermelha"], definicao: "Achado que sugere doença grave (fratura, infecção, tumor, doença neurológica ou vascular) e indica encaminhamento médico.", contexto: "Avaliação" }
+- { id: bandeira_amarela, termo: "Bandeira amarela", sinonimos: ["yellow flag", "fatores psicossociais"], definicao: "Fator psicossocial (medo, catastrofização, depressão, problemas no trabalho) que aumenta o risco de a dor persistir.", contexto: "Avaliação" }
+- { id: diagnostico_cinesiologico, termo: "Diagnóstico cinesiológico funcional", sinonimos: ["diagnóstico fisioterapêutico"], definicao: "Descrição das alterações de movimento e de função que o fisioterapeuta identifica e trata.", contexto: "Avaliação" }
+- { id: cif, termo: "CIF", sinonimos: ["Classificação Internacional de Funcionalidade"], definicao: "Classificação da OMS que descreve a funcionalidade em estruturas e funções do corpo, atividades, participação e fatores do ambiente.", contexto: "Avaliação" }
+- { id: anamnese, termo: "Anamnese", sinonimos: ["história clínica", "entrevista clínica"], definicao: "Entrevista com o paciente sobre a queixa, a história e os fatores que influenciam o problema.", contexto: "Avaliação" }
+- { id: eva, termo: "EVA", sinonimos: ["escala visual analógica"], definicao: "Linha de 10 cm em que o paciente marca a intensidade da dor.", contexto: "Avaliação" }
+- { id: end, termo: "END", sinonimos: ["escala numérica de dor", "NPRS"], definicao: "Escala de 0 a 10 para a intensidade da dor.", contexto: "Avaliação" }
+- { id: dor_referida, termo: "Dor referida", sinonimos: [], definicao: "Dor sentida longe da estrutura que a origina, como dor no ombro vinda do coração ou do diafragma.", contexto: "Avaliação" }
+- { id: dor_irradiada, termo: "Dor irradiada", sinonimos: ["dor radicular"], definicao: "Dor que segue o trajeto de uma raiz nervosa, geralmente em faixa e com formigamento.", contexto: "Avaliação" }
+- { id: dermatomo, termo: "Dermátomo", sinonimos: [], definicao: "Área de pele inervada por uma raiz nervosa; usada para localizar radiculopatias.", contexto: "Avaliação" }
+- { id: miotomo, termo: "Miótomo", sinonimos: [], definicao: "Grupo de músculos inervado por uma mesma raiz nervosa.", contexto: "Avaliação" }
+- { id: reflexo_profundo, termo: "Reflexo tendíneo profundo", sinonimos: ["reflexo profundo", "reflexo miotático"], definicao: "Contração reflexa ao percutir um tendão; diminuído sugere lesão periférica, aumentado sugere lesão central.", contexto: "Avaliação" }
+- { id: sinal_tinel, termo: "Sinal de Tinel", sinonimos: ["Tinel"], definicao: "Formigamento ao percutir um nervo, sugerindo irritação ou compressão naquele ponto.", contexto: "Avaliação" }
+- { id: regras_ottawa, termo: "Regras de Ottawa", sinonimos: ["Ottawa"], definicao: "Regras clínicas que indicam quando pedir radiografia após trauma no tornozelo, no pé ou no joelho.", contexto: "Avaliação" }
+- { id: regra_canadense, termo: "Regra Canadense da Coluna Cervical", sinonimos: ["Canadian C-spine rule"], definicao: "Regra clínica que indica quando pedir exame de imagem do pescoço depois de um trauma.", contexto: "Avaliação" }
+- { id: trombose, termo: "Trombose venosa profunda", sinonimos: ["TVP"], definicao: "Coágulo numa veia profunda, geralmente da perna, com panturrilha inchada, dolorida e quente; é urgência.", contexto: "Avaliação" }
+- { id: embolia_pulmonar, termo: "Embolia pulmonar", sinonimos: ["TEP", "tromboembolismo pulmonar"], definicao: "Coágulo que chega ao pulmão, com falta de ar súbita e dor no peito; é urgência.", contexto: "Avaliação" }
+- { id: propriocepcao, termo: "Propriocepção", sinonimos: [], definicao: "Percepção da posição e do movimento do corpo sem precisar olhar.", contexto: "Avaliação" }
+- { id: equilibrio, termo: "Equilíbrio", sinonimos: ["controle postural"], definicao: "Capacidade de manter o centro de massa sobre a base de apoio, parado ou em movimento.", contexto: "Avaliação" }
+- { id: marcha, termo: "Marcha", sinonimos: ["caminhada"], definicao: "Forma de andar; avaliada pela velocidade, pelo padrão e pela segurança.", contexto: "Avaliação" }
+- { id: fase_apoio, termo: "Fase de apoio", sinonimos: [], definicao: "Parte do ciclo da marcha em que o pé está no chão (cerca de 60% do ciclo).", contexto: "Avaliação" }
+- { id: fase_balanco, termo: "Fase de balanço", sinonimos: [], definicao: "Parte do ciclo da marcha em que o pé está no ar.", contexto: "Avaliação" }
+- { id: sinal_trendelenburg, termo: "Sinal de Trendelenburg", sinonimos: ["Trendelenburg"], definicao: "Queda da pelve do lado sem apoio quando a pessoa fica numa perna só, por fraqueza do glúteo médio.", contexto: "Avaliação" }
+- { id: dispositivo_auxiliar, termo: "Dispositivo auxiliar de marcha", sinonimos: ["andador", "muleta", "bengala"], definicao: "Recurso que aumenta a base de apoio e a segurança na marcha.", contexto: "Avaliação" }
+- { id: descarga_peso, termo: "Descarga de peso", sinonimos: ["carga", "apoio na perna"], definicao: "Quanto peso a pessoa pode colocar na perna (total, parcial ou sem carga), definido pelo cirurgião.", contexto: "Avaliação" }
+- { id: crepitacao, termo: "Crepitação", sinonimos: ["rangido", "crepitus"], definicao: "Ruído ou sensação de atrito ao mover uma articulação ou um tendão.", contexto: "Avaliação" }
+- { id: derrame_articular, termo: "Derrame articular", sinonimos: ["joelho inchado", "edema intra-articular"], definicao: "Acúmulo de líquido dentro da articulação.", contexto: "Avaliação" }
+- { id: edema, termo: "Edema", sinonimos: ["inchaço"], definicao: "Acúmulo de líquido nos tecidos, que deixa a região inchada.", contexto: "Avaliação" }
+- { id: valgo, termo: "Valgo", sinonimos: [], definicao: "Desvio do segmento distal para fora em relação à linha média, como no joelho que vai para dentro.", contexto: "Avaliação" }
+- { id: varo, termo: "Varo", sinonimos: [], definicao: "Desvio do segmento distal para dentro em relação à linha média, como nos joelhos afastados.", contexto: "Avaliação" }
+- { id: tendinopatia, termo: "Tendinopatia", sinonimos: ["tendinite", "tendinose"], definicao: "Dor e alteração do tendão ligadas a sobrecarga; respondem a exercício com carga progressiva.", contexto: "Ortopedia" }
+- { id: entorse, termo: "Entorse", sinonimos: [], definicao: "Lesão de ligamento por torção da articulação.", contexto: "Ortopedia" }
+- { id: distensao_muscular, termo: "Distensão muscular", sinonimos: ["estiramento", "lesão muscular"], definicao: "Lesão das fibras do músculo por alongamento ou contração forte.", contexto: "Ortopedia" }
+- { id: contusao, termo: "Contusão", sinonimos: [], definicao: "Lesão por pancada direta, com dor e hematoma.", contexto: "Ortopedia" }
+- { id: luxacao, termo: "Luxação", sinonimos: [], definicao: "Perda total do contato entre as superfícies da articulação.", contexto: "Ortopedia" }
+- { id: subluxacao, termo: "Subluxação", sinonimos: [], definicao: "Perda parcial do contato articular, que muitas vezes volta sozinha.", contexto: "Ortopedia" }
+- { id: bursite, termo: "Bursite", sinonimos: [], definicao: "Inflamação de uma bursa, bolsa com líquido que reduz o atrito entre estruturas.", contexto: "Ortopedia" }
+- { id: osteoartrite, termo: "Osteoartrite", sinonimos: ["artrose", "OA", "osteoartrose"], definicao: "Doença da articulação com desgaste da cartilagem e alterações do osso; exercício e educação são a base do tratamento.", contexto: "Ortopedia" }
+- { id: artrite_reumatoide, termo: "Artrite reumatoide", sinonimos: ["AR"], definicao: "Doença autoimune que inflama várias articulações, geralmente das mãos e dos dois lados.", contexto: "Ortopedia" }
+- { id: fratura, termo: "Fratura", sinonimos: [], definicao: "Quebra do osso, por trauma, por estresse repetido ou por fragilidade.", contexto: "Ortopedia" }
+- { id: fratura_estresse, termo: "Fratura por estresse", sinonimos: ["fratura por fadiga"], definicao: "Fratura por carga repetida acima da capacidade do osso, comum em corredores.", contexto: "Ortopedia" }
+- { id: fratura_fragilidade, termo: "Fratura por fragilidade", sinonimos: [], definicao: "Fratura com trauma mínimo, como queda da própria altura; sinal de osteoporose.", contexto: "Ortopedia" }
+- { id: consolidacao_ossea, termo: "Consolidação óssea", sinonimos: [], definicao: "Processo de cicatrização do osso depois de uma fratura.", contexto: "Ortopedia" }
+- { id: pseudoartrose, termo: "Pseudoartrose", sinonimos: ["não consolidação"], definicao: "Fratura que não consolidou no tempo esperado.", contexto: "Ortopedia" }
+- { id: menisco, termo: "Menisco", sinonimos: [], definicao: "Fibrocartilagem em forma de C entre o fêmur e a tíbia que distribui a carga no joelho.", contexto: "Ortopedia" }
+- { id: lca, termo: "LCA", sinonimos: ["ligamento cruzado anterior"], definicao: "Ligamento que impede a tíbia de deslizar para a frente e controla a rotação do joelho.", contexto: "Ortopedia" }
+- { id: lcp, termo: "LCP", sinonimos: ["ligamento cruzado posterior"], definicao: "Ligamento que impede a tíbia de deslizar para trás.", contexto: "Ortopedia" }
+- { id: lcm, termo: "LCM", sinonimos: ["ligamento colateral medial"], definicao: "Ligamento do lado de dentro do joelho que resiste ao valgo.", contexto: "Ortopedia" }
+- { id: manguito_rotador, termo: "Manguito rotador", sinonimos: ["manguito"], definicao: "Conjunto de 4 músculos (supraespinhal, infraespinhal, redondo menor e subescapular) que estabilizam o ombro.", contexto: "Ortopedia" }
+- { id: labio_articular, termo: "Lábio glenoidal ou acetabular", sinonimos: ["labrum", "lábio"], definicao: "Anel de fibrocartilagem que aprofunda a cavidade do ombro ou do quadril.", contexto: "Ortopedia" }
+- { id: slap, termo: "SLAP", sinonimos: ["lesão SLAP"], definicao: "Lesão do lábio superior do ombro, de anterior para posterior, na inserção do bíceps.", contexto: "Ortopedia" }
+- { id: sindrome_impacto, termo: "Síndrome do impacto", sinonimos: ["impacto", "impingement"], definicao: "Compressão dolorosa de estruturas entre ossos durante o movimento, como no ombro e no quadril.", contexto: "Ortopedia" }
+- { id: escapula_alada, termo: "Escápula alada", sinonimos: [], definicao: "Borda da escápula afastada das costelas, por fraqueza do serrátil anterior ou alteração do controle.", contexto: "Ortopedia" }
+- { id: discinesia_escapular, termo: "Discinesia escapular", sinonimos: [], definicao: "Alteração da posição ou do movimento da escápula.", contexto: "Ortopedia" }
+- { id: epicondilo, termo: "Epicôndilo", sinonimos: [], definicao: "Saliência óssea na ponta do úmero, no cotovelo, onde se inserem os músculos do antebraço.", contexto: "Ortopedia" }
+- { id: tunel_carpo_termo, termo: "Túnel do carpo", sinonimos: [], definicao: "Canal no punho por onde passam o nervo mediano e os tendões flexores.", contexto: "Ortopedia" }
+- { id: tabaqueira_anatomica, termo: "Tabaqueira anatômica", sinonimos: [], definicao: "Depressão no lado do polegar do punho; dor ali sugere fratura do escafoide.", contexto: "Ortopedia" }
+- { id: hernia_disco, termo: "Hérnia de disco", sinonimos: ["protrusão discal", "extrusão discal"], definicao: "Deslocamento do núcleo do disco intervertebral, que pode comprimir uma raiz nervosa.", contexto: "Ortopedia" }
+- { id: radiculopatia, termo: "Radiculopatia", sinonimos: [], definicao: "Compressão ou irritação de uma raiz nervosa, com dor irradiada, formigamento, fraqueza ou reflexo alterado.", contexto: "Ortopedia" }
+- { id: mielopatia, termo: "Mielopatia", sinonimos: [], definicao: "Compressão ou lesão da medula espinhal, com sinais de neurônio motor superior.", contexto: "Ortopedia" }
+- { id: cauda_equina, termo: "Síndrome da cauda equina", sinonimos: ["cauda equina"], definicao: "Compressão das raízes nervosas no fim do canal vertebral, com perda de controle da urina e dormência genital; é urgência.", contexto: "Ortopedia" }
+- { id: estenose_canal, termo: "Estenose do canal", sinonimos: ["estenose lombar", "canal estreito"], definicao: "Estreitamento do canal vertebral, com dor nas pernas ao andar que alivia ao sentar.", contexto: "Ortopedia" }
+- { id: espondilolise_termo, termo: "Espondilólise", sinonimos: [], definicao: "Fratura por estresse da parte interarticular da vértebra.", contexto: "Ortopedia" }
+- { id: espondilolistese, termo: "Espondilolistese", sinonimos: [], definicao: "Escorregamento de uma vértebra sobre a de baixo.", contexto: "Ortopedia" }
+- { id: lombalgia, termo: "Lombalgia", sinonimos: ["dor lombar", "dor nas costas"], definicao: "Dor na região lombar; na maioria das vezes é inespecífica.", contexto: "Ortopedia" }
+- { id: cervicalgia, termo: "Cervicalgia", sinonimos: ["dor cervical", "dor no pescoço"], definicao: "Dor na região do pescoço.", contexto: "Ortopedia" }
+- { id: cifose, termo: "Cifose", sinonimos: ["hipercifose", "corcunda"], definicao: "Curvatura da coluna torácica com convexidade para trás; quando aumentada, hipercifose.", contexto: "Ortopedia" }
+- { id: lordose, termo: "Lordose", sinonimos: [], definicao: "Curvatura das colunas cervical e lombar com convexidade para a frente.", contexto: "Ortopedia" }
+- { id: escoliose, termo: "Escoliose", sinonimos: [], definicao: "Curvatura lateral da coluna com rotação das vértebras, medida pelo ângulo de Cobb.", contexto: "Ortopedia" }
+- { id: angulo_cobb, termo: "Ângulo de Cobb", sinonimos: ["Cobb"], definicao: "Ângulo medido na radiografia que quantifica a escoliose; 10° ou mais define escoliose.", contexto: "Ortopedia" }
+- { id: sacroiliaca, termo: "Articulação sacroilíaca", sinonimos: ["sacroilíaca", "SI"], definicao: "Articulação entre o sacro e o ilíaco, que transmite a carga entre a coluna e as pernas.", contexto: "Ortopedia" }
+- { id: dtm, termo: "DTM", sinonimos: ["disfunção temporomandibular"], definicao: "Conjunto de problemas dos músculos da mastigação e da articulação temporomandibular.", contexto: "Ortopedia" }
+- { id: atm, termo: "ATM", sinonimos: ["articulação temporomandibular"], definicao: "Articulação entre a mandíbula e o crânio, na frente da orelha.", contexto: "Ortopedia" }
+- { id: bruxismo, termo: "Bruxismo", sinonimos: ["ranger os dentes", "apertar os dentes"], definicao: "Hábito de apertar ou ranger os dentes, acordado ou dormindo.", contexto: "Ortopedia" }
+- { id: cefaleia, termo: "Cefaleia", sinonimos: ["dor de cabeça"], definicao: "Dor de cabeça; primária (tensional, enxaqueca) ou secundária a outra causa.", contexto: "Ortopedia" }
+- { id: vppb_termo, termo: "VPPB", sinonimos: ["vertigem posicional paroxística benigna", "labirintite"], definicao: "Vertigem de segundos ao mudar a posição da cabeça, por cristais soltos no labirinto.", contexto: "Ortopedia" }
+- { id: nistagmo, termo: "Nistagmo", sinonimos: [], definicao: "Movimento involuntário e rítmico dos olhos, observado nos testes vestibulares.", contexto: "Ortopedia" }
+- { id: fasciopatia_plantar_termo, termo: "Fasciopatia plantar", sinonimos: ["fascite plantar", "esporão do calcâneo"], definicao: "Dor na inserção da fáscia plantar no calcanhar, pior nos primeiros passos da manhã.", contexto: "Ortopedia" }
+- { id: halux_valgo, termo: "Hálux valgo", sinonimos: ["joanete"], definicao: "Desvio do dedão para fora, com saliência na base.", contexto: "Ortopedia" }
+- { id: pe_plano, termo: "Pé plano", sinonimos: ["pé chato"], definicao: "Arco longitudinal do pé rebaixado.", contexto: "Ortopedia" }
+- { id: pe_cavo, termo: "Pé cavo", sinonimos: [], definicao: "Arco longitudinal do pé aumentado.", contexto: "Ortopedia" }
+- { id: hemartrose, termo: "Hemartrose", sinonimos: [], definicao: "Sangue dentro da articulação, que causa inchaço rápido depois de um trauma.", contexto: "Ortopedia" }
+- { id: ponto_gatilho, termo: "Ponto-gatilho", sinonimos: ["trigger point", "ponto gatilho"], definicao: "Ponto muito sensível numa banda tensa do músculo, que reproduz e irradia a dor.", contexto: "Ortopedia" }
+- { id: sensibilizacao_central, termo: "Sensibilização central", sinonimos: [], definicao: "Aumento da sensibilidade do sistema nervoso à dor, que faz estímulos pequenos doerem mais.", contexto: "Ortopedia" }
+- { id: cinesiofobia, termo: "Cinesiofobia", sinonimos: ["medo de movimento"], definicao: "Medo de se movimentar por receio de dor ou de nova lesão.", contexto: "Ortopedia" }
+- { id: catastrofizacao, termo: "Catastrofização", sinonimos: [], definicao: "Tendência a pensar no pior sobre a dor, ligada a dor mais persistente.", contexto: "Ortopedia" }
+- { id: artroplastia, termo: "Artroplastia", sinonimos: ["prótese articular", "ATJ", "ATQ"], definicao: "Cirurgia que substitui a articulação por uma prótese.", contexto: "Ortopedia" }
+- { id: artroscopia, termo: "Artroscopia", sinonimos: [], definicao: "Cirurgia feita por pequenos cortes, com câmera dentro da articulação.", contexto: "Ortopedia" }
+- { id: protese, termo: "Prótese", sinonimos: [], definicao: "Componente artificial que substitui uma articulação ou um membro.", contexto: "Ortopedia" }
+- { id: exercicio_excentrico, termo: "Exercício excêntrico", sinonimos: ["contração excêntrica"], definicao: "Exercício em que o músculo produz força enquanto alonga, como ao descer devagar.", contexto: "Tratamento" }
+- { id: exercicio_isometrico, termo: "Exercício isométrico", sinonimos: ["contração isométrica"], definicao: "Contração sem movimento da articulação.", contexto: "Tratamento" }
+- { id: cadeia_cinetica, termo: "Cadeia cinética aberta e fechada", sinonimos: ["CCA", "CCF"], definicao: "Na cadeia fechada a extremidade está apoiada (agachamento); na aberta, livre (cadeira extensora).", contexto: "Tratamento" }
+- { id: treino_neuromuscular, termo: "Treino neuromuscular", sinonimos: ["treino proprioceptivo"], definicao: "Exercícios de equilíbrio, controle e reação que melhoram a estabilidade das articulações.", contexto: "Tratamento" }
+- { id: terapia_manual, termo: "Terapia manual", sinonimos: ["mobilização articular", "manipulação"], definicao: "Técnicas aplicadas com as mãos nas articulações e nos tecidos moles.", contexto: "Tratamento" }
+- { id: mobilizacao_neural, termo: "Mobilização neural", sinonimos: ["neurodinâmica"], definicao: "Movimentos que deslizam ou tensionam o nervo para tratar dor de origem neural.", contexto: "Tratamento" }
+- { id: cinesioterapia, termo: "Cinesioterapia", sinonimos: ["exercício terapêutico"], definicao: "Uso do movimento e do exercício como tratamento.", contexto: "Tratamento" }
+- { id: eletroterapia, termo: "Eletroterapia", sinonimos: ["TENS", "corrente elétrica"], definicao: "Uso de correntes elétricas para aliviar a dor ou estimular músculos.", contexto: "Tratamento" }
+- { id: crioterapia, termo: "Crioterapia", sinonimos: ["gelo"], definicao: "Uso do frio para reduzir a dor e o inchaço.", contexto: "Tratamento" }
+- { id: ortese, termo: "Órtese", sinonimos: ["tala", "tornozeleira", "joelheira", "palmilha"], definicao: "Dispositivo externo que apoia, alinha ou protege uma parte do corpo.", contexto: "Tratamento" }
+- { id: carga_progressiva, termo: "Carga progressiva", sinonimos: ["progressão de carga", "sobrecarga progressiva"], definicao: "Aumento gradual da carga do exercício conforme a resposta do tecido e da dor.", contexto: "Tratamento" }
+- { id: educacao_dor, termo: "Educação em dor", sinonimos: ["educação em neurociência da dor"], definicao: "Explicar ao paciente como a dor funciona para reduzir o medo e facilitar o movimento.", contexto: "Tratamento" }
+- { id: avc_termo, termo: "AVC", sinonimos: ["AVE", "derrame", "acidente vascular cerebral"], definicao: "Lesão do cérebro por obstrução (isquêmico) ou ruptura (hemorrágico) de um vaso.", contexto: "Neurologia" }
+- { id: hemiparesia, termo: "Hemiparesia", sinonimos: ["hemiplegia"], definicao: "Fraqueza de um lado do corpo; na hemiplegia, a perda do movimento é total.", contexto: "Neurologia" }
+- { id: neuronio_motor_superior, termo: "Neurônio motor superior", sinonimos: ["NMS", "primeiro neurônio motor"], definicao: "Neurônio do cérebro e da medula; a lesão causa espasticidade, reflexos aumentados e sinal de Babinski.", contexto: "Neurologia" }
+- { id: neuronio_motor_inferior, termo: "Neurônio motor inferior", sinonimos: ["NMI", "segundo neurônio motor"], definicao: "Neurônio que vai da medula ao músculo; a lesão causa fraqueza flácida, atrofia e reflexos diminuídos.", contexto: "Neurologia" }
+- { id: sinal_babinski, termo: "Sinal de Babinski", sinonimos: ["Babinski"], definicao: "Extensão do dedão ao estimular a sola do pé; em adultos, indica lesão do neurônio motor superior.", contexto: "Neurologia" }
+- { id: clonus, termo: "Clônus", sinonimos: [], definicao: "Contrações rítmicas involuntárias ao alongar rapidamente um músculo; sinal de lesão do neurônio motor superior.", contexto: "Neurologia" }
+- { id: tonus, termo: "Tônus muscular", sinonimos: ["tônus"], definicao: "Resistência do músculo ao alongamento passivo, com o paciente relaxado.", contexto: "Neurologia" }
+- { id: espasticidade, termo: "Espasticidade", sinonimos: [], definicao: "Aumento do tônus que depende da velocidade do movimento, após lesão do sistema nervoso central.", contexto: "Neurologia" }
+- { id: hipotonia, termo: "Hipotonia", sinonimos: [], definicao: "Tônus muscular diminuído; o músculo fica mole à mobilização.", contexto: "Neurologia" }
+- { id: rigidez_parkinsoniana, termo: "Rigidez parkinsoniana", sinonimos: ["rigidez em roda denteada"], definicao: "Aumento do tônus igual em toda a amplitude e independente da velocidade, típico do Parkinson.", contexto: "Neurologia" }
+- { id: ataxia, termo: "Ataxia", sinonimos: [], definicao: "Falta de coordenação do movimento, comum nas lesões do cerebelo.", contexto: "Neurologia" }
+- { id: bradicinesia, termo: "Bradicinesia", sinonimos: [], definicao: "Lentidão dos movimentos; é o sinal principal do Parkinson.", contexto: "Neurologia" }
+- { id: tremor, termo: "Tremor", sinonimos: [], definicao: "Movimento oscilatório involuntário; no Parkinson aparece em repouso.", contexto: "Neurologia" }
+- { id: congelamento_marcha, termo: "Congelamento da marcha", sinonimos: ["freezing"], definicao: "Bloqueio súbito da marcha, como se os pés colassem no chão, no Parkinson.", contexto: "Neurologia" }
+- { id: marcha_ceifante, termo: "Marcha ceifante", sinonimos: ["marcha hemiparética"], definicao: "Marcha em que a perna afetada faz um semicírculo para fora, comum depois do AVC.", contexto: "Neurologia" }
+- { id: marcha_festinante, termo: "Marcha festinante", sinonimos: [], definicao: "Passos curtos que vão acelerando, com o tronco para a frente, típica do Parkinson.", contexto: "Neurologia" }
+- { id: heminegligencia, termo: "Heminegligência", sinonimos: ["negligência unilateral"], definicao: "Desatenção a um lado do corpo ou do espaço, geralmente o esquerdo após AVC à direita.", contexto: "Neurologia" }
+- { id: afasia, termo: "Afasia", sinonimos: [], definicao: "Alteração da linguagem (falar ou compreender) depois de lesão cerebral.", contexto: "Neurologia" }
+- { id: disfagia, termo: "Disfagia", sinonimos: [], definicao: "Dificuldade para engolir, que aumenta o risco de aspiração.", contexto: "Neurologia" }
+- { id: ombro_hemiplegico, termo: "Ombro doloroso do hemiplégico", sinonimos: ["subluxação do ombro no AVC"], definicao: "Dor no ombro do lado afetado depois do AVC, ligada a subluxação, espasticidade e manuseio inadequado.", contexto: "Neurologia" }
+- { id: contencao_induzida, termo: "Terapia por contenção induzida", sinonimos: ["TCI", "CIMT"], definicao: "Restringir o braço bom para forçar o uso do braço afetado, com treino intenso.", contexto: "Neurologia" }
+- { id: classificacao_asia, termo: "Classificação ASIA", sinonimos: ["AIS", "escala ASIA"], definicao: "Classificação da lesão medular de A (completa) a E (normal), pela sensibilidade e pela força.", contexto: "Neurologia" }
+- { id: disreflexia_autonomica, termo: "Disreflexia autonômica", sinonimos: ["disreflexia"], definicao: "Subida perigosa da pressão em lesão medular em T6 ou acima, desencadeada por estímulo abaixo da lesão, como a bexiga cheia.", contexto: "Neurologia" }
+- { id: hipotensao_ortostatica, termo: "Hipotensão ortostática", sinonimos: [], definicao: "Queda da pressão ao ficar em pé (20 mmHg na sistólica ou 10 na diastólica), com tontura.", contexto: "Neurologia" }
+- { id: lesao_pressao, termo: "Lesão por pressão", sinonimos: ["escara", "úlcera de pressão"], definicao: "Ferida na pele por pressão prolongada, comum em sacro, ísquios e calcanhares.", contexto: "Neurologia" }
+- { id: concussao_termo, termo: "Concussão", sinonimos: ["TCE leve"], definicao: "Lesão cerebral leve por trauma, com dor de cabeça, tontura e dificuldade de concentração.", contexto: "Neurologia" }
+- { id: gmfcs, termo: "GMFCS", sinonimos: ["sistema de classificação da função motora grossa"], definicao: "Classificação em 5 níveis da mobilidade de crianças com paralisia cerebral.", contexto: "Pediatria" }
+- { id: marcos_motores, termo: "Marcos do desenvolvimento motor", sinonimos: ["marcos motores"], definicao: "Habilidades motoras esperadas em cada idade, como sentar, engatinhar e andar.", contexto: "Pediatria" }
+- { id: idade_corrigida, termo: "Idade corrigida", sinonimos: [], definicao: "Idade do prematuro descontando as semanas que faltaram para 40 semanas de gestação; usada até cerca de 2 anos.", contexto: "Pediatria" }
+- { id: plagiocefalia, termo: "Plagiocefalia", sinonimos: ["cabeça achatada"], definicao: "Achatamento assimétrico do crânio do bebê, muitas vezes associado ao torcicolo.", contexto: "Pediatria" }
+- { id: ponseti, termo: "Método de Ponseti", sinonimos: ["Ponseti"], definicao: "Tratamento do pé torto congênito com gessos seriados, tenotomia do Aquiles e órtese de abdução.", contexto: "Pediatria" }
+- { id: dispneia, termo: "Dispneia", sinonimos: ["falta de ar"], definicao: "Sensação de falta de ar ou de dificuldade para respirar.", contexto: "Cardiorrespiratória" }
+- { id: spo2, termo: "SpO₂", sinonimos: ["saturação", "oximetria"], definicao: "Saturação de oxigênio no sangue medida pelo oxímetro de pulso.", contexto: "Cardiorrespiratória" }
+- { id: frequencia_cardiaca, termo: "FC", sinonimos: ["frequência cardíaca", "pulso"], definicao: "Número de batimentos do coração por minuto.", contexto: "Cardiorrespiratória" }
+- { id: frequencia_respiratoria, termo: "FR", sinonimos: ["frequência respiratória"], definicao: "Número de respirações por minuto.", contexto: "Cardiorrespiratória" }
+- { id: pressao_arterial, termo: "PA", sinonimos: ["pressão arterial"], definicao: "Pressão do sangue nas artérias, em mmHg (sistólica/diastólica).", contexto: "Cardiorrespiratória" }
+- { id: fc_maxima, termo: "Frequência cardíaca máxima", sinonimos: ["FCmáx"], definicao: "Maior FC alcançável no esforço; estimada por 220 menos a idade.", contexto: "Cardiorrespiratória" }
+- { id: vo2_pico, termo: "VO₂ pico", sinonimos: ["VO2 máx", "consumo máximo de oxigênio"], definicao: "Maior consumo de oxigênio no esforço; mede a capacidade aeróbica.", contexto: "Cardiorrespiratória" }
+- { id: reabilitacao_pulmonar_termo, termo: "Reabilitação pulmonar", sinonimos: [], definicao: "Programa de exercício, educação e autocuidado para doenças respiratórias crônicas.", contexto: "Cardiorrespiratória" }
+- { id: reabilitacao_cardiaca_termo, termo: "Reabilitação cardíaca", sinonimos: [], definicao: "Programa de exercício e controle dos fatores de risco após eventos ou cirurgias do coração.", contexto: "Cardiorrespiratória" }
+- { id: dpoc_termo, termo: "DPOC", sinonimos: ["enfisema", "bronquite crônica"], definicao: "Doença pulmonar crônica com obstrução do fluxo de ar, geralmente ligada ao cigarro.", contexto: "Cardiorrespiratória" }
+- { id: exacerbacao, termo: "Exacerbação", sinonimos: [], definicao: "Piora aguda dos sintomas de uma doença crônica, como a DPOC ou a asma.", contexto: "Cardiorrespiratória" }
+- { id: broncoespasmo, termo: "Broncoespasmo", sinonimos: [], definicao: "Estreitamento dos brônquios, com chiado e falta de ar.", contexto: "Cardiorrespiratória" }
+- { id: ausculta_pulmonar, termo: "Ausculta pulmonar", sinonimos: ["ausculta"], definicao: "Escuta dos sons respiratórios com o estetoscópio.", contexto: "Cardiorrespiratória" }
+- { id: atelectasia, termo: "Atelectasia", sinonimos: [], definicao: "Colapso de parte do pulmão, comum depois de cirurgias e em pacientes acamados.", contexto: "Cardiorrespiratória" }
+- { id: treino_inspiratorio, termo: "Treino muscular inspiratório", sinonimos: ["TMI"], definicao: "Exercício com carga para fortalecer os músculos da inspiração.", contexto: "Cardiorrespiratória" }
+- { id: classe_nyha, termo: "Classe NYHA", sinonimos: ["NYHA"], definicao: "Classificação funcional da insuficiência cardíaca de I (sem limitação) a IV (sintomas em repouso).", contexto: "Cardiorrespiratória" }
+- { id: ventilacao_mecanica, termo: "Ventilação mecânica", sinonimos: ["VM", "respirador"], definicao: "Suporte da respiração por aparelho, por tubo ou traqueostomia.", contexto: "Cardiorrespiratória" }
+- { id: fraqueza_uti, termo: "Fraqueza adquirida na UTI", sinonimos: [], definicao: "Fraqueza generalizada que aparece durante a internação na UTI; soma MRC menor que 48.", contexto: "Cardiorrespiratória" }
+- { id: mal_estar_pos_esforco, termo: "Mal-estar pós-esforço", sinonimos: ["PEM"], definicao: "Piora dos sintomas 12 a 48 horas depois de um esforço, comum na COVID longa; exige ajustar a atividade.", contexto: "Cardiorrespiratória" }
+- { id: tc6m_termo, termo: "TC6M", sinonimos: ["teste de caminhada de 6 minutos", "6MWT"], definicao: "Distância que a pessoa anda em 6 minutos; mede a capacidade funcional de exercício.", contexto: "Cardiorrespiratória" }
+- { id: assoalho_pelvico, termo: "Assoalho pélvico", sinonimos: ["períneo"], definicao: "Conjunto de músculos que sustentam os órgãos pélvicos e ajudam a controlar a urina e as fezes.", contexto: "Saúde pélvica" }
+- { id: tmap, termo: "TMAP", sinonimos: ["treino dos músculos do assoalho pélvico", "exercícios de Kegel"], definicao: "Treino de contração dos músculos do assoalho pélvico; primeira linha na incontinência de esforço.", contexto: "Saúde pélvica" }
+- { id: iue_termo, termo: "IUE", sinonimos: ["incontinência urinária de esforço"], definicao: "Perda de urina ao tossir, espirrar, rir ou fazer esforço.", contexto: "Saúde pélvica" }
+- { id: urgencia_miccional, termo: "Urgência miccional", sinonimos: ["bexiga hiperativa"], definicao: "Vontade súbita e difícil de segurar de urinar.", contexto: "Saúde pélvica" }
+- { id: nocturia, termo: "Noctúria", sinonimos: [], definicao: "Acordar à noite para urinar.", contexto: "Saúde pélvica" }
+- { id: diario_miccional_termo, termo: "Diário miccional", sinonimos: [], definicao: "Registro, por alguns dias, das micções, das perdas e dos líquidos ingeridos.", contexto: "Saúde pélvica" }
+- { id: prolapso_termo, termo: "Prolapso de órgãos pélvicos", sinonimos: ["bexiga caída", "prolapso genital"], definicao: "Descida da bexiga, do útero ou do reto pela vagina.", contexto: "Saúde pélvica" }
+- { id: diastase_retos, termo: "Diástase dos retos abdominais", sinonimos: ["diástase"], definicao: "Afastamento dos músculos retos do abdome, comum na gestação e no pós-parto.", contexto: "Saúde pélvica" }
+- { id: dispareunia, termo: "Dispareunia", sinonimos: [], definicao: "Dor na relação sexual.", contexto: "Saúde pélvica" }
+- { id: puerperio, termo: "Puerpério", sinonimos: ["pós-parto"], definicao: "Período de cerca de 6 semanas depois do parto.", contexto: "Saúde pélvica" }
+- { id: tecnica_travar, termo: "Técnica de travar (knack)", sinonimos: ["knack"], definicao: "Contrair o assoalho pélvico antes e durante a tosse ou o esforço para evitar perda de urina.", contexto: "Saúde pélvica" }
+- { id: sarcopenia_termo, termo: "Sarcopenia", sinonimos: [], definicao: "Perda de força e de massa muscular ligada ao envelhecimento.", contexto: "Geriatria" }
+- { id: fragilidade_termo, termo: "Fragilidade", sinonimos: ["idoso frágil"], definicao: "Vulnerabilidade a estressores, com perda de peso, exaustão, lentidão, fraqueza e pouca atividade.", contexto: "Geriatria" }
+- { id: polifarmacia, termo: "Polifarmácia", sinonimos: [], definicao: "Uso de muitos medicamentos ao mesmo tempo (geralmente 5 ou mais), que aumenta o risco de quedas.", contexto: "Geriatria" }
+- { id: delirium, termo: "Delirium", sinonimos: ["estado confusional agudo"], definicao: "Confusão aguda que oscila ao longo do dia, comum em idosos internados.", contexto: "Geriatria" }
+- { id: avd, termo: "AVD", sinonimos: ["atividades de vida diária", "ABVD"], definicao: "Atividades básicas de autocuidado, como tomar banho, vestir-se e comer.", contexto: "Geriatria" }
+- { id: aivd, termo: "AIVD", sinonimos: ["atividades instrumentais de vida diária"], definicao: "Atividades mais complexas, como fazer compras, cozinhar e cuidar das finanças.", contexto: "Geriatria" }
+- { id: tug_termo, termo: "TUG", sinonimos: ["Timed Up and Go"], definicao: "Tempo para levantar, andar 3 m, virar, voltar e sentar; mede a mobilidade e o risco de queda.", contexto: "Geriatria" }
+- { id: sentar_levantar, termo: "Teste de sentar e levantar", sinonimos: ["sit-to-stand", "5 vezes sentar e levantar"], definicao: "Tempo ou número de vezes que a pessoa senta e levanta da cadeira sem usar os braços; mede a força das pernas.", contexto: "Geriatria" }
+- { id: imobilismo, termo: "Síndrome do imobilismo", sinonimos: ["imobilismo", "descondicionamento"], definicao: "Perda de força, de mobilidade e de função causada pelo repouso prolongado no leito.", contexto: "Geriatria" }
