@@ -1,0 +1,17 @@
+id: prolapso_genital
+area: pelvica
+nome: "Prolapso de órgãos pélvicos"
+sinonimos: ["prolapso", "prolapso genital", "bexiga caída", "prolapso uterino"]
+seguranca:
+  - "Prolapso que não volta, com feridas ou sangramento: encaminhe ao ginecologista"
+  - "Dificuldade para esvaziar a bexiga ou infecções urinárias de repetição: encaminhe"
+  - "Exame intracavitário só com consentimento explícito, explicação prévia e competência ou supervisão adequadas"
+etapas:
+  - { id: sintomas, titulo: "Sintomas", tipo: checklist, itens: ["Sensação de bola ou peso na vagina", "Piora no fim do dia ou ao ficar muito tempo em pé", "Dificuldade para urinar ou evacuar"] }
+  - { id: forca_assoalho, titulo: "Força do assoalho pélvico", tipo: escala, escala: oxford_modificada }
+  - { id: fatores, titulo: "Fatores de piora", tipo: checklist, itens: ["Constipação e esforço para evacuar", "Tosse crônica", "Levantar peso com frequência"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Aprender a contração correta e a proteger o assoalho pélvico nos esforços" }
+  - { fase: "Longo prazo", texto: "Menos sintomas de prolapso com treino regular" }
+conduta:
+  - { id: tmap_prolapso, descricao: "Treino individualizado do assoalho pélvico, em atendimento individual, foi eficaz para melhorar os sintomas de prolapso.", pmids: ["24290404"] }

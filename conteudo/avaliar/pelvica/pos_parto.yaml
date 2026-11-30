@@ -1,0 +1,18 @@
+id: pos_parto
+area: pelvica
+nome: "Pós-parto"
+sinonimos: ["pós-parto", "puerpério", "puérpera"]
+seguranca:
+  - "Sangramento intenso, febre, dor ou vermelhidão na cicatriz, ou dor e inchaço na panturrilha: encaminhe ao médico"
+  - "Tristeza intensa, desesperança ou pensamentos de se machucar: encaminhe com urgência para avaliação"
+  - "Exame intracavitário só com consentimento explícito, explicação prévia e competência ou supervisão adequadas"
+etapas:
+  - { id: parto, titulo: "Parto", tipo: checklist, itens: ["Tipo de parto (vaginal, fórceps, cesariana)", "Laceração ou episiotomia", "Semanas desde o parto"] }
+  - { id: queixas, titulo: "Queixas", tipo: checklist, itens: ["Perda de urina ou de gases e fezes", "Dor na relação sexual", "Sensação de peso na vagina", "Dor lombar ou pélvica"] }
+  - { id: diastase, titulo: "Diástase dos retos", tipo: medida, medida: { rotulo: "Distância entre os músculos retos acima do umbigo", unidade: "cm" } }
+  - { id: forca_assoalho, titulo: "Força do assoalho pélvico", tipo: escala, escala: oxford_modificada }
+objetivos:
+  - { fase: "Primeiras semanas", texto: "Recuperação, controle da dor e contração do assoalho pélvico" }
+  - { fase: "Após a liberação médica", texto: "Fortalecimento progressivo e retorno gradual ao exercício" }
+conduta:
+  - { id: tmap_pos_parto, descricao: "Ainda há incerteza sobre o efeito do TMAP para tratar a incontinência no pós-parto, ao contrário da meia-idade; o efeito pode ser maior com abordagem direcionada a quem tem sintomas.", pmids: ["32378735"] }
