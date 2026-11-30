@@ -9,6 +9,7 @@ import { exigirOrganizacao } from "@/lib/organizacao";
 import { rotulos } from "@/lib/segmento";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { atendimentosDoPeriodo, lembretesDeAmanha, pedidosDeRemarcacao } from "./agenda/acoes";
+import { atendimentosPendentesDeEvolucao } from "./prontuario/acoes";
 import { TelaHoje } from "./TelaHoje";
 
 async function ConteudoHoje() {
@@ -19,12 +20,13 @@ async function ConteudoHoje() {
   const hoje = hojeSP(agora);
   const amanha = somarDias(hoje, 1);
 
-  const [{ count }, atendimentos, lembretes, pedidos, modelos] = await Promise.all([
+  const [{ count }, atendimentos, lembretes, pedidos, modelos, pendentes] = await Promise.all([
     supabase.from("pacientes").select("id", { count: "exact", head: true }).eq("ativo", true),
     atendimentosDoPeriodo(hoje, hoje),
     lembretesDeAmanha(amanha),
     pedidosDeRemarcacao(),
     modelosDaOrganizacao(),
+    atendimentosPendentesDeEvolucao(),
   ]);
 
   return (
@@ -39,6 +41,7 @@ async function ConteudoHoje() {
       lembretesAmanha={lembretes}
       dataAmanha={amanha}
       pedidosRemarcacao={pedidos}
+      pendenciasEvolucao={pendentes.map((a) => ({ id: a.id, paciente: a.paciente.nome }))}
       modelos={modelos}
     />
   );

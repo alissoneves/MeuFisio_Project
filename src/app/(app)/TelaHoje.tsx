@@ -25,6 +25,8 @@ type Props = {
   lembretesAmanha?: { id: string; nome: string }[];
   dataAmanha?: string;
   pedidosRemarcacao?: number;
+  /** Atendimentos realizados sem evolução assinada, do mais antigo ao mais recente. */
+  pendenciasEvolucao?: { id: string; paciente: string }[];
   modelos?: Record<TipoMensagem, string>;
 };
 
@@ -42,6 +44,7 @@ export function TelaHoje({
   lembretesAmanha = [],
   dataAmanha,
   pedidosRemarcacao = 0,
+  pendenciasEvolucao = [],
   modelos = MODELOS_PADRAO,
 }: Props) {
   const um = totalPessoas === 1;
@@ -125,7 +128,7 @@ export function TelaHoje({
         </section>
       )}
 
-      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 ? (
+      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 ? (
         <section className="cartao" aria-label="Pendências">
           {lembretesAmanha.length > 0 ? (
             <div className="pendencia">
@@ -134,6 +137,16 @@ export function TelaHoje({
               </span>
               <Link className="botao-whats" href={`/agenda?d=${dataAmanha ?? ""}&v=dia`}>
                 Enviar
+              </Link>
+            </div>
+          ) : null}
+          {pendenciasEvolucao.length > 0 ? (
+            <div className="pendencia">
+              <span>
+                {pendenciasEvolucao.length} {plural(pendenciasEvolucao.length, "evolução", "evoluções")} para assinar
+              </span>
+              <Link className="botao-secundario" href={`/agenda/${pendenciasEvolucao[0].id}/evolucao`}>
+                Registrar
               </Link>
             </div>
           ) : null}

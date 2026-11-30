@@ -130,4 +130,26 @@ describe("TelaHoje com atendimentos", () => {
     render(<TelaHoje {...comAgenda} atendimentos={[atendimento({ status: "realizado", inicio: "2026-12-01T11:00:00Z" })]} />);
     expect(screen.queryByRole("link", { name: /Iniciar/ })).not.toBeInTheDocument();
   });
+
+  it("sem pendência de evolução não mostra o aviso", () => {
+    render(<TelaHoje {...comAgenda} pendenciasEvolucao={[]} />);
+    expect(screen.queryByText(/para assinar/)).not.toBeInTheDocument();
+  });
+
+  it("pendências de evolução no singular e no plural, com link para a mais antiga", () => {
+    const { rerender } = render(<TelaHoje {...comAgenda} pendenciasEvolucao={[{ id: "a1", paciente: "Lourdes Pereira" }]} />);
+    expect(screen.getByText("1 evolução para assinar")).toBeInTheDocument();
+    rerender(
+      <TelaHoje
+        {...comAgenda}
+        pendenciasEvolucao={[
+          { id: "a1", paciente: "Lourdes Pereira" },
+          { id: "a2", paciente: "Marta" },
+          { id: "a3", paciente: "Carla" },
+        ]}
+      />,
+    );
+    expect(screen.getByText("3 evoluções para assinar")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Registrar" })).toHaveAttribute("href", "/agenda/a1/evolucao");
+  });
 });

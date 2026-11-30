@@ -16,7 +16,9 @@ import {
 import { rotulos } from "@/lib/segmento";
 import { descreverData } from "@/lib/whatsapp";
 import { atendimentosDoPaciente } from "../../agenda/acoes";
+import { evolucoesDoPaciente } from "../../prontuario/acoes";
 import { arquivarPaciente, obterPaciente, reativarPaciente } from "../acoes";
+import { AbaProntuario } from "./AbaProntuario";
 import { BotaoArquivar } from "./BotaoArquivar";
 
 const ABAS = [
@@ -150,7 +152,8 @@ async function Ficha({
 
       {aba === "resumo" ? <Resumo p={paciente} /> : null}
       {aba === "agenda" ? <AbaAgenda pacienteId={id} /> : null}
-      {aba !== "resumo" && aba !== "agenda" ? <p className="vazio">Disponível em breve.</p> : null}
+      {aba === "prontuario" ? <AbaProntuario evolucoes={await evolucoesDoPaciente(id)} /> : null}
+      {aba !== "resumo" && aba !== "agenda" && aba !== "prontuario" ? <p className="vazio">Disponível em breve.</p> : null}
 
       {paciente.ativo ? (
         <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />
