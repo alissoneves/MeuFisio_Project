@@ -186,4 +186,21 @@ describe("TelaHoje com atendimentos", () => {
     render(<TelaHoje {...comAgenda} respostasQuestionarios={[]} />);
     expect(screen.queryByText(/respondeu a/)).not.toBeInTheDocument();
   });
+
+  it("alerta de exercícios: sem registro há 7 dias e dor subindo, com link para a aba do paciente", () => {
+    render(
+      <TelaHoje
+        {...comAgenda}
+        alertasExercicios={[
+          { programaId: "g1", pacienteId: "p1", paciente: "Maria Souza", tipo: "sem_registro" },
+          { programaId: "g2", pacienteId: "p2", paciente: "João Lima", tipo: "dor_subiu" },
+        ]}
+      />,
+    );
+    expect(screen.getByText("Maria Souza está há 7 dias sem registrar os exercícios")).toBeInTheDocument();
+    expect(screen.getByText("João Lima: a dor subiu na última semana")).toBeInTheDocument();
+    const links = screen.getAllByRole("link", { name: "Ver" });
+    expect(links[0]).toHaveAttribute("href", "/pacientes/p1?aba=exercicios");
+    expect(links[1]).toHaveAttribute("href", "/pacientes/p2?aba=exercicios");
+  });
 });

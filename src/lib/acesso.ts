@@ -5,7 +5,7 @@ export type EstadoAcesso = {
   temOrganizacao: boolean;
 };
 
-const ROTAS_PUBLICAS = ["/entrar", "/cadastrar", "/recuperar", "/auth/confirmar", "/termos", "/privacidade", "/c", "/q"];
+const ROTAS_PUBLICAS = ["/entrar", "/cadastrar", "/recuperar", "/auth/confirmar", "/termos", "/privacidade", "/c", "/q", "/p"];
 
 function ehPublica(caminho: string): boolean {
   return ROTAS_PUBLICAS.some((r) => caminho === r || caminho.startsWith(`${r}/`));

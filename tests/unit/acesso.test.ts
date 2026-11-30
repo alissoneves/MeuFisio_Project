@@ -57,6 +57,12 @@ describe("link público de confirmação", () => {
     expect(destinoDeAcesso(anonimo, "/qx")).toBe("/entrar");
   });
 
+  it("/p/... (programa de exercícios do paciente) é público e /px não", () => {
+    expect(destinoDeAcesso(anonimo, "/p/abc")).toBeNull();
+    expect(destinoDeAcesso({ ...completo, temOrganizacao: false }, "/p/abc")).toBeNull();
+    expect(destinoDeAcesso(anonimo, "/px")).toBe("/entrar");
+  });
+
   it("/c/... é público: anônimo e logado sem organização seguem sem redirecionar", () => {
     expect(destinoDeAcesso(anonimo, "/c/abc")).toBeNull();
     expect(destinoDeAcesso({ ...completo, temOrganizacao: false }, "/c/abc")).toBeNull();

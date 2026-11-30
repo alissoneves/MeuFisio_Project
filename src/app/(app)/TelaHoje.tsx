@@ -29,6 +29,8 @@ type Props = {
   /** Atendimentos realizados sem evolução assinada, do mais antigo ao mais recente. */
   pendenciasEvolucao?: { id: string; paciente: string }[];
   /** Questionários que pacientes responderam na última semana. */
+  /** Programas de exercícios com 7 dias sem registro ou dor subindo. */
+  alertasExercicios?: { programaId: string; pacienteId: string; paciente: string; tipo: "sem_registro" | "dor_subiu" }[];
   respostasQuestionarios?: { id: string; paciente: string; escala: string; total: number; antes: number | null }[];
   /** Receitas abertas com vencimento antes de hoje. */
   atrasoFinanceiro?: { quantidade: number; total: number };
@@ -51,6 +53,7 @@ export function TelaHoje({
   pedidosRemarcacao = 0,
   pendenciasEvolucao = [],
   respostasQuestionarios = [],
+  alertasExercicios = [],
   atrasoFinanceiro = { quantidade: 0, total: 0 },
   modelos = MODELOS_PADRAO,
 }: Props) {
@@ -135,7 +138,7 @@ export function TelaHoje({
         </section>
       )}
 
-      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 || atrasoFinanceiro.quantidade > 0 || respostasQuestionarios.length > 0 ? (
+      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 || atrasoFinanceiro.quantidade > 0 || respostasQuestionarios.length > 0 || alertasExercicios.length > 0 ? (
         <section className="cartao" aria-label="Pendências">
           {lembretesAmanha.length > 0 ? (
             <div className="pendencia">
@@ -157,6 +160,18 @@ export function TelaHoje({
               </Link>
             </div>
           ) : null}
+          {alertasExercicios.map((a) => (
+            <div className="pendencia" key={a.programaId}>
+              <span>
+                {a.tipo === "sem_registro"
+                  ? `${a.paciente} está há 7 dias sem registrar os exercícios`
+                  : `${a.paciente}: a dor subiu na última semana`}
+              </span>
+              <Link className="botao-secundario" href={`/pacientes/${a.pacienteId}?aba=exercicios`}>
+                Ver
+              </Link>
+            </div>
+          ))}
           {respostasQuestionarios.map((r) => (
             <div className="pendencia" key={r.id}>
               <span>{`${r.paciente} respondeu a ${r.escala}: ${r.total}${r.antes !== null ? ` (antes ${r.antes})` : ""}`}</span>

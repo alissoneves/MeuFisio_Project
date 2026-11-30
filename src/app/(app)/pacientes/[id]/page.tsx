@@ -26,6 +26,9 @@ import { primeiroNome } from "@/lib/whatsapp";
 import { registrarMensagem } from "../../agenda/acoes";
 import { avaliacoesDoPaciente, criarQuestionario } from "../../avaliacoes/acoes";
 import { AbaAvaliacoes } from "./AbaAvaliacoes";
+import { hojeSP } from "@/lib/agenda";
+import { criarLinkPrograma, encerrarPrograma, programasDoPaciente } from "../../exercicios/acoes";
+import { AbaExercicios } from "./AbaExercicios";
 import { AbaFinanceiro } from "./AbaFinanceiro";
 import { AbaProntuario } from "./AbaProntuario";
 import { BotaoArquivar } from "./BotaoArquivar";
@@ -56,6 +59,23 @@ async function Avaliacoes({ paciente }: { paciente: Paciente }) {
       escalas={escalas.map((e) => ({ id: e.id, nome: e.nome, paciente: ESCALAS_PACIENTE.includes(e.id) }))}
       criar={criarQuestionario}
       registrar={registrarMensagem}
+    />
+  );
+}
+
+async function Exercicios({ paciente }: { paciente: Paciente }) {
+  const [programas, modelos] = await Promise.all([programasDoPaciente(paciente.id), modelosDaOrganizacao()]);
+  return (
+    <AbaExercicios
+      pacienteId={paciente.id}
+      telefone={paciente.telefone}
+      primeiroNome={primeiroNome(paciente.nome)}
+      modelo={modelos.exercicios}
+      hoje={hojeSP(new Date())}
+      programas={programas}
+      criarLink={criarLinkPrograma}
+      registrar={registrarMensagem}
+      encerrar={encerrarPrograma}
     />
   );
 }
@@ -190,8 +210,9 @@ async function Ficha({
       {aba === "agenda" ? <AbaAgenda pacienteId={id} /> : null}
       {aba === "prontuario" ? <AbaProntuario evolucoes={await evolucoesDoPaciente(id)} /> : null}
       {aba === "avaliacoes" ? <Avaliacoes paciente={paciente} /> : null}
+      {aba === "exercicios" ? <Exercicios paciente={paciente} /> : null}
       {aba === "financeiro" ? <Financeiro pacienteId={id} /> : null}
-      {!["resumo", "agenda", "prontuario", "avaliacoes", "financeiro"].includes(aba) ? <p className="vazio">Disponível em breve.</p> : null}
+      {!["resumo", "agenda", "prontuario", "avaliacoes", "exercicios", "financeiro"].includes(aba) ? <p className="vazio">Disponível em breve.</p> : null}
 
       {paciente.ativo ? (
         <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />

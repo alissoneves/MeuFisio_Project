@@ -7,7 +7,7 @@ import { NavApp } from "@/components/NavApp";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { usuarioComPapel } from "@/lib/papel";
 
-const EM_BREVE = ["Exercícios", "Avaliações", "Relatórios"];
+const EM_BREVE = ["Relatórios"];
 
 async function LinkTurmas() {
   await connection(); // segmento da organização: só na requisição
@@ -59,6 +59,9 @@ export default function PaginaMais() {
             ))}
             <li>
               <Link href="/financeiro">Financeiro</Link>
+            </li>
+            <li>
+              <Link href="/exercicios">Exercícios</Link>
             </li>
             <Suspense fallback={null}>
               <LinkTurmas />

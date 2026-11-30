@@ -188,3 +188,21 @@ export function alertasDoPrograma(entrada: {
   const dorSubiu = mediaAtual !== null && mediaAnterior !== null && mediaAtual - mediaAnterior >= 2;
   return { semRegistro, dorSubiu, mediaAtual, mediaAnterior };
 }
+
+const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+
+/** "3 séries de 10 repetições · 2 kg", "30 segundos", "3 séries de 30 segundos". */
+export function descreverPrescricao(i: { series: number | null; repeticoes: number | null; tempo_seg: number | null; carga: string | null }): string {
+  let base: string;
+  if (i.tempo_seg !== null) {
+    const tempo = plural(i.tempo_seg, "segundo", "segundos");
+    base = i.series !== null ? `${plural(i.series, "série", "séries")} de ${tempo}` : tempo;
+  } else if (i.series !== null && i.repeticoes !== null) {
+    base = `${plural(i.series, "série", "séries")} de ${plural(i.repeticoes, "repetição", "repetições")}`;
+  } else if (i.series !== null) {
+    base = plural(i.series, "série", "séries");
+  } else {
+    base = plural(i.repeticoes ?? 0, "repetição", "repetições");
+  }
+  return i.carga ? `${base} · ${i.carga}` : base;
+}
