@@ -27,10 +27,11 @@ const emailsCriados: string[] = [];
 const codigosCriados: string[] = [];
 
 /** Agenda uma visita de hoje, abre o atendimento e marca como realizado. */
-async function agendarERealizar(page: Page, hoje: string, hora: string, valor: string | null) {
+async function agendarERealizar(page: Page, hoje: string, hora: string, valor: string | null, tipo?: string) {
   await page.goto(`/agenda/novo?d=${hoje}`);
   await page.getByLabel("Paciente").selectOption({ label: "Lourdes Pereira" });
   await page.getByLabel("Hora").fill(hora);
+  if (tipo) await page.getByLabel("Tipo").selectOption({ label: tipo });
   if (valor) await page.getByLabel("Valor (R$)").fill(valor);
   await page.getByRole("button", { name: "Agendar visita" }).click();
   await page.waitForURL(/\/agenda\?d=/);
@@ -158,12 +159,19 @@ test.describe("financeiro", () => {
     await expect(page.getByText("1 de 3 sessões")).toBeVisible();
     await expect(page.getByText(/A receber: R\$\s200,00/)).toBeVisible();
 
-    // 7. Cobrança no WhatsApp com o valor em aberto.
+    // 7. Cobrança no WhatsApp: as parcelas futuras do pacote não são cobradas, só o vencido.
+    await page.goto("/financeiro/a-receber");
+    await expect(page.getByText("Nada vencido ainda.")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Cobrar no WhatsApp" })).toHaveCount(0);
+    // Avaliação não consome o pacote: com valor, gera a receber já vencido (hoje).
+    await agendarERealizar(page, hoje, "11:00", "50,00", "Avaliação");
+    await expect(page.getByText(/Lançado a receber: R\$\s50,00/)).toBeVisible();
     await page.goto("/financeiro/a-receber");
     const cobrar = page.getByRole("link", { name: "Cobrar no WhatsApp" });
     const href = (await cobrar.getAttribute("href"))!;
     expect(href.startsWith("https://wa.me/5511987654321?text=")).toBe(true);
-    expect(decodeURIComponent(href)).toMatch(/200,00/);
+    expect(decodeURIComponent(href)).toMatch(/50,00/);
+    expect(decodeURIComponent(href)).not.toMatch(/250,00|200,00/);
 
     // 8. Caixa do dia: entradas (120 + 100), saída (40) e fechamento.
     await page.goto(`/financeiro/caixa?d=${hoje}`);

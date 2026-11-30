@@ -9,6 +9,7 @@ const estado = vi.hoisted(() => ({
   registrar: vi.fn(),
 }));
 
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next/navigation", () => ({
   redirect: (destino: string) => {
     throw new Error(`REDIRECT:${destino}`);
@@ -57,6 +58,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
         lt: filtro("lt"),
         order: filtro("order"),
         limit: filtro("limit"),
+        range: filtro("range"),
         single: terminal,
         maybeSingle: terminal,
         then: (ok: (v: unknown) => unknown) => terminal().then(ok),
@@ -71,6 +73,7 @@ import {
   cancelarLancamento,
   categorias,
   criarLancamento,
+  desativarPacote,
   desfazerPagamento,
   financeiroDoAtendimento,
   lancamentosDoPeriodo,
@@ -256,6 +259,32 @@ describe("consultas", () => {
     expect(String(ou![1])).toContain("pago_em.lte.2026-12-31");
   });
 
+  it("lancamentosDoPeriodo pagina de 1000 em 1000 para não truncar os mais recentes", async () => {
+    const linha = (id: string) => ({ id, tipo: "receita", descricao: "x", valor: "1", vencimento: "2026-12-01", pago_em: null, forma: null, cancelado_em: null });
+    estado.fila.lancamentos = [
+      { data: Array.from({ length: 1000 }, (_, i) => linha(`a${i}`)) },
+      { data: [linha("z1"), linha("z2")] },
+    ];
+    const r = await lancamentosDoPeriodo("2026-12-01", "2026-12-31");
+    expect(r).toHaveLength(1002);
+    const consultas = ops("lancamentos", "select");
+    expect(consultas).toHaveLength(2);
+    expect(consultas[0].filtros).toContainEqual(["range", 0, 999]);
+    expect(consultas[1].filtros).toContainEqual(["range", 1000, 1999]);
+    expect(consultas[0].filtros).toContainEqual(["order", "id"]);
+  });
+
+  it("aReceberPorPaciente separa o vencido (até hoje) do que ainda vai vencer", async () => {
+    const linha = (id: string, valor: string, vencimento: string) => ({
+      id, tipo: "receita", descricao: "Pacote", valor, vencimento, pago_em: null, forma: null, cancelado_em: null,
+      paciente_id: "p1", pacientes: { id: "p1", nome: "Nome", telefone: null },
+    });
+    estado.fila.lancamentos = [{ data: [linha("a", "100", "2000-01-01"), linha("b", "100", "2999-12-31")] }];
+    const [p1] = await aReceberPorPaciente();
+    expect(p1.total).toBe(200);
+    expect(p1.vencido).toBe(100);
+  });
+
   it("aReceberPorPaciente agrupa, soma sem erro de centavos e marca o atraso", async () => {
     const linha = (id: string, paciente: string, valor: string, vencimento: string) => ({
       id, tipo: "receita", descricao: "Atendimento", valor, vencimento, pago_em: null, forma: null, cancelado_em: null,
@@ -325,5 +354,15 @@ describe("financeiroDoAtendimento", () => {
     estado.fila.lancamentos = [{ data: null }];
     expect(await financeiroDoAtendimento("at1", null)).toEqual({ lancamento: null, pacote: null });
     expect(ops("pacotes", "select")).toHaveLength(0);
+  });
+});
+
+describe("desativarPacote", () => {
+  it("desativa só o pacote da organização", async () => {
+    await desativarPacote("k1");
+    const u = ops("pacotes", "update")[0];
+    expect(u.args[0]).toEqual({ ativo: false });
+    expect(u.filtros).toContainEqual(["eq", "id", "k1"]);
+    expect(u.filtros).toContainEqual(["eq", "org_id", "org1"]);
   });
 });

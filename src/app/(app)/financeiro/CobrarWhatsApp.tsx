@@ -7,6 +7,7 @@ type Devedor = {
   nome: string;
   telefone: string | null;
   total: number;
+  vencido: number;
   emAtraso: boolean;
 };
 
@@ -21,23 +22,32 @@ export function CobrarWhatsApp({ devedor, modelo, registrar }: Props) {
   const texto = renderizarModelo(modelo, {
     nome: devedor.nome,
     primeiro_nome: primeiroNome(devedor.nome),
-    valor: valorEmReais(devedor.total),
+    valor: valorEmReais(devedor.vencido),
   });
   return (
     <div className="cartao lanc-linha">
       <span>
         <strong>{devedor.nome}</strong>
         <br />
-        <small className="vazio">{valorEmReais(devedor.total)}</small>
+        <small className="vazio">
+          {devedor.vencido < devedor.total
+            ? `${valorEmReais(devedor.total)} em aberto, ${valorEmReais(devedor.vencido)} vencido`
+            : valorEmReais(devedor.total)}
+        </small>
         {devedor.emAtraso ? <span className="selo-lanc atraso">Em atraso</span> : null}
-        {devedor.telefone ? null : (
+        {devedor.vencido === 0 ? (
+          <>
+            <br />
+            <small className="vazio">Nada vencido ainda.</small>
+          </>
+        ) : devedor.telefone ? null : (
           <>
             <br />
             <small className="vazio">Sem telefone cadastrado.</small>
           </>
         )}
       </span>
-      {devedor.telefone ? (
+      {devedor.telefone && devedor.vencido > 0 ? (
         <a
           className="botao-whats"
           href={urlWhatsAppComTexto(devedor.telefone, texto)}

@@ -8,10 +8,12 @@ export function AbaFinanceiro({
   pacienteId,
   pacotes,
   aReceber,
+  desativar,
 }: {
   pacienteId: string;
   pacotes: PacoteDoPaciente[];
   aReceber: Lancamento[];
+  desativar: (id: string) => Promise<void>;
 }) {
   const total = somar(aReceber.map((l) => l.valor));
   return (
@@ -28,6 +30,13 @@ export function AbaFinanceiro({
                 {!p.ativo ? <span className="selo-lanc cancelado">Inativo</span> : p.saldo === 0 ? <span className="selo-lanc aberto">Esgotado</span> : null}
                 <br />
                 <small className="vazio">{`${p.saldo} de ${p.sessoes_total} sessões`}</small>
+                {p.ativo && p.saldo > 0 ? (
+                  <form action={desativar.bind(null, p.id)}>
+                    <button type="submit" className="botao-secundario" aria-label={`Desativar pacote ${p.nome}`}>
+                      Desativar pacote
+                    </button>
+                  </form>
+                ) : null}
               </li>
             ))}
           </ul>

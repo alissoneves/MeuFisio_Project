@@ -8,7 +8,7 @@ language sql as $f$
   values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
 $f$;
 
-select plan(29);
+select plan(30);
 
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
 select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000e1', 'e1@teste.local');
@@ -164,6 +164,19 @@ select ok(
           and (select pacote_id is null from public.atendimentos where id = '20000000-0000-0000-0000-0000000000a5')
           and (select sessoes_usadas from public.pacotes where nome = 'Pacote esgotado') = 1),
   'pacote inativo ou esgotado não baixa e a sessão gera a receber');
+
+-- Avaliação (e aula) não consomem pacote: com valor, geram a receber.
+insert into public.pacotes (id, org_id, paciente_id, nome, sessoes_total, valor)
+values ('40000000-0000-0000-0000-0000000000d9', current_setting('t.org1')::uuid,
+        '10000000-0000-0000-0000-0000000000b1', 'Pacote da avaliação', 5, 500);
+insert into public.atendimentos (id, org_id, paciente_id, inicio, valor, tipo)
+values ('20000000-0000-0000-0000-0000000000a8', current_setting('t.org1')::uuid,
+        '10000000-0000-0000-0000-0000000000b1', '2026-12-05 09:00-03', 150, 'avaliacao');
+update public.atendimentos set status = 'realizado' where id = '20000000-0000-0000-0000-0000000000a8';
+select ok(
+  (select exists (select 1 from public.lancamentos where atendimento_id = '20000000-0000-0000-0000-0000000000a8' and valor = 150)
+          and (select sessoes_usadas from public.pacotes where id = '40000000-0000-0000-0000-0000000000d9') = 0),
+  'avaliação não baixa pacote e gera a receber');
 
 select throws_ok(
   $$delete from public.pacotes$$, '42501', null, 'pacote não é apagado');

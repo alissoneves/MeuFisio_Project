@@ -16,7 +16,7 @@ import {
 import { rotulos } from "@/lib/segmento";
 import { descreverData } from "@/lib/whatsapp";
 import { atendimentosDoPaciente } from "../../agenda/acoes";
-import { aReceberPorPaciente, pacotesDoPaciente } from "../../financeiro/acoes";
+import { aReceberPorPaciente, desativarPacote, pacotesDoPaciente } from "../../financeiro/acoes";
 import { evolucoesDoPaciente } from "../../prontuario/acoes";
 import { arquivarPaciente, obterPaciente, reativarPaciente } from "../acoes";
 import { AbaFinanceiro } from "./AbaFinanceiro";
@@ -35,7 +35,7 @@ const ABAS = [
 async function Financeiro({ pacienteId }: { pacienteId: string }) {
   const [pacotes, devedores] = await Promise.all([pacotesDoPaciente(pacienteId), aReceberPorPaciente()]);
   const aReceber = devedores.find((d) => d.paciente_id === pacienteId)?.itens ?? [];
-  return <AbaFinanceiro pacienteId={pacienteId} pacotes={pacotes} aReceber={aReceber} />;
+  return <AbaFinanceiro pacienteId={pacienteId} pacotes={pacotes} aReceber={aReceber} desativar={desativarPacote} />;
 }
 
 function Resumo({ p }: { p: Paciente }) {

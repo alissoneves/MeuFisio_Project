@@ -187,6 +187,7 @@ describe("CobrarWhatsApp", () => {
     nome: "Lourdes Pereira",
     telefone: "5511987654321",
     total: 270,
+    vencido: 270,
     emAtraso: true,
     itens: [lanc()],
   };
@@ -205,6 +206,19 @@ describe("CobrarWhatsApp", () => {
     expect(screen.getByText(dinheiro("270,00"))).toBeInTheDocument();
   });
 
+  it("a mensagem cobra só o vencido, nunca as parcelas que ainda não venceram", () => {
+    render(<CobrarWhatsApp devedor={{ ...devedor, total: 1100, vencido: 100 }} modelo="Falta {valor}." registrar={vi.fn()} />);
+    const href = screen.getByRole("link", { name: "Cobrar no WhatsApp" }).getAttribute("href")!;
+    expect(decodeURIComponent(href.split("?text=")[1])).toMatch(/^Falta R\$\s100,00\.$/);
+  });
+
+  it("sem nada vencido, não oferece a cobrança", () => {
+    render(<CobrarWhatsApp devedor={{ ...devedor, total: 1100, vencido: 0, emAtraso: false }} modelo="x" registrar={vi.fn()} />);
+    expect(screen.queryByRole("link", { name: "Cobrar no WhatsApp" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cobrar no WhatsApp" })).toBeDisabled();
+    expect(screen.getByText("Nada vencido ainda.")).toBeInTheDocument();
+  });
+
   it("sem telefone, o botão fica desabilitado e explica", () => {
     render(<CobrarWhatsApp devedor={{ ...devedor, telefone: null }} modelo="x" registrar={vi.fn()} />);
     expect(screen.queryByRole("link", { name: "Cobrar no WhatsApp" })).not.toBeInTheDocument();
@@ -215,7 +229,7 @@ describe("CobrarWhatsApp", () => {
 
 describe("AbaFinanceiro", () => {
   it("sem nada, orienta e oferece vender pacote", () => {
-    render(<AbaFinanceiro pacienteId="p1" pacotes={[]} aReceber={[]} />);
+    render(<AbaFinanceiro pacienteId="p1" pacotes={[]} aReceber={[]} desativar={vi.fn()} />);
     expect(screen.getByText("Nenhum pacote vendido.")).toBeInTheDocument();
     expect(screen.getByText("Nada a receber deste paciente.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Vender pacote" })).toHaveAttribute("href", "/pacientes/p1/pacote/novo");
@@ -227,6 +241,7 @@ describe("AbaFinanceiro", () => {
         pacienteId="p1"
         pacotes={[{ id: "k1", nome: "Pacote 10", sessoes_total: 10, sessoes_usadas: 3, saldo: 7, valor: 800, ativo: true }]}
         aReceber={[lanc({ valor: 100 }), lanc({ id: "l2", valor: 50.5 })]}
+        desativar={vi.fn()}
       />,
     );
     expect(screen.getByText("Pacote 10")).toBeInTheDocument();
@@ -243,10 +258,27 @@ describe("AbaFinanceiro", () => {
           { id: "k2", nome: "Velho", sessoes_total: 5, sessoes_usadas: 1, saldo: 4, valor: 1, ativo: false },
         ]}
         aReceber={[]}
+        desativar={vi.fn()}
       />,
     );
     expect(screen.getByText("Esgotado")).toBeInTheDocument();
     expect(screen.getByText("Inativo")).toBeInTheDocument();
+  });
+
+  it("oferece desativar só o pacote ativo com saldo", () => {
+    render(
+      <AbaFinanceiro
+        pacienteId="p1"
+        pacotes={[
+          { id: "k1", nome: "Ativo", sessoes_total: 5, sessoes_usadas: 1, saldo: 4, valor: 1, ativo: true },
+          { id: "k2", nome: "Velho", sessoes_total: 5, sessoes_usadas: 1, saldo: 4, valor: 1, ativo: false },
+        ]}
+        aReceber={[]}
+        desativar={vi.fn()}
+      />,
+    );
+    expect(screen.getAllByRole("button", { name: /Desativar pacote/ })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Desativar pacote Ativo" })).toBeInTheDocument();
   });
 });
 

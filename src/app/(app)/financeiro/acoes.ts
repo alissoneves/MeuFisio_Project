@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { dataDoInstante, hojeSP, limitesDoDia, mesDe } from "@/lib/agenda";
 import { registrarMensagem } from "@/app/(app)/agenda/acoes";
@@ -17,6 +18,8 @@ import { errosPorCampo, type ResultadoAcao } from "@/lib/pacientes";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 const ERRO_GERAL = "Não foi possível salvar. Tente novamente.";
+const TAMANHO_PAGINA = 1000;
+const MAX_PAGINAS = 100;
 const COLUNAS = "id, tipo, descricao, valor, vencimento, pago_em, forma, cancelado_em";
 
 function dadosDoFormulario(form: FormData): Record<string, unknown> {
@@ -153,13 +156,22 @@ export async function lancamentosDoPeriodo(de: string, ate: string): Promise<Lan
   if (!dataValida(de) || !dataValida(ate)) return [];
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  const { data } = await supabase
-    .from("lancamentos")
-    .select(`${COLUNAS}, categorias(nome), pacientes(nome)`)
-    .eq("org_id", org.id)
-    .or(`and(vencimento.gte.${de},vencimento.lte.${ate}),and(pago_em.gte.${de},pago_em.lte.${ate})`)
-    .order("vencimento");
-  return ((data ?? []) as unknown as LinhaLancamento[]).map(paraLancamento);
+  // O PostgREST devolve no máximo 1000 linhas por consulta: pagina até esgotar (ordem estável por vencimento e id).
+  const linhas: LinhaLancamento[] = [];
+  for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
+    const { data } = await supabase
+      .from("lancamentos")
+      .select(`${COLUNAS}, categorias(nome), pacientes(nome)`)
+      .eq("org_id", org.id)
+      .or(`and(vencimento.gte.${de},vencimento.lte.${ate}),and(pago_em.gte.${de},pago_em.lte.${ate})`)
+      .order("vencimento")
+      .order("id")
+      .range(pagina * TAMANHO_PAGINA, (pagina + 1) * TAMANHO_PAGINA - 1);
+    const lote = (data ?? []) as unknown as LinhaLancamento[];
+    linhas.push(...lote);
+    if (lote.length < TAMANHO_PAGINA) break;
+  }
+  return linhas.map(paraLancamento);
 }
 
 export async function categorias(): Promise<{ id: string; nome: string; tipo: string }[]> {
@@ -179,6 +191,8 @@ export type DevedorPaciente = {
   nome: string;
   telefone: string | null;
   total: number;
+  /** Parte do total com vencimento até hoje: é só isso que a cobrança pede. */
+  vencido: number;
   emAtraso: boolean;
   itens: Lancamento[];
 };
@@ -205,11 +219,13 @@ export async function aReceberPorPaciente(): Promise<DevedorPaciente[]> {
       nome: l.pacientes.nome,
       telefone: l.pacientes.telefone,
       total: 0,
+      vencido: 0,
       emAtraso: false,
       itens: [],
     };
     g.itens.push(paraLancamento(l));
     g.total = somar(g.itens.map((i) => i.valor));
+    g.vencido = somar(g.itens.filter((i) => i.vencimento <= hoje).map((i) => i.valor));
     g.emAtraso = g.emAtraso || l.vencimento < hoje;
     grupos.set(l.paciente_id, g);
   }
@@ -295,4 +311,12 @@ export async function financeiroDoAtendimento(
     pacote = (p as { nome: string } | null)?.nome ?? null;
   }
   return { lancamento: l ? Number((l as { valor: string | number }).valor) : null, pacote };
+}
+
+/** Desfaz uma venda: o pacote para de baixar sessões (as parcelas se cancelam à parte, em Financeiro). */
+export async function desativarPacote(id: string): Promise<void> {
+  const org = await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  await supabase.from("pacotes").update({ ativo: false }).eq("id", id).eq("org_id", org.id);
+  revalidatePath("/pacientes");
 }
