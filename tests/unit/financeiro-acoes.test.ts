@@ -72,6 +72,7 @@ import {
   categorias,
   criarLancamento,
   desfazerPagamento,
+  financeiroDoAtendimento,
   lancamentosDoPeriodo,
   marcarPago,
   pacotesDoPaciente,
@@ -306,5 +307,23 @@ describe("registrarCobranca", () => {
   it("registra o toque em Cobrar no WhatsApp como mensagem do tipo cobrança, sem atendimento", async () => {
     await registrarCobranca(PACIENTE);
     expect(estado.registrar).toHaveBeenCalledWith(PACIENTE, null, "cobranca");
+  });
+});
+
+describe("financeiroDoAtendimento", () => {
+  it("devolve o valor lançado e o nome do pacote, sempre dentro da organização", async () => {
+    estado.fila.lancamentos = [{ data: { valor: "120.00" } }];
+    estado.fila.pacotes = [{ data: { nome: "Pacote 10" } }];
+    expect(await financeiroDoAtendimento("at1", "k1")).toEqual({ lancamento: 120, pacote: "Pacote 10" });
+    const l = ops("lancamentos", "select")[0];
+    expect(l.filtros).toContainEqual(["eq", "atendimento_id", "at1"]);
+    expect(l.filtros).toContainEqual(["eq", "org_id", "org1"]);
+    expect(ops("pacotes", "select")[0].filtros).toContainEqual(["eq", "org_id", "org1"]);
+  });
+
+  it("sem lançamento e sem pacote, devolve nulos e não consulta pacote", async () => {
+    estado.fila.lancamentos = [{ data: null }];
+    expect(await financeiroDoAtendimento("at1", null)).toEqual({ lancamento: null, pacote: null });
+    expect(ops("pacotes", "select")).toHaveLength(0);
   });
 });

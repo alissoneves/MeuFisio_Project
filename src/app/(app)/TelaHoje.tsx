@@ -9,6 +9,7 @@ import {
   primeiroNome,
   renderizarModelo,
   urlWhatsAppComTexto,
+  valorEmReais,
   type TipoMensagem,
 } from "@/lib/whatsapp";
 
@@ -27,6 +28,8 @@ type Props = {
   pedidosRemarcacao?: number;
   /** Atendimentos realizados sem evolução assinada, do mais antigo ao mais recente. */
   pendenciasEvolucao?: { id: string; paciente: string }[];
+  /** Receitas abertas com vencimento antes de hoje. */
+  atrasoFinanceiro?: { quantidade: number; total: number };
   modelos?: Record<TipoMensagem, string>;
 };
 
@@ -45,6 +48,7 @@ export function TelaHoje({
   dataAmanha,
   pedidosRemarcacao = 0,
   pendenciasEvolucao = [],
+  atrasoFinanceiro = { quantidade: 0, total: 0 },
   modelos = MODELOS_PADRAO,
 }: Props) {
   const um = totalPessoas === 1;
@@ -128,7 +132,7 @@ export function TelaHoje({
         </section>
       )}
 
-      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 ? (
+      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 || atrasoFinanceiro.quantidade > 0 ? (
         <section className="cartao" aria-label="Pendências">
           {lembretesAmanha.length > 0 ? (
             <div className="pendencia">
@@ -147,6 +151,18 @@ export function TelaHoje({
               </span>
               <Link className="botao-secundario" href={`/agenda/${pendenciasEvolucao[0].id}/evolucao`}>
                 Registrar
+              </Link>
+            </div>
+          ) : null}
+          {atrasoFinanceiro.quantidade > 0 ? (
+            <div className="pendencia">
+              <span>
+                <span>{`${atrasoFinanceiro.quantidade} ${plural(atrasoFinanceiro.quantidade, "valor", "valores")} em atraso`}</span>
+                <br />
+                <small className="vazio">{valorEmReais(atrasoFinanceiro.total)}</small>
+              </span>
+              <Link className="botao-secundario" href="/financeiro/a-receber">
+                Cobrar
               </Link>
             </div>
           ) : null}

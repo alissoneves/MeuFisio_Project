@@ -22,14 +22,17 @@ import {
   registrarMensagem,
   remarcarAtendimento,
 } from "../acoes";
+import { financeiroDoAtendimento } from "../../financeiro/acoes";
 import { AcoesAtendimento } from "./AcoesAtendimento";
 import { BotoesWhatsApp } from "./BotoesWhatsApp";
+import { LinhaFinanceira } from "./LinhaFinanceira";
 
 async function Detalhe({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const org = await exigirOrganizacao();
   const a = await obterAtendimento(id);
   if (!a) notFound();
+  const financeiro = a.status === "realizado" ? await financeiroDoAtendimento(id, a.pacote_id) : null;
   const [mensagens, modelos] = await Promise.all([mensagensDoAtendimento(id), modelosDaOrganizacao()]);
 
   const inicio = new Date(a.inicio);
@@ -93,6 +96,8 @@ async function Detalhe({ params }: { params: Promise<{ id: string }> }) {
           </div>
         ) : null}
       </section>
+
+      {financeiro ? <LinhaFinanceira lancamento={financeiro.lancamento} pacote={financeiro.pacote} /> : null}
 
       <AcoesAtendimento
         status={a.status}

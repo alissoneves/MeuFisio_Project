@@ -275,3 +275,24 @@ export async function previstosDoMes(mes: string): Promise<{ data: string; valor
 export async function registrarCobranca(pacienteId: string): Promise<void> {
   await registrarMensagem(pacienteId, null, "cobranca");
 }
+
+/** O que a sessão realizada gerou: o valor lançado a receber ou o pacote que baixou uma sessão. */
+export async function financeiroDoAtendimento(
+  atendimentoId: string,
+  pacoteId: string | null,
+): Promise<{ lancamento: number | null; pacote: string | null }> {
+  const org = await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  const { data: l } = await supabase
+    .from("lancamentos")
+    .select("valor")
+    .eq("atendimento_id", atendimentoId)
+    .eq("org_id", org.id)
+    .maybeSingle();
+  let pacote: string | null = null;
+  if (pacoteId) {
+    const { data: p } = await supabase.from("pacotes").select("nome").eq("id", pacoteId).eq("org_id", org.id).maybeSingle();
+    pacote = (p as { nome: string } | null)?.nome ?? null;
+  }
+  return { lancamento: l ? Number((l as { valor: string | number }).valor) : null, pacote };
+}

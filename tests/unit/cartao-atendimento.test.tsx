@@ -19,6 +19,7 @@ function atendimento(extra: Partial<AtendimentoComPaciente> = {}): AtendimentoCo
     recorrencia_id: null,
     turma_id: null,
     reposicao_de: null,
+    pacote_id: null,
     paciente: {
       id: "p1",
       nome: "Lourdes Pereira",

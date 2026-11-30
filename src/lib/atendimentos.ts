@@ -22,6 +22,7 @@ export type Atendimento = {
   recorrencia_id: string | null;
   turma_id: string | null;
   reposicao_de: string | null;
+  pacote_id: string | null;
 };
 
 export type PacienteDoAtendimento = {
@@ -38,7 +39,7 @@ export type PacienteDoAtendimento = {
 export type AtendimentoComPaciente = Atendimento & { paciente: PacienteDoAtendimento };
 
 export const COLUNAS_ATENDIMENTO =
-  "id, paciente_id, inicio, duracao_min, tipo, local, endereco, status, valor, observacoes, remarcacao_pedida_em, recorrencia_id, turma_id, reposicao_de";
+  "id, paciente_id, inicio, duracao_min, tipo, local, endereco, status, valor, observacoes, remarcacao_pedida_em, recorrencia_id, turma_id, reposicao_de, pacote_id";
 export const COLUNAS_COM_PACIENTE = `${COLUNAS_ATENDIMENTO}, pacientes(id, nome, telefone, logradouro, numero, bairro, cidade, uf)`;
 
 /** Linha do banco (com `pacientes` aninhado) para o formato usado nas telas. */

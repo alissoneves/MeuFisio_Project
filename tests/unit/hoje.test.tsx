@@ -48,6 +48,7 @@ function atendimento(extra: Partial<AtendimentoComPaciente> = {}, paciente: Part
     recorrencia_id: null,
     turma_id: null,
     reposicao_de: null,
+    pacote_id: null,
     paciente: {
       id: "p1",
       nome: "Lourdes Pereira",
@@ -151,5 +152,19 @@ describe("TelaHoje com atendimentos", () => {
     );
     expect(screen.getByText("3 evoluções para assinar")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Registrar" })).toHaveAttribute("href", "/agenda/a1/evolucao");
+  });
+
+  it("sem valores em atraso não mostra o aviso financeiro", () => {
+    render(<TelaHoje {...comAgenda} atrasoFinanceiro={{ quantidade: 0, total: 0 }} />);
+    expect(screen.queryByText(/em atraso/)).not.toBeInTheDocument();
+  });
+
+  it("valores em atraso no singular e no plural, com o total e o link para cobrar", () => {
+    const { rerender } = render(<TelaHoje {...comAgenda} atrasoFinanceiro={{ quantidade: 1, total: 120 }} />);
+    expect(screen.getByText("1 valor em atraso")).toBeInTheDocument();
+    rerender(<TelaHoje {...comAgenda} atrasoFinanceiro={{ quantidade: 3, total: 345.5 }} />);
+    expect(screen.getByText("3 valores em atraso")).toBeInTheDocument();
+    expect(screen.getByText(/R\$\s345,50/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Cobrar" })).toHaveAttribute("href", "/financeiro/a-receber");
   });
 });
