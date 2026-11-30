@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Prontuário e ditado</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  .topo{display:flex;align-items:center;gap:10px}
+  .voltar{width:34px;height:34px;border-radius:12px;border:1px solid var(--borda);background:var(--cartao);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .gravar{flex:1;background:var(--tinta);color:#fff;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center}
+  .tempo{font-size:34px;font-weight:800;letter-spacing:-1px;color:var(--menta)}
+  .onda{display:flex;align-items:center;gap:3px;height:56px}
+  .onda i{width:4px;border-radius:4px;background:var(--menta)}
+  .mic{width:84px;height:84px;border-radius:50%;background:#e5484d;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(229,72,77,.22),0 0 0 22px rgba(229,72,77,.1)}
+  .mic svg{width:34px;height:34px;color:#fff}
+  .dica{font-size:11.5px;opacity:.7;line-height:1.45;max-width:24ch}
+  .soap{display:flex;flex-direction:column;gap:8px}
+  .s{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:10px 12px;font-size:12px;line-height:1.45}
+  .s.ia{border-color:#bfe9d6;background:linear-gradient(0deg,#f4fcf8,#f4fcf8)}
+  .s h4{margin:0 0 3px;font-size:11px;color:var(--verde);display:flex;justify-content:space-between}
+  .s h4 em{font-style:normal;font-weight:700;color:var(--suave);font-size:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .aviso-ia{font-size:10.5px;color:var(--suave);display:flex;gap:6px;align-items:center}
+  .dor{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;margin-top:4px}
+  .dor span{height:20px;border-radius:5px;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;background:#eef4f1;color:var(--suave)}
+  .dor span.on{background:var(--ambar);color:#fff}
+  .hist{display:flex;flex-direction:column;gap:0}
+  .ev-h{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--borda);font-size:12px;line-height:1.45}
+  .ev-h:first-child{border-top:0}
+  .ev-h .d{font-weight:800;font-size:11px;color:var(--suave)}
+  .ev-h .d b{display:block;font-size:18px;color:var(--tinta)}
+  .cadeado{font-size:10.5px;color:var(--verde);font-weight:700}
+  .adendo{margin-top:6px;border-left:3px solid var(--agua);padding:4px 8px;background:#eef9fc;border-radius:0 8px 8px 0;font-size:11px}
+  .abas-p{display:flex;gap:14px;font-size:12px;font-weight:700;color:var(--suave);border-bottom:1px solid var(--borda);overflow:hidden;white-space:nowrap}
+  .abas-p span{padding:6px 0}.abas-p span.on{color:var(--tinta);border-bottom:2px solid var(--verde)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-assina" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19H6z"/></symbol>
+  <symbol id="i-brilho" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+</svg>
+
+<main class="pagina">
+  <h1>Prontuário com ditado</h1>
+  <p class="nota">Depois da visita, ainda no carro, a fisio segura o microfone e conta como foi. O áudio vira texto, a IA separa em <b>S</b>ubjetivo, <b>O</b>bjetivo, <b>A</b>valiação e <b>P</b>lano, e os campos chegam marcados como sugestão. Nada é salvo até ela revisar e tocar em <b>Assinar</b>. Depois de assinada, a evolução trava; correções entram como adendo.</p>
+
+  <div class="telas">
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>10:34</span><span>●●● 5G</span></div>
+        <div class="conteudo" style="padding-bottom:16px">
+          <div class="topo"><span class="voltar">‹</span><div><b>Lourdes Pereira</b><p class="sub">Visita 6 de 10 · hoje 09:30</p></div></div>
+          <div class="gravar">
+            <div class="tempo num">01:42</div>
+            <div class="onda">
+              <i style="height:14px"></i><i style="height:30px"></i><i style="height:44px"></i><i style="height:22px"></i><i style="height:52px"></i><i style="height:36px"></i><i style="height:18px"></i><i style="height:40px"></i><i style="height:28px"></i><i style="height:50px"></i><i style="height:20px"></i><i style="height:34px"></i><i style="height:12px"></i><i style="height:26px"></i><i style="height:44px"></i><i style="height:16px"></i><i style="height:30px"></i><i style="height:10px"></i>
+            </div>
+            <div class="mic"><svg><use href="#i-mic"/></svg></div>
+            <div class="dica">Solte para terminar. Fale como contaria a um colega: queixa, o que mediu, o que fez e o próximo passo.</div>
+          </div>
+          <a class="btn">Prefiro digitar</a>
+        </div>
+      </div></div>
+      <figcaption><b>Gravando.</b> Até 5 minutos. O áudio é transcrito e apagado; só o texto revisado fica no prontuário.</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>10:35</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div class="topo"><span class="voltar">‹</span><div><b>Evolução para revisar</b><p class="sub">Lourdes Pereira · 30/11 09:30</p></div></div>
+          <div class="aviso-ia"><svg width="14" height="14" style="color:var(--verde)"><use href="#i-brilho"/></svg>Rascunho gerado por IA a partir do seu ditado. A decisão clínica é sua.</div>
+          <div class="soap">
+            <div class="s ia"><h4>Subjetivo <em>sugestão</em></h4>Refere menos dor ao subir a escada de casa. Dormiu melhor. Fez os exercícios 4 de 5 dias.</div>
+            <div class="s ia"><h4>Objetivo <em>sugestão</em></h4>Flexão do joelho D 95° (antes 85°). Extensão −5°. TUG 14,2 s. Edema leve.
+              <div class="dor num"><span>0</span><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div></div>
+            <div class="s ia"><h4>Avaliação <em>sugestão</em></h4>Ganho de ADM e marcha mais segura. Evolução dentro do esperado.</div>
+            <div class="s"><h4>Plano <em>editado por você</em></h4>Progredir agachamento parcial. Treino de escada com corrimão. Reavaliar TUG na visita 8.</div>
+            <div class="tags"><span class="chip">Cinesioterapia</span><span class="chip">Treino de marcha</span><span class="chip">Crioterapia</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:auto;padding-bottom:16px"><a class="btn">Salvar rascunho</a><a class="btn forte"><svg><use href="#i-assina"/></svg>Assinar evolução</a></div>
+        </div>
+      </div></div>
+      <figcaption><b>Revisar.</b> Os blocos verdes vieram da IA; ao editar, passam a "editado por você". A dor (0–10) alimenta o gráfico do relatório.</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>10:40</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div class="topo"><span class="voltar">‹</span><div><b>Lourdes Pereira, 78</b><p class="sub">Pós-ATQ joelho D · desde 3 nov</p></div></div>
+          <div class="abas-p"><span>Resumo</span><span>Agenda</span><span class="on">Prontuário</span><span>Avaliações</span><span>Exercícios</span></div>
+          <div class="linha"><a class="btn forte" style="flex:1"><svg><use href="#i-mic"/></svg>Ditar evolução</a><a class="btn">Resumir histórico</a></div>
+          <div class="hist">
+            <div class="ev-h"><div class="d">Nov<b>30</b></div><div><span class="cadeado">✓ assinada 10:38</span><br>Ganho de ADM, flexão 95°. Dor 3. Progredir agachamento parcial e escada.</div></div>
+            <div class="ev-h"><div class="d">Nov<b>26</b></div><div><span class="cadeado">✓ assinada</span><br>Flexão 90°, dor 4. Iniciado treino de transferências.
+              <div class="adendo"><b>Adendo 27/11:</b> familiar relata queda leve à noite, sem lesão. Orientado tapete antiderrapante.</div></div></div>
+            <div class="ev-h"><div class="d">Nov<b>23</b></div><div><span class="cadeado">✓ assinada</span><br>Flexão 85°, dor 5. Edema moderado; crioterapia e drenagem.</div></div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption><b>Histórico na ficha.</b> Cada evolução mostra quando foi assinada. O adendo aparece preso à evolução que corrige.</figcaption>
+    </figure>
+  </div>
+</main>
+</body></html>

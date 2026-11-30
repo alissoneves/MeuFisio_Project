@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Hoje</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  .prox{background:var(--tinta);color:#fff;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .prox .hora{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--menta)}
+  .prox .quem{font-size:16px;font-weight:800}
+  .prox .onde{font-size:12px;opacity:.75;line-height:1.4}
+  .prox .acoes{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px}
+  .prox .btn{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;padding:9px 6px}
+  .prox .btn.forte{background:var(--menta);color:var(--tinta);border-color:var(--menta)}
+  /* o trajeto do dia */
+  .trajeto{display:flex;flex-direction:column}
+  .parada{display:grid;grid-template-columns:40px 18px 1fr;align-items:center;gap:6px;font-size:12px}
+  .parada .h{font-weight:800;text-align:right}
+  .parada .pt{width:14px;height:14px;border-radius:50%;border:3px solid var(--verde);background:var(--cartao);justify-self:center}
+  .parada.feita .pt{background:var(--verde)}
+  .parada.agora .pt{border-color:var(--menta);background:var(--tinta);box-shadow:0 0 0 4px rgba(62,230,168,.3)}
+  .parada.livre .pt{border-color:var(--borda)}
+  .parada .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .parada.feita .n{color:var(--suave)}
+  .desloc{display:grid;grid-template-columns:40px 18px 1fr;gap:6px;height:22px;align-items:center;font-size:10.5px;color:var(--agua);font-weight:700}
+  .desloc i{width:3px;height:100%;justify-self:center;background:repeating-linear-gradient(var(--agua) 0 4px,transparent 4px 7px)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpis .bloco b{font-size:18px;display:block;letter-spacing:-.4px}
+  .kpis .bloco span{font-size:11px;color:var(--suave)}
+  .turma{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--borda)}
+  .turma:first-child{border-top:0}
+  .vagas{display:flex;gap:3px}.vagas i{width:9px;height:9px;border-radius:3px;background:var(--verde)}.vagas i.v{background:var(--borda)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-hoje" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+  <symbol id="i-ir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+  <symbol id="i-whats" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-assina" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19H6z"/></symbol>
+  <symbol id="i-din" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></symbol>
+</svg>
+
+<main class="pagina">
+  <h1>Hoje</h1>
+  <p class="nota">A tela que abre o app. Para a fisio domiciliar, o dia aparece como um <b>trajeto</b>: cada visita é uma parada, e o traço azul entre elas mostra o deslocamento. O próximo atendimento fica em destaque com os três toques que ela mais usa na rua: ir, avisar e iniciar. Na terceira tela, a mesma tela no segmento <b>Pilates</b>: em vez de trajeto, as turmas do dia com as vagas ocupadas.</p>
+
+  <div class="telas">
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>09:12</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div class="linha entre">
+            <div><h2 class="titulo">Segunda, 30 nov</h2><p class="sub num">5 visitas · R$ 600 previstos</p></div>
+            <div class="av" style="background:var(--tinta);color:var(--menta)">AN</div>
+          </div>
+
+          <section class="prox">
+            <div class="linha entre"><span class="hora num">09:30</span><span class="chip ok">confirmou</span></div>
+            <div><div class="quem">Lourdes Pereira, 78</div>
+            <div class="onde">R. Itapura, 412, ap. 31 · Tatuapé<br>Pós-artroplastia de joelho D · visita 6 de 10</div></div>
+            <div class="acoes">
+              <a class="btn"><svg><use href="#i-ir"/></svg>Ir</a>
+              <a class="btn"><svg><use href="#i-whats"/></svg>Avisar</a>
+              <a class="btn forte">Iniciar visita</a>
+            </div>
+          </section>
+
+          <section class="bloco trajeto">
+            <div class="parada feita"><span class="h num">08:00</span><span class="pt"></span><span class="n">Jorge Alves <span class="chip feito">✓ realizada</span></span></div>
+            <div class="desloc"><span></span><i></i><span>18 min · 6,2 km</span></div>
+            <div class="parada agora"><span class="h num">09:30</span><span class="pt"></span><span class="n">Lourdes Pereira</span></div>
+            <div class="desloc"><span></span><i></i><span>12 min · 3,8 km</span></div>
+            <div class="parada"><span class="h num">11:00</span><span class="pt"></span><span class="n">Marta Siqueira <span class="chip ok">confirmou</span></span></div>
+            <div class="desloc"><span></span><i style="background:var(--borda)"></i><span style="color:var(--suave)">almoço</span></div>
+            <div class="parada"><span class="h num">14:00</span><span class="pt"></span><span class="n">Helena Duarte <span class="chip">sem resposta</span></span></div>
+            <div class="desloc"><span></span><i></i><span>22 min · 9,1 km</span></div>
+            <div class="parada"><span class="h num">16:00</span><span class="pt"></span><span class="n">Paulo Sérgio Lima</span></div>
+          </section>
+
+          <section class="bloco">
+            <div class="pend"><span class="ico" style="background:#e3f6fb;color:var(--agua)"><svg><use href="#i-sino"/></svg></span><span style="flex:1"><b>4 lembretes de amanhã</b> para enviar</span><a class="btn whats" style="padding:6px 9px">Enviar</a></div>
+            <div class="pend"><span class="ico" style="background:var(--ambar-bg);color:var(--ambar)"><svg><use href="#i-assina"/></svg></span><span style="flex:1"><b>Evolução de Jorge</b> aguarda assinatura</span></div>
+          </section>
+        </div>
+        <nav class="nav">
+          <a class="on"><svg><use href="#i-hoje"/></svg>Hoje</a>
+          <a><svg><use href="#i-agenda"/></svg>Agenda</a>
+          <a><span class="mais"><svg><use href="#i-mais"/></svg></span></a>
+          <a><svg><use href="#i-pac"/></svg>Pacientes</a>
+          <a><svg><use href="#i-menu"/></svg>Mais</a>
+        </nav>
+      </div></div>
+      <figcaption><b>Domiciliar.</b> O botão Ir abre Maps ou Waze com o endereço. Avisar abre o WhatsApp com "Estou a caminho, chego em 12 min".</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>09:12</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div><h2 class="titulo">Pendências</h2><p class="sub">Rolando a tela Hoje para baixo</p></div>
+          <div class="kpis">
+            <div class="bloco"><b class="num">R$ 600</b><span>previsto hoje</span></div>
+            <div class="bloco"><b class="num">R$ 3.840</b><span>recebido em novembro</span></div>
+          </div>
+          <section class="bloco">
+            <div class="pend"><span class="ico" style="background:#e3f6fb;color:var(--agua)"><svg><use href="#i-sino"/></svg></span><span style="flex:1"><b>4 lembretes de amanhã</b><br><span class="sub">Lourdes, Marta, Jorge, Rita</span></span><a class="btn whats" style="padding:6px 9px">Enviar</a></div>
+            <div class="pend"><span class="ico" style="background:var(--ambar-bg);color:var(--ambar)"><svg><use href="#i-assina"/></svg></span><span style="flex:1"><b>1 evolução</b> para assinar<br><span class="sub">Jorge Alves, hoje 08:00</span></span></div>
+            <div class="pend"><span class="ico" style="background:var(--ambar-bg);color:var(--ambar)"><svg><use href="#i-din"/></svg></span><span style="flex:1"><b>R$ 240 vencidos</b><br><span class="sub">Paulo Sérgio, desde 20/11</span></span><a class="btn" style="padding:6px 9px">Cobrar</a></div>
+            <div class="pend"><span class="ico" style="background:#dff7ec;color:var(--verde)"><svg><use href="#i-grafico"/></svg></span><span style="flex:1"><b>Marta respondeu a PSFS</b><br><span class="sub num">6,3 pontos · antes 3,7</span></span></div>
+            <div class="pend"><span class="ico" style="background:#eef1f0;color:var(--suave)"><svg><use href="#i-hoje"/></svg></span><span style="flex:1"><b>Helena</b> não registra exercícios há 8 dias</span><a class="btn" style="padding:6px 9px">Lembrar</a></div>
+          </section>
+        </div>
+        <nav class="nav">
+          <a class="on"><svg><use href="#i-hoje"/></svg>Hoje</a>
+          <a><svg><use href="#i-agenda"/></svg>Agenda</a>
+          <a><span class="mais"><svg><use href="#i-mais"/></svg></span></a>
+          <a><svg><use href="#i-pac"/></svg>Pacientes</a>
+          <a><svg><use href="#i-menu"/></svg>Mais</a>
+        </nav>
+      </div></div>
+      <figcaption><b>Pendências.</b> Cada item leva direto à ação: enviar lembretes em sequência, abrir a evolução, cobrar pelo WhatsApp.</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>07:40</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div class="linha entre">
+            <div><h2 class="titulo">Segunda, 30 nov</h2><p class="sub num">6 aulas · 21 alunos</p></div>
+            <div class="av" style="background:var(--tinta);color:var(--menta)">ST</div>
+          </div>
+          <section class="bloco">
+            <div class="turma"><b class="num">07:00</b><span>Solo iniciante<br><span class="sub">Carla · 4/4</span></span><span class="vagas"><i></i><i></i><i></i><i></i></span></div>
+            <div class="turma"><b class="num">08:00</b><span>Aparelhos<br><span class="sub">Carla · 3/4 · 1 reposição</span></span><span class="vagas"><i></i><i></i><i></i><i class="v"></i></span></div>
+            <div class="turma"><b class="num">09:00</b><span>Aparelhos<br><span class="sub">Carla · 4/4</span></span><span class="vagas"><i></i><i></i><i></i><i></i></span></div>
+            <div class="turma"><b class="num">17:00</b><span>Gestantes<br><span class="sub">Carla · 2/3</span></span><span class="vagas"><i></i><i></i><i class="v"></i></span></div>
+            <div class="turma"><b class="num">18:00</b><span>Aparelhos<br><span class="sub">Carla · 4/4</span></span><span class="vagas"><i></i><i></i><i></i><i></i></span></div>
+            <div class="turma"><b class="num">19:00</b><span>Solo avançado<br><span class="sub">Carla · 4/5</span></span><span class="vagas"><i></i><i></i><i></i><i></i><i class="v"></i></span></div>
+          </section>
+          <section class="bloco">
+            <div class="pend"><span class="ico" style="background:var(--ambar-bg);color:var(--ambar)"><svg><use href="#i-din"/></svg></span><span style="flex:1"><b>3 mensalidades</b> vencem amanhã</span><a class="btn" style="padding:6px 9px">Ver</a></div>
+            <div class="pend"><span class="ico" style="background:#e3f6fb;color:var(--agua)"><svg><use href="#i-agenda"/></svg></span><span style="flex:1"><b>2 reposições</b> pendentes de marcar</span></div>
+          </section>
+        </div>
+        <nav class="nav">
+          <a class="on"><svg><use href="#i-hoje"/></svg>Hoje</a>
+          <a><svg><use href="#i-agenda"/></svg>Agenda</a>
+          <a><span class="mais"><svg><use href="#i-mais"/></svg></span></a>
+          <a><svg><use href="#i-pac"/></svg>Alunos</a>
+          <a><svg><use href="#i-menu"/></svg>Mais</a>
+        </nav>
+      </div></div>
+      <figcaption><b>Pilates.</b> "Pacientes" vira "Alunos". Os quadradinhos mostram as vagas da turma; os vazios aceitam reposição.</figcaption>
+    </figure>
+  </div>
+</main>
+</body></html>
