@@ -3,15 +3,17 @@ import { describe, expect, it } from "vitest";
 import { NavInferior } from "@/components/NavInferior";
 
 describe("NavInferior", () => {
-  it("tem os cinco destinos na ordem, com o botão central de adicionar", () => {
+  it("tem os destinos na ordem, com o botão central de adicionar e o Financeiro só para a barra lateral", () => {
     render(<NavInferior />);
     expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
       "/",
       "/agenda",
       "/novo",
       "/pacientes",
+      "/financeiro",
       "/mais",
     ]);
+    expect(screen.getByRole("link", { name: /Financeiro/ })).toHaveClass("so-largo");
     expect(screen.getByRole("link", { name: "Adicionar" })).toHaveAttribute("href", "/novo");
   });
 
@@ -31,6 +33,11 @@ describe("NavInferior", () => {
     render(<NavInferior ativa="hoje" />);
     expect(screen.getByText("MeuFisio")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Adicionar" })).toHaveTextContent("Adicionar");
-    expect(screen.getAllByRole("link")).toHaveLength(5);
+    expect(screen.getAllByRole("link")).toHaveLength(6);
+  });
+
+  it("marca o Financeiro como ativo", () => {
+    render(<NavInferior ativa="financeiro" />);
+    expect(screen.getByRole("link", { name: /Financeiro/ })).toHaveAttribute("aria-current", "page");
   });
 });

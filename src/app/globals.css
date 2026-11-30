@@ -450,7 +450,8 @@ body {
 
 /* Telas largas: a mesma navegação vira a barra lateral esquerda. */
 .nav-marca,
-.nav-adicionar-rotulo {
+.nav-adicionar-rotulo,
+.nav-inferior a.so-largo {
   display: none;
 }
 @media (min-width: 900px) {
@@ -493,6 +494,9 @@ body {
   }
   .nav-adicionar-rotulo {
     display: inline;
+  }
+  .nav-inferior a.so-largo {
+    display: flex;
   }
   .app-conteudo {
     padding-left: 232px;
@@ -2265,4 +2269,115 @@ button.botao-primario {
   border-radius: 12px;
   background: rgba(31, 168, 85, 0.12);
   white-space: pre-wrap;
+}
+
+/* Financeiro */
+.resumo-mes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.resumo-valor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.resumo-valor strong {
+  font-size: 1.25rem;
+}
+.resumo-valor.negativo strong,
+.resumo-valor.atraso strong {
+  color: var(--erro, #b3261e);
+}
+.fluxo-semanal {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.fluxo-semanal th,
+.fluxo-semanal td {
+  padding: 8px 4px;
+  text-align: left;
+  vertical-align: top;
+}
+.fluxo-semanal td {
+  display: table-cell;
+}
+.fluxo-semanal td > span:not(.barra-fluxo) {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.barra-fluxo {
+  display: block;
+  height: 8px;
+  min-width: 2px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+.barra-fluxo.realizado {
+  background: var(--verde);
+}
+.barra-fluxo.realizado.negativo {
+  background: var(--erro, #b3261e);
+}
+.barra-fluxo.previsto {
+  background: var(--borda);
+  border: 1px dashed var(--muted);
+}
+.lista-lanc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lanc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lanc-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lanc-valor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-weight: 700;
+}
+.valor-despesa {
+  color: var(--erro, #b3261e);
+}
+.selo-lanc {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--borda);
+  color: var(--muted);
+}
+.selo-lanc.pago {
+  background: color-mix(in srgb, var(--verde) 15%, transparent);
+  color: var(--verde);
+}
+.selo-lanc.atraso {
+  background: rgba(179, 38, 30, 0.12);
+  color: var(--erro, #b3261e);
+}
+.lanc.cancelado strong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.titulo-linha-mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }

@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { dataDoInstante, hojeSP, limitesDoDia, mesDe } from "@/lib/agenda";
+import { registrarMensagem } from "@/app/(app)/agenda/acoes";
 import { dataValida } from "@/lib/atendimentos";
 import {
   FORMAS,
@@ -268,4 +269,9 @@ export async function previstosDoMes(mes: string): Promise<{ data: string; valor
     data: dataDoInstante(new Date(a.inicio)),
     valor: Number(a.valor),
   }));
+}
+
+/** O toque em "Cobrar no WhatsApp" fica registrado como mensagem de cobrança do paciente. */
+export async function registrarCobranca(pacienteId: string): Promise<void> {
+  await registrarMensagem(pacienteId, null, "cobranca");
 }

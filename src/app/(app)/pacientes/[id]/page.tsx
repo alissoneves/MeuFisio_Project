@@ -16,8 +16,10 @@ import {
 import { rotulos } from "@/lib/segmento";
 import { descreverData } from "@/lib/whatsapp";
 import { atendimentosDoPaciente } from "../../agenda/acoes";
+import { aReceberPorPaciente, pacotesDoPaciente } from "../../financeiro/acoes";
 import { evolucoesDoPaciente } from "../../prontuario/acoes";
 import { arquivarPaciente, obterPaciente, reativarPaciente } from "../acoes";
+import { AbaFinanceiro } from "./AbaFinanceiro";
 import { AbaProntuario } from "./AbaProntuario";
 import { BotaoArquivar } from "./BotaoArquivar";
 
@@ -29,6 +31,12 @@ const ABAS = [
   { id: "exercicios", rotulo: "Exercícios" },
   { id: "financeiro", rotulo: "Financeiro" },
 ] as const;
+
+async function Financeiro({ pacienteId }: { pacienteId: string }) {
+  const [pacotes, devedores] = await Promise.all([pacotesDoPaciente(pacienteId), aReceberPorPaciente()]);
+  const aReceber = devedores.find((d) => d.paciente_id === pacienteId)?.itens ?? [];
+  return <AbaFinanceiro pacienteId={pacienteId} pacotes={pacotes} aReceber={aReceber} />;
+}
 
 function Resumo({ p }: { p: Paciente }) {
   const endereco = enderecoCompleto(p);
@@ -153,7 +161,8 @@ async function Ficha({
       {aba === "resumo" ? <Resumo p={paciente} /> : null}
       {aba === "agenda" ? <AbaAgenda pacienteId={id} /> : null}
       {aba === "prontuario" ? <AbaProntuario evolucoes={await evolucoesDoPaciente(id)} /> : null}
-      {aba !== "resumo" && aba !== "agenda" && aba !== "prontuario" ? <p className="vazio">Disponível em breve.</p> : null}
+      {aba === "financeiro" ? <Financeiro pacienteId={id} /> : null}
+      {!["resumo", "agenda", "prontuario", "financeiro"].includes(aba) ? <p className="vazio">Disponível em breve.</p> : null}
 
       {paciente.ativo ? (
         <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />

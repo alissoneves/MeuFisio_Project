@@ -6,6 +6,7 @@ type Op = { tabela: string; op: string; args: unknown[]; filtros: unknown[][] };
 const estado = vi.hoisted(() => ({
   fila: {} as Record<string, Resp[]>,
   ops: [] as Op[],
+  registrar: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -13,6 +14,7 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${destino}`);
   },
 }));
+vi.mock("@/app/(app)/agenda/acoes", () => ({ registrarMensagem: estado.registrar }));
 vi.mock("@/lib/organizacao", () => ({
   exigirOrganizacao: async () => ({ id: "org1", nome: "Fisio", segmento: "domiciliar" }),
 }));
@@ -74,6 +76,7 @@ import {
   marcarPago,
   pacotesDoPaciente,
   previstosDoMes,
+  registrarCobranca,
   venderPacote,
 } from "@/app/(app)/financeiro/acoes";
 
@@ -89,6 +92,7 @@ const ops = (tabela: string, op: string) => estado.ops.filter((o) => o.tabela ==
 beforeEach(() => {
   estado.fila = {};
   estado.ops.length = 0;
+  estado.registrar.mockReset();
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-12-10T15:00:00Z")); // 12h em São Paulo
 });
@@ -295,5 +299,12 @@ describe("consultas", () => {
     expect(p[0]).toMatchObject({ id: "k1", sessoes_total: 10, sessoes_usadas: 3, saldo: 7, valor: 800 });
     expect(ops("pacotes", "select")[0].filtros).toContainEqual(["eq", "paciente_id", PACIENTE]);
     expect(ops("pacotes", "select")[0].filtros).toContainEqual(["eq", "org_id", "org1"]);
+  });
+});
+
+describe("registrarCobranca", () => {
+  it("registra o toque em Cobrar no WhatsApp como mensagem do tipo cobrança, sem atendimento", async () => {
+    await registrarCobranca(PACIENTE);
+    expect(estado.registrar).toHaveBeenCalledWith(PACIENTE, null, "cobranca");
   });
 });

@@ -23,6 +23,7 @@ export type NomeIcone =
   | "agenda"
   | "pacientes"
   | "mais"
+  | "financeiro"
   | "adicionar";
 
 export const CAMINHOS: Record<NomeIcone, ReactNode> = {
@@ -168,6 +169,13 @@ export const CAMINHOS: Record<NomeIcone, ReactNode> = {
       <circle cx="6" cy="12" r="1.3" fill="currentColor" />
       <circle cx="12" cy="12" r="1.3" fill="currentColor" />
       <circle cx="18" cy="12" r="1.3" fill="currentColor" />
+    </>
+  ),
+  financeiro: (
+    <>
+      <rect x="3" y="6" width="18" height="13" rx="2.5" />
+      <path d="M3 10h18" />
+      <circle cx="16.5" cy="14.5" r="1.3" fill="currentColor" />
     </>
   ),
   adicionar: <path d="M12 5v14M5 12h14" />,
