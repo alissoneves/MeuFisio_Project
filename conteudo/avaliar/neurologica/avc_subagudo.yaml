@@ -1,0 +1,24 @@
+id: avc_subagudo
+area: neurologica
+nome: "AVC — fase subaguda"
+sinonimos: ["AVC", "AVE", "derrame", "acidente vascular cerebral", "hemiparesia"]
+seguranca:
+  - "Piora neurológica nova (fraqueza, fala, visão ou consciência): interrompa e chame a equipe médica"
+  - "Pressão arterial acima do limite definido pela equipe: adie o exercício"
+  - "Dor no ombro afetado: revise posicionamento e manuseio"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: forca, titulo: "Força do lado afetado", tipo: escala, escala: mrc_forca }
+  - { id: tonus, titulo: "Tônus", tipo: escala, escala: ashworth_modificada }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: marcha, titulo: "Velocidade de marcha", tipo: escala, escala: velocidade_marcha_10m }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: membro_superior, titulo: "Membro superior", tipo: checklist, itens: ["Alcance", "Preensão e soltura", "Uso da mão nas atividades do dia a dia"] }
+  - { id: independencia, titulo: "Independência nas atividades", tipo: escala, escala: barthel }
+objetivos:
+  - { fase: "Curto prazo", texto: "Transferências seguras e marcha com supervisão" }
+  - { fase: "Médio prazo", texto: "Marcha comunitária e uso do braço afetado nas atividades" }
+  - { fase: "Longo prazo", texto: "Independência nas atividades do dia a dia e participação" }
+conduta:
+  - { id: reabilitacao_fisica_avc, descricao: "Reabilitação física com vários componentes provavelmente melhora a função e a mobilidade; o treino de tarefas funcionais pode ser útil, e abordagens neurofisiológicas não foram melhores que as outras.", pmids: ["39932103"] }
+  - { id: treino_repetitivo_tarefas, descricao: "Treino repetitivo de tarefas melhora um pouco a função do braço (evidência de baixa qualidade).", pmids: ["27841442"] }

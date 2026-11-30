@@ -1,0 +1,21 @@
+id: lesao_medular
+area: neurologica
+nome: "Lesão medular"
+sinonimos: ["lesão medular", "paraplegia", "tetraplegia", "trauma raquimedular"]
+seguranca:
+  - "Lesão em T6 ou acima com pressão subindo de repente, dor de cabeça e suor (disreflexia autonômica): sente o paciente, procure a causa (bexiga, intestino, pele) e acione a equipe"
+  - "Tontura ao sentar ou ficar em pé (hipotensão ortostática)"
+  - "Lesões por pressão: inspecione a pele em todas as sessões"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: classificacao, titulo: "Nível e classificação", tipo: checklist, itens: ["Nível neurológico da lesão", "Classificação ASIA (A a E)"] }
+  - { id: forca, titulo: "Força dos músculos-chave", tipo: escala, escala: mrc_forca }
+  - { id: tonus, titulo: "Espasticidade", tipo: escala, escala: ashworth_modificada }
+  - { id: pele_complicacoes, titulo: "Pele e complicações", tipo: checklist, itens: ["Pele íntegra em sacro, ísquios e calcanhares", "Controle de bexiga e intestino", "Dor neuropática"] }
+  - { id: funcao, titulo: "Função", tipo: checklist, itens: ["Transferências", "Uso da cadeira de rodas", "Ficar em pé com órtese, se indicado"] }
+  - { id: independencia, titulo: "Independência funcional", tipo: escala, escala: mif }
+objetivos:
+  - { fase: "Curto prazo", texto: "Prevenir complicações e ganhar independência nas transferências" }
+  - { fase: "Longo prazo", texto: "Independência na cadeira de rodas e exercício regular para saúde e condicionamento" }
+conduta:
+  - { id: exercicio_lesao_medular, descricao: "Para condicionamento e força: pelo menos 20 minutos de exercício aeróbico moderado a vigoroso 2 vezes por semana e 3 séries de exercícios de força para cada grande grupo muscular funcional; para saúde cardiometabólica, 30 minutos 3 vezes por semana.", pmids: ["29070812"] }

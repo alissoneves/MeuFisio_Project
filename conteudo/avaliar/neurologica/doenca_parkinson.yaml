@@ -1,0 +1,19 @@
+id: doenca_parkinson
+area: neurologica
+nome: "Doença de Parkinson"
+sinonimos: ["Parkinson", "parkinsonismo"]
+seguranca:
+  - "Tontura ao ficar em pé (hipotensão ortostática): meça a PA deitado e em pé"
+  - "Quedas frequentes ou congelamento da marcha: avalie o risco antes de treinos em pé"
+  - "Avalie no período 'on' da medicação e anote o horário da última dose"
+etapas:
+  - { id: historia, titulo: "Marcha e quedas", tipo: checklist, itens: ["Congelamento da marcha (freezing)", "Quedas no último ano", "Lentidão para levantar, virar na cama e se vestir"] }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: marcha, titulo: "Velocidade de marcha", tipo: escala, escala: velocidade_marcha_10m }
+  - { id: independencia, titulo: "Independência nas atividades", tipo: escala, escala: barthel }
+objetivos:
+  - { fase: "Curto prazo", texto: "Reduzir o risco de quedas e ensinar estratégias para o congelamento" }
+  - { fase: "Longo prazo", texto: "Manter a mobilidade e a independência com exercício regular" }
+conduta:
+  - { id: exercicio_parkinson, descricao: "A maioria dos tipos de exercício físico melhorou os sinais motores e a qualidade de vida, com pouca diferença entre eles; escolha o que a pessoa consegue manter.", pmids: ["36602886"] }

@@ -1,0 +1,20 @@
+id: esclerose_multipla
+area: neurologica
+nome: "Esclerose múltipla"
+sinonimos: ["esclerose múltipla", "EM"]
+seguranca:
+  - "Sintomas novos ou piora que dura mais de 24 horas (possível surto): encaminhe ao neurologista"
+  - "Sensibilidade ao calor: sintomas podem piorar temporariamente com o aumento da temperatura do corpo"
+  - "Fadiga intensa: dose o exercício e programe pausas"
+etapas:
+  - { id: fadiga, titulo: "Fadiga", tipo: checklist, itens: ["Horário do dia em que a fadiga piora", "Atividades limitadas pela fadiga"] }
+  - { id: capacidade, titulo: "Capacidade de marcha", tipo: escala, escala: tc6m }
+  - { id: marcha, titulo: "Velocidade de marcha", tipo: escala, escala: velocidade_marcha_10m }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: tonus, titulo: "Espasticidade", tipo: escala, escala: ashworth_modificada }
+  - { id: esforco, titulo: "Percepção de esforço no treino", tipo: escala, escala: borg_rpe }
+objetivos:
+  - { fase: "Curto prazo", texto: "Organizar a rotina para poupar energia e iniciar treino de resistência" }
+  - { fase: "Longo prazo", texto: "Manter a marcha, o equilíbrio e o condicionamento com exercício regular" }
+conduta:
+  - { id: exercicio_fadiga_em, descricao: "Exercício pode ser prescrito com segurança e reduz a fadiga relatada, principalmente o treino de resistência (endurance) ou misto.", pmids: ["26358158"] }
