@@ -2,6 +2,7 @@ id: oswestry
 nome: Índice de Incapacidade de Oswestry
 referencia: "Fairbank JC et al., 1980"
 licenca: protegida
+fonte_licenca: "Detentor dos direitos (fixture)"
 faixas:
   - { min: 0, max: 20, nivel: baixo, interpretacao: "Incapacidade mínima" }
   - { min: 21, max: 60, nivel: moderado, interpretacao: "Incapacidade moderada" }

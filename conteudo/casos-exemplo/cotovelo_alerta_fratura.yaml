@@ -1,4 +1,4 @@
 regiao: cotovelo
 respostas: { sinais_alarme: fratura, local_dor: lateral }
 testes: {}
-espera: { primeira: epicondilalgia_lateral, nivel: alta }
+espera: { primeira: epicondilalgia_lateral, nivel: alta, encaminhar: true }

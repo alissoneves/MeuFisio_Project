@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { chaveDaTela, CACHE_TELAS, ehTelaOffline, limparCachesPrivados, respostaDeTelaGuardavel, TELAS_OFFLINE } from "@/lib/caches";
+import { chaveDaTela, CACHE_TELAS, descartarTelasDeOutraVersao, ehTelaOffline, limparCachesPrivados, respostaDeTelaGuardavel, TELAS_OFFLINE } from "@/lib/caches";
 import { rotaAvaliacao, rotaInvestigacao, rotaNovaAvaliacao, rotaNovaInvestigacao } from "@/lib/rotas";
 
 /*
@@ -84,5 +84,12 @@ describe("ehTelaOffline (regra do SW)", () => {
     await limparCachesPrivados();
     expect(apagados).toEqual([CACHE_TELAS]);
     vi.unstubAllGlobals();
+  });
+
+  it("SW novo (deploy) descarta as telas guardadas pela versão anterior, que apontam para assets removidos", async () => {
+    const apagados: string[] = [];
+    const api = { delete: async (n: string) => (apagados.push(n), true) };
+    await descartarTelasDeOutraVersao(api);
+    expect(apagados).toEqual([CACHE_TELAS]);
   });
 });

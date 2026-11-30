@@ -104,6 +104,12 @@ describe("validarBase", () => {
     expect(errosCom(c, "berg").culpados).toHaveLength(1);
   });
 
+  it("escala protegida também exige fonte_licenca (quem detém os direitos)", () => {
+    const b = base();
+    delete (b.arquivos["escalas/oswestry.yaml"] as Any).fonte_licenca;
+    expect(errosCom(b, "oswestry").culpados).toHaveLength(1);
+  });
+
   it("faixas com buraco", () => {
     const b = base();
     (b.arquivos["escalas/berg.yaml"] as Any).faixas[1].min = 5; // 0-3, 5-6, 7-8

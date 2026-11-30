@@ -2,6 +2,7 @@ id: mif
 nome: Medida de Independência Funcional (MIF)
 referencia: "Uniform Data System for Medical Rehabilitation; versão brasileira: Riberto M et al., 2004"
 licenca: protegida
+fonte_licenca: "Medida de Independência Funcional (FIM): marca e direitos do Uniform Data System for Medical Rehabilitation (UDSMR); uso exige licença"
 faixas:
   - { min: 0, max: 18, nivel: alto, interpretacao: "Dependência completa" }
   - { min: 19, max: 60, nivel: alto, interpretacao: "Dependência modificada (assistência em até metade da tarefa)" }

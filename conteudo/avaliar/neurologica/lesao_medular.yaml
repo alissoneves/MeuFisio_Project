@@ -9,7 +9,7 @@ seguranca:
 etapas:
   - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
   - { id: classificacao, titulo: "Nível e classificação", tipo: checklist, itens: ["Nível neurológico da lesão", "Classificação ASIA (A a E)"] }
-  - { id: forca, titulo: "Força dos músculos-chave", tipo: escala, escala: mrc_forca }
+  - { id: forca, titulo: "Força dos músculos-chave: escore motor (gradue de 0 a 5 os 10 músculos-chave de cada lado, como no exame da ASIA/ISNCSCI, e some)", tipo: medida, medida: { rotulo: "Escore motor (0–100)", unidade: "pontos" } }
   - { id: tonus, titulo: "Espasticidade", tipo: escala, escala: ashworth_modificada }
   - { id: pele_complicacoes, titulo: "Pele e complicações", tipo: checklist, itens: ["Pele íntegra em sacro, ísquios e calcanhares", "Controle de bexiga e intestino", "Dor neuropática"] }
   - { id: funcao, titulo: "Função", tipo: checklist, itens: ["Transferências", "Uso da cadeira de rodas", "Ficar em pé com órtese, se indicado"] }

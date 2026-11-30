@@ -16,4 +16,4 @@ objetivos:
   - { fase: "Curto prazo", texto: "Criar uma rotina de exercícios com o cuidador" }
   - { fase: "Longo prazo", texto: "Manter a independência nas atividades do dia a dia pelo maior tempo possível" }
 conduta:
-  - { id: exercicio_demencia, descricao: "Programas de exercício podem melhorar a capacidade de realizar as atividades do dia a dia (com cautela na interpretação) e podem reduzir a sobrecarga do cuidador que acompanha o exercício.", pmids: ["25874613"] }
+  - { id: exercicio_demencia, descricao: "Programas de exercício podem melhorar a capacidade de realizar as atividades do dia a dia (interprete com cautela); não houve benefício na cognição, nos sintomas neuropsiquiátricos nem na depressão.", pmids: ["25874613"] }

@@ -340,3 +340,49 @@ describe("determinismo e formato", () => {
     for (const s of saidas) expect(JSON.stringify(s)).not.toContain("%");
   });
 });
+
+describe("ajustes pós-revisão final", () => {
+  /** Responde a primeira opção sem red flag de cada pergunta até não haver mais perguntas. */
+  function responderTudo(e: EstadoInvestigacao, p: typeof pacote): EstadoInvestigacao {
+    for (let i = 0; i < 20; i++) {
+      const passo = proximoPasso(e, p);
+      if (passo.tipo === "alerta") e = { ...e, alertasVistos: [...e.alertasVistos, passo.alerta.chave] };
+      else if (passo.tipo === "pergunta") {
+        const op = passo.pergunta.opcoes.find((o) => !o.red_flag)!;
+        e = { ...e, respostas: { ...e.respostas, [passo.pergunta.id]: op.id } };
+      } else return e;
+    }
+    throw new Error("não terminou");
+  }
+
+  it("com sinal de alerta, não sugere testes: vai direto ao resultado (encaminhar)", () => {
+    const e = responderTudo(estado({ respostas: { local_dor: "trauma_deformidade" } }), pacote);
+    expect(proximoPasso(e, pacote)).toEqual({ tipo: "resultado" });
+    expect(resultadoInvestigacao(e, pacote).encaminhar).toBe(true);
+  });
+
+  it("aviso: pede atenção antes de seguir, mas não encaminha nem esconde testes ou conduta", () => {
+    const p2 = structuredClone(pacote);
+    const op = p2.regioes.ombro.perguntas[0].opcoes.find((o) => o.id === "nao_sei")!;
+    op.aviso = { motivo: "Sinais não descartados.", orientacao: "Pergunte antes de seguir." };
+    const e = estado({ respostas: { local_dor: "nao_sei" } });
+    expect(proximoPasso(e, p2)).toEqual({
+      tipo: "alerta",
+      alerta: { chave: "local_dor.nao_sei", motivo: "Sinais não descartados.", orientacao: "Pergunte antes de seguir.", aviso: true },
+    });
+    const visto = responderTudo({ ...e, alertasVistos: ["local_dor.nao_sei"] }, p2);
+    expect(proximoPasso(visto, p2).tipo).toBe("testes");
+    const r = resultadoInvestigacao({ ...visto, encerrado: true }, p2);
+    expect(r.encaminhar).toBe(false);
+    expect(r.alertas).toEqual([]);
+  });
+
+  it("caso de exemplo com sinal de alerta precisa declarar encaminhar: true (e só ele)", () => {
+    const comAlerta = { ...caso, respostas: { ...caso.respostas, local_dor: "trauma_deformidade" } };
+    const r = resultadoInvestigacao({ ...estado(), respostas: comAlerta.respostas, testes: comAlerta.testes, encerrado: true }, pacote);
+    const espera = { primeira: r.hipoteses[0].condicaoId, nivel: r.hipoteses[0].nivel };
+    expect(avaliarCasoExemplo({ ...comAlerta, espera }, pacote)).toContain("encaminhar");
+    expect(avaliarCasoExemplo({ ...comAlerta, espera: { ...espera, encaminhar: true } }, pacote)).toBeNull();
+    expect(avaliarCasoExemplo({ ...caso, espera: { ...caso.espera, encaminhar: true } }, pacote)).toContain("encaminhar");
+  });
+});

@@ -28,7 +28,7 @@ perguntas:
         rotulo: "Pancada na cabeça com desmaio, vômitos ou confusão"
         pesos: {}
         red_flag: { motivo: "Possível traumatismo craniano ou concussão.", orientacao: "Encaminhe para avaliação médica; não faça manobras nem exercícios intensos." }
-      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
   - id: queixa_principal
     texto: "Qual é a queixa principal?"
     porque: "Separa três grupos: mandíbula (articulação temporomandibular e músculos da mastigação), dor de cabeça e tontura."

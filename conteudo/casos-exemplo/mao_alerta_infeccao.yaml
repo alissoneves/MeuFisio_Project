@@ -1,4 +1,4 @@
 regiao: punho_mao
 respostas: { sinais_alarme: infeccao, local_queixa: dedo_trava }
 testes: {}
-espera: { primeira: dedo_gatilho, nivel: alta }
+espera: { primeira: dedo_gatilho, nivel: alta, encaminhar: true }

@@ -61,6 +61,7 @@ export const EscalaSchema = z.strictObject({
   nome: z.string().min(1),
   referencia: z.string().min(1),
   licenca: z.enum(["livre", "protegida"]),
+  /** livre: onde a licença foi verificada; protegida: quem detém os direitos. */
   fonte_licenca: z.string().optional(),
   itens: z.array(ItemEscalaSchema).optional(),
   faixas: z.array(FaixaSchema).min(1),
@@ -88,6 +89,10 @@ export const OpcaoSchema = z.strictObject({
   rotulo: z.string().min(1),
   pesos: PesosSchema.default({}),
   red_flag: z
+    .strictObject({ motivo: z.string().min(1), orientacao: z.string().min(1) })
+    .optional(),
+  /** Pede atenção antes de seguir (ex.: "Não sei" nos sinais de alerta), sem encaminhar. */
+  aviso: z
     .strictObject({ motivo: z.string().min(1), orientacao: z.string().min(1) })
     .optional(),
 });
@@ -181,7 +186,12 @@ export const CasoExemploSchema = z.strictObject({
   regiao: IdSchema,
   respostas: z.record(IdSchema, z.string()),
   testes: z.record(IdSchema, z.enum(["positivo", "negativo"])).default({}),
-  espera: z.strictObject({ primeira: IdSchema, nivel: z.enum(["alta", "media", "baixa"]) }),
+  espera: z.strictObject({
+    primeira: IdSchema,
+    nivel: z.enum(["alta", "media", "baixa"]),
+    /** obrigatório (true) quando o caso tem sinal de alerta */
+    encaminhar: z.boolean().optional(),
+  }),
 });
 export type CasoExemplo = z.infer<typeof CasoExemploSchema>;
 

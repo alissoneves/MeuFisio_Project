@@ -117,9 +117,10 @@ describe("Tela Investigar caso", () => {
   it("responder uma opção grava localmente e avança", async () => {
     await salvarLocal(caso());
     render(<TelaInvestigacao casoId={ID} />);
-    await userEvent.click(await screen.findByRole("button", { name: "Na frente" }));
-    expect(await screen.findByText("A dor piora à noite?")).toBeInTheDocument();
-    await waitFor(async () => expect((await estadoLocal()).respostas).toEqual({ local_dor: "anterior" }));
+    // Carregar do IndexedDB (fake) pode passar de 1 s com a suíte toda em paralelo.
+    await userEvent.click(await screen.findByRole("button", { name: "Na frente" }, { timeout: 5000 }));
+    expect(await screen.findByText("A dor piora à noite?", {}, { timeout: 5000 })).toBeInTheDocument();
+    await waitFor(async () => expect((await estadoLocal()).respostas).toEqual({ local_dor: "anterior" }), { timeout: 5000 });
     expect(await listarPendentes()).toHaveLength(1);
   });
 

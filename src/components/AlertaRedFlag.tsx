@@ -4,21 +4,21 @@ import { useEffect, useRef } from "react";
 import type { Alerta } from "@/motor/investigacao";
 import { Icone } from "./icones/Icone";
 
-/** Modal de sinal de alerta: motivo, orientação e "Entendi". */
+/** Modal de sinal de alerta (ou de aviso, que não encaminha): motivo, orientação e "Entendi". */
 export function AlertaRedFlag({ alerta, aoEntender }: { alerta: Alerta; aoEntender(): void }) {
   const botao = useRef<HTMLButtonElement>(null);
   useEffect(() => botao.current?.focus(), [alerta.chave]);
   return (
     <div className="modal-fundo">
       <div
-        className="modal alerta-red-flag"
+        className={alerta.aviso ? "modal alerta-red-flag alerta-aviso" : "modal alerta-red-flag"}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="alerta-titulo"
         aria-describedby="alerta-motivo"
       >
         <p id="alerta-titulo" className="alerta-titulo">
-          <Icone nome="alerta" tamanho={20} /> Sinal de alerta
+          <Icone nome="alerta" tamanho={20} /> {alerta.aviso ? "Antes de seguir" : "Sinal de alerta"}
         </p>
         <p id="alerta-motivo" className="alerta-motivo">
           {alerta.motivo}

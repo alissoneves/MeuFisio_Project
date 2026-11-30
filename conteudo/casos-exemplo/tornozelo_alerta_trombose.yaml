@@ -1,4 +1,4 @@
 regiao: tornozelo_pe
 respostas: { sinais_alarme: trombose, local_dor: atras }
 testes: {}
-espera: { primeira: tendinopatia_aquiles, nivel: alta }
+espera: { primeira: tendinopatia_aquiles, nivel: alta, encaminhar: true }

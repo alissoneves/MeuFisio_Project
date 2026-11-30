@@ -3,7 +3,14 @@
 import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
 import { CacheFirst, ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist } from "serwist";
-import { CACHE_TELAS, chaveDaTela, ehApiPrivada, ehTelaOffline, respostaDeTelaGuardavel } from "@/lib/caches";
+import {
+  CACHE_TELAS,
+  chaveDaTela,
+  descartarTelasDeOutraVersao,
+  ehApiPrivada,
+  ehTelaOffline,
+  respostaDeTelaGuardavel,
+} from "@/lib/caches";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -12,6 +19,10 @@ declare global {
 }
 
 declare const self: ServiceWorkerGlobalScope;
+
+// Registrado antes do Serwist: o descarte começa antes do clientsClaim, que
+// dispara o controllerchange e o novo aquecimento das telas.
+self.addEventListener("activate", (e) => e.waitUntil(descartarTelasDeOutraVersao(caches)));
 
 const serwist = new Serwist({
   // Assets de build. As páginas (HTML com a sessão) ficam no cache de telas, abaixo.

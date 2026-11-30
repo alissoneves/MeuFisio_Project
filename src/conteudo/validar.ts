@@ -216,6 +216,8 @@ export function validarDados(base: BaseBruta, opts: OpcoesValidacao = {}): { err
   // 4. Escalas
   for (const { arquivo, item: e } of a.escalas) {
     if (e.licenca === "protegida" && e.itens) erro(arquivo, e.id, "escala protegida não pode ter itens");
+    if (e.licenca === "protegida" && !e.fonte_licenca)
+      erro(arquivo, e.id, "escala protegida exige fonte_licenca (quem detém os direitos)");
     if (e.licenca === "livre") {
       if (!e.itens || e.itens.length === 0) erro(arquivo, e.id, "escala livre exige itens");
       if (!e.fonte_licenca) erro(arquivo, e.id, "escala livre exige fonte_licenca");

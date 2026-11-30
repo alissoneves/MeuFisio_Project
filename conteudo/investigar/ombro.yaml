@@ -20,7 +20,7 @@ perguntas:
         rotulo: "Perda de peso sem explicação ou história de câncer"
         pesos: {}
         red_flag: { motivo: "Possível tumor ou metástase.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
-      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
   - id: inicio
     texto: "Como a dor começou?"
     porque: "O jeito como começou separa lesões traumáticas (luxação, ruptura) de quadros por sobrecarga ou desgaste."

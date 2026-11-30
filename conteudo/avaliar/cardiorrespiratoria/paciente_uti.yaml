@@ -9,7 +9,7 @@ seguranca:
 etapas:
   - { id: sinais_vitais, titulo: "Sinais vitais em repouso", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
   - { id: consciencia, titulo: "Sedação e colaboração", tipo: checklist, itens: ["Desperto e segue comandos simples", "Nível de sedação definido pela equipe", "Sinais de delirium"] }
-  - { id: forca, titulo: "Força muscular (avalie 6 grupos de cada lado; soma menor que 48 sugere fraqueza adquirida na UTI)", tipo: escala, escala: mrc_forca }
+  - { id: forca, titulo: "Força muscular: soma MRC (gradue de 0 a 5 abdução do ombro, flexão do cotovelo, extensão do punho, flexão do quadril, extensão do joelho e dorsiflexão, dos dois lados; soma menor que 48 sugere fraqueza adquirida na UTI)", tipo: medida, medida: { rotulo: "Soma MRC (0–60)", unidade: "pontos" } }
   - { id: nivel_mobilidade, titulo: "Nível de mobilidade alcançado", tipo: checklist, itens: ["Exercícios no leito", "Sentado na beira do leito", "Transferência para a poltrona", "Em pé", "Marcha"] }
   - { id: respiratorio, titulo: "Avaliação respiratória", tipo: checklist, itens: ["Ausculta e secreção", "Parâmetros do ventilador", "Tolerância ao desmame"] }
 objetivos:

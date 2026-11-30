@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { sinais_alarme: nenhum, faixa_etaria: menos_9 }
+testes: {}
+espera: { primeira: dor_trocanterica, nivel: baixa, encaminhar: true }

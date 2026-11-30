@@ -20,7 +20,7 @@ perguntas:
         rotulo: "Febre, perda de peso sem explicação, história de câncer ou dor noturna constante"
         pesos: {}
         red_flag: { motivo: "Possível infecção ou tumor.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
-      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
   - id: inicio
     texto: "Como a dor começou?"
     porque: "Acidente de carro aponta para lesão em chicote; acordar com o pescoço travado, para dor com perda de mobilidade; trabalho no computador, para sobrecarga postural."

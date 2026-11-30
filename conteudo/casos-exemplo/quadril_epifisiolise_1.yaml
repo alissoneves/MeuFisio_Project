@@ -1,4 +1,4 @@
 regiao: quadril
 respostas: { faixa_etaria: de_9_16, local_dor: joelho_adolescente, mancando_adolescente: sim }
 testes: { drehmann: positivo }
-espera: { primeira: epifisiolise, nivel: alta }
+espera: { primeira: epifisiolise, nivel: alta, encaminhar: true }

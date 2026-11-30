@@ -1,4 +1,4 @@
 regiao: cotovelo
 respostas: { sinais_alarme: infeccao, local_dor: posterior }
 testes: {}
-espera: { primeira: bursite_olecraniana, nivel: alta }
+espera: { primeira: bursite_olecraniana, nivel: alta, encaminhar: true }

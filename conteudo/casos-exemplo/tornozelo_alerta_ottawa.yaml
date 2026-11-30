@@ -1,4 +1,4 @@
 regiao: tornozelo_pe
 respostas: { sinais_alarme: ottawa, inicio: torcao }
 testes: {}
-espera: { primeira: entorse_lateral, nivel: alta }
+espera: { primeira: entorse_lateral, nivel: alta, encaminhar: true }

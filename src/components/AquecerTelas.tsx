@@ -15,8 +15,23 @@ async function urlsParaGuardar(): Promise<string[]> {
   return urls;
 }
 
+/** Espera o SW terminar de ativar: na ativação ele descarta as telas da versão anterior (sw.ts). */
+function ativado(sw: ServiceWorker): Promise<void> {
+  if (sw.state === "activated") return Promise.resolve();
+  return new Promise((ok) => {
+    const ver = () => {
+      if (sw.state !== "activated") return;
+      sw.removeEventListener("statechange", ver);
+      ok();
+    };
+    sw.addEventListener("statechange", ver);
+  });
+}
+
 async function pedirAoSW(sw: ServiceWorker | null | undefined) {
-  if (!sw || !navigator.onLine) return;
+  if (!sw) return;
+  await ativado(sw);
+  if (!navigator.onLine) return;
   sw.postMessage({ type: "CACHE_URLS", payload: { urlsToCache: await urlsParaGuardar() } });
 }
 

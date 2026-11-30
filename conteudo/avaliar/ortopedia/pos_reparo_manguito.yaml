@@ -18,4 +18,4 @@ objetivos:
   - { fase: "Movimento ativo (6–12 semanas)", texto: "Recuperar a amplitude ativa" }
   - { fase: "Fortalecimento (a partir de 12 semanas)", texto: "Recuperar a força e voltar às atividades" }
 conduta:
-  - { id: mobilizacao_precoce_tardia, descricao: "Mobilização precoce (principalmente passiva) e reabilitação tardia tiveram resultados parecidos na maioria dos desfechos; a precoce ganhou um pouco de flexão nas primeiras semanas.", pmids: ["34048450"] }
+  - { id: mobilizacao_precoce_tardia, descricao: "Mobilização precoce (principalmente passiva) e reabilitação tardia tiveram resultados parecidos na maioria dos desfechos; a precoce ganhou um pouco de flexão (de 6 semanas a 1 ano), sem aumentar o risco de nova ruptura.", pmids: ["34048450"] }

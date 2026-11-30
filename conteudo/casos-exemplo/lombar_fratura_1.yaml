@@ -1,4 +1,4 @@
 regiao: lombar
 respostas: { inicio: queda, risco_fratura: sim, faixa_etaria: mais_65, local_dor: centro }
 testes: { percussao_espinhosa: positivo }
-espera: { primeira: fratura_vertebral_osteoporotica, nivel: alta }
+espera: { primeira: fratura_vertebral_osteoporotica, nivel: alta, encaminhar: true }

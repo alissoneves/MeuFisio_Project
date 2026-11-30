@@ -20,7 +20,7 @@ perguntas:
         rotulo: "Perda de peso sem explicação ou história de câncer"
         pesos: {}
         red_flag: { motivo: "Possível causa sistêmica ou tumoral.", orientacao: "Encaminhe para avaliação médica antes de seguir." }
-      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
   - id: faixa_etaria
     texto: "Qual a faixa de idade do paciente?"
     porque: "Pronação dolorosa é de crianças pequenas; osteocondrite e lesão ligamentar, de jovens que arremessam; epicondilalgias e ruptura do bíceps, de adultos."

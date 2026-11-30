@@ -82,3 +82,43 @@ describe("textos que precisam bater com o artigo citado", () => {
     expect(caps).toMatch(/infiltração de corticoide/);
   });
 });
+
+describe("ajustes pós-revisão final (pacote real)", () => {
+  it('"Não sei" nos sinais de alerta pede atenção sem encaminhar, em todas as regiões', () => {
+    const regioes = Object.values(pacote.regioes).filter((r) => r.perguntas.some((p) => p.id === "sinais_alarme"));
+    expect(regioes.length).toBeGreaterThanOrEqual(10);
+    for (const r of regioes) {
+      const ns = r.perguntas.find((p) => p.id === "sinais_alarme")!.opcoes.find((o) => o.id === "nao_sei");
+      expect(ns?.aviso, r.id).toBeDefined();
+      expect(ns?.red_flag, r.id).toBeUndefined();
+    }
+  });
+
+  it("quadril: criança com menos de 9 anos é sinal de alerta", () => {
+    const op = pacote.regioes.quadril.perguntas.find((p) => p.id === "faixa_etaria")!.opcoes.find((o) => o.id === "menos_9");
+    expect(op?.red_flag?.motivo).toMatch(/Perthes/);
+  });
+
+  it("UTI e lesão medular registram a soma da força, não um grau só", () => {
+    for (const dx of ["paciente_uti", "lesao_medular"]) {
+      const etapa = pacote.diagnosticos[dx].etapas.find((e) => e.id === "forca")!;
+      expect(etapa.tipo, dx).toBe("medida");
+    }
+  });
+
+  it("toda escala tem fonte_licenca", () => {
+    for (const e of Object.values(pacote.escalas)) expect(e.fonte_licenca, e.id).toBeTruthy();
+  });
+});
+
+describe("auditoria das condutas contra os resumos", () => {
+  it("demência: sem afirmar redução da sobrecarga do cuidador (a revisão não achou evidência)", () => {
+    const t = conduta("demencia", "exercicio_demencia");
+    expect(t).not.toMatch(/sobrecarga do cuidador/);
+    expect(t).toMatch(/cognição/);
+  });
+
+  it("reparo do manguito: o ganho de flexão com a mobilização precoce foi até 1 ano", () => {
+    expect(conduta("pos_reparo_manguito", "mobilizacao_precoce_tardia")).toMatch(/1 ano/);
+  });
+});

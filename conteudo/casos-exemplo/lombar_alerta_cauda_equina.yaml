@@ -1,4 +1,4 @@
 regiao: lombar
 respostas: { sinais_alarme: cauda_equina, irradiacao: abaixo_joelho }
 testes: {}
-espera: { primeira: radiculopatia_lombar, nivel: alta }
+espera: { primeira: radiculopatia_lombar, nivel: alta, encaminhar: true }

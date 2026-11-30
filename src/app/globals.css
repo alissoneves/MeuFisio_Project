@@ -758,6 +758,14 @@ button.botao-primario {
   color: var(--perigo-fg);
   font-weight: 800;
 }
+/* Aviso (ex.: "Não sei" nos sinais de alerta): pede atenção, não encaminha. */
+.alerta-aviso .alerta-titulo {
+  color: var(--selo-fg);
+}
+.alerta-aviso .alerta-orientacao {
+  background: var(--selo-bg);
+  color: var(--selo-fg);
+}
 .alerta-motivo {
   margin: 0 0 6px;
   font-size: 1.05rem;

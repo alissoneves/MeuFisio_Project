@@ -20,7 +20,7 @@ perguntas:
         rotulo: "História de câncer ou perda de peso sem explicação"
         pesos: {}
         red_flag: { motivo: "Possível tumor ou metástase na coluna.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
-      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
   - id: inicio
     texto: "Como a dor começou?"
     porque: "Dor súbita ao levantar peso é típica da lombalgia mecânica e da hérnia de disco; após queda em pessoa idosa, pense em fratura; em jovem que faz extensão repetida da coluna, em espondilólise."

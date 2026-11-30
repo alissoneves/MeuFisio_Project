@@ -29,7 +29,8 @@ export type EstadoInvestigacao = {
 };
 export type NivelHipotese = "alta" | "media" | "baixa";
 export type Hipotese = { condicaoId: string; nome: string; nivel: NivelHipotese; pontos: number };
-export type Alerta = { chave: string; motivo: string; orientacao: string };
+/** `aviso: true` = pede atenção antes de seguir, mas não encaminha (não é red flag). */
+export type Alerta = { chave: string; motivo: string; orientacao: string; aviso?: true };
 export type PassoInvestigacao =
   | { tipo: "pergunta"; pergunta: Pergunta }
   | { tipo: "alerta"; alerta: Alerta }
@@ -135,16 +136,19 @@ export function classificar(pontos: Record<string, number>, regiao: Regiao): Hip
     .map(({ c, p }) => ({ condicaoId: c.id, nome: c.nome, nivel: nivel(p), pontos: p }));
 }
 
-/** Red flags das respostas efetivas, na ordem das perguntas no YAML. */
+/** Red flags e avisos das respostas efetivas, na ordem das perguntas no YAML. */
 function alertasDe(estado: EstadoInvestigacao, regiao: Regiao): Alerta[] {
   const respostas = respostasEfetivas(regiao, estado.respostas);
   const out: Alerta[] = [];
   for (const p of regiao.perguntas) {
     const opcao = p.opcoes.find((o) => o.id === respostas[p.id]);
     if (opcao?.red_flag) out.push({ chave: `${p.id}.${opcao.id}`, ...opcao.red_flag });
+    else if (opcao?.aviso) out.push({ chave: `${p.id}.${opcao.id}`, ...opcao.aviso, aviso: true });
   }
   return out;
 }
+
+const redFlags = (alertas: Alerta[]) => alertas.filter((a) => !a.aviso);
 
 /** Testes ainda não registrados das condições alta/média (ou de todas, se não houver), no máximo 3. */
 function testesSugeridos(estado: EstadoInvestigacao, pacote: PacoteConteudo, regiao: Regiao): Teste[] {
@@ -166,7 +170,8 @@ function testesSugeridos(estado: EstadoInvestigacao, pacote: PacoteConteudo, reg
 
 export function proximoPasso(estado: EstadoInvestigacao, pacote: PacoteConteudo): PassoInvestigacao {
   const regiao = regiaoDe(estado, pacote);
-  const alerta = alertasDe(estado, regiao).find((a) => !estado.alertasVistos.includes(a.chave));
+  const alertas = alertasDe(estado, regiao);
+  const alerta = alertas.find((a) => !estado.alertasVistos.includes(a.chave));
   if (alerta) return { tipo: "alerta", alerta };
   if (!estado.encerrado) {
     const respostas = respostasEfetivas(regiao, estado.respostas);
@@ -174,6 +179,8 @@ export function proximoPasso(estado: EstadoInvestigacao, pacote: PacoteConteudo)
       (p) => !(p.id in respostas) && avaliarExpressao(p.mostrar_se, respostas),
     );
     if (pergunta) return { tipo: "pergunta", pergunta };
+    // Com sinal de alerta, o caminho é encaminhar: testes provocativos podem ser contraindicados.
+    if (redFlags(alertas).length > 0) return { tipo: "resultado" };
     const testes = testesSugeridos(estado, pacote, regiao);
     if (testes.length > 0) return { tipo: "testes", testes };
   }
@@ -188,7 +195,7 @@ export function resultadoInvestigacao(
   const pontos = pontuar(estado, pacote);
   const max = maximo(pontos);
   const hipoteses = classificar(pontos, regiao);
-  const alertas = alertasDe(estado, regiao);
+  const alertas = redFlags(alertasDe(estado, regiao));
   const encaminhar = alertas.length > 0;
 
   let comConduta: Hipotese[] = [];
@@ -230,7 +237,12 @@ export function avaliarCasoExemplo(c: CasoExemplo, pacote: PacoteConteudo): stri
     return `cita itens inexistentes (${orfaos.join(", ")})`;
   }
 
-  const primeira = resultadoInvestigacao(estado, pacote).hipoteses[0];
+  const resultado = resultadoInvestigacao(estado, pacote);
+  if (resultado.encaminhar !== (c.espera.encaminhar ?? false))
+    return resultado.encaminhar
+      ? `o caso tem sinal de alerta (${resultado.alertas.map((a) => a.chave).join(", ")}): declare espera.encaminhar: true`
+      : "espera.encaminhar: true, mas o caso não tem sinal de alerta";
+  const primeira = resultado.hipoteses[0];
   if (!primeira) return "nenhuma hipótese gerada";
   if (primeira.condicaoId !== c.espera.primeira || primeira.nivel !== c.espera.nivel)
     return `esperava ${c.espera.primeira} (${c.espera.nivel}), obteve ${primeira.condicaoId} (${primeira.nivel})`;

@@ -65,3 +65,12 @@ export async function limparCachesPrivados(): Promise<void> {
   const nomes = await caches.keys();
   await Promise.all(nomes.filter((n) => !PUBLICOS.test(n)).map((n) => caches.delete(n)));
 }
+
+/**
+ * Deploy novo: o SW novo descarta as telas guardadas pela versão anterior (o
+ * HTML aponta para chunks que o precache novo já removeu). `AquecerTelas`
+ * guarda as telas novas quando o SW novo assume (controllerchange).
+ */
+export async function descartarTelasDeOutraVersao(api: Pick<CacheStorage, "delete">): Promise<void> {
+  await api.delete(CACHE_TELAS);
+}

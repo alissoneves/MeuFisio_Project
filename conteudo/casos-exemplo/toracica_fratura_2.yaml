@@ -1,4 +1,4 @@
 regiao: toracica
 respostas: { queixa: dor_subita, risco_fratura: sim }
 testes: {}
-espera: { primeira: fratura_vertebral_toracica, nivel: alta }
+espera: { primeira: fratura_vertebral_toracica, nivel: alta, encaminhar: true }

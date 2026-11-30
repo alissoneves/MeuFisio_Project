@@ -20,7 +20,7 @@ perguntas:
         rotulo: "Várias articulações inchadas dos dois lados, com rigidez matinal longa"
         pesos: {}
         red_flag: { motivo: "Possível artrite inflamatória (como a artrite reumatoide).", orientacao: "Encaminhe para avaliação médica (reumatologia)." }
-      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
   - id: inicio
     texto: "Como começou?"
     porque: "Queda com a mão espalmada aponta fratura do escafoide e lesão do complexo da fibrocartilagem triangular; gestação e cuidar de bebê, De Quervain e túnel do carpo; uso repetido, tendinopatias e nervos."

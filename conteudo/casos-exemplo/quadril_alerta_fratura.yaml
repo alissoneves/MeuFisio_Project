@@ -1,4 +1,4 @@
 regiao: quadril
 respostas: { sinais_alarme: fratura, faixa_etaria: mais_60 }
 testes: {}
-espera: { primeira: artrose_quadril, nivel: alta }
+espera: { primeira: artrose_quadril, nivel: alta, encaminhar: true }
