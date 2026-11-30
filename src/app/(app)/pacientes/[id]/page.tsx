@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
 import { NavApp } from "@/components/NavApp";
+import { dataDoInstante, horaCurta, rotuloStatus } from "@/lib/agenda";
 import { idadeEm } from "@/lib/datas";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import {
@@ -13,6 +14,8 @@ import {
   type Paciente,
 } from "@/lib/pacientes";
 import { rotulos } from "@/lib/segmento";
+import { descreverData } from "@/lib/whatsapp";
+import { atendimentosDoPaciente } from "../../agenda/acoes";
 import { arquivarPaciente, obterPaciente, reativarPaciente } from "../acoes";
 import { BotaoArquivar } from "./BotaoArquivar";
 
@@ -61,6 +64,28 @@ function Resumo({ p }: { p: Paciente }) {
   );
 }
 
+async function AbaAgenda({ pacienteId }: { pacienteId: string }) {
+  const atendimentos = await atendimentosDoPaciente(pacienteId);
+  if (atendimentos.length === 0) return <p className="vazio">Nenhum atendimento ainda.</p>;
+  return (
+    <ul className="lista-pacientes">
+      {atendimentos.map((a) => (
+        <li key={a.id}>
+          <Link className="cartao item-lista" href={`/agenda/${a.id}`}>
+            <span>
+              <strong>
+                {descreverData(dataDoInstante(new Date(a.inicio)))}, às {horaCurta(new Date(a.inicio))}
+              </strong>
+              <br />
+              <small className="vazio">{rotuloStatus(a.status)}</small>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 async function Ficha({
   params,
   searchParams,
@@ -74,7 +99,7 @@ async function Ficha({
   const org = await exigirOrganizacao();
   const paciente = await obterPaciente(id);
   if (!paciente) notFound();
-  const { pessoa } = rotulos(org.segmento);
+  const { pessoa, unidade } = rotulos(org.segmento);
   const endereco = enderecoCompleto(paciente);
 
   return (
@@ -105,6 +130,9 @@ async function Ficha({
         <Link className="botao-secundario" href={`/pacientes/${id}/editar`}>
           Editar
         </Link>
+        <Link className="botao-forte" href={`/agenda/novo?paciente=${id}`}>
+          Agendar {unidade.singular}
+        </Link>
       </div>
 
       <nav className="abas-ficha" aria-label="Seções da ficha">
@@ -120,7 +148,9 @@ async function Ficha({
         ))}
       </nav>
 
-      {aba === "resumo" ? <Resumo p={paciente} /> : <p className="vazio">Disponível em breve.</p>}
+      {aba === "resumo" ? <Resumo p={paciente} /> : null}
+      {aba === "agenda" ? <AbaAgenda pacienteId={id} /> : null}
+      {aba !== "resumo" && aba !== "agenda" ? <p className="vazio">Disponível em breve.</p> : null}
 
       {paciente.ativo ? (
         <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />
