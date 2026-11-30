@@ -17,6 +17,13 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${destino}`);
   },
 }));
+const linkServidor = vi.hoisted(() => ({ erro: null as string | null }));
+vi.mock("@/lib/links-servidor", () => ({
+  criarLinkConfirmacao: async (id: string) => {
+    if (linkServidor.erro) throw new Error(linkServidor.erro);
+    return `/c/token-${id}`;
+  },
+}));
 vi.mock("@/lib/organizacao", () => ({
   exigirOrganizacao: async () => ({ id: "org1", nome: "Fisio", segmento: estado.segmento }),
 }));
@@ -63,6 +70,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
 import {
   atendimentosDoPeriodo,
   criarAtendimento,
+  gerarLinkConfirmacao,
   mudarStatus,
   registrarMensagem,
   remarcarAtendimento,
@@ -250,5 +258,17 @@ describe("consultas", () => {
     const msgs = estado.inseridos.filter((l) => l.tabela === "mensagens_enviadas");
     expect(msgs).toHaveLength(1);
     expect(msgs[0]).toMatchObject({ org_id: "org1", paciente_id: PACIENTE, atendimento_id: "at1", tipo: "lembrete" });
+  });
+});
+
+describe("gerarLinkConfirmacao", () => {
+  it("devolve o caminho do link", async () => {
+    linkServidor.erro = null;
+    expect(await gerarLinkConfirmacao("at1")).toEqual({ ok: true, caminho: "/c/token-at1" });
+  });
+
+  it("devolve a mensagem quando o atendimento não aceita confirmação", async () => {
+    linkServidor.erro = "Atendimento não aceita confirmação.";
+    expect(await gerarLinkConfirmacao("at1")).toEqual({ ok: false, erro: "Atendimento não aceita confirmação." });
   });
 });

@@ -21,6 +21,7 @@ import {
   type Atendimento,
   type AtendimentoComPaciente,
 } from "@/lib/atendimentos";
+import { criarLinkConfirmacao } from "@/lib/links-servidor";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { enderecoCompleto, errosPorCampo, type ResultadoAcao } from "@/lib/pacientes";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -264,4 +265,15 @@ export async function mensagensDoAtendimento(id: string): Promise<{ tipo: TipoMe
     .eq("atendimento_id", id)
     .order("enviada_em", { ascending: false });
   return (data ?? []) as { tipo: TipoMensagem; enviada_em: string }[];
+}
+
+/** Gera o link público de confirmação (o caminho; quem chama completa com a origem do site). */
+export async function gerarLinkConfirmacao(
+  atendimentoId: string,
+): Promise<{ ok: true; caminho: string } | { ok: false; erro: string }> {
+  try {
+    return { ok: true, caminho: await criarLinkConfirmacao(atendimentoId) };
+  } catch (e) {
+    return { ok: false, erro: e instanceof Error ? e.message : "Não foi possível gerar o link." };
+  }
 }

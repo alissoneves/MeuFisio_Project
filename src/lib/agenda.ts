@@ -131,3 +131,11 @@ export function podeMudarStatus(de: StatusAtendimento, para: StatusAtendimento):
   if (de === "faltou" || de === "cancelado") return para === "agendado";
   return false; // realizado é final
 }
+
+/** "Novembro de 2026" a partir de uma data YYYY-MM-DD. */
+export function nomeDoMes(data: string): string {
+  const texto = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", month: "long", year: "numeric" }).format(
+    new Date(`${data}T12:00:00Z`),
+  );
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}

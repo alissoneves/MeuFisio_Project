@@ -17,7 +17,10 @@ async function Opcoes() {
         <li>
           <Link href="/pacientes/novo">Novo {pessoa}</Link>
         </li>
-        {["Novo atendimento", "Lançamento", "Ditar evolução"].map((nome) => (
+        <li>
+          <Link href="/agenda/novo">Novo atendimento</Link>
+        </li>
+        {["Lançamento", "Ditar evolução"].map((nome) => (
           <li key={nome} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span>{nome}</span>
             <EmBreve />

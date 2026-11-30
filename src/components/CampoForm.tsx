@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 
 type Erros = Record<string, string>;
 
@@ -55,6 +55,32 @@ export function CampoArea({
         aria-describedby={erro ? `erro-${nome}` : undefined}
         {...resto}
       />
+      <Erro nome={nome} erros={erros} />
+    </div>
+  );
+}
+
+export function CampoSelect({
+  rotulo,
+  nome,
+  erros,
+  children,
+  ...resto
+}: { rotulo: string; nome: string; erros: Erros; children: ReactNode } & SelectHTMLAttributes<HTMLSelectElement>) {
+  const id = useId();
+  const erro = erros[nome];
+  return (
+    <div className="campo">
+      <label htmlFor={id}>{rotulo}</label>
+      <select
+        id={id}
+        name={nome}
+        aria-invalid={erro ? true : undefined}
+        aria-describedby={erro ? `erro-${nome}` : undefined}
+        {...resto}
+      >
+        {children}
+      </select>
       <Erro nome={nome} erros={erros} />
     </div>
   );

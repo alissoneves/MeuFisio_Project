@@ -7,6 +7,7 @@ import {
   horaCurta,
   limitesDoDia,
   mesDe,
+  nomeDoMes,
   paraInstante,
   podeMudarStatus,
   rotuloLocal,
@@ -131,5 +132,12 @@ describe("rótulos", () => {
     expect(rotuloLocal("consultorio", "pilates")).toBe("No estúdio");
     expect(rotuloLocal("consultorio", "clinica")).toBe("No consultório");
     expect(rotuloLocal("domicilio", "domiciliar")).toBe("No domicílio");
+  });
+});
+
+describe("nomeDoMes", () => {
+  it("devolve o mês e o ano por extenso, com inicial maiúscula", () => {
+    expect(nomeDoMes("2026-11-30")).toBe("Novembro de 2026");
+    expect(nomeDoMes("2027-01-05")).toBe("Janeiro de 2027");
   });
 });
