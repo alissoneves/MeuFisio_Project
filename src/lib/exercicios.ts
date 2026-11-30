@@ -86,18 +86,19 @@ export function esquemaExercicio() {
 }
 export type DadosExercicio = z.output<ReturnType<typeof esquemaExercicio>>;
 
+const MSG_NUMERO = "use números inteiros em séries, repetições e tempo.";
 const inteiroOpcional = (min: number, max: number) =>
   z
-    .number()
-    .int()
-    .min(min)
-    .max(max)
+    .number({ error: MSG_NUMERO })
+    .int(MSG_NUMERO)
+    .min(min, MSG_NUMERO)
+    .max(max, MSG_NUMERO)
     .nullish()
     .transform((v) => v ?? null);
 
 const esquemaItem = z
   .object({
-    exercicio_id: z.uuid(),
+    exercicio_id: z.uuid({ error: "escolha o exercício." }),
     series: inteiroOpcional(1, 20),
     repeticoes: inteiroOpcional(1, 200),
     tempo_seg: inteiroOpcional(1, 3600),
@@ -105,7 +106,7 @@ const esquemaItem = z
     observacao: opcional(300),
   })
   .refine((i) => i.series !== null || i.repeticoes !== null || i.tempo_seg !== null, {
-    message: "Informe séries, repetições ou tempo.",
+    message: "informe séries, repetições ou tempo.",
   });
 
 const esquemaProgramaBruto = z
@@ -132,7 +133,11 @@ export function lerPrograma(entrada: unknown): { ok: true; dados: DadosPrograma 
   const r = esquemaProgramaBruto.safeParse(entrada);
   if (r.success) return { ok: true, dados: r.data };
   const erros: Record<string, string> = {};
-  for (const i of r.error.issues) erros[String(i.path[0] ?? "_form")] ??= i.message;
+  for (const i of r.error.issues) {
+    // Erro de item: diz qual exercício (a linha é a segunda parte do caminho).
+    if (i.path[0] === "itens" && typeof i.path[1] === "number") erros.itens ??= `Exercício ${i.path[1] + 1}: ${i.message}`;
+    else erros[String(i.path[0] ?? "_form")] ??= i.message;
+  }
   return { ok: false, erros };
 }
 
@@ -176,8 +181,10 @@ export function alertasDoPrograma(entrada: {
 }): AlertasPrograma {
   const { hoje, programa, registros } = entrada;
   const ultimo = registros.reduce<string | null>((a, r) => (a === null || r.data > a ? r.data : a), null);
-  const referencia = ultimo ?? programa.inicio;
-  const semRegistro = diasEntre(referencia, hoje) >= 7;
+  const referencia = ultimo ?? somarDias(programa.inicio, -1);
+  // Só alerta quando há ao menos um dia prescrito que já passou (hoje não conta) depois do último registro.
+  const atrasado = diasPrescritos(programa, somarDias(referencia, 1), somarDias(hoje, -1)).length > 0;
+  const semRegistro = atrasado && diasEntre(referencia, hoje) >= 7;
 
   const inicioAtual = somarDias(hoje, -6);
   const inicioAnterior = somarDias(hoje, -13);

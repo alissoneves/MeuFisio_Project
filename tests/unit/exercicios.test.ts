@@ -126,3 +126,29 @@ describe("alertasDoPrograma", () => {
     expect(r.mediaAtual).toBeNull();
   });
 });
+
+describe("lerPrograma: mensagens dos itens", () => {
+  const ex = "10000000-0000-4000-8000-000000000001";
+  const base = { nome: "Fase 1", inicio: "2026-12-01", dias_semana: [1] };
+  it("exercício não escolhido e números inválidos saem em português, dizendo qual exercício", () => {
+    const r1 = lerPrograma({ ...base, itens: [{ exercicio_id: ex, series: 1 }, { exercicio_id: "", series: 1 }] });
+    expect(!r1.ok && r1.erros.itens).toBe("Exercício 2: escolha o exercício.");
+    const r2 = lerPrograma({ ...base, itens: [{ exercicio_id: ex, series: Number.NaN }] });
+    expect(!r2.ok && r2.erros.itens).toBe("Exercício 1: use números inteiros em séries, repetições e tempo.");
+    const r3 = lerPrograma({ ...base, itens: [{ exercicio_id: ex }] });
+    expect(!r3.ok && r3.erros.itens).toBe("Exercício 1: informe séries, repetições ou tempo.");
+  });
+});
+
+describe("alertasDoPrograma: um treino por semana", () => {
+  it("quem treinou na segunda e só volta a treinar na segunda seguinte não gera alerta antes da hora", () => {
+    const programa = { inicio: "2026-11-01", fim: null as string | null, dias_semana: [1] };
+    const r = alertasDoPrograma({ hoje: "2026-12-14", programa, registros: [{ data: "2026-12-07", dor: 2 }] });
+    expect(r.semRegistro).toBe(false);
+  });
+  it("mas alerta quando um dia prescrito já passou sem registro e faz 7 dias ou mais", () => {
+    const programa = { inicio: "2026-11-01", fim: null as string | null, dias_semana: [1] };
+    const r = alertasDoPrograma({ hoje: "2026-12-15", programa, registros: [{ data: "2026-12-07", dor: 2 }] });
+    expect(r.semRegistro).toBe(true);
+  });
+});

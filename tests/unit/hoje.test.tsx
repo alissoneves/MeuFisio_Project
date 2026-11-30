@@ -197,7 +197,7 @@ describe("TelaHoje com atendimentos", () => {
         ]}
       />,
     );
-    expect(screen.getByText("Maria Souza está há 7 dias sem registrar os exercícios")).toBeInTheDocument();
+    expect(screen.getByText("Maria Souza está sem registrar os exercícios há 7 dias ou mais")).toBeInTheDocument();
     expect(screen.getByText("João Lima: a dor subiu na última semana")).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: "Ver" });
     expect(links[0]).toHaveAttribute("href", "/pacientes/p1?aba=exercicios");

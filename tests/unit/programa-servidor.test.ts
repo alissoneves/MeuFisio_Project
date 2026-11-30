@@ -149,10 +149,18 @@ describe("registrarExecucao", () => {
 
   it("dor e comentário são opcionais; comentário longo é recusado", async () => {
     abrir();
-    expect(await registrarExecucao("tok", [], null, null)).toBe("ok");
-    expect(estado.chamadas[0].args).toMatchObject({ p_dor: null, p_comentario: null, p_itens: [] });
+    expect(await registrarExecucao("tok", ["i1"], null, null)).toBe("ok");
+    expect(estado.chamadas[0].args).toMatchObject({ p_dor: null, p_comentario: null, p_itens: ["i1"] });
+    abrir();
+    expect(await registrarExecucao("tok", [], 5, null)).toBe("ok");
     abrir();
     expect(await registrarExecucao("tok", [], null, "x".repeat(501))).toBe("invalido");
+  });
+
+  it("salvar o dia sem nenhum exercício marcado e sem dor não conta como registro", async () => {
+    abrir();
+    expect(await registrarExecucao("tok", [], null, "só um comentário")).toBe("invalido");
+    expect(estado.chamadas).toHaveLength(0);
   });
 
   it("erro do banco devolve inválido", async () => {

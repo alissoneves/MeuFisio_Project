@@ -122,6 +122,8 @@ export async function registrarExecucao(
   if (dor !== null && (!Number.isInteger(dor) || dor < 0 || dor > 10)) return "invalido";
   const texto = typeof comentario === "string" ? comentario.trim() : "";
   if (texto.length > 500) return "invalido";
+  // Salvar sem marcar nada e sem dor não é um registro: não conta como adesão.
+  if (itensFeitos.length === 0 && dor === null) return "invalido";
 
   const dados = await buscarPrograma(token);
   if (!dados || !dados.diaDeTreino) return "invalido";

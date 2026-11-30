@@ -55,9 +55,18 @@ describe("ProgramaDoDia", () => {
     expect(enviar).toHaveBeenCalledWith("t", ["i2"], 3, "ok");
   });
 
+  it("só deixa salvar o dia depois de marcar um exercício ou informar a dor", async () => {
+    const usuario = userEvent.setup();
+    render(<ProgramaDoDia token="t" primeiroNome="Lourdes" nomePrograma="Fase 1" itens={itens} inicial={null} enviar={vi.fn().mockResolvedValue("ok")} />);
+    expect(screen.getByRole("button", { name: "Salvar o dia" })).toBeDisabled();
+    await usuario.click(screen.getByRole("button", { name: /^2$/ }));
+    expect(screen.getByRole("button", { name: "Salvar o dia" })).toBeEnabled();
+  });
+
   it("mostra erro quando o link deixou de valer", async () => {
     const usuario = userEvent.setup();
     render(<ProgramaDoDia token="t" primeiroNome="Lourdes" nomePrograma="Fase 1" itens={itens} inicial={null} enviar={vi.fn().mockResolvedValue("invalido")} />);
+    await usuario.click(screen.getByRole("button", { name: "Fiz: Ponte" }));
     await usuario.click(screen.getByRole("button", { name: "Salvar o dia" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Link inválido ou expirado.");
   });

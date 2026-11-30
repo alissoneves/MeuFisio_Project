@@ -94,7 +94,7 @@ export function ProgramaDoDia({ token, primeiroNome, nomePrograma, itens, inicia
             setComentario(e.target.value);
           }}
         />
-        <button type="button" className="botao-forte" disabled={enviando} onClick={salvar}>
+        <button type="button" className="botao-forte" disabled={enviando || (feitos.length === 0 && dor === null)} onClick={salvar}>
           Salvar o dia
         </button>
         {salvo ? (
