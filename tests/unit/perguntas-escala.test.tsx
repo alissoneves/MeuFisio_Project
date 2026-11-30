@@ -67,4 +67,18 @@ describe("PerguntasEscala", () => {
     await usuario.click(screen.getByRole("button", { name: "Enviar" }));
     expect(enviar).toHaveBeenCalledTimes(2);
   });
+
+  it("liga os botões à pergunta e leva o foco ao título quando a pergunta muda", async () => {
+    const usuario = userEvent.setup();
+    render(<PerguntasEscala escala={duas} rotuloEnviar="Enviar" aoEnviar={vi.fn().mockResolvedValue(null)} />);
+    expect(screen.getByRole("group", { name: "Primeira?" })).toBeInTheDocument();
+    await usuario.click(screen.getByRole("button", { name: "Sempre" }));
+    expect(screen.getByRole("group", { name: "Segunda?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Segunda?" })).toHaveFocus();
+  });
+
+  it("não rouba o foco na primeira pergunta", () => {
+    render(<PerguntasEscala escala={duas} rotuloEnviar="Enviar" aoEnviar={vi.fn().mockResolvedValue(null)} />);
+    expect(screen.getByRole("heading", { name: "Primeira?" })).not.toHaveFocus();
+  });
 });

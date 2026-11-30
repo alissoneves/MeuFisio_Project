@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { Escala } from "@/conteudo/schema";
 
 type Props = {
@@ -17,6 +17,18 @@ export function PerguntasEscala({ escala, rotuloEnviar, aoEnviar }: Props) {
   const [indice, setIndice] = useState(0);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+
+  const titulo = useRef<HTMLHeadingElement>(null);
+  const idTitulo = useId();
+  const primeira = useRef(true);
+  // Ao trocar de pergunta o foco vai para o título: o leitor de tela anuncia a nova pergunta.
+  useEffect(() => {
+    if (primeira.current) {
+      primeira.current = false;
+      return;
+    }
+    titulo.current?.focus();
+  }, [indice]);
 
   const item = itens[Math.min(indice, itens.length - 1)];
   if (!item) return null;
@@ -39,9 +51,11 @@ export function PerguntasEscala({ escala, rotuloEnviar, aoEnviar }: Props) {
   return (
     <section className="cartao etapa-escala" aria-label={escala.nome}>
       <p className="item-contador">{`Pergunta ${indice + 1} de ${itens.length}`}</p>
-      <h2 className="pergunta-texto">{item.texto}</h2>
+      <h2 className="pergunta-texto" id={idTitulo} ref={titulo} tabIndex={-1}>
+        {item.texto}
+      </h2>
       {ehNumerica ? (
-        <div className="pontos">
+        <div className="pontos" role="group" aria-labelledby={idTitulo}>
           {item.opcoes.map((o) => (
             <button
               key={o.valor}
@@ -55,7 +69,7 @@ export function PerguntasEscala({ escala, rotuloEnviar, aoEnviar }: Props) {
           ))}
         </div>
       ) : (
-        <div className="campos">
+        <div className="campos" role="group" aria-labelledby={idTitulo}>
           {item.opcoes.map((o) => (
             <button
               key={o.valor}

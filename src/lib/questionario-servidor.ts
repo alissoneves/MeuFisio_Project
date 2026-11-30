@@ -52,46 +52,21 @@ export async function buscarQuestionario(token: string): Promise<DadosQuestionar
   };
 }
 
-/** Grava a resposta do paciente: o escore é calculado aqui e só a primeira resposta vale. */
+/** Grava a resposta do paciente: o escore é calculado aqui e só a primeira resposta vale (a disputa é decidida no banco). */
 export async function responderQuestionario(token: string, respostas: Record<string, number>): Promise<"ok" | "invalido"> {
   const dados = await buscarQuestionario(token);
   if (!dados) return "invalido";
   const pontos = pontuar(dados.escala, respostas);
   if (!pontos) return "invalido";
 
-  const admin = criarClienteAdmin();
-  // Reserva o questionário: se duas respostas chegam juntas, só uma passa daqui.
-  const { data: reservado, error: erroReserva } = await admin
-    .from("questionarios_enviados")
-    .update({ respondido_em: new Date().toISOString() })
-    .eq("id", dados.questionarioId)
-    .eq("org_id", dados.orgId)
-    .is("respondido_em", null)
-    .select("id");
-  if (erroReserva || !reservado || reservado.length === 0) return "invalido";
-
-  const { data: avaliacao, error } = await admin
-    .from("avaliacoes")
-    .insert({
-      org_id: dados.orgId,
-      paciente_id: dados.pacienteId,
-      escala_id: dados.escala.id,
-      respostas,
-      total: pontos.total,
-      maximo: pontos.maximo,
-      faixa: pontos.faixa,
-      origem: "paciente",
-    })
-    .select("id")
-    .single();
-  if (error || !avaliacao) {
-    await admin.from("questionarios_enviados").update({ respondido_em: null }).eq("id", dados.questionarioId).eq("org_id", dados.orgId);
-    return "invalido";
-  }
-  await admin
-    .from("questionarios_enviados")
-    .update({ avaliacao_id: (avaliacao as { id: string }).id })
-    .eq("id", dados.questionarioId)
-    .eq("org_id", dados.orgId);
-  return "ok";
+  // Reserva, avaliação e vínculo numa transação só: se algo falha, o link continua valendo.
+  const { data, error } = await criarClienteAdmin().rpc("responder_questionario", {
+    p_questionario: dados.questionarioId,
+    p_org: dados.orgId,
+    p_respostas: respostas,
+    p_total: pontos.total,
+    p_maximo: pontos.maximo,
+    p_faixa: pontos.faixa,
+  });
+  return error || !data ? "invalido" : "ok";
 }

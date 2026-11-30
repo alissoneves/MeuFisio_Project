@@ -3,7 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 type Resp = { data?: unknown; error?: { code?: string } | null };
 type Op = { tabela: string; op: string; args: unknown[]; filtros: unknown[][] };
 
-const estado = vi.hoisted(() => ({ fila: {} as Record<string, Resp[]>, ops: [] as Op[] }));
+const estado = vi.hoisted(() => ({
+  fila: {} as Record<string, Resp[]>,
+  ops: [] as Op[],
+  rpc: [] as Resp[],
+  chamadas: [] as { nome: string; args: Record<string, unknown> }[],
+}));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/escalas-servidor", () => ({
@@ -23,6 +28,11 @@ vi.mock("@/lib/escalas-servidor", () => ({
 }));
 vi.mock("@/lib/supabase/admin", () => ({
   criarClienteAdmin: () => ({
+    rpc: async (nome: string, args: Record<string, unknown>) => {
+      estado.chamadas.push({ nome, args });
+      const r = estado.rpc.shift() ?? { data: null, error: null };
+      return { data: r.data ?? null, error: r.error ?? null };
+    },
     from: (tabela: string) => {
       const filtros: unknown[][] = [];
       const op: Op = { tabela, op: "select", args: [], filtros };
@@ -63,6 +73,8 @@ const ops = (tabela: string, op: string) => estado.ops.filter((o) => o.tabela ==
 beforeEach(() => {
   estado.fila = {};
   estado.ops = [];
+  estado.rpc = [];
+  estado.chamadas = [];
 });
 
 describe("buscarQuestionario", () => {
@@ -90,40 +102,44 @@ describe("buscarQuestionario", () => {
 });
 
 describe("responderQuestionario", () => {
-  it("pontua no servidor, grava a avaliação do paciente e vincula ao questionário", async () => {
-    estado.fila.links_publicos = [link()];
-    estado.fila.questionarios_enviados = [questionario(), { data: [{ id: "q1" }] }, { data: null }];
-    estado.fila.avaliacoes = [{ data: { id: "a1" } }];
-    expect(await responderQuestionario("tok", { intensidade: 5 })).toBe("ok");
-    const ins = ops("avaliacoes", "insert")[0].args[0] as Record<string, unknown>;
-    expect(ins).toMatchObject({ org_id: "org1", paciente_id: "p1", escala_id: "end_dor", total: 5, maximo: 10, faixa: "Forte", origem: "paciente", respostas: { intensidade: 5 } });
-    const ups = ops("questionarios_enviados", "update");
-    expect(ups[0].filtros).toContainEqual(["is", "respondido_em", null]);
-    expect(ups[1].args[0]).toEqual({ avaliacao_id: "a1" });
-  });
-
-  it("respostas inválidas não gravam nada", async () => {
+  it("pontua no servidor e grava tudo numa única chamada transacional", async () => {
     estado.fila.links_publicos = [link()];
     estado.fila.questionarios_enviados = [questionario()];
-    expect(await responderQuestionario("tok", { intensidade: 7 })).toBe("invalido");
-    expect(await responderQuestionario("tok", {})).toBe("invalido");
+    estado.rpc = [{ data: "a1" }];
+    expect(await responderQuestionario("tok", { intensidade: 5 })).toBe("ok");
+    expect(estado.chamadas).toHaveLength(1);
+    expect(estado.chamadas[0].nome).toBe("responder_questionario");
+    expect(estado.chamadas[0].args).toMatchObject({
+      p_questionario: "q1",
+      p_org: "org1",
+      p_respostas: { intensidade: 5 },
+      p_total: 5,
+      p_maximo: 10,
+      p_faixa: "Forte",
+    });
     expect(ops("avaliacoes", "insert")).toHaveLength(0);
     expect(ops("questionarios_enviados", "update")).toHaveLength(0);
   });
 
-  it("resposta simultânea: quem perde a disputa não grava avaliação", async () => {
+  it("respostas inválidas não chamam o banco", async () => {
     estado.fila.links_publicos = [link()];
-    estado.fila.questionarios_enviados = [questionario(), { data: [] }];
-    expect(await responderQuestionario("tok", { intensidade: 5 })).toBe("invalido");
-    expect(ops("avaliacoes", "insert")).toHaveLength(0);
+    estado.fila.questionarios_enviados = [questionario()];
+    expect(await responderQuestionario("tok", { intensidade: 7 })).toBe("invalido");
+    expect(await responderQuestionario("tok", {})).toBe("invalido");
+    expect(estado.chamadas).toHaveLength(0);
   });
 
-  it("se a gravação da avaliação falha, libera o questionário para tentar de novo", async () => {
+  it("resposta simultânea: quem perde a disputa recebe inválido", async () => {
     estado.fila.links_publicos = [link()];
-    estado.fila.questionarios_enviados = [questionario(), { data: [{ id: "q1" }] }, { data: null }];
-    estado.fila.avaliacoes = [{ error: { code: "XX000" } }];
+    estado.fila.questionarios_enviados = [questionario()];
+    estado.rpc = [{ data: null }];
     expect(await responderQuestionario("tok", { intensidade: 5 })).toBe("invalido");
-    const ups = ops("questionarios_enviados", "update");
-    expect(ups[1].args[0]).toEqual({ respondido_em: null });
+  });
+
+  it("erro do banco devolve inválido (a transação desfez a reserva)", async () => {
+    estado.fila.links_publicos = [link()];
+    estado.fila.questionarios_enviados = [questionario()];
+    estado.rpc = [{ error: { code: "XX000" } }];
+    expect(await responderQuestionario("tok", { intensidade: 5 })).toBe("invalido");
   });
 });
