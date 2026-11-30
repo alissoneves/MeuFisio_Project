@@ -34,4 +34,18 @@ describe("BuscaPacientes", () => {
     act(() => vi.advanceTimersByTime(250));
     expect(replace).toHaveBeenCalledWith("/pacientes");
   });
+
+  it("mantém a lista de arquivados ao buscar", () => {
+    render(<BuscaPacientes valorInicial="" rotulo="paciente" arquivados />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ana" } });
+    act(() => vi.advanceTimersByTime(250));
+    expect(replace).toHaveBeenCalledWith("/pacientes?q=ana&arquivados=1");
+  });
+
+  it("limpar o campo com arquivados ligado mantém só o filtro de arquivados", () => {
+    render(<BuscaPacientes valorInicial="ana" rotulo="paciente" arquivados />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
+    act(() => vi.advanceTimersByTime(250));
+    expect(replace).toHaveBeenCalledWith("/pacientes?arquivados=1");
+  });
 });

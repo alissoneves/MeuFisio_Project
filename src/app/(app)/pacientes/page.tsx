@@ -8,12 +8,16 @@ import { capitalizar, rotulos } from "@/lib/segmento";
 import { buscarPacientes } from "./acoes";
 import { BuscaPacientes } from "./BuscaPacientes";
 
-async function Lista({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  const { q: bruto } = await searchParams;
+type Busca = { q?: string | string[]; arquivados?: string | string[] };
+
+async function Lista({ searchParams }: { searchParams: Promise<Busca> }) {
+  const { q: bruto, arquivados: arq } = await searchParams;
   const q = typeof bruto === "string" ? bruto : "";
+  const arquivados = arq === "1";
   const org = await exigirOrganizacao();
   const { pessoa } = rotulos(org.segmento);
-  const itens = await buscarPacientes(q);
+  const itens = await buscarPacientes(q, arquivados);
+  const alternar = [q.trim() ? `q=${encodeURIComponent(q.trim())}` : "", arquivados ? "" : "arquivados=1"].filter(Boolean);
 
   return (
     <>
@@ -23,7 +27,10 @@ async function Lista({ searchParams }: { searchParams: Promise<{ q?: string | st
           Novo {pessoa.singular}
         </Link>
       </div>
-      <BuscaPacientes valorInicial={q} rotulo={pessoa.singular} />
+      <BuscaPacientes valorInicial={q} rotulo={pessoa.singular} arquivados={arquivados} />
+      <Link className="botao-secundario" href={alternar.length ? `/pacientes?${alternar.join("&")}` : "/pacientes"}>
+        {arquivados ? "Ocultar arquivados" : "Mostrar arquivados"}
+      </Link>
       {itens.length === 0 ? (
         <section className="cartao hoje-vazio">
           <p style={{ margin: 0 }}>
@@ -40,7 +47,7 @@ async function Lista({ searchParams }: { searchParams: Promise<{ q?: string | st
               <Link className="cartao item-lista" href={`/pacientes/${p.id}`}>
                 <span className="avatar-iniciais">{iniciais(p.nome)}</span>
                 <span>
-                  <strong>{p.nome}</strong>
+                  <strong>{p.nome}</strong>{p.ativo ? null : <span className="em-breve" style={{ marginLeft: 8 }}>arquivado</span>}
                   <br />
                   <small className="vazio">{[p.bairro, formatarTelefone(p.telefone)].filter(Boolean).join(" · ")}</small>
                 </span>
@@ -53,7 +60,7 @@ async function Lista({ searchParams }: { searchParams: Promise<{ q?: string | st
   );
 }
 
-export default function PaginaPacientes({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+export default function PaginaPacientes({ searchParams }: { searchParams: Promise<Busca> }) {
   return (
     <>
       <CabecalhoApp />

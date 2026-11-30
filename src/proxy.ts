@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { destinoDeAcesso, rotaDesativada } from "@/lib/acesso";
+import { destinoDeAcesso, resolverTemOrganizacao, rotaDesativada } from "@/lib/acesso";
 
 export async function proxy(request: NextRequest) {
   let resposta = NextResponse.next({ request });
@@ -28,14 +28,13 @@ export async function proxy(request: NextRequest) {
     if (data.user) {
       logado = true;
       emailConfirmado = Boolean(data.user.email_confirmed_at);
-      const { data: perfil } = await supabase
-        .from("perfis")
-        .select("termos_aceitos_em")
-        .eq("id", data.user.id)
-        .maybeSingle();
+      // As duas consultas são independentes: uma ida só ao banco.
+      const [{ data: perfil }, { data: vinculo, error: erroVinculo }] = await Promise.all([
+        supabase.from("perfis").select("termos_aceitos_em").eq("id", data.user.id).maybeSingle(),
+        supabase.from("membros").select("org_id").eq("user_id", data.user.id).limit(1),
+      ]);
       termosAceitos = Boolean(perfil?.termos_aceitos_em);
-      const { data: vinculo } = await supabase.from("membros").select("org_id").eq("user_id", data.user.id).limit(1);
-      temOrganizacao = (vinculo?.length ?? 0) > 0;
+      temOrganizacao = resolverTemOrganizacao(vinculo, erroVinculo);
     }
   } catch {
     // Supabase inacessível: trata como não logado.

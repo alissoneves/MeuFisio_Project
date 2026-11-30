@@ -4,7 +4,15 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 /** Campo de busca que atualiza `?q=` depois de 250 ms sem digitar. */
-export function BuscaPacientes({ valorInicial, rotulo }: { valorInicial: string; rotulo: string }) {
+export function BuscaPacientes({
+  valorInicial,
+  rotulo,
+  arquivados = false,
+}: {
+  valorInicial: string;
+  rotulo: string;
+  arquivados?: boolean;
+}) {
   const router = useRouter();
   const [valor, setValor] = useState(valorInicial);
   const primeira = useRef(true);
@@ -16,10 +24,11 @@ export function BuscaPacientes({ valorInicial, rotulo }: { valorInicial: string;
     }
     const espera = setTimeout(() => {
       const termo = valor.trim();
-      router.replace(termo ? `/pacientes?q=${encodeURIComponent(termo)}` : "/pacientes");
+      const params = [termo ? `q=${encodeURIComponent(termo)}` : "", arquivados ? "arquivados=1" : ""].filter(Boolean);
+      router.replace(params.length ? `/pacientes?${params.join("&")}` : "/pacientes");
     }, 250);
     return () => clearTimeout(espera);
-  }, [valor, router]);
+  }, [valor, arquivados, router]);
 
   return (
     <input

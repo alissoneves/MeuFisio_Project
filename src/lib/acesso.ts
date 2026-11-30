@@ -26,6 +26,15 @@ export function destinoDeAcesso(estado: EstadoAcesso, caminho: string): string |
   return null;
 }
 
+/**
+ * Resultado da consulta de `membros` no proxy. Se a consulta falhar (instabilidade, código novo antes da
+ * migração), segue como se houvesse organização: o erro não pode mandar todos os usuários ao onboarding.
+ */
+export function resolverTemOrganizacao(vinculos: unknown[] | null, erro: unknown): boolean {
+  if (erro) return true;
+  return (vinculos?.length ?? 0) > 0;
+}
+
 /** Rotas do assistente de diagnóstico da v1: o código fica no repositório, mas não são mais servidas. */
 const ROTAS_DESATIVADAS = ["/avaliar", "/investigar", "/casos", "/buscar", "/glossario", "/api/casos"];
 

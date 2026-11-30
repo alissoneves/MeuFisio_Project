@@ -68,6 +68,7 @@ import {
   buscarPacientes,
   criarPaciente,
   obterPaciente,
+  reativarPaciente,
 } from "@/app/(app)/pacientes/acoes";
 
 function formulario(campos: Record<string, string>) {
@@ -170,6 +171,17 @@ describe("arquivarPaciente", () => {
   it("marca ativo=false na organização atual e volta para a lista", async () => {
     await expect(arquivarPaciente("p1")).rejects.toThrow("REDIRECT:/pacientes");
     expect(estado.atualizados[0].valores).toEqual({ ativo: false });
+    expect(estado.atualizados[0].filtros).toEqual([
+      ["id", "p1"],
+      ["org_id", "org1"],
+    ]);
+  });
+});
+
+describe("reativarPaciente", () => {
+  it("marca ativo=true na organização atual e abre a ficha", async () => {
+    await expect(reativarPaciente("p1")).rejects.toThrow("REDIRECT:/pacientes/p1");
+    expect(estado.atualizados[0].valores).toEqual({ ativo: true });
     expect(estado.atualizados[0].filtros).toEqual([
       ["id", "p1"],
       ["org_id", "org1"],

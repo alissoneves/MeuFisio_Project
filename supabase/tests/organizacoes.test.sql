@@ -14,7 +14,7 @@ language sql as $f$
   select count(*)::int from u;
 $f$;
 
-select plan(15);
+select plan(18);
 
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
 select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000f1', 'f1@teste.local');
@@ -49,6 +49,18 @@ select is(
 select throws_ok(
   $$insert into public.pacientes (org_id, nome) values (current_setting('t.org1')::uuid, 'Sem consentimento')$$,
   '23502', null, 'paciente sem consentimento é recusado');
+
+select throws_ok(
+  $$update public.pacientes set consentimento_em = now() where org_id = current_setting('t.org1')::uuid$$,
+  '42501', null, 'o consentimento LGPD não pode ser reescrito');
+
+select throws_ok(
+  $$update public.pacientes set org_id = current_setting('t.org1')::uuid where org_id = current_setting('t.org1')::uuid$$,
+  '42501', null, 'paciente não muda de organização');
+
+select lives_ok(
+  $$update public.pacientes set nome = 'Lourdes P. Pereira', ativo = false where org_id = current_setting('t.org1')::uuid$$,
+  'dados editáveis e o arquivamento continuam permitidos');
 
 select throws_ok(
   $$insert into public.membros (org_id, user_id, papel)

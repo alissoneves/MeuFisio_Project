@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { caminhoInterno, destinoDeAcesso, mensagemDeErroAuth, MSG_SO_CONVITE, rotaDesativada } from "@/lib/acesso";
+import { caminhoInterno, destinoDeAcesso, mensagemDeErroAuth, MSG_SO_CONVITE, resolverTemOrganizacao, rotaDesativada } from "@/lib/acesso";
 
 const completo = { logado: true, emailConfirmado: true, termosAceitos: true, temOrganizacao: true };
 const anonimo = { logado: false, emailConfirmado: false, termosAceitos: false, temOrganizacao: false };
@@ -47,6 +47,19 @@ describe("destinoDeAcesso: organização", () => {
   it("/boas-vindas exige termos aceitos e login", () => {
     expect(destinoDeAcesso({ ...semOrg, termosAceitos: false }, "/boas-vindas")).toBe("/termos?aceitar=1");
     expect(destinoDeAcesso(anonimo, "/boas-vindas")).toBe("/entrar");
+  });
+});
+
+describe("resolverTemOrganizacao", () => {
+  it("há vínculo: tem organização", () => {
+    expect(resolverTemOrganizacao([{ org_id: "o1" }], null)).toBe(true);
+  });
+  it("consulta sem erro e sem vínculo: não tem, vai ao onboarding", () => {
+    expect(resolverTemOrganizacao([], null)).toBe(false);
+    expect(resolverTemOrganizacao(null, null)).toBe(false);
+  });
+  it("erro na consulta (falha passageira, código novo antes da migração): não manda ninguém ao onboarding", () => {
+    expect(resolverTemOrganizacao(null, { message: "boom" })).toBe(true);
   });
 });
 

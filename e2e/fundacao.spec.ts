@@ -51,6 +51,7 @@ test.describe("fundação: consultório e pacientes", () => {
   });
 
   test("do convite ao paciente cadastrado e buscado", async ({ page }) => {
+    test.setTimeout(90_000); // fluxo longo: cadastro, onboarding, paciente, busca e arquivamento
     // 1. Cadastro por convite leva ao onboarding.
     const codigo = gerarCodigoConvite();
     codigosCriados.push(codigo);
@@ -105,7 +106,24 @@ test.describe("fundação: consultório e pacientes", () => {
     await page.waitForURL(/q=zzz/);
     await expect(page.getByText(/Nenhum paciente encontrado para "zzz"/)).toBeVisible();
 
-    // 6. Links antigos da v1 e o onboarding repetido voltam para o início.
+    // 6. Arquivar tira da lista; "Mostrar arquivados" o traz de volta e Reativar devolve à lista.
+    await page.goto("/pacientes");
+    await page.getByRole("link", { name: /Lourdes Pereira/ }).click();
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Arquivar paciente" }).click();
+    await page.waitForURL((u) => u.pathname === "/pacientes");
+    await expect(page.getByText("Cadastre seu primeiro paciente.")).toBeVisible();
+    // Espera o redirecionamento da ação terminar antes de navegar de novo.
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("link", { name: "Mostrar arquivados" }).click();
+    await page.waitForURL(/arquivados=1/);
+    await page.getByRole("link", { name: /Lourdes Pereira/ }).click();
+    await expect(page.locator("h1 .em-breve")).toHaveText("arquivado");
+    await page.getByRole("button", { name: "Reativar paciente" }).click();
+    await page.waitForURL(/\/pacientes\/[0-9a-f-]{36}$/);
+    await expect(page.getByRole("button", { name: "Arquivar paciente" })).toBeVisible();
+
+    // 7. Links antigos da v1 e o onboarding repetido voltam para o início.
     await page.goto("/casos");
     expect(new URL(page.url()).pathname).toBe("/");
     await page.goto("/boas-vindas");

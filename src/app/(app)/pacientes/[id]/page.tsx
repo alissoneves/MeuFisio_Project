@@ -13,7 +13,7 @@ import {
   type Paciente,
 } from "@/lib/pacientes";
 import { rotulos } from "@/lib/segmento";
-import { arquivarPaciente, obterPaciente } from "../acoes";
+import { arquivarPaciente, obterPaciente, reativarPaciente } from "../acoes";
 import { BotaoArquivar } from "./BotaoArquivar";
 
 const ABAS = [
@@ -80,7 +80,10 @@ async function Ficha({
   return (
     <>
       <div>
-        <h1 className="titulo-pagina">{paciente.nome}</h1>
+        <h1 className="titulo-pagina">
+          {paciente.nome}
+          {paciente.ativo ? null : <span className="em-breve" style={{ marginLeft: 8 }}>arquivado</span>}
+        </h1>
         <p className="saudacao">
           {[paciente.nascimento ? `${idadeEm(paciente.nascimento, new Date())} anos` : null, paciente.queixa_principal]
             .filter(Boolean)
@@ -119,7 +122,15 @@ async function Ficha({
 
       {aba === "resumo" ? <Resumo p={paciente} /> : <p className="vazio">Disponível em breve.</p>}
 
-      <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />
+      {paciente.ativo ? (
+        <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />
+      ) : (
+        <form action={reativarPaciente.bind(null, id)}>
+          <button type="submit" className="botao-forte">
+            Reativar {pessoa.singular}
+          </button>
+        </form>
+      )}
     </>
   );
 }

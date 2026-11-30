@@ -13,6 +13,7 @@
     "conteudo:compilar": "tsx scripts/conteudo/compilar.ts",
     "conteudo:pmids": "tsx scripts/conteudo/verificar-pmids.ts",
     "test:db": "dotenv -e .env.local -- tsx scripts/test-db.ts",
+    "test:db:concorrencia": "dotenv -e .env.local -- tsx scripts/test-concorrencia.ts",
     "db:push": "dotenv -e .env.local -- tsx scripts/db-push.ts",
     "convite:criar": "dotenv -e .env.local -- tsx scripts/criar-convite.ts"
   },

@@ -66,6 +66,13 @@ export async function arquivarPaciente(id: string): Promise<void> {
   redirect("/pacientes");
 }
 
+export async function reativarPaciente(id: string): Promise<void> {
+  const org = await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  await supabase.from("pacientes").update({ ativo: true }).eq("id", id).eq("org_id", org.id);
+  redirect(`/pacientes/${id}`);
+}
+
 function escaparLike(q: string): string {
   return q.replace(/[\\%_]/g, (c) => `\\${c}`);
 }
