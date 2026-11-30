@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { CampoSelect, CampoTexto } from "@/components/CampoForm";
 import type { ResultadoAcao } from "@/lib/pacientes";
@@ -11,7 +12,9 @@ type Props = {
 };
 
 export function FormTurma({ inicial, acao }: Props) {
+  const router = useRouter();
   const edicao = inicial !== undefined;
+  const [salvo, setSalvo] = useState(false);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [enviando, setEnviando] = useState(false);
 
@@ -19,9 +22,14 @@ export function FormTurma({ inicial, acao }: Props) {
     e.preventDefault();
     setEnviando(true);
     setErros({});
+    setSalvo(false);
     const resultado = await acao(new FormData(e.currentTarget));
     // No sucesso a ação redireciona (criar) ou volta ok (editar); só há erros a mostrar se falhou.
     if (resultado && !resultado.ok) setErros(resultado.erros);
+    else if (edicao) {
+      setSalvo(true);
+      router.refresh();
+    }
     setEnviando(false);
   }
 
@@ -62,6 +70,7 @@ export function FormTurma({ inicial, acao }: Props) {
           {erros._form}
         </p>
       ) : null}
+      {salvo ? <p role="status">Turma salva. Se mudou o dia ou a hora, gere as aulas de novo.</p> : null}
       <button type="submit" className="botao-forte" disabled={enviando}>
         {edicao ? "Salvar turma" : "Criar turma"}
       </button>

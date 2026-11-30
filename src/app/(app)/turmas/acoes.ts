@@ -59,6 +59,16 @@ export async function adicionarAluno(turmaId: string, pacienteId: string): Promi
   }
   const { error } = await supabase.from("turma_alunos").insert({ org_id: org.id, turma_id: turmaId, paciente_id: pacienteId });
   if (error) return { ok: false, erros: { _form: ERRO_GERAL } };
+  // Quem volta para a turma recupera as aulas futuras que a saída cancelou (reposições canceladas ficam como estão).
+  await supabase
+    .from("atendimentos")
+    .update({ status: "agendado" })
+    .eq("org_id", org.id)
+    .eq("turma_id", turmaId)
+    .eq("paciente_id", pacienteId)
+    .eq("status", "cancelado")
+    .gte("inicio", new Date().toISOString())
+    .is("reposicao_de", null);
   return { ok: true, id: turmaId };
 }
 
@@ -204,8 +214,30 @@ export async function editarTurma(id: string, form: FormData): Promise<Resultado
   const lido = esquemaTurma().safeParse(dadosDoFormulario(form));
   if (!lido.success) return { ok: false, erros: errosPorCampo(lido.error) };
   const supabase = await criarClienteServidor();
+  const { data: atual } = await supabase
+    .from("turmas")
+    .select("dia_semana, hora, duracao_min")
+    .eq("id", id)
+    .eq("org_id", org.id)
+    .maybeSingle();
+  if (!atual) return { ok: false, erros: { _form: "Turma não encontrada." } };
   const { error } = await supabase.from("turmas").update(lido.data).eq("id", id).eq("org_id", org.id);
   if (error) return { ok: false, erros: { _form: ERRO_GERAL } };
+  const anterior = atual as { dia_semana: number; hora: string; duracao_min: number };
+  if (
+    anterior.dia_semana !== lido.data.dia_semana ||
+    anterior.hora !== lido.data.hora ||
+    anterior.duracao_min !== lido.data.duracao_min
+  ) {
+    // As aulas já geradas seguiriam no horário antigo e, ao gerar de novo, cada aluno teria duas: cancela as abertas.
+    await supabase
+      .from("atendimentos")
+      .update({ status: "cancelado" })
+      .eq("org_id", org.id)
+      .eq("turma_id", id)
+      .gte("inicio", new Date().toISOString())
+      .in("status", ["agendado", "confirmado"]);
+  }
   return { ok: true, id };
 }
 

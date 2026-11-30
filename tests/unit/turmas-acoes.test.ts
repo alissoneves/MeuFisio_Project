@@ -205,6 +205,39 @@ describe("adicionarAluno", () => {
   });
 });
 
+describe("aluno que volta e edição do horário", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-10T15:00:00Z"));
+  });
+
+  it("readicionar o aluno reativa as aulas futuras que a saída cancelou, sem tocar nas reposições", async () => {
+    estado.lista.turma_alunos = [{ paciente_id: "p1" }];
+    await adicionarAluno("t1", "p9");
+    const u = ops("atendimentos", "update")[0];
+    expect(u.args[0]).toEqual({ status: "agendado" });
+    expect(u.filtros).toContainEqual(["eq", "turma_id", "t1"]);
+    expect(u.filtros).toContainEqual(["eq", "paciente_id", "p9"]);
+    expect(u.filtros).toContainEqual(["eq", "status", "cancelado"]);
+    expect(u.filtros).toContainEqual(["gte", "inicio", "2026-12-10T15:00:00.000Z"]);
+    expect(u.filtros).toContainEqual(["is", "reposicao_de", null]);
+  });
+
+  it("mudar o horário da turma cancela as aulas futuras abertas para não dobrar", async () => {
+    await editarTurma("t1", formulario({ nome: "Terça", dia_semana: "2", hora: "19:00", capacidade: "3" }));
+    const c = ops("atendimentos", "update")[0];
+    expect(c.args[0]).toEqual({ status: "cancelado" });
+    expect(c.filtros).toContainEqual(["eq", "turma_id", "t1"]);
+    expect(c.filtros).toContainEqual(["gte", "inicio", "2026-12-10T15:00:00.000Z"]);
+    expect(c.filtros).toContainEqual(["in", "status", ["agendado", "confirmado"]]);
+  });
+
+  it("mudar só nome ou capacidade não mexe nas aulas", async () => {
+    await editarTurma("t1", formulario({ nome: "Outro nome", dia_semana: "2", hora: "18:00", capacidade: "5" }));
+    expect(ops("atendimentos", "update")).toHaveLength(0);
+  });
+});
+
 describe("removerAluno", () => {
   beforeEach(() => {
     vi.useFakeTimers();

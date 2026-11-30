@@ -1,6 +1,9 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
 import { FormTurma } from "@/app/(app)/turmas/FormTurma";
 
 describe("FormTurma", () => {
@@ -53,5 +56,16 @@ describe("FormTurma", () => {
     expect(screen.getByLabelText("Nome da turma")).toHaveValue("Quarta 19h");
     expect(screen.getByLabelText("Dia da semana")).toHaveValue("3");
     expect(screen.getByRole("button", { name: "Salvar turma" })).toBeInTheDocument();
+  });
+
+  it("salvar a edição avisa, atualiza a página e lembra de gerar as aulas de novo", async () => {
+    const usuario = userEvent.setup();
+    const acao = vi.fn().mockResolvedValue({ ok: true, id: "t1" });
+    render(
+      <FormTurma acao={acao} inicial={{ nome: "Quarta 19h", dia_semana: 3, hora: "19:00", duracao_min: 60, capacidade: 5 }} />,
+    );
+    await usuario.click(screen.getByRole("button", { name: "Salvar turma" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Turma salva. Se mudou o dia ou a hora, gere as aulas de novo.");
+    expect(refresh).toHaveBeenCalled();
   });
 });

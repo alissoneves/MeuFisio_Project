@@ -111,6 +111,21 @@ describe("aulasComVaga", () => {
     expect(await aulasComVaga("a0")).toEqual([]);
   });
 
+  it("não oferece o horário onde o aluno já tem uma linha cancelada (o banco recusaria a duplicata)", async () => {
+    const INICIO_B = DAQUI(2);
+    estado.fila.atendimentos = [
+      { data: ORIGEM },
+      {
+        data: [
+          { turma_id: "tB", paciente_id: "p1", inicio: INICIO_B, status: "cancelado", turmas: { nome: "Quarta", capacidade: 4, ativa: true } },
+          { turma_id: "tB", paciente_id: "p5", inicio: INICIO_B, status: "agendado", turmas: { nome: "Quarta", capacidade: 4, ativa: true } },
+          { turma_id: "tC", paciente_id: "p7", inicio: DAQUI(3), status: "agendado", turmas: { nome: "Sexta", capacidade: 4, ativa: true } },
+        ],
+      },
+    ];
+    expect((await aulasComVaga("a0")).map((a) => a.turma_id)).toEqual(["tC"]);
+  });
+
   it("origem que não é aula de turma não tem candidatas", async () => {
     estado.fila.atendimentos = [{ data: { ...ORIGEM, turma_id: null } }];
     expect(await aulasComVaga("a0")).toEqual([]);

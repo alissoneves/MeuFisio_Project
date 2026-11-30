@@ -152,7 +152,7 @@ test.describe("turmas do Pilates", () => {
     await page.waitForURL(/\/turmas\/[0-9a-f-]{36}$/);
     await page.waitForLoadState("networkidle");
     await page.getByRole("button", { name: "Remover Bia Aluna" }).click();
-    await expect(page.getByText("Nenhum aluno na turma ainda.")).toBeHidden();
+    await expect(page.getByText("Nenhum aluno na turma ainda.")).toBeVisible();
     await expect(page.getByRole("button", { name: "Remover Bia Aluna" })).toHaveCount(0);
     await page.goto(`/agenda?d=${amanha}`);
     await expect(page.locator(".cartao-atendimento.status-cancelado", { hasText: "Bia Aluna" })).toHaveCount(1);

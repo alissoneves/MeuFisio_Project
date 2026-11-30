@@ -154,7 +154,8 @@ export async function mudarStatus(id: string, status: StatusAtendimento): Promis
   const valores: Record<string, unknown> = { status };
   if (status === "agendado") valores.remarcacao_pedida_em = null;
   const { error } = await supabase.from("atendimentos").update(valores).eq("id", id).eq("org_id", org.id);
-  return error ? { ok: false, erro: ERRO_GERAL } : { ok: true };
+  if (error) return { ok: false, erro: error.code === "P0001" ? "Essa aula já está cheia." : ERRO_GERAL };
+  return { ok: true };
 }
 
 export async function remarcarAtendimento(id: string, form: FormData): Promise<ResultadoAgendar> {
@@ -343,7 +344,6 @@ export async function aulasComVaga(atendimentoId: string): Promise<AulaComVagas[
     .select("turma_id, paciente_id, inicio, status, turmas(nome, capacidade, ativa)")
     .eq("org_id", org.id)
     .not("turma_id", "is", null)
-    .neq("status", "cancelado")
     .gte("inicio", agora.toISOString())
     .lt("inicio", new Date(agora.getTime() + 30 * 86_400_000).toISOString())
     .order("inicio");
@@ -356,7 +356,7 @@ export async function aulasComVaga(atendimentoId: string): Promise<AulaComVagas[
   };
   const grupos = new Map<string, { aula: AulaComVagas; capacidade: number; ocupadas: number; alunos: Set<string> }>();
   for (const l of (data ?? []) as unknown as Linha[]) {
-    if (!l.turmas.ativa || l.status === "cancelado") continue;
+    if (!l.turmas.ativa) continue;
     const chave = `${l.turma_id}|${new Date(l.inicio).getTime()}`;
     const g = grupos.get(chave) ?? {
       aula: { turma_id: l.turma_id, turma_nome: l.turmas.nome, inicio: new Date(l.inicio), vagas: 0 },
@@ -364,8 +364,8 @@ export async function aulasComVaga(atendimentoId: string): Promise<AulaComVagas[
       ocupadas: 0,
       alunos: new Set<string>(),
     };
-    g.ocupadas += 1;
-    g.alunos.add(l.paciente_id);
+    if (l.status !== "cancelado") g.ocupadas += 1;
+    g.alunos.add(l.paciente_id); // inclusive cancelada: o índice único recusaria outra linha do mesmo aluno
     grupos.set(chave, g);
   }
   const aulas = [...grupos.values()]
