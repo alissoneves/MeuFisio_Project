@@ -3,8 +3,6 @@ import { organizacaoAtual } from "@/lib/organizacao";
 import { lerPedidoRelatorio } from "@/lib/relatorio";
 import { reunirRelatorio } from "../dados";
 
-export const runtime = "nodejs";
-
 function nomeDeArquivo(nome: string): string {
   const base = nome
     .normalize("NFD")

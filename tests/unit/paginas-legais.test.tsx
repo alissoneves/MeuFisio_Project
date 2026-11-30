@@ -1,0 +1,52 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/components/CabecalhoApp", () => ({ CabecalhoApp: () => null }));
+vi.mock("@/components/auth/Formulario", () => ({ Botao: () => null, estiloCartao: {} }));
+vi.mock("@/app/termos/acoes", () => ({ aceitarTermos: vi.fn() }));
+
+import PrivacidadePage from "@/app/privacidade/page";
+import TermosPage from "@/app/termos/page";
+
+describe("política de privacidade", () => {
+  it("diz quem é o responsável pelos dados dos pacientes", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/controlador/)).toBeInTheDocument();
+  });
+
+  it("avisa que ditado e IA enviam dados a terceiros, e o que não vai", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/enviado ao fornecedor do navegador/)).toBeInTheDocument();
+    expect(screen.getByText(/enviado à Anthropic/)).toBeInTheDocument();
+    expect(screen.getByText(/não leva nome, CPF, telefone nem endereço/)).toBeInTheDocument();
+    expect(screen.getByText(/Supabase/)).toBeInTheDocument();
+    expect(screen.getByText(/WhatsApp \(Meta\)/)).toBeInTheDocument();
+    expect(screen.getByText(/YouTube/, { selector: "strong" })).toBeInTheDocument();
+  });
+
+  it("explica a guarda do prontuário, os links do paciente e a exportação de dados", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/não apaga evolução/)).toBeInTheDocument();
+    expect(screen.getByText(/sem login/)).toBeInTheDocument();
+    expect(screen.getByText(/Exportar dados do paciente/)).toBeInTheDocument();
+  });
+
+  it("não fala mais do produto antigo de estudo", () => {
+    const { container } = render(<PrivacidadePage />);
+    expect(container.textContent).not.toMatch(/estudante|casos de estudo|progresso de revisão|casos simulados/i);
+  });
+});
+
+describe("termos de uso", () => {
+  it("descrevem a ferramenta de gestão e a responsabilidade do profissional, sem o texto de estudo", async () => {
+    render(await TermosPage({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByText(/Ele não substitui o seu julgamento clínico/)).toBeInTheDocument();
+    expect(screen.getByText(/dados dos seus pacientes/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/estudante|fins de estudo|casos simulados/i);
+  });
+
+  it("deixam claro que sugestões de IA são apoio e a decisão é do profissional", async () => {
+    render(await TermosPage({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByText(/A decisão clínica é sempre do profissional/)).toBeInTheDocument();
+  });
+});

@@ -109,16 +109,26 @@ function Resumo({ p }: { p: Paciente }) {
     ],
   ];
   return (
-    <dl className="cartao lista-dados">
-      {linhas
-        .filter(([, valor]) => valor)
-        .map(([rotulo, valor]) => (
-          <div key={rotulo}>
-            <dt>{rotulo}</dt>
-            <dd>{valor}</dd>
-          </div>
-        ))}
-    </dl>
+    <>
+      <dl className="cartao lista-dados">
+        {linhas
+          .filter(([, valor]) => valor)
+          .map(([rotulo, valor]) => (
+            <div key={rotulo}>
+              <dt>{rotulo}</dt>
+              <dd>{valor}</dd>
+            </div>
+          ))}
+      </dl>
+      <section className="cartao campos" aria-label="Relatório e dados">
+        <Link className="botao-secundario" href={`/pacientes/${p.id}/relatorio`}>
+          Gerar relatório em PDF
+        </Link>
+        <a className="botao-secundario" href={`/pacientes/${p.id}/exportar`} download>
+          Exportar dados do paciente
+        </a>
+      </section>
+    </>
   );
 }
 

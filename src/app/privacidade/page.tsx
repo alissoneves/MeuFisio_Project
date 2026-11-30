@@ -1,5 +1,7 @@
 import { CabecalhoApp } from "@/components/CabecalhoApp";
 
+const h2 = { fontSize: 18 } as const;
+
 export default function PrivacidadePage() {
   return (
     <>
@@ -8,28 +10,71 @@ export default function PrivacidadePage() {
         {/* revisar com advogado de LGPD antes de vender */}
         <h1 style={{ fontSize: 24 }}>Política de privacidade</h1>
         <p>
-          Tratamos seus dados conforme a Lei Geral de Proteção de Dados (LGPD). Coletamos apenas o
-          necessário para o funcionamento do MeuFisio.
+          O MeuFisio ajuda fisioterapeutas a organizar agenda, prontuário, exercícios e financeiro. Tratamos os dados conforme a Lei
+          Geral de Proteção de Dados (LGPD). Dados de saúde são dados sensíveis, e por isso coletamos só o necessário.
         </p>
-        <h2 style={{ fontSize: 18 }}>Dados que coletamos</h2>
+
+        <h2 style={h2}>Quem é responsável pelos dados dos pacientes</h2>
         <p>
-          E-mail, nome de exibição, os casos de estudo que você registra e o seu progresso de revisão.
-          Registramos também a data em que você aceitou estes termos.
+          O profissional ou o consultório que usa o MeuFisio é o responsável (controlador) pelos dados dos seus pacientes e por obter o
+          consentimento deles. O MeuFisio atua como operador: guarda e processa esses dados apenas para entregar o serviço.
         </p>
-        <h2 style={{ fontSize: 18 }}>Como usamos</h2>
+
+        <h2 style={h2}>Dados que tratamos</h2>
+        <ul>
+          <li>Da sua conta: nome, e-mail e a data em que você aceitou estes termos.</li>
+          <li>Do consultório: nome, CREFITO, telefone e cidade.</li>
+          <li>
+            Dos pacientes: identificação, contato e endereço, queixa e diagnóstico, atendimentos, evoluções e adendos, avaliações e
+            questionários, programas de exercícios e registros de execução, pacotes e lançamentos financeiros.
+          </li>
+          <li>Registros de uso: quem alterou prontuário, paciente e lançamentos, e quando (trilha de auditoria).</li>
+        </ul>
+
+        <h2 style={h2}>Com quem os dados passam</h2>
+        <p>Não vendemos dados nem os usamos para publicidade. Para o serviço funcionar, alguns terceiros participam:</p>
+        <ul>
+          <li>
+            <strong>Hospedagem e banco de dados (Supabase):</strong> guarda a conta e todos os dados do app, com acesso restrito por
+            consultório.
+          </li>
+          <li>
+            <strong>Ditado por voz:</strong> usa o reconhecimento de voz do seu navegador (por exemplo, Chrome ou Edge). O áudio é
+            enviado ao fornecedor do navegador para virar texto, e o MeuFisio não recebe nem guarda o áudio.
+          </li>
+          <li>
+            <strong>Organizar com IA (opcional):</strong> se você usar, o texto do ditado é enviado à Anthropic (Claude) para virar uma
+            evolução. O pedido não leva nome, CPF, telefone nem endereço do paciente, e o texto não é guardado por nós além da evolução
+            que você revisar e salvar. Nunca digite no ditado dados que identifiquem o paciente. A decisão clínica é sempre sua.
+          </li>
+          <li>
+            <strong>WhatsApp:</strong> os botões abrem o seu WhatsApp com a mensagem pronta. A mensagem passa pelo WhatsApp (Meta), e o
+            MeuFisio só registra que você tocou no botão.
+          </li>
+          <li>
+            <strong>Vídeos de exercícios (YouTube):</strong> quando o exercício tem vídeo, a página do paciente carrega o player do
+            YouTube, em modo sem cookies de rastreamento.
+          </li>
+        </ul>
+
+        <h2 style={h2}>Links enviados ao paciente</h2>
         <p>
-          Os dados servem para autenticar você, guardar seus casos e agendar revisões. Não vendemos nem
-          compartilhamos seus dados com terceiros para publicidade.
+          Confirmação de consulta, questionários e programa de exercícios abrem por um link único, sem login. Quem tiver o link acessa
+          aquela página, que mostra só o primeiro nome do paciente e o necessário. Os links expiram ou deixam de valer quando o
+          programa é encerrado ou o questionário é respondido.
         </p>
-        <h2 style={{ fontSize: 18 }}>Dados de pacientes</h2>
+
+        <h2 style={h2}>Quanto tempo guardamos</h2>
         <p>
-          Não registre informações que identifiquem pacientes reais. Use casos simulados ou dados
-          anonimizados.
+          O prontuário tem dever de guarda de longo prazo. Por isso o MeuFisio não apaga evolução: a evolução assinada não pode ser
+          alterada, e correções são feitas por adendo. Arquivar um paciente mantém os dados.
         </p>
-        <h2 style={{ fontSize: 18 }}>Seus direitos</h2>
+
+        <h2 style={h2}>Direitos dos titulares</h2>
         <p>
-          Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, entrando em
-          contato com quem te convidou para o MeuFisio.
+          O paciente pode pedir acesso, correção e cópia dos seus dados ao profissional que o atende. O profissional exporta tudo em um
+          arquivo pelo botão &ldquo;Exportar dados do paciente&rdquo;, na ficha. Pedidos de eliminação respeitam o dever de guarda do
+          prontuário. Para dados da sua conta, fale com quem convidou você para o MeuFisio.
         </p>
       </main>
     </>
