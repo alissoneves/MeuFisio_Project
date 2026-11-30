@@ -139,3 +139,25 @@ export function nomeDoMes(data: string): string {
   );
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
+
+export type EstadoParada = "feita" | "faltou" | "cancelada" | "pendente" | "proxima" | "futura";
+
+/**
+ * Estado de cada parada do dia, na ordem recebida. A "próxima" é a primeira agendada/confirmada que
+ * ainda não terminou; uma agendada que já terminou sem ser marcada fica "pendente".
+ */
+export function estadoDasParadas(
+  paradas: { status: StatusAtendimento; inicio: Date; duracaoMin: number }[],
+  agora: Date,
+): EstadoParada[] {
+  let achouProxima = false;
+  return paradas.map((p) => {
+    if (p.status === "realizado") return "feita";
+    if (p.status === "faltou") return "faltou";
+    if (p.status === "cancelado") return "cancelada";
+    if (p.inicio.getTime() + p.duracaoMin * 60_000 <= agora.getTime()) return "pendente";
+    if (achouProxima) return "futura";
+    achouProxima = true;
+    return "proxima";
+  });
+}

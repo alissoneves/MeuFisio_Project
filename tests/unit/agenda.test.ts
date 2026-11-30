@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   conflitosCom,
+  estadoDasParadas,
   dataDoInstante,
   gerarOcorrencias,
   hojeSP,
@@ -139,5 +140,34 @@ describe("nomeDoMes", () => {
   it("devolve o mês e o ano por extenso, com inicial maiúscula", () => {
     expect(nomeDoMes("2026-11-30")).toBe("Novembro de 2026");
     expect(nomeDoMes("2027-01-05")).toBe("Janeiro de 2027");
+  });
+});
+
+describe("estadoDasParadas", () => {
+  const parada = (hora: string, status: "agendado" | "confirmado" | "realizado" | "faltou" | "cancelado") => ({
+    status,
+    inicio: paraInstante("2026-12-01", hora),
+    duracaoMin: 50,
+  });
+  const agora = paraInstante("2026-12-01", "09:40");
+
+  it("marca feita, faltou e cancelada pelo status", () => {
+    const r = estadoDasParadas([parada("08:00", "realizado"), parada("08:50", "faltou"), parada("09:00", "cancelado")], agora);
+    expect(r).toEqual(["feita", "faltou", "cancelada"]);
+  });
+
+  it("a primeira ainda não terminada é a próxima, as outras são futuras", () => {
+    const r = estadoDasParadas([parada("09:30", "confirmado"), parada("11:00", "agendado"), parada("14:00", "agendado")], agora);
+    expect(r).toEqual(["proxima", "futura", "futura"]);
+  });
+
+  it("agendada que já terminou sem ser marcada fica pendente e não vira próxima", () => {
+    const r = estadoDasParadas([parada("08:00", "agendado"), parada("11:00", "agendado")], agora);
+    expect(r).toEqual(["pendente", "proxima"]);
+  });
+
+  it("cancelada nunca vira próxima", () => {
+    const r = estadoDasParadas([parada("11:00", "cancelado"), parada("14:00", "agendado")], agora);
+    expect(r).toEqual(["cancelada", "proxima"]);
   });
 });

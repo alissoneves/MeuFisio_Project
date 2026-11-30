@@ -1,29 +1,153 @@
 import Link from "next/link";
+import { TrajetoDoDia } from "@/components/TrajetoDoDia";
+import { estadoDasParadas, horaCurta, rotuloStatus } from "@/lib/agenda";
+import type { AtendimentoComPaciente } from "@/lib/atendimentos";
+import { enderecoCompleto, urlRota } from "@/lib/pacientes";
+import { rotulos, type Segmento } from "@/lib/segmento";
+import {
+  MODELOS_PADRAO,
+  primeiroNome,
+  renderizarModelo,
+  urlWhatsAppComTexto,
+  type TipoMensagem,
+} from "@/lib/whatsapp";
 
 type Props = {
   dataTexto: string;
   nomeOrg: string;
   pessoa: { singular: string; plural: string };
   totalPessoas: number;
+  segmento?: Segmento;
+  /** Atendimentos de hoje, em ordem de horário. */
+  atendimentos?: AtendimentoComPaciente[];
+  /** Instante atual (ISO): define qual é o próximo atendimento. */
+  agoraISO?: string;
+  lembretesAmanha?: { id: string; nome: string }[];
+  dataAmanha?: string;
+  pedidosRemarcacao?: number;
+  modelos?: Record<TipoMensagem, string>;
 };
 
-/** Tela Hoje. A linha do dia com os atendimentos chega com a agenda (Fase 2). */
-export function TelaHoje({ dataTexto, nomeOrg, pessoa, totalPessoas }: Props) {
+const plural = (n: number, singular: string, mais: string) => (n === 1 ? singular : mais);
+
+/** Tela Hoje: o próximo atendimento, o dia como trajeto e as pendências. */
+export function TelaHoje({
+  dataTexto,
+  nomeOrg,
+  pessoa,
+  totalPessoas,
+  segmento = "clinica",
+  atendimentos = [],
+  agoraISO,
+  lembretesAmanha = [],
+  dataAmanha,
+  pedidosRemarcacao = 0,
+  modelos = MODELOS_PADRAO,
+}: Props) {
   const um = totalPessoas === 1;
+  const agora = agoraISO ?? (atendimentos.length > 0 ? new Date().toISOString() : "");
+  const estados = atendimentos.length
+    ? estadoDasParadas(
+        atendimentos.map((a) => ({ status: a.status, inicio: new Date(a.inicio), duracaoMin: a.duracao_min })),
+        new Date(agora),
+      )
+    : [];
+  const proximo = atendimentos[estados.indexOf("proxima")];
+  const enderecoDoProximo = proximo ? (proximo.endereco ?? enderecoCompleto(proximo.paciente)) : null;
+  const unidade = rotulos(segmento).unidade.singular;
+
   return (
     <>
       <div>
         <h1 className="titulo-pagina">{dataTexto}</h1>
         <p className="saudacao">{nomeOrg}</p>
       </div>
-      <section className="cartao hoje-vazio">
-        <p style={{ margin: 0 }}>Nenhum atendimento hoje.</p>
-        {totalPessoas === 0 ? (
-          <Link className="botao-forte" href="/pacientes/novo">
-            Cadastrar {pessoa.singular}
-          </Link>
-        ) : null}
-      </section>
+
+      {proximo ? (
+        <section className="proximo-atendimento" aria-label="Próximo atendimento">
+          <div className="topo">
+            <span className="hora-grande">{horaCurta(new Date(proximo.inicio))}</span>
+            <span className={`selo-status selo-${proximo.status}`}>{rotuloStatus(proximo.status)}</span>
+          </div>
+          <strong className="nome">{proximo.paciente.nome}</strong>
+          {enderecoDoProximo ? <span className="onde">{enderecoDoProximo}</span> : null}
+          <div className="acoes">
+            {enderecoDoProximo ? (
+              <a href={urlRota(enderecoDoProximo)} target="_blank" rel="noopener noreferrer">
+                Ir
+              </a>
+            ) : null}
+            {proximo.paciente.telefone ? (
+              <a
+                href={urlWhatsAppComTexto(
+                  proximo.paciente.telefone,
+                  renderizarModelo(modelos.a_caminho, { primeiro_nome: primeiroNome(proximo.paciente.nome), nome: proximo.paciente.nome }),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Avisar
+              </a>
+            ) : null}
+            <Link className="principal" href={`/agenda/${proximo.id}`}>
+              Iniciar {unidade}
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
+      {atendimentos.length > 0 ? (
+        <section className="cartao" aria-label="O dia">
+          <TrajetoDoDia
+            agoraISO={agora}
+            paradas={atendimentos.map((a) => ({
+              id: a.id,
+              hora: horaCurta(new Date(a.inicio)),
+              nome: a.paciente.nome,
+              status: a.status,
+              inicio: a.inicio,
+              duracaoMin: a.duracao_min,
+            }))}
+          />
+        </section>
+      ) : (
+        <section className="cartao hoje-vazio">
+          <p style={{ margin: 0 }}>Nenhum atendimento hoje.</p>
+          {totalPessoas === 0 ? (
+            <Link className="botao-forte" href="/pacientes/novo">
+              Cadastrar {pessoa.singular}
+            </Link>
+          ) : (
+            <Link className="botao-secundario" href="/agenda/novo">
+              Agendar {unidade}
+            </Link>
+          )}
+        </section>
+      )}
+
+      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 ? (
+        <section className="cartao" aria-label="Pendências">
+          {lembretesAmanha.length > 0 ? (
+            <div className="pendencia">
+              <span>
+                {lembretesAmanha.length} {plural(lembretesAmanha.length, "lembrete", "lembretes")} de amanhã para enviar
+              </span>
+              <Link className="botao-whats" href={`/agenda?d=${dataAmanha ?? ""}&v=dia`}>
+                Enviar
+              </Link>
+            </div>
+          ) : null}
+          {pedidosRemarcacao > 0 ? (
+            <div className="pendencia">
+              <span>
+                {pedidosRemarcacao} {plural(pedidosRemarcacao, pessoa.singular, pessoa.plural)}{" "}
+                {plural(pedidosRemarcacao, "pediu", "pediram")} para remarcar
+              </span>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
       {totalPessoas > 0 ? (
         <Link className="cartao hoje-total" href="/pacientes">
           <strong>{totalPessoas}</strong> {um ? pessoa.singular : pessoa.plural} {um ? "ativo" : "ativos"}

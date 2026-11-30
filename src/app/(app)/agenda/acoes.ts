@@ -277,3 +277,48 @@ export async function gerarLinkConfirmacao(
     return { ok: false, erro: e instanceof Error ? e.message : "Não foi possível gerar o link." };
   }
 }
+
+/** Atendimentos de amanhã (YYYY-MM-DD) que ainda não receberam o lembrete pelo WhatsApp. */
+export async function lembretesDeAmanha(amanha: string): Promise<{ id: string; nome: string }[]> {
+  const org = await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  const { inicio, fim } = limitesDoDia(amanha);
+  const { data } = await supabase
+    .from("atendimentos")
+    .select("id, status, pacientes(nome)")
+    .eq("org_id", org.id)
+    .gte("inicio", inicio.toISOString())
+    .lt("inicio", fim.toISOString())
+    .order("inicio");
+  const abertos = ((data ?? []) as unknown as Record<string, unknown>[]).filter(
+    (a) => a.status === "agendado" || a.status === "confirmado",
+  );
+  if (abertos.length === 0) return [];
+  const { data: enviados } = await supabase
+    .from("mensagens_enviadas")
+    .select("atendimento_id")
+    .eq("org_id", org.id)
+    .eq("tipo", "lembrete")
+    .in(
+      "atendimento_id",
+      abertos.map((a) => a.id as string),
+    );
+  const jaEnviados = new Set(((enviados ?? []) as { atendimento_id: string }[]).map((m) => m.atendimento_id));
+  return abertos
+    .filter((a) => !jaEnviados.has(a.id as string))
+    .map((a) => ({ id: a.id as string, nome: ((a.pacientes as { nome?: string } | null)?.nome ?? "") as string }));
+}
+
+/** Quantos atendimentos futuros têm um pedido de remarcação do paciente ainda sem resposta. */
+export async function pedidosDeRemarcacao(): Promise<number> {
+  const org = await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  const { data } = await supabase
+    .from("atendimentos")
+    .select("id")
+    .eq("org_id", org.id)
+    .in("status", ["agendado", "confirmado"])
+    .not("remarcacao_pedida_em", "is", null)
+    .gte("inicio", new Date().toISOString());
+  return (data ?? []).length;
+}

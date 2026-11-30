@@ -7,6 +7,7 @@ const estado = vi.hoisted(() => ({
   paciente: null as Linha | null,
   atendimentoUnico: null as Linha | null,
   atendimentosLista: [] as Linha[],
+  mensagens: [] as Linha[],
   inseridos: [] as Linha[],
   atualizacoes: [] as { valores: Linha; filtros: [string, unknown][] }[],
   consultas: [] as unknown[][],
@@ -44,6 +45,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
         lt: registrar("lt"),
         neq: registrar("neq"),
         in: registrar("in"),
+        not: registrar("not"),
         order: registrar("order"),
         limit: registrar("limit"),
         insert: (linhas: Linha | Linha[]) => {
@@ -60,7 +62,8 @@ vi.mock("@/lib/supabase/servidor", () => ({
           data: tabela === "pacientes" ? estado.paciente : estado.atendimentoUnico,
           error: null,
         }),
-        then: (ok: (v: unknown) => unknown) => ok({ data: tabela === "atendimentos" ? estado.atendimentosLista : [], error: null }),
+        then: (ok: (v: unknown) => unknown) =>
+          ok({ data: tabela === "atendimentos" ? estado.atendimentosLista : tabela === "mensagens_enviadas" ? estado.mensagens : [], error: null }),
       };
       return cadeia;
     },
@@ -71,7 +74,9 @@ import {
   atendimentosDoPeriodo,
   criarAtendimento,
   gerarLinkConfirmacao,
+  lembretesDeAmanha,
   mudarStatus,
+  pedidosDeRemarcacao,
   registrarMensagem,
   remarcarAtendimento,
 } from "@/app/(app)/agenda/acoes";
@@ -93,6 +98,7 @@ beforeEach(() => {
   estado.paciente = { id: PACIENTE, nome: "Lourdes Pereira", logradouro: null };
   estado.atendimentoUnico = null;
   estado.atendimentosLista = [];
+  estado.mensagens = [];
   estado.inseridos.length = 0;
   estado.atualizacoes.length = 0;
   estado.consultas.length = 0;
@@ -270,5 +276,32 @@ describe("gerarLinkConfirmacao", () => {
   it("devolve a mensagem quando o atendimento não aceita confirmação", async () => {
     linkServidor.erro = "Atendimento não aceita confirmação.";
     expect(await gerarLinkConfirmacao("at1")).toEqual({ ok: false, erro: "Atendimento não aceita confirmação." });
+  });
+});
+
+describe("pendências da tela Hoje", () => {
+  it("lembretesDeAmanha lista os atendimentos de amanhã que ainda não receberam lembrete", async () => {
+    estado.atendimentosLista = [
+      { id: "a1", status: "agendado", pacientes: { nome: "Ana Souza" } },
+      { id: "a2", status: "confirmado", pacientes: { nome: "Bruno Lima" } },
+      { id: "a3", status: "cancelado", pacientes: { nome: "Carla Dias" } },
+      { id: "a4", status: "realizado", pacientes: { nome: "Davi Rocha" } },
+    ];
+    estado.mensagens = [{ atendimento_id: "a2" }];
+    expect(await lembretesDeAmanha("2026-12-01")).toEqual([{ id: "a1", nome: "Ana Souza" }]);
+    expect(estado.consultas).toContainEqual(["gte", "inicio", "2026-12-01T03:00:00.000Z"]);
+    expect(estado.consultas).toContainEqual(["lt", "inicio", "2026-12-02T03:00:00.000Z"]);
+  });
+
+  it("sem atendimentos amanhã, não consulta as mensagens", async () => {
+    estado.atendimentosLista = [];
+    expect(await lembretesDeAmanha("2026-12-01")).toEqual([]);
+    expect(estado.consultas.some((c) => c[0] === "in")).toBe(false);
+  });
+
+  it("pedidosDeRemarcacao conta os que pediram e ainda não foram reagendados", async () => {
+    estado.atendimentosLista = [{ id: "a1" }, { id: "a2" }];
+    expect(await pedidosDeRemarcacao()).toBe(2);
+    expect(estado.consultas).toContainEqual(["not", "remarcacao_pedida_em", "is", null]);
   });
 });

@@ -2,26 +2,41 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
 import { NavApp } from "@/components/NavApp";
+import { hojeSP, somarDias } from "@/lib/agenda";
 import { dataCurta } from "@/lib/datas";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { rotulos } from "@/lib/segmento";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
+import { atendimentosDoPeriodo, lembretesDeAmanha, pedidosDeRemarcacao } from "./agenda/acoes";
 import { TelaHoje } from "./TelaHoje";
 
 async function ConteudoHoje() {
   await connection(); // data, usuário e contagens: só na requisição
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  const { count } = await supabase
-    .from("pacientes")
-    .select("id", { count: "exact", head: true })
-    .eq("ativo", true);
+  const agora = new Date();
+  const hoje = hojeSP(agora);
+  const amanha = somarDias(hoje, 1);
+
+  const [{ count }, atendimentos, lembretes, pedidos] = await Promise.all([
+    supabase.from("pacientes").select("id", { count: "exact", head: true }).eq("ativo", true),
+    atendimentosDoPeriodo(hoje, hoje),
+    lembretesDeAmanha(amanha),
+    pedidosDeRemarcacao(),
+  ]);
+
   return (
     <TelaHoje
-      dataTexto={dataCurta(new Date())}
+      dataTexto={dataCurta(agora)}
       nomeOrg={org.nome}
       pessoa={rotulos(org.segmento).pessoa}
       totalPessoas={count ?? 0}
+      segmento={org.segmento}
+      atendimentos={atendimentos}
+      agoraISO={agora.toISOString()}
+      lembretesAmanha={lembretes}
+      dataAmanha={amanha}
+      pedidosRemarcacao={pedidos}
     />
   );
 }
