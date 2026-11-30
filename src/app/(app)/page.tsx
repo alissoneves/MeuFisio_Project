@@ -10,6 +10,7 @@ import { exigirOrganizacao } from "@/lib/organizacao";
 import { rotulos } from "@/lib/segmento";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { atendimentosDoPeriodo, lembretesDeAmanha, pedidosDeRemarcacao } from "./agenda/acoes";
+import { respostasRecentes } from "./avaliacoes/acoes";
 import { aReceberPorPaciente } from "./financeiro/acoes";
 import { atendimentosPendentesDeEvolucao } from "./prontuario/acoes";
 import { TelaHoje } from "./TelaHoje";
@@ -22,7 +23,7 @@ async function ConteudoHoje() {
   const hoje = hojeSP(agora);
   const amanha = somarDias(hoje, 1);
 
-  const [{ count }, atendimentos, lembretes, pedidos, modelos, pendentes, devedores] = await Promise.all([
+  const [{ count }, atendimentos, lembretes, pedidos, modelos, pendentes, devedores, respostas] = await Promise.all([
     supabase.from("pacientes").select("id", { count: "exact", head: true }).eq("ativo", true),
     atendimentosDoPeriodo(hoje, hoje),
     lembretesDeAmanha(amanha),
@@ -30,6 +31,7 @@ async function ConteudoHoje() {
     modelosDaOrganizacao(),
     atendimentosPendentesDeEvolucao(),
     aReceberPorPaciente(),
+    respostasRecentes(),
   ]);
   const atrasados = devedores.flatMap((d) => d.itens).filter((l) => l.vencimento < hoje);
 
@@ -46,6 +48,7 @@ async function ConteudoHoje() {
       dataAmanha={amanha}
       pedidosRemarcacao={pedidos}
       atrasoFinanceiro={{ quantidade: atrasados.length, total: somar(atrasados.map((l) => l.valor)) }}
+      respostasQuestionarios={respostas}
       pendenciasEvolucao={pendentes.map((a) => ({ id: a.id, paciente: a.paciente.nome }))}
       modelos={modelos}
     />

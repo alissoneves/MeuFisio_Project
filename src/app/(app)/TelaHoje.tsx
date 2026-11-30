@@ -28,6 +28,8 @@ type Props = {
   pedidosRemarcacao?: number;
   /** Atendimentos realizados sem evolução assinada, do mais antigo ao mais recente. */
   pendenciasEvolucao?: { id: string; paciente: string }[];
+  /** Questionários que pacientes responderam na última semana. */
+  respostasQuestionarios?: { id: string; paciente: string; escala: string; total: number; antes: number | null }[];
   /** Receitas abertas com vencimento antes de hoje. */
   atrasoFinanceiro?: { quantidade: number; total: number };
   modelos?: Record<TipoMensagem, string>;
@@ -48,6 +50,7 @@ export function TelaHoje({
   dataAmanha,
   pedidosRemarcacao = 0,
   pendenciasEvolucao = [],
+  respostasQuestionarios = [],
   atrasoFinanceiro = { quantidade: 0, total: 0 },
   modelos = MODELOS_PADRAO,
 }: Props) {
@@ -132,7 +135,7 @@ export function TelaHoje({
         </section>
       )}
 
-      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 || atrasoFinanceiro.quantidade > 0 ? (
+      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 || atrasoFinanceiro.quantidade > 0 || respostasQuestionarios.length > 0 ? (
         <section className="cartao" aria-label="Pendências">
           {lembretesAmanha.length > 0 ? (
             <div className="pendencia">
@@ -154,6 +157,11 @@ export function TelaHoje({
               </Link>
             </div>
           ) : null}
+          {respostasQuestionarios.map((r) => (
+            <div className="pendencia" key={r.id}>
+              <span>{`${r.paciente} respondeu a ${r.escala}: ${r.total}${r.antes !== null ? ` (antes ${r.antes})` : ""}`}</span>
+            </div>
+          ))}
           {atrasoFinanceiro.quantidade > 0 ? (
             <div className="pendencia">
               <span>

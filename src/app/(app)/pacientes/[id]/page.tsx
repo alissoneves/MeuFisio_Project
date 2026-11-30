@@ -19,6 +19,13 @@ import { atendimentosDoPaciente } from "../../agenda/acoes";
 import { aReceberPorPaciente, desativarPacote, pacotesDoPaciente } from "../../financeiro/acoes";
 import { evolucoesDoPaciente } from "../../prontuario/acoes";
 import { arquivarPaciente, obterPaciente, reativarPaciente } from "../acoes";
+import { agruparPorEscala, ESCALAS_PACIENTE } from "@/lib/avaliacoes";
+import { escalasAplicaveis } from "@/lib/escalas-servidor";
+import { modelosDaOrganizacao } from "@/lib/modelos-mensagem";
+import { primeiroNome } from "@/lib/whatsapp";
+import { registrarMensagem } from "../../agenda/acoes";
+import { avaliacoesDoPaciente, criarQuestionario } from "../../avaliacoes/acoes";
+import { AbaAvaliacoes } from "./AbaAvaliacoes";
 import { AbaFinanceiro } from "./AbaFinanceiro";
 import { AbaProntuario } from "./AbaProntuario";
 import { BotaoArquivar } from "./BotaoArquivar";
@@ -31,6 +38,27 @@ const ABAS = [
   { id: "exercicios", rotulo: "Exercícios" },
   { id: "financeiro", rotulo: "Financeiro" },
 ] as const;
+
+async function Avaliacoes({ paciente }: { paciente: Paciente }) {
+  const [linhas, escalas, modelos] = await Promise.all([
+    avaliacoesDoPaciente(paciente.id),
+    escalasAplicaveis(),
+    modelosDaOrganizacao(),
+  ]);
+  const nomes = new Map(escalas.map((e) => [e.id, e.nome]));
+  return (
+    <AbaAvaliacoes
+      pacienteId={paciente.id}
+      telefone={paciente.telefone}
+      primeiroNome={primeiroNome(paciente.nome)}
+      modelo={modelos.questionario}
+      historico={agruparPorEscala(linhas).map((g) => ({ ...g, nome: nomes.get(g.escala_id) ?? g.escala_id }))}
+      escalas={escalas.map((e) => ({ id: e.id, nome: e.nome, paciente: ESCALAS_PACIENTE.includes(e.id) }))}
+      criar={criarQuestionario}
+      registrar={registrarMensagem}
+    />
+  );
+}
 
 async function Financeiro({ pacienteId }: { pacienteId: string }) {
   const [pacotes, devedores] = await Promise.all([pacotesDoPaciente(pacienteId), aReceberPorPaciente()]);
@@ -161,8 +189,9 @@ async function Ficha({
       {aba === "resumo" ? <Resumo p={paciente} /> : null}
       {aba === "agenda" ? <AbaAgenda pacienteId={id} /> : null}
       {aba === "prontuario" ? <AbaProntuario evolucoes={await evolucoesDoPaciente(id)} /> : null}
+      {aba === "avaliacoes" ? <Avaliacoes paciente={paciente} /> : null}
       {aba === "financeiro" ? <Financeiro pacienteId={id} /> : null}
-      {!["resumo", "agenda", "prontuario", "financeiro"].includes(aba) ? <p className="vazio">Disponível em breve.</p> : null}
+      {!["resumo", "agenda", "prontuario", "avaliacoes", "financeiro"].includes(aba) ? <p className="vazio">Disponível em breve.</p> : null}
 
       {paciente.ativo ? (
         <BotaoArquivar acao={arquivarPaciente.bind(null, id)} pessoa={pessoa.singular} />

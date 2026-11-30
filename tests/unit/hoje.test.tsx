@@ -167,4 +167,23 @@ describe("TelaHoje com atendimentos", () => {
     expect(screen.getByText(/R\$\s345,50/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Cobrar" })).toHaveAttribute("href", "/financeiro/a-receber");
   });
+
+  it("mostra o questionário que o paciente respondeu, com o escore anterior quando existe", () => {
+    render(
+      <TelaHoje
+        {...comAgenda}
+        respostasQuestionarios={[
+          { id: "a1", paciente: "Maria Souza", escala: "END", total: 6, antes: 3 },
+          { id: "a2", paciente: "João Lima", escala: "END", total: 4, antes: null },
+        ]}
+      />,
+    );
+    expect(screen.getByText("Maria Souza respondeu a END: 6 (antes 3)")).toBeInTheDocument();
+    expect(screen.getByText("João Lima respondeu a END: 4")).toBeInTheDocument();
+  });
+
+  it("sem respostas de questionário não mostra o aviso", () => {
+    render(<TelaHoje {...comAgenda} respostasQuestionarios={[]} />);
+    expect(screen.queryByText(/respondeu a/)).not.toBeInTheDocument();
+  });
 });
