@@ -26,14 +26,31 @@ function montar(extra: Partial<Parameters<typeof BotoesWhatsApp>[0]> = {}) {
 describe("BotoesWhatsApp", () => {
   it("o link de cada mensagem abre o wa.me com o texto renderizado, em nova aba", () => {
     montar();
-    const link = screen.getByRole("link", { name: /Lembrete/ });
+    const link = screen.getByRole("link", { name: /Remarcação/ });
     const href = link.getAttribute("href")!;
     expect(href.startsWith("https://wa.me/5511987654321?text=")).toBe(true);
     const texto = decodeURIComponent(href.split("?text=")[1]);
     expect(texto).toContain("Olá, Lourdes!");
-    expect(texto).toContain("terça, 1 de dezembro");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
+
+  it("confirmação e lembrete só abrem o WhatsApp depois de gerar o link, para a mensagem não sair sem ele", async () => {
+    const usuario = userEvent.setup();
+    montar();
+    expect(screen.queryByRole("link", { name: /Lembrete/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Confirmação/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Lembrete/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Confirmação/ })).toBeDisabled();
+    expect(screen.getByRole("link", { name: /Estou a caminho/ })).toBeInTheDocument();
+    await usuario.click(screen.getByRole("button", { name: "Gerar link de confirmação" }));
+    const lembrete = await screen.findByRole("link", { name: /Lembrete/ });
+    expect(decodeURIComponent(lembrete.getAttribute("href")!.split("?text=")[1])).toContain("/c/abc123");
+  });
+
+  it("um modelo sem {link} não depende do link gerado", () => {
+    montar({ modelos: { ...MODELOS_PADRAO, lembrete: "Amanhã às {hora}, {primeiro_nome}" } });
+    expect(screen.getByRole("link", { name: /Lembrete/ })).toBeInTheDocument();
   });
 
   it("tocar registra o envio com o tipo certo", () => {

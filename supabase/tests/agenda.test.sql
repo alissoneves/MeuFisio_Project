@@ -14,7 +14,7 @@ language sql as $f$
   select count(*)::int from u;
 $f$;
 
-select plan(19);
+select plan(22);
 
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
 select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000e1', 'e1@teste.local');
@@ -107,6 +107,22 @@ select throws_ok(
   $$insert into public.links_publicos (token_hash, org_id, tipo, alvo_id, expira_em)
     values (repeat('b', 64), current_setting('t.org2')::uuid, 'c', '20000000-0000-0000-0000-0000000000a1', now() + interval '2 days')$$,
   '42501', null, 'usuário 2 não cria link para atendimento de outra organização');
+
+-- A mensagem registrada só aponta para paciente e atendimento da própria organização.
+select throws_ok(
+  $$insert into public.mensagens_enviadas (org_id, paciente_id, tipo)
+    values (current_setting('t.org2')::uuid, '10000000-0000-0000-0000-0000000000b1', 'lembrete')$$,
+  '42501', null, 'usuário 2 não registra mensagem para paciente de outra organização');
+
+select throws_ok(
+  $$insert into public.mensagens_enviadas (org_id, paciente_id, atendimento_id, tipo)
+    values (current_setting('t.org2')::uuid, '10000000-0000-0000-0000-0000000000b2', '20000000-0000-0000-0000-0000000000a1', 'lembrete')$$,
+  '42501', null, 'usuário 2 não registra mensagem para atendimento de outra organização');
+
+select lives_ok(
+  $$insert into public.mensagens_enviadas (org_id, paciente_id, tipo)
+    values (current_setting('t.org2')::uuid, '10000000-0000-0000-0000-0000000000b2', 'lembrete')$$,
+  'usuário 2 registra mensagem para o próprio paciente');
 
 -- Anônimo não acessa nada.
 reset role;

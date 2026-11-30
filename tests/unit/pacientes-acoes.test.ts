@@ -41,6 +41,10 @@ vi.mock("@/lib/supabase/servidor", () => ({
           estado.consultas.push(["eq", c, v]);
           return cadeia;
         },
+        or: (...a: unknown[]) => {
+          estado.consultas.push(["or", ...a]);
+          return cadeia;
+        },
         ilike: (...a: unknown[]) => {
           estado.consultas.push(["ilike", ...a]);
           return cadeia;
@@ -67,6 +71,7 @@ import {
   atualizarPaciente,
   buscarPacientes,
   criarPaciente,
+  pacientesParaAgendar,
   obterPaciente,
   reativarPaciente,
 } from "@/app/(app)/pacientes/acoes";
@@ -140,6 +145,33 @@ describe("obterPaciente", () => {
   it("devolve null quando o id não é um uuid válido (erro do banco)", async () => {
     estado.resposta = { data: null, error: { code: "22P02" } };
     expect(await obterPaciente("abc")).toBeNull();
+  });
+});
+
+describe("pacientesParaAgendar", () => {
+  const ID = "22222222-2222-4222-8222-222222222222";
+
+  it("lista os ativos por nome sem o corte de 100", async () => {
+    estado.resposta = { data: [{ id: "p1", nome: "Lourdes" }], error: null };
+    expect(await pacientesParaAgendar()).toEqual([{ id: "p1", nome: "Lourdes" }]);
+    expect(estado.consultas).toContainEqual(["eq", "ativo", true]);
+    expect(estado.consultas).toContainEqual(["order", "nome"]);
+    const limite = estado.consultas.find((c) => c[0] === "limit");
+    expect(limite && (limite[1] as number)).toBeGreaterThan(100);
+  });
+
+  it("inclui o paciente pedido pela ficha mesmo arquivado", async () => {
+    estado.resposta = { data: [], error: null };
+    await pacientesParaAgendar(ID);
+    expect(estado.consultas).toContainEqual(["or", `ativo.eq.true,id.eq.${ID}`]);
+    expect(estado.consultas).not.toContainEqual(["eq", "ativo", true]);
+  });
+
+  it("ignora um id que não é uuid em vez de montar o filtro com ele", async () => {
+    estado.resposta = { data: [], error: null };
+    await pacientesParaAgendar("1,ativo.eq.false");
+    expect(estado.consultas.some((c) => c[0] === "or")).toBe(false);
+    expect(estado.consultas).toContainEqual(["eq", "ativo", true]);
   });
 });
 

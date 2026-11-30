@@ -41,6 +41,9 @@ describe("esquemaAtendimento", () => {
     expect(esquemaAtendimento().parse({ ...base, valor: "1.234,50" }).valor).toBe(1234.5);
     expect(esquemaAtendimento().parse({ ...base, valor: "120.5" }).valor).toBe(120.5);
     expect(esquemaAtendimento().parse({ ...base, valor: "" }).valor).toBeNull();
+    expect(esquemaAtendimento().parse({ ...base, valor: "1.500" }).valor).toBe(1500);
+    expect(esquemaAtendimento().parse({ ...base, valor: "1.234.567" }).valor).toBe(1234567);
+    expect(esquemaAtendimento().parse({ ...base, valor: "1.500,00" }).valor).toBe(1500);
     expect(erros({ ...base, valor: "-1" })?.valor).toBe("Valor inválido.");
     expect(erros({ ...base, valor: "abc" })?.valor).toBe("Valor inválido.");
   });

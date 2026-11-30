@@ -88,6 +88,19 @@ export async function buscarPacientes(q: string, incluirArquivados = false): Pro
   return (data ?? []) as ResumoPaciente[];
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Quem pode receber um atendimento: todos os ativos (sem o corte da busca) e, se vier da ficha, o paciente pedido. */
+export async function pacientesParaAgendar(incluirId?: string): Promise<{ id: string; nome: string }[]> {
+  await exigirOrganizacao();
+  const supabase = await criarClienteServidor();
+  let consulta = supabase.from("pacientes").select("id, nome");
+  consulta =
+    incluirId && UUID.test(incluirId) ? consulta.or(`ativo.eq.true,id.eq.${incluirId}`) : consulta.eq("ativo", true);
+  const { data } = await consulta.order("nome").limit(1000);
+  return (data ?? []) as { id: string; nome: string }[];
+}
+
 export async function obterPaciente(id: string): Promise<Paciente | null> {
   await exigirOrganizacao();
   const supabase = await criarClienteServidor();

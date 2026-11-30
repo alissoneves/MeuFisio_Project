@@ -5,6 +5,7 @@ type Linha = Record<string, unknown> | null;
 const estado = vi.hoisted(() => ({
   respostas: {} as Record<string, Linha>,
   consultas: [] as { tabela: string; filtros: [string, unknown][] }[],
+  afetadas: 1,
   atualizacoes: [] as { tabela: string; valores: Record<string, unknown>; filtros: [string, unknown][] }[],
 }));
 
@@ -28,7 +29,12 @@ vi.mock("@/lib/supabase/admin", () => ({
           estado.consultas.push({ tabela, filtros });
           return { data: estado.respostas[tabela] ?? null, error: null };
         },
-        then: (ok: (v: unknown) => unknown) => ok({ data: valores, error: null }),
+        in: (c: string, v: unknown) => {
+          filtros.push([c, v]);
+          return cadeia;
+        },
+        then: (ok: (v: unknown) => unknown) =>
+          ok({ data: valores ? Array.from({ length: estado.afetadas }, () => ({ id: "at1" })) : null, error: null }),
       };
       return cadeia;
     },
@@ -60,6 +66,7 @@ function linkValido(status = "agendado") {
 
 beforeEach(() => {
   estado.respostas = {};
+  estado.afetadas = 1;
   estado.consultas.length = 0;
   estado.atualizacoes.length = 0;
 });
@@ -76,7 +83,14 @@ describe("confirmarPresenca", () => {
     expect(estado.atualizacoes[0].filtros).toEqual([
       ["id", "at1"],
       ["org_id", "org1"],
+      ["status", ["agendado", "confirmado"]],
     ]);
+  });
+
+  it("se o status mudou entre a leitura e a gravação (cancelado agora), nada é gravado e o link é inválido", async () => {
+    linkValido();
+    estado.afetadas = 0;
+    expect(await confirmarPresenca(TOKEN)).toBe("invalido");
   });
 
   it("token inexistente não altera nada", async () => {
@@ -116,6 +130,13 @@ describe("pedirRemarcacao", () => {
     const { valores } = estado.atualizacoes[0];
     expect(Object.keys(valores)).toEqual(["remarcacao_pedida_em"]);
     expect(typeof valores.remarcacao_pedida_em).toBe("string");
+  });
+
+  it("só vale para atendimento ainda agendado ou confirmado e acusa quando nenhuma linha mudou", async () => {
+    linkValido();
+    estado.afetadas = 0;
+    expect(await pedirRemarcacao(TOKEN)).toBe("invalido");
+    expect(estado.atualizacoes[0].filtros).toContainEqual(["status", ["agendado", "confirmado"]]);
   });
 
   it("token inválido não grava", async () => {

@@ -7,7 +7,7 @@ import { hojeSP } from "@/lib/agenda";
 import { dataValida } from "@/lib/atendimentos";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { rotulos } from "@/lib/segmento";
-import { buscarPacientes } from "../../pacientes/acoes";
+import { pacientesParaAgendar } from "../../pacientes/acoes";
 import { criarAtendimento } from "../acoes";
 import { FormAtendimento } from "../FormAtendimento";
 
@@ -18,7 +18,7 @@ async function Formulario({ searchParams }: { searchParams: Promise<Busca> }) {
   const { paciente, d } = await searchParams;
   const org = await exigirOrganizacao();
   const { pessoa } = rotulos(org.segmento);
-  const pacientes = (await buscarPacientes("")).map(({ id, nome }) => ({ id, nome }));
+  const pacientes = await pacientesParaAgendar(typeof paciente === "string" ? paciente : undefined);
   if (pacientes.length === 0) {
     return (
       <section className="cartao hoje-vazio">

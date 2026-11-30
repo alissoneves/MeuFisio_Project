@@ -65,6 +65,7 @@ function horaValida(v: string): boolean {
 function lerValor(texto: string): number | null {
   let t = texto.trim();
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ""); // "1.500" é mil e quinhentos
   const n = Number(t);
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
 }
