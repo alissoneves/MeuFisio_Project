@@ -1,0 +1,19 @@
+id: osteoporose
+area: geriatria
+nome: "Osteoporose"
+sinonimos: ["osteoporose", "osteopenia", "ossos fracos"]
+seguranca:
+  - "Evite flexão de tronco com carga e torção forte da coluna, principalmente se já houve fratura vertebral"
+  - "Dor nova e súbita na coluna (possível fratura vertebral): encaminhe para avaliação médica"
+  - "Queda recente com dor no quadril ou na coluna, ou batida na cabeça (principalmente com anticoagulante): encaminhe para avaliação médica"
+etapas:
+  - { id: historia_ossea, titulo: "História óssea", tipo: checklist, itens: ["Fraturas por fragilidade (punho, coluna, quadril)", "Perda de altura", "Aumento da cifose", "Uso prolongado de corticoide"] }
+  - { id: perda_altura, titulo: "Perda de altura", tipo: medida, medida: { rotulo: "Diferença entre a altura atual e a altura de adulto jovem", unidade: "cm" } }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: sentar_levantar, titulo: "Sentar e levantar 5 vezes", tipo: medida, medida: { rotulo: "Tempo para sentar e levantar 5 vezes sem usar os braços (mais de 15 s indica fraqueza)", unidade: "s" } }
+objetivos:
+  - { fase: "Curto prazo", texto: "Ensinar movimentos seguros para a coluna e iniciar o fortalecimento" }
+  - { fase: "Longo prazo", texto: "Exercício regular de força e de impacto adequado, e prevenção de quedas" }
+conduta:
+  - { id: exercicio_osteoporose, descricao: "Exercício pode evitar perda óssea com segurança: o treino de força progressivo das pernas foi o mais eficaz para o colo do fêmur, e os programas combinados, para a coluna.", pmids: ["21735380"] }

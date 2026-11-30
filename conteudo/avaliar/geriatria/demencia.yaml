@@ -1,0 +1,19 @@
+id: demencia
+area: geriatria
+nome: "Demência"
+sinonimos: ["demência", "Alzheimer", "doença de Alzheimer", "comprometimento cognitivo"]
+seguranca:
+  - "Risco de queda aumentado: treine com supervisão e com o ambiente seguro"
+  - "Use comandos curtos, demonstração e rotina; envolva o cuidador"
+  - "Mudança súbita do comportamento ou da cognição (possível delirium ou infecção): avise a equipe médica"
+etapas:
+  - { id: cognicao, titulo: "Rastreio cognitivo", tipo: escala, escala: meem }
+  - { id: independencia, titulo: "Independência nas atividades", tipo: escala, escala: barthel }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: cuidador, titulo: "Cuidador e rotina", tipo: checklist, itens: ["Quem cuida e em que horários", "Agitação, apatia ou recusa", "Atividades que ainda gosta de fazer"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Criar uma rotina de exercícios com o cuidador" }
+  - { fase: "Longo prazo", texto: "Manter a independência nas atividades do dia a dia pelo maior tempo possível" }
+conduta:
+  - { id: exercicio_demencia, descricao: "Programas de exercício podem melhorar a capacidade de realizar as atividades do dia a dia (com cautela na interpretação) e podem reduzir a sobrecarga do cuidador que acompanha o exercício.", pmids: ["25874613"] }

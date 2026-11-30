@@ -1,0 +1,19 @@
+id: idoso_hospitalizado
+area: geriatria
+nome: "Idoso hospitalizado (declínio funcional e imobilismo)"
+sinonimos: ["idoso internado", "imobilismo", "declínio funcional hospitalar", "idoso acamado"]
+seguranca:
+  - "Confusão aguda que oscila ao longo do dia (possível delirium): avise a equipe"
+  - "Sinais de trombose, lesões por pressão ou queda de SpO₂ ao mobilizar: avise a equipe"
+  - "Mobilize dentro dos critérios de segurança e das restrições definidas pela equipe"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA (deitado e em pé, se houver tontura)", "FC", "SpO₂"] }
+  - { id: independencia_antes, titulo: "Independência antes da internação (relato)", tipo: escala, escala: barthel }
+  - { id: mobilidade_atual, titulo: "Mobilidade atual", tipo: checklist, itens: ["Rola na cama", "Senta na beira do leito", "Transfere para a poltrona", "Fica em pé", "Anda no quarto ou no corredor"] }
+  - { id: sentar_levantar, titulo: "Sentar e levantar 5 vezes", tipo: medida, medida: { rotulo: "Tempo para sentar e levantar 5 vezes sem usar os braços (mais de 15 s indica fraqueza)", unidade: "s" } }
+  - { id: riscos, titulo: "Riscos da internação", tipo: checklist, itens: ["Delirium", "Lesões por pressão", "Desnutrição", "Tempo deitado durante o dia"] }
+objetivos:
+  - { fase: "Durante a internação", texto: "Evitar o declínio funcional com exercício diário e tempo fora do leito" }
+  - { fase: "Alta", texto: "Voltar à mobilidade que tinha antes da internação" }
+conduta:
+  - { id: exercicio_internacao_idoso, descricao: "Um programa de exercícios individualizado (força, equilíbrio e marcha) durante a internação foi seguro e reverteu o declínio funcional em idosos muito velhos.", pmids: ["30419096"] }

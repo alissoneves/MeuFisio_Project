@@ -1,0 +1,18 @@
+id: fragilidade
+area: geriatria
+nome: "Fragilidade física"
+sinonimos: ["fragilidade", "idoso frágil", "síndrome da fragilidade"]
+seguranca:
+  - "Perda de peso sem explicação ou desnutrição: encaminhe para avaliação médica e nutricional"
+  - "Queda recente com dor no quadril ou na coluna, ou batida na cabeça (principalmente com anticoagulante): encaminhe para avaliação médica"
+etapas:
+  - { id: criterios_fried, titulo: "Critérios de fragilidade (Fried): 3 ou mais = frágil", tipo: checklist, itens: ["Perda de peso sem querer no último ano", "Exaustão (cansaço na maior parte dos dias)", "Baixo nível de atividade física", "Marcha lenta", "Força de preensão baixa"] }
+  - { id: marcha, titulo: "Velocidade de marcha", tipo: escala, escala: velocidade_marcha_10m }
+  - { id: preensao, titulo: "Força de preensão", tipo: medida, medida: { rotulo: "Força de preensão no dinamômetro (baixa: menos de 27 kgf em homens e 16 kgf em mulheres)", unidade: "kgf" } }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: independencia, titulo: "Independência nas atividades", tipo: escala, escala: barthel }
+objetivos:
+  - { fase: "Curto prazo", texto: "Iniciar um programa de atividade física com vários componentes" }
+  - { fase: "Longo prazo", texto: "Reverter ou adiar a fragilidade e manter a independência" }
+conduta:
+  - { id: programa_multicomponente_fragilidade, descricao: "Primeira linha: programa de atividade física com vários componentes, incluindo treino de força (recomendação forte); suplementação de proteína e calorias quando houver perda de peso ou desnutrição.", pmids: ["31641726"] }
