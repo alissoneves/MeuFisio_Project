@@ -4,10 +4,10 @@ import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
 import { NavApp } from "@/components/NavApp";
 import { dataDoInstante, horaCurta, rotuloLocal, rotuloStatus, rotuloTipo } from "@/lib/agenda";
+import { modelosDaOrganizacao } from "@/lib/modelos-mensagem";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { urlRota } from "@/lib/pacientes";
 import {
-  MODELOS_PADRAO,
   descreverData,
   primeiroNome,
   rotuloMensagem,
@@ -30,7 +30,7 @@ async function Detalhe({ params }: { params: Promise<{ id: string }> }) {
   const org = await exigirOrganizacao();
   const a = await obterAtendimento(id);
   if (!a) notFound();
-  const mensagens = await mensagensDoAtendimento(id);
+  const [mensagens, modelos] = await Promise.all([mensagensDoAtendimento(id), modelosDaOrganizacao()]);
 
   const inicio = new Date(a.inicio);
   const dia = dataDoInstante(inicio);
@@ -105,7 +105,7 @@ async function Detalhe({ params }: { params: Promise<{ id: string }> }) {
       <BotoesWhatsApp
         paciente={{ id: a.paciente.id, telefone: a.paciente.telefone }}
         atendimentoId={id}
-        modelos={MODELOS_PADRAO}
+        modelos={modelos}
         vars={vars}
         registrar={registrarMensagem}
         gerarLink={gerarLinkConfirmacao}

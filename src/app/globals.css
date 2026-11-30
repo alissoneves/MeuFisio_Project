@@ -2196,3 +2196,11 @@ button.botao-primario {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
+
+.previa-mensagem {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(31, 168, 85, 0.12);
+  white-space: pre-wrap;
+}

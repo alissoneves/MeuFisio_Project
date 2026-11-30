@@ -46,6 +46,9 @@ export default function PaginaMais() {
               </li>
             ))}
             <li>
+              <Link href="/mais/mensagens">Mensagens do WhatsApp</Link>
+            </li>
+            <li>
               <Link href="/perfil">Perfil e tema</Link>
             </li>
           </ul>

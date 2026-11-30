@@ -4,6 +4,7 @@ import { CabecalhoApp } from "@/components/CabecalhoApp";
 import { NavApp } from "@/components/NavApp";
 import { hojeSP, somarDias } from "@/lib/agenda";
 import { dataCurta } from "@/lib/datas";
+import { modelosDaOrganizacao } from "@/lib/modelos-mensagem";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { rotulos } from "@/lib/segmento";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -18,11 +19,12 @@ async function ConteudoHoje() {
   const hoje = hojeSP(agora);
   const amanha = somarDias(hoje, 1);
 
-  const [{ count }, atendimentos, lembretes, pedidos] = await Promise.all([
+  const [{ count }, atendimentos, lembretes, pedidos, modelos] = await Promise.all([
     supabase.from("pacientes").select("id", { count: "exact", head: true }).eq("ativo", true),
     atendimentosDoPeriodo(hoje, hoje),
     lembretesDeAmanha(amanha),
     pedidosDeRemarcacao(),
+    modelosDaOrganizacao(),
   ]);
 
   return (
@@ -37,6 +39,7 @@ async function ConteudoHoje() {
       lembretesAmanha={lembretes}
       dataAmanha={amanha}
       pedidosRemarcacao={pedidos}
+      modelos={modelos}
     />
   );
 }
