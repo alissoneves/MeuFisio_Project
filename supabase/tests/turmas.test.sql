@@ -8,7 +8,7 @@ language sql as $f$
   values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
 $f$;
 
-select plan(17);
+select plan(18);
 
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
 select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000e1', 'e1@teste.local');
@@ -91,6 +91,12 @@ select lives_ok(
   $$insert into public.atendimentos (org_id, paciente_id, inicio, tipo, turma_id)
     values (current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b4', '2026-12-01 18:00-03', 'aula', '30000000-0000-0000-0000-0000000000c1')$$,
   'a vaga da aula cancelada fica livre');
+
+select lives_ok(
+  $$insert into public.atendimentos (org_id, paciente_id, inicio, tipo, turma_id)
+    values (current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b3', '2026-12-01 18:00-03', 'aula', '30000000-0000-0000-0000-0000000000c1')
+    on conflict (turma_id, paciente_id, inicio) do nothing$$,
+  'gerar de novo uma aula existente numa turma cheia não falha');
 
 select throws_ok(
   $$insert into public.atendimentos (org_id, paciente_id, inicio, tipo, turma_id) values
