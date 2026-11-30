@@ -26,4 +26,11 @@ describe("NavInferior", () => {
     render(<NavInferior ativa="hoje" />);
     expect(screen.getByRole("link", { name: /Pacientes/ })).toBeInTheDocument();
   });
+
+  it("traz a marca e o texto do botão de adicionar para a barra lateral, sem criar novos links", () => {
+    render(<NavInferior ativa="hoje" />);
+    expect(screen.getByText("MeuFisio")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Adicionar" })).toHaveTextContent("Adicionar");
+    expect(screen.getAllByRole("link")).toHaveLength(5);
+  });
 });
