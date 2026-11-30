@@ -356,7 +356,7 @@ git commit -m "feat: organização atual, esquema de paciente e server actions"
   - `SimboloLogo({ tamanho }: { tamanho?: number })`: `<svg viewBox="0 0 64 64" role="img" aria-label="MeuFisio">` sobre o fundo tinta.
   - `Logo({ tamanho = 34, comPalavra = true })`.
 
-O símbolo é o que o usuário escolher em `docs/superpowers/specs/mockups/gestao-logo.html`: A (Trajeto), B (Casa e movimento) ou C (Onde você está). Copie os `<path>` do `<symbol id="logo-X">` correspondente e use um `useId()` no id do gradiente, para não colidir quando houver duas logos na página. **Se a escolha ainda não estiver registrada no ledger, pergunte antes de começar esta task.**
+O símbolo é o **A1 · M e F unidos**, escolhido pelo usuário em 30/11/2026. Copie os elementos do `<symbol id="logo-a1">` de `docs/superpowers/specs/mockups/gestao-logo-mf.html`: os três paths com o gradiente `userSpaceOnUse` (8,12 → 56,50, de `#3ee6a8` a `#1fb6d4`), o ponto de partida e o anel de chegada. Use `useId()` no id do gradiente, para não colidir quando houver duas logos na página. O `public/icone.svg` e os ícones do manifest usam o mesmo símbolo sobre um quadrado arredondado `#0f2a22`.
 
 - [ ] **Step 1: Escrever `logo.test.tsx`**
 
