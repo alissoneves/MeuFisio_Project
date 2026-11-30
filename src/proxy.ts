@@ -1,12 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { destinoDeAcesso } from "@/lib/acesso";
+import { destinoDeAcesso, rotaDesativada } from "@/lib/acesso";
 
 export async function proxy(request: NextRequest) {
   let resposta = NextResponse.next({ request });
   let logado = false;
   let emailConfirmado = false;
   let termosAceitos = false;
+  let temOrganizacao = false;
 
   try {
     const supabase = createServerClient(
@@ -33,14 +34,20 @@ export async function proxy(request: NextRequest) {
         .eq("id", data.user.id)
         .maybeSingle();
       termosAceitos = Boolean(perfil?.termos_aceitos_em);
+      const { data: vinculo } = await supabase.from("membros").select("org_id").eq("user_id", data.user.id).limit(1);
+      temOrganizacao = (vinculo?.length ?? 0) > 0;
     }
   } catch {
     // Supabase inacessível: trata como não logado.
   }
 
   const { pathname } = request.nextUrl;
-  const destino = destinoDeAcesso({ logado, emailConfirmado, termosAceitos }, pathname);
-  if (!destino) return resposta;
+  const destino = destinoDeAcesso({ logado, emailConfirmado, termosAceitos, temOrganizacao }, pathname);
+  if (!destino) {
+    if (!rotaDesativada(pathname)) return resposta;
+    if (pathname.startsWith("/api/")) return NextResponse.json({ erro: "Não encontrado." }, { status: 404 });
+    return NextResponse.redirect(new URL("/", request.url));
+  }
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ erro: "Não autorizado." }, { status: 401 });

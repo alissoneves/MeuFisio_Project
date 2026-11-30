@@ -2,6 +2,7 @@ export type EstadoAcesso = {
   logado: boolean;
   emailConfirmado: boolean;
   termosAceitos: boolean;
+  temOrganizacao: boolean;
 };
 
 const ROTAS_PUBLICAS = ["/entrar", "/cadastrar", "/recuperar", "/auth/confirmar", "/termos", "/privacidade"];
@@ -20,7 +21,16 @@ export function destinoDeAcesso(estado: EstadoAcesso, caminho: string): string |
   }
   if (!estado.emailConfirmado) return "/entrar?confirme=1";
   if (!estado.termosAceitos) return "/termos?aceitar=1";
+  if (!estado.temOrganizacao) return caminho === "/boas-vindas" ? null : "/boas-vindas";
+  if (caminho === "/boas-vindas") return "/";
   return null;
+}
+
+/** Rotas do assistente de diagnóstico da v1: o código fica no repositório, mas não são mais servidas. */
+const ROTAS_DESATIVADAS = ["/avaliar", "/investigar", "/casos", "/buscar", "/glossario", "/api/casos"];
+
+export function rotaDesativada(caminho: string): boolean {
+  return ROTAS_DESATIVADAS.some((r) => caminho === r || caminho.startsWith(`${r}/`));
 }
 
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";

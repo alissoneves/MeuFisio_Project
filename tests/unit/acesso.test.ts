@@ -1,24 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { caminhoInterno, destinoDeAcesso, mensagemDeErroAuth, MSG_SO_CONVITE } from "@/lib/acesso";
+import { caminhoInterno, destinoDeAcesso, mensagemDeErroAuth, MSG_SO_CONVITE, rotaDesativada } from "@/lib/acesso";
 
-const completo = { logado: true, emailConfirmado: true, termosAceitos: true };
+const completo = { logado: true, emailConfirmado: true, termosAceitos: true, temOrganizacao: true };
+const anonimo = { logado: false, emailConfirmado: false, termosAceitos: false, temOrganizacao: false };
 
 describe("destinoDeAcesso", () => {
   it("não logado em rota privada vai para /entrar", () => {
-    expect(destinoDeAcesso({ logado: false, emailConfirmado: false, termosAceitos: false }, "/")).toBe("/entrar");
+    expect(destinoDeAcesso(anonimo, "/")).toBe("/entrar");
   });
   it("não logado em rotas públicas segue", () => {
     for (const r of ["/entrar", "/cadastrar", "/recuperar", "/auth/confirmar", "/termos", "/privacidade"]) {
-      expect(destinoDeAcesso({ logado: false, emailConfirmado: false, termosAceitos: false }, r)).toBeNull();
+      expect(destinoDeAcesso(anonimo, r)).toBeNull();
     }
   });
   it("e-mail não confirmado vai para /entrar?confirme=1", () => {
-    expect(destinoDeAcesso({ logado: true, emailConfirmado: false, termosAceitos: false }, "/casos")).toBe(
+    expect(destinoDeAcesso({ ...anonimo, logado: true }, "/casos")).toBe(
       "/entrar?confirme=1",
     );
   });
   it("logado sem termos vai para /termos?aceitar=1 (sem laço em /termos)", () => {
-    const s = { logado: true, emailConfirmado: true, termosAceitos: false };
+    const s = { ...completo, termosAceitos: false };
     expect(destinoDeAcesso(s, "/")).toBe("/termos?aceitar=1");
     expect(destinoDeAcesso(s, "/termos")).toBeNull();
   });
@@ -28,6 +29,37 @@ describe("destinoDeAcesso", () => {
   });
   it("logado completo em rota privada segue", () => {
     expect(destinoDeAcesso(completo, "/casos")).toBeNull();
+  });
+});
+
+describe("destinoDeAcesso: organização", () => {
+  const semOrg = { ...completo, temOrganizacao: false };
+  it("sem organização, qualquer rota privada leva a /boas-vindas", () => {
+    expect(destinoDeAcesso(semOrg, "/")).toBe("/boas-vindas");
+    expect(destinoDeAcesso(semOrg, "/pacientes")).toBe("/boas-vindas");
+  });
+  it("sem organização, /boas-vindas segue", () => {
+    expect(destinoDeAcesso(semOrg, "/boas-vindas")).toBeNull();
+  });
+  it("com organização, /boas-vindas leva a /", () => {
+    expect(destinoDeAcesso(completo, "/boas-vindas")).toBe("/");
+  });
+  it("/boas-vindas exige termos aceitos e login", () => {
+    expect(destinoDeAcesso({ ...semOrg, termosAceitos: false }, "/boas-vindas")).toBe("/termos?aceitar=1");
+    expect(destinoDeAcesso(anonimo, "/boas-vindas")).toBe("/entrar");
+  });
+});
+
+describe("rotaDesativada", () => {
+  it("desativa as rotas de diagnóstico da v1 e suas filhas", () => {
+    for (const r of ["/casos", "/casos/abc", "/avaliar", "/investigar/novo", "/buscar", "/glossario", "/api/casos/parecidos"]) {
+      expect(rotaDesativada(r)).toBe(true);
+    }
+  });
+  it("não confunde prefixos parecidos nem rotas novas", () => {
+    for (const r of ["/casosx", "/pacientes", "/", "/perfil", "/api/outra"]) {
+      expect(rotaDesativada(r)).toBe(false);
+    }
   });
 });
 
