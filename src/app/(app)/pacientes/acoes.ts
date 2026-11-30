@@ -6,6 +6,7 @@ import {
   dadosDoFormulario,
   errosPorCampo,
   esquemaPaciente,
+  type DadosPaciente,
   type Paciente,
   type ResultadoAcao,
   type ResumoPaciente,
@@ -14,12 +15,19 @@ import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 const ERRO_GERAL = "Não foi possível salvar. Tente novamente.";
 
+/** O consentimento vira `consentimento_em` no cadastro: não é uma coluna. */
+function semConsentimento(dados: DadosPaciente) {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { consentimento, ...campos } = dados;
+  return campos;
+}
+
 export async function criarPaciente(form: FormData): Promise<ResultadoAcao> {
   const org = await exigirOrganizacao();
   const lido = esquemaPaciente(org.segmento).safeParse(dadosDoFormulario(form));
   if (!lido.success) return { ok: false, erros: errosPorCampo(lido.error) };
 
-  const { consentimento: _consentimento, ...campos } = lido.data;
+  const campos = semConsentimento(lido.data);
   const supabase = await criarClienteServidor();
   const { data, error } = await supabase
     .from("pacientes")
@@ -36,7 +44,7 @@ export async function atualizarPaciente(id: string, form: FormData): Promise<Res
   const lido = esquemaPaciente(org.segmento).safeParse({ ...dadosDoFormulario(form), consentimento: true });
   if (!lido.success) return { ok: false, erros: errosPorCampo(lido.error) };
 
-  const { consentimento: _consentimento, ...campos } = lido.data;
+  const campos = semConsentimento(lido.data);
   const supabase = await criarClienteServidor();
   const { data, error } = await supabase
     .from("pacientes")

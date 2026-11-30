@@ -54,7 +54,7 @@ test.describe("acesso por convite", () => {
     await expect(page.locator("main p[role=alert]")).toContainText("Cadastro apenas por convite");
   });
 
-  test("com link de convite, cadastra, aceita os termos e cai em /", async ({ page }) => {
+  test("com link de convite, cadastra, aceita os termos e cai no onboarding", async ({ page }) => {
     const codigo = gerarCodigoConvite();
     codigosCriados.push(codigo);
     const { error } = await clienteAdmin()
@@ -70,7 +70,7 @@ test.describe("acesso por convite", () => {
     await page.getByLabel(/^Senha/).fill("senha-segura-123");
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Criar conta" }).click();
-    await page.waitForURL((u) => u.pathname === "/");
-    expect(new URL(page.url()).pathname).toBe("/");
+    await page.waitForURL((u) => u.pathname === "/boas-vindas");
+    expect(new URL(page.url()).pathname).toBe("/boas-vindas");
   });
 });
