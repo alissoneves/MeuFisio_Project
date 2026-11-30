@@ -1,7 +1,7 @@
 id: pos_reconstrucao_lca
 area: ortopedia
 nome: "Pós-operatório de reconstrução do LCA"
-sinonimos: ["LCA", "reconstrução do LCA", "ligamento cruzado anterior", "pós-operatório de LCA"]
+sinonimos: ["reconstrução do LCA", "LCA operado", "pós-operatório de LCA", "reconstrução do ligamento cruzado anterior"]
 seguranca:
   - "Panturrilha inchada, dolorida e quente (possível trombose): encaminhe com urgência"
   - "Febre, vermelhidão, calor ou secreção na ferida (possível infecção): encaminhe hoje"

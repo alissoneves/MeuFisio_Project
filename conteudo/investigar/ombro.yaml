@@ -124,7 +124,7 @@ perguntas:
       - { id: nao, rotulo: "Não", pesos: {} }
       - { id: nao_sei, rotulo: "Não sei", pesos: {} }
     pre_resposta:
-      - { termos: ["a noite", dormir, "ao deitar"], opcao: sim }
+      - { termos: ["a noite", "ao deitar"], opcao: sim }
 condicoes:
   - id: dor_subacromial
     nome: "Dor relacionada ao manguito rotador (síndrome do impacto subacromial)"
@@ -143,7 +143,7 @@ condicoes:
     descricao: "Dor e perda progressiva do movimento ativo e passivo, principalmente da rotação externa, comum entre 40 e 60 anos e em pessoas com diabetes."
     testes: [rotacao_externa_passiva]
     conduta:
-      - { id: mobilidade_capsulite, descricao: "Terapia manual e exercícios de mobilidade dentro da tolerância à dor, com educação sobre a evolução lenta do quadro. A infiltração de corticoide (indicação médica) deu mais alívio nas primeiras semanas.", pmids: ["25157702"] }
+      - { id: mobilidade_capsulite, descricao: "Terapia manual com exercício provavelmente melhora menos que a infiltração de corticoide (indicação médica) nas primeiras semanas, com eventos adversos parecidos.", pmids: ["25157702"] }
   - id: tendinopatia_biceps
     nome: "Tendinopatia da cabeça longa do bíceps"
     descricao: "Dor na frente do ombro, no sulco do bíceps, que piora com a flexão do ombro contra resistência; costuma vir junto com outras lesões do ombro."
@@ -167,7 +167,7 @@ condicoes:
     descricao: "Dor localizada em cima do ombro, na ponta da clavícula, que piora ao cruzar o braço na frente do corpo e no fim da elevação."
     testes: [aducao_horizontal, obrien]
     conduta:
-      - { id: conservador_ac, descricao: "Tratamento conservador inicial (ajuste das atividades e exercícios), geralmente mantido por cerca de 6 meses antes de pensar em cirurgia; a evidência ainda é limitada.", pmids: ["38655415"] }
+      - { id: conservador_ac, descricao: "A revisão não mostrou que os tratamentos não cirúrgicos ou cirúrgicos sejam eficazes: os estudos variam muito em indicação e qualidade. O tratamento conservador costuma ser tentado antes da cirurgia.", pmids: ["38655415"] }
   - id: artrose_glenoumeral
     nome: "Artrose glenoumeral"
     descricao: "Desgaste da articulação do ombro, com dor profunda, rangido e perda de movimento ativo e passivo, mais comum depois dos 60 anos."

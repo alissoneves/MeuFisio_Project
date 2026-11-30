@@ -54,6 +54,25 @@ function casados(textoNorm: string, termos: readonly string[]): Achado[] {
 
 const primeiro = (as: Achado[]) => Math.min(...as.map((a) => a.pos));
 
+/** Palavras que, logo antes de um termo, o negam ("nega trauma", "sem formigamento", "não trava"). */
+const NEGADORES = new Set(["sem", "nega", "negou", "nao", "nunca", "nem"]);
+
+/**
+ * O termo aparece pelo menos uma vez sem negação nas 2 palavras anteriores.
+ * Usado nas pré-respostas: uma história negativa bem escrita não pode virar
+ * resposta afirmativa sem o aluno perceber.
+ */
+function afirmado(textoNorm: string, termo: string): boolean {
+  const t = normalizar(termo);
+  if (!t) return false;
+  const texto = ` ${textoNorm} `;
+  for (let i = texto.indexOf(` ${t} `); i >= 0; i = texto.indexOf(` ${t} `, i + 1)) {
+    const antes = texto.slice(0, i).trim().split(" ").slice(-2);
+    if (!antes.some((p) => NEGADORES.has(p))) return true;
+  }
+  return false;
+}
+
 export function interpretarTexto(texto: string, pacote: PacoteConteudo): ResultadoTexto {
   const norm = normalizar(texto);
   const achados: Achado[] = [];
@@ -109,7 +128,7 @@ export function interpretarTexto(texto: string, pacote: PacoteConteudo): Resulta
   if (caminho === "investigar" && Object.hasOwn(pacote.regioes, regioes[0])) {
     for (const p of pacote.regioes[regioes[0]].perguntas) {
       const regra = (p.pre_resposta ?? []).find(
-        (r) => p.opcoes.some((o) => o.id === r.opcao) && casados(norm, r.termos).length > 0,
+        (r) => p.opcoes.some((o) => o.id === r.opcao) && r.termos.some((t) => afirmado(norm, t)),
       );
       if (regra) preRespostas[p.id] = regra.opcao;
     }

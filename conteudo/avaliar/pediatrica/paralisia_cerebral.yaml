@@ -1,7 +1,7 @@
 id: paralisia_cerebral
 area: pediatrica
 nome: "Paralisia cerebral"
-sinonimos: ["paralisia cerebral", "PC", "encefalopatia crônica não progressiva"]
+sinonimos: ["paralisia cerebral", "encefalopatia crônica não progressiva"]
 seguranca:
   - "Dor ou perda de movimento do quadril (possível luxação): siga a vigilância do quadril com o ortopedista"
   - "Convulsões, engasgos ou infecções respiratórias frequentes: alinhe com a equipe médica"

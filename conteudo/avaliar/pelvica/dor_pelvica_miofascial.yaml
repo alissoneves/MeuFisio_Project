@@ -15,4 +15,4 @@ objetivos:
   - { fase: "Curto prazo", texto: "Entender a dor e aprender a relaxar o assoalho pélvico" }
   - { fase: "Longo prazo", texto: "Menos dor e melhora da função sexual e da qualidade de vida" }
 conduta:
-  - { id: intervencao_miofascial_pelvica, descricao: "Intervenções para a dor miofascial do assoalho pélvico melhoraram a dor e a função sexual (estudos com intervenções variadas).", pmids: ["33640993"] }
+  - { id: intervencao_miofascial_pelvica, descricao: "Intervenções para a dor miofascial do assoalho pélvico melhoraram a função sexual (evidência de baixa certeza); não houve diferença na dor nem na qualidade de vida em 4 semanas.", pmids: ["33640993"] }

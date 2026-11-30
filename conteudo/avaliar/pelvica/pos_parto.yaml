@@ -15,4 +15,4 @@ objetivos:
   - { fase: "Primeiras semanas", texto: "Recuperação, controle da dor e contração do assoalho pélvico" }
   - { fase: "Após a liberação médica", texto: "Fortalecimento progressivo e retorno gradual ao exercício" }
 conduta:
-  - { id: tmap_pos_parto, descricao: "Ainda há incerteza sobre o efeito do TMAP para tratar a incontinência no pós-parto, ao contrário da meia-idade; o efeito pode ser maior com abordagem direcionada a quem tem sintomas.", pmids: ["32378735"] }
+  - { id: tmap_pos_parto, descricao: "Ainda há incerteza sobre o efeito do TMAP para tratar a incontinência no pós-parto, ao contrário do que se observa em mulheres de meia-idade; o efeito pode ser maior com abordagem direcionada a quem tem sintomas.", pmids: ["32378735"] }

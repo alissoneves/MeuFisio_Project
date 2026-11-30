@@ -1,7 +1,7 @@
 id: esclerose_multipla
 area: neurologica
 nome: "Esclerose múltipla"
-sinonimos: ["esclerose múltipla", "EM"]
+sinonimos: ["esclerose múltipla"]
 seguranca:
   - "Sintomas novos ou piora que dura mais de 24 horas (possível surto): encaminhe ao neurologista"
   - "Sensibilidade ao calor: sintomas podem piorar temporariamente com o aumento da temperatura do corpo"

@@ -32,7 +32,7 @@ perguntas:
       - { id: nao_sei, rotulo: "Não sei", pesos: {} }
     pre_resposta:
       - { termos: [caiu, cair, queda, tombo], opcao: queda_mao }
-      - { termos: [gravida, gestacao, bebe, "pos parto"], opcao: gestacao_bebe }
+      - { termos: [gravida, gestacao, "pos parto", "recem nascido"], opcao: gestacao_bebe }
   - id: faixa_etaria
     texto: "Qual a faixa de idade do paciente?"
     porque: "Cisto sinovial e lesões traumáticas são mais comuns em jovens; túnel do carpo e dedo em gatilho, na meia-idade; artrose da base do polegar e Dupuytren, depois dos 60."

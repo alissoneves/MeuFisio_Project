@@ -1,7 +1,7 @@
 id: joelho
 nome: Joelho
 lados: true
-palavras_chave: [joelho, joelhos, patela, rotula, menisco, "ligamento cruzado", "tendao patelar"]
+palavras_chave: [joelho, joelhos, patela, rotula, menisco, lca, "ligamento cruzado", "tendao patelar"]
 perguntas:
   - id: sinais_alarme
     texto: "Há algum destes sinais junto com a dor no joelho?"
@@ -99,7 +99,7 @@ perguntas:
       - { id: nao, rotulo: "Não", pesos: { lesao_lca: -1 } }
       - { id: nao_sei, rotulo: "Não sei", pesos: {} }
     pre_resposta:
-      - { termos: [falseia, falseio, cede], opcao: sim }
+      - { termos: [falseia, falseio], opcao: sim }
   - id: travamento
     texto: "O joelho trava (fica preso e não estica) ou dá estalos com dor?"
     porque: "Travamento verdadeiro sugere um fragmento de menisco preso dentro da articulação."
