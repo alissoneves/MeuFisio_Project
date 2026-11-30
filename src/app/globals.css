@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f4f8f6;
-  --fg: #10201a;
+  --tinta: #0f2a22;
+  --papel: #f3f7f5;
+  --verde: #0a8a5f;
+  --menta: #3ee6a8;
+  --agua: #1fb6d4;
+  --ambar: #d98a0b;
+  --ambar-bg: #fff3dc;
+  --cinza: #9aa8a2;
+  --whats: #1fa855;
+  --bg: #f3f7f5;
+  --fg: #0f2a22;
   --muted: #5d6f67;
   --card: #ffffff;
   --borda: #e1e9e5;
@@ -10,7 +19,7 @@
   --acento-2: #1fb6d4;
   --verde-agua: #0a8a5f;
   --gradiente: linear-gradient(135deg, #3ee6a8, #1fb6d4);
-  --logo-marca-bg: #0a8a5f;
+  --logo-marca-bg: #0f2a22;
   --logo-destaque: #0a8a5f;
 }
 
@@ -22,7 +31,8 @@
     --muted: #9db0a8;
     --card: rgba(255, 255, 255, 0.06);
     --borda: rgba(255, 255, 255, 0.12);
-    --logo-marca-bg: linear-gradient(135deg, #3ee6a8, #1fb6d4);
+    --ambar-bg: rgba(217, 138, 11, 0.18);
+    --logo-marca-bg: rgba(255, 255, 255, 0.08);
     --logo-destaque: #3ee6a8;
   }
 }
@@ -33,7 +43,8 @@
   --muted: #9db0a8;
   --card: rgba(255, 255, 255, 0.06);
   --borda: rgba(255, 255, 255, 0.12);
-  --logo-marca-bg: linear-gradient(135deg, #3ee6a8, #1fb6d4);
+  --ambar-bg: rgba(217, 138, 11, 0.18);
+  --logo-marca-bg: rgba(255, 255, 255, 0.08);
   --logo-destaque: #3ee6a8;
 }
 
@@ -51,7 +62,8 @@
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--fonte-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "tnum" 1;
 }
 
 .tema-toggle {
