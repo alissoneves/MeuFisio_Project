@@ -45,6 +45,7 @@ export function FormEvolucao({ atendimentoId, evolucao, salvar, assinar, adendo,
   const [daIA, setDaIA] = useState<Set<Campo>>(new Set());
   const [origemIA, setOrigemIA] = useState(evolucao?.origem === "ia");
   const [aviso, setAviso] = useState(false);
+  const [anterior, setAnterior] = useState<{ campos: typeof campos; origemIA: boolean } | null>(null);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [erroIA, setErroIA] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
@@ -86,13 +87,15 @@ export function FormEvolucao({ atendimentoId, evolucao, salvar, assinar, adendo,
         setErroIA(corpo.erro ?? "Não foi possível organizar com a IA. Seu ditado foi mantido.");
       } else {
         const s = corpo.sugestao;
+        // O que a IA devolve vazio não apaga o que o profissional já escreveu; e dá para desfazer tudo.
+        setAnterior({ campos, origemIA });
         setCampos({
-          subjetivo: s.subjetivo,
-          objetivo: s.objetivo,
-          avaliacao: s.avaliacao,
-          plano: s.plano,
-          dor: s.dor == null ? "" : String(s.dor),
-          condutas: s.condutas.join(", "),
+          subjetivo: s.subjetivo || campos.subjetivo,
+          objetivo: s.objetivo || campos.objetivo,
+          avaliacao: s.avaliacao || campos.avaliacao,
+          plano: s.plano || campos.plano,
+          dor: s.dor == null ? campos.dor : String(s.dor),
+          condutas: s.condutas.length ? s.condutas.join(", ") : campos.condutas,
         });
         const marcados = new Set<Campo>();
         if (s.subjetivo) marcados.add("subjetivo");
@@ -160,9 +163,33 @@ export function FormEvolucao({ atendimentoId, evolucao, salvar, assinar, adendo,
         {aviso ? (
           <>
             <p className="aviso-conflito">{AVISO_IA}</p>
-            <button type="button" className="botao-secundario" onClick={() => setDaIA(new Set())}>
-              Aceitar sugestões
-            </button>
+            <div className="ficha-acoes">
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={() => {
+                  setDaIA(new Set());
+                  setAnterior(null);
+                }}
+              >
+                Aceitar sugestões
+              </button>
+              {anterior ? (
+                <button
+                  type="button"
+                  className="botao-secundario"
+                  onClick={() => {
+                    setCampos(anterior.campos);
+                    setOrigemIA(anterior.origemIA);
+                    setDaIA(new Set());
+                    setAviso(false);
+                    setAnterior(null);
+                  }}
+                >
+                  Desfazer sugestão
+                </button>
+              ) : null}
+            </div>
           </>
         ) : null}
       </section>

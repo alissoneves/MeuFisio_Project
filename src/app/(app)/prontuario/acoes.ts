@@ -3,7 +3,7 @@
 import { COLUNAS_COM_PACIENTE, comPaciente, type AtendimentoComPaciente } from "@/lib/atendimentos";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { errosPorCampo, type ResultadoAcao } from "@/lib/pacientes";
-import { atendimentosSemEvolucao, esquemaAdendo, esquemaEvolucao } from "@/lib/prontuario";
+import { esquemaAdendo, esquemaEvolucao } from "@/lib/prontuario";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 const ERRO_GERAL = "Não foi possível salvar. Tente novamente.";
@@ -55,11 +55,15 @@ async function gravar(atendimentoId: string, form: FormData, assinar: boolean): 
   const supabase = await criarClienteServidor();
   const { data: atendimento } = await supabase
     .from("atendimentos")
-    .select("id, paciente_id")
+    .select("id, paciente_id, status")
     .eq("id", atendimentoId)
     .eq("org_id", org.id)
     .maybeSingle();
   if (!atendimento) return { ok: false, erros: { _form: "Atendimento não encontrado." } };
+  // Registro assinado não se desfaz: só uma sessão que aconteceu pode ser assinada.
+  if (assinar && (atendimento as { status: string }).status !== "realizado") {
+    return { ok: false, erros: { _form: "Marque o atendimento como realizado antes de assinar." } };
+  }
 
   const { data: existente } = await supabase
     .from("evolucoes")
@@ -134,27 +138,32 @@ export async function evolucoesDoPaciente(pacienteId: string): Promise<EvolucaoR
   return (data ?? []) as unknown as EvolucaoResumo[];
 }
 
-/** Atendimentos realizados nos últimos 30 dias que ainda não têm evolução assinada. */
+/**
+ * Atendimentos individuais realizados nos últimos 30 dias que ainda não têm evolução assinada.
+ * Uma consulta só, com a evolução embutida (relação 1:1): nada de lista de ids na URL.
+ * Aula de turma (Pilates) não gera pendência: a evolução é opcional para aulas em grupo.
+ */
 export async function atendimentosPendentesDeEvolucao(): Promise<AtendimentoComPaciente[]> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
   const desde = new Date(Date.now() - DIAS_PENDENCIA * 86_400_000).toISOString();
   const { data } = await supabase
     .from("atendimentos")
-    .select(COLUNAS_COM_PACIENTE)
+    .select(`${COLUNAS_COM_PACIENTE}, evolucoes(assinada_em)`)
     .eq("org_id", org.id)
     .eq("status", "realizado")
     .gte("inicio", desde)
     .order("inicio");
-  const lista = ((data ?? []) as unknown as Record<string, unknown>[]).map(comPaciente);
-  if (lista.length === 0) return [];
-  const { data: assinadas } = await supabase
-    .from("evolucoes")
-    .select("atendimento_id")
-    .eq("org_id", org.id)
-    .not("assinada_em", "is", null)
-    .in("atendimento_id", lista.map((a) => a.id));
-  const ids = new Set(((assinadas ?? []) as { atendimento_id: string }[]).map((e) => e.atendimento_id));
-  const pendentes = new Set(atendimentosSemEvolucao(lista, ids));
-  return lista.filter((a) => pendentes.has(a.id));
+  type Embutida = { assinada_em: string | null };
+  const assinada = (e: unknown): boolean => {
+    const lista = Array.isArray(e) ? (e as Embutida[]) : e ? [e as Embutida] : [];
+    return lista.some((x) => x.assinada_em !== null);
+  };
+  return ((data ?? []) as unknown as Record<string, unknown>[])
+    .filter((l) => !assinada(l.evolucoes) && !(l.tipo === "aula" && l.turma_id))
+    .map((l) => {
+      const resto = { ...l };
+      delete resto.evolucoes; // só serviu para decidir a pendência
+      return comPaciente(resto);
+    });
 }

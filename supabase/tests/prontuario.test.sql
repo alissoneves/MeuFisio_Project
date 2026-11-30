@@ -8,7 +8,7 @@ language sql as $f$
   values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
 $f$;
 
-select plan(21);
+select plan(24);
 
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
 select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000e1', 'e1@teste.local');
@@ -32,7 +32,8 @@ values ('10000000-0000-0000-0000-0000000000b1', current_setting('t.org1')::uuid,
 insert into public.atendimentos (id, org_id, paciente_id, inicio) values
   ('20000000-0000-0000-0000-0000000000a1', current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b1', '2026-12-01 09:00-03'),
   ('20000000-0000-0000-0000-0000000000a3', current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b1', '2026-12-02 09:00-03'),
-  ('20000000-0000-0000-0000-0000000000a4', current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b1', '2026-12-03 09:00-03');
+  ('20000000-0000-0000-0000-0000000000a4', current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b1', '2026-12-03 09:00-03'),
+  ('20000000-0000-0000-0000-0000000000a5', current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b1', '2026-12-04 09:00-03');
 
 select lives_ok(
   $$insert into public.evolucoes (org_id, paciente_id, atendimento_id, subjetivo)
@@ -105,6 +106,17 @@ select lives_ok(
     select org_id, id, 'Correção: dor era 5/10' from public.evolucoes where atendimento_id = '20000000-0000-0000-0000-0000000000a4'$$,
   'adendo em evolução assinada é aceito');
 
+select lives_ok(
+  $$insert into public.adendos (org_id, evolucao_id, texto, autor_id, criado_em)
+    select org_id, id, 'Adendo com autor forjado', '00000000-0000-0000-0000-0000000000e2', '2000-01-01'
+      from public.evolucoes where atendimento_id = '20000000-0000-0000-0000-0000000000a4'$$,
+  'adendo com autor e data forjados é aceito, mas corrigido pelo servidor');
+
+select ok(
+  (select autor_id = '00000000-0000-0000-0000-0000000000e1' and criado_em > now() - interval '1 day'
+     from public.adendos where texto = 'Adendo com autor forjado'),
+  'o servidor grava o autor e a data reais do adendo');
+
 select throws_ok(
   $$update public.adendos set texto = 'editado'$$, '42501', null, 'adendo não é editável');
 
@@ -122,6 +134,15 @@ select throws_ok(
   '42501', null, 'uso de IA não é registrado em outra organização');
 
 select is((select valor from public.config_app where chave = 'ia_limite_mensal'), '100'::jsonb, 'limite mensal de IA padrão');
+
+-- Insert já assinado, com datas antedatadas: o servidor define as duas.
+insert into public.evolucoes (org_id, paciente_id, atendimento_id, subjetivo, assinada_em, criado_em)
+values (current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000b1', '20000000-0000-0000-0000-0000000000a5', 'Nasceu assinada', '2000-01-01', '2000-01-01');
+
+select ok(
+  (select assinada_em > now() - interval '1 day' and criado_em > now() - interval '1 day'
+     from public.evolucoes where atendimento_id = '20000000-0000-0000-0000-0000000000a5'),
+  'insert já assinado e antedatado grava as datas do servidor');
 
 -- Usuário 2 não enxerga nada do usuário 1.
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000e2","role":"authenticated"}', true);

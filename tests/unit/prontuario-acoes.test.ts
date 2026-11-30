@@ -67,7 +67,7 @@ import {
 } from "@/app/(app)/prontuario/acoes";
 
 const AT = "20000000-0000-4000-8000-0000000000a1";
-const atendimento = { data: { id: AT, paciente_id: "p1" } };
+const atendimento = { data: { id: AT, paciente_id: "p1", status: "realizado" } };
 
 function formulario(campos: Record<string, string>) {
   const f = new FormData();
@@ -138,6 +138,24 @@ describe("salvarEvolucao", () => {
       erros: { _form: "Evolução assinada não pode ser alterada." },
     });
     expect(estado.ops.some((o) => o.op === "update" || o.op === "insert")).toBe(false);
+  });
+});
+
+describe("assinarEvolucao — só sessão realizada", () => {
+  it("recusa assinar atendimento que não foi realizado, sem gravar", async () => {
+    for (const status of ["agendado", "confirmado", "faltou"]) {
+      estado.ops.length = 0;
+      estado.fila.atendimentos = [{ data: { id: AT, paciente_id: "p1", status } }];
+      const r = await assinarEvolucao(AT, formulario({ plano: "Manter" }));
+      expect(r).toEqual({ ok: false, erros: { _form: "Marque o atendimento como realizado antes de assinar." } });
+      expect(estado.ops.some((o) => o.op === "insert" || o.op === "update")).toBe(false);
+    }
+  });
+
+  it("salvar rascunho continua valendo antes de a sessão acontecer", async () => {
+    estado.fila.atendimentos = [{ data: { id: AT, paciente_id: "p1", status: "agendado" } }];
+    estado.fila.evolucoes = [{ data: null }, {}];
+    expect((await salvarEvolucao(AT, formulario({ plano: "x" }))).ok).toBe(true);
   });
 });
 
@@ -213,24 +231,28 @@ describe("consultas", () => {
     expect(estado.ops[0].filtros).toContainEqual(["order", "criado_em", { ascending: false }]);
   });
 
-  it("pendências: realizados dos últimos 30 dias sem evolução assinada", async () => {
+  it("pendências: uma consulta só, com a evolução embutida, sem lista de ids na URL", async () => {
     const base = { duracao_min: 50, tipo: "sessao", local: "domicilio", endereco: null, valor: null, observacoes: null, remarcacao_pedida_em: null, recorrencia_id: null, turma_id: null, reposicao_de: null };
+    const linha = (id: string, evolucoes: unknown, extra: Record<string, unknown> = {}) => ({
+      ...base, id, paciente_id: "p" + id, inicio: "2026-12-01T12:00:00Z", status: "realizado", pacientes: { id: "p" + id, nome: id }, evolucoes, ...extra,
+    });
     estado.fila.atendimentos = [
       {
         data: [
-          { ...base, id: "a1", paciente_id: "p1", inicio: "2026-12-01T12:00:00Z", status: "realizado", pacientes: { id: "p1", nome: "Lourdes" } },
-          { ...base, id: "a2", paciente_id: "p2", inicio: "2026-12-02T12:00:00Z", status: "realizado", pacientes: { id: "p2", nome: "Marta" } },
+          linha("a1", null),
+          linha("a2", { assinada_em: "2026-12-02T10:00:00Z" }),
+          linha("a3", { assinada_em: null }),
+          linha("a4", [{ assinada_em: "2026-12-02T10:00:00Z" }]),
+          linha("a5", null, { tipo: "aula", turma_id: "t1" }),
         ],
       },
     ];
-    estado.fila.evolucoes = [{ data: [{ atendimento_id: "a2" }] }];
     const r = await atendimentosPendentesDeEvolucao();
-    expect(r.map((a) => a.id)).toEqual(["a1"]);
+    expect(r.map((a) => a.id)).toEqual(["a1", "a3"]);
+    expect(estado.ops.filter((o) => o.tabela === "evolucoes")).toHaveLength(0);
     const busca = estado.ops.find((o) => o.tabela === "atendimentos")!;
+    expect(String(busca.args[0])).toContain("evolucoes(assinada_em)");
     expect(busca.filtros).toContainEqual(["eq", "status", "realizado"]);
     expect(busca.filtros.some((f) => f[0] === "gte" && f[1] === "inicio")).toBe(true);
-    const ev = estado.ops.find((o) => o.tabela === "evolucoes")!;
-    expect(ev.filtros).toContainEqual(["not", "assinada_em", "is", null]);
-    expect(ev.filtros).toContainEqual(["in", "atendimento_id", ["a1", "a2"]]);
   });
 });

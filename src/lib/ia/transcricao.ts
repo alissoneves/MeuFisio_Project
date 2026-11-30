@@ -3,7 +3,12 @@ export type MotivoErro = "permissao" | "sem-fala" | "indisponivel";
 export type Transcritor = {
   suportado: boolean;
   /** `aoTexto` recebe o texto acumulado da sessão de ditado; `final` é verdadeiro quando o último trecho foi confirmado. */
-  iniciar(aoTexto: (texto: string, final: boolean) => void, aoErro: (motivo: MotivoErro) => void): void;
+  iniciar(
+    aoTexto: (texto: string, final: boolean) => void,
+    aoErro: (motivo: MotivoErro) => void,
+    /** O navegador encerrou o reconhecimento (silêncio, rede, limite): a tela volta ao estado parado. */
+    aoFim?: () => void,
+  ): void;
   parar(): void;
 };
 
@@ -32,7 +37,7 @@ export function criarTranscritor(janela: Window): Transcritor {
 
   return {
     suportado: Classe !== undefined,
-    iniciar(aoTexto, aoErro) {
+    iniciar(aoTexto, aoErro, aoFim) {
       if (!Classe) {
         aoErro("indisponivel");
         return;
@@ -52,6 +57,7 @@ export function criarTranscritor(janela: Window): Transcritor {
         else if (e.error === "no-speech") aoErro("sem-fala");
         else aoErro("indisponivel");
       };
+      r.onend = () => aoFim?.();
       atual = r;
       r.start();
     },

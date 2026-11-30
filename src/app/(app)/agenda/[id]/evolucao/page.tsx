@@ -12,8 +12,10 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const { id } = await params;
   const a = await obterAtendimento(id);
-  if (!a || a.status === "cancelado") notFound();
+  if (!a) notFound();
   const evolucao = await obterEvolucao(id);
+  // Atendimento cancelado depois de ter evolução continua abrindo o registro; sem evolução não há o que escrever.
+  if (a.status === "cancelado" && !evolucao) notFound();
 
   return (
     <>

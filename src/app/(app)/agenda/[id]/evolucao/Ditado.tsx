@@ -60,6 +60,10 @@ export function Ditado({ aoTexto, aoIniciar, criar = () => criarTranscritor(wind
         setAtivo(false);
         setErro(MENSAGENS[motivo]);
       },
+      () => {
+        ouvindo.current = false;
+        setAtivo(false);
+      },
     );
   }
 

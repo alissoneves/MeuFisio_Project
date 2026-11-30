@@ -60,6 +60,14 @@ describe("criarTranscritor", () => {
     expect(aoErro.mock.calls.map((c) => c[0])).toEqual(["permissao", "permissao", "sem-fala", "indisponivel"]);
   });
 
+  it("avisa quando o navegador encerra o reconhecimento sozinho", () => {
+    const t = criarTranscritor(janelaCom("SpeechRecognition"));
+    const aoFim = vi.fn();
+    t.iniciar(vi.fn(), vi.fn(), aoFim);
+    ReconhecimentoFalso.ultima.onend!();
+    expect(aoFim).toHaveBeenCalledTimes(1);
+  });
+
   it("parar chama stop", () => {
     const t = criarTranscritor(janelaCom("SpeechRecognition"));
     t.iniciar(vi.fn(), vi.fn());

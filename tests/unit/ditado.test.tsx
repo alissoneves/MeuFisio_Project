@@ -5,12 +5,13 @@ import { Ditado } from "@/app/(app)/agenda/[id]/evolucao/Ditado";
 import type { MotivoErro, Transcritor } from "@/lib/ia/transcricao";
 
 function transcritorFalso(suportado = true) {
-  const captura: { aoTexto?: (t: string, f: boolean) => void; aoErro?: (m: MotivoErro) => void } = {};
+  const captura: { aoTexto?: (t: string, f: boolean) => void; aoErro?: (m: MotivoErro) => void; aoFim?: () => void } = {};
   const t: Transcritor = {
     suportado,
-    iniciar: vi.fn((aoTexto, aoErro) => {
+    iniciar: vi.fn((aoTexto, aoErro, aoFim) => {
       captura.aoTexto = aoTexto;
       captura.aoErro = aoErro;
+      captura.aoFim = aoFim;
     }),
     parar: vi.fn(),
   };
@@ -66,6 +67,16 @@ describe("Ditado", () => {
     await usuario.click(screen.getByRole("button", { name: "Ditar" }));
     act(() => captura.aoErro!("indisponivel"));
     expect(screen.getByRole("alert")).toHaveTextContent("O ditado não está disponível agora. Digite o texto.");
+  });
+
+  it("quando o navegador encerra sozinho, volta para Ditar em vez de ficar preso em Parar", async () => {
+    const usuario = userEvent.setup();
+    const { t, captura } = transcritorFalso();
+    render(<Ditado aoTexto={vi.fn()} criar={() => t} />);
+    await usuario.click(screen.getByRole("button", { name: "Ditar" }));
+    expect(screen.getByRole("button", { name: "Parar" })).toBeInTheDocument();
+    act(() => captura.aoFim!());
+    expect(screen.getByRole("button", { name: "Ditar" })).toBeInTheDocument();
   });
 
   it("para o ditado ao sair da tela", async () => {

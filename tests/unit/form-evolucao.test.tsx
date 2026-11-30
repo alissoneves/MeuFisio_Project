@@ -92,6 +92,38 @@ describe("FormEvolucao — rascunho", () => {
     expect(screen.getAllByText("Sugerido pela IA")).toHaveLength(5);
   });
 
+  it("a IA não apaga o que o profissional já escreveu quando devolve o campo vazio", async () => {
+    const usuario = userEvent.setup();
+    montar();
+    respostaIA(200, { sugestao: { ...SUGESTAO, objetivo: "", dor: null, condutas: [] } });
+    await usuario.type(screen.getByLabelText("Objetivo"), "Flexão limitada a 60 graus");
+    await usuario.type(screen.getByLabelText("Dor (0 a 10)"), "7");
+    await usuario.type(screen.getByLabelText("Condutas (separe por vírgula)"), "Liberação miofascial");
+    await usuario.type(screen.getByLabelText("Texto livre ou ditado"), "x");
+    await usuario.click(screen.getByRole("button", { name: "Organizar com IA" }));
+    await screen.findByText(AVISO_IA);
+    expect(screen.getByLabelText("Objetivo")).toHaveValue("Flexão limitada a 60 graus");
+    expect(screen.getByLabelText("Dor (0 a 10)")).toHaveValue(7);
+    expect(screen.getByLabelText("Condutas (separe por vírgula)")).toHaveValue("Liberação miofascial");
+    expect(screen.getByLabelText("Subjetivo")).toHaveValue(SUGESTAO.subjetivo);
+  });
+
+  it("Desfazer sugestão devolve o que havia antes e tira as marcas", async () => {
+    const usuario = userEvent.setup();
+    montar();
+    respostaIA(200, { sugestao: SUGESTAO });
+    await usuario.type(screen.getByLabelText("Subjetivo"), "Meu texto");
+    await usuario.type(screen.getByLabelText("Texto livre ou ditado"), "x");
+    await usuario.click(screen.getByRole("button", { name: "Organizar com IA" }));
+    await screen.findByText(AVISO_IA);
+    expect(screen.getByLabelText("Subjetivo")).toHaveValue(SUGESTAO.subjetivo);
+    await usuario.click(screen.getByRole("button", { name: "Desfazer sugestão" }));
+    expect(screen.getByLabelText("Subjetivo")).toHaveValue("Meu texto");
+    expect(screen.getByLabelText("Plano")).toHaveValue("");
+    expect(screen.queryByText("Sugerido pela IA")).not.toBeInTheDocument();
+    expect(screen.queryByText(AVISO_IA)).not.toBeInTheDocument();
+  });
+
   it("editar um campo tira a marca dele e Aceitar sugestões tira todas", async () => {
     const usuario = userEvent.setup();
     montar();
