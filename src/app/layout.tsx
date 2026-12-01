@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "MeuFisio",
   description: "Agenda, prontuário e financeiro para fisioterapeutas.",
   applicationName: "MeuFisio",
+  icons: {
+    icon: [
+      { url: "/icone.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    // O iPhone ignora SVG: este PNG é o ícone ao salvar na tela inicial.
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: { capable: true, title: "MeuFisio", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

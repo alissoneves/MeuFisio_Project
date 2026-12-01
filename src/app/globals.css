@@ -2381,3 +2381,42 @@ button.botao-primario {
   justify-content: space-between;
   gap: 8px;
 }
+
+/* Topo das telas de acesso: marca grande e centralizada */
+.cabecalho-auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 16px 20px;
+  text-align: center;
+}
+.cabecalho-auth .logo {
+  flex-direction: column;
+  gap: 14px;
+}
+.cabecalho-auth p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Corrige o oval do trajeto: a classe .ponto também é usada nos botões de escala (min-height 44px, flex 1). */
+.trajeto .ponto {
+  flex: none;
+  min-height: 0;
+}
+
+/* "Iniciar visita" não quebra em duas linhas: os botões se ajustam ao que há e o principal ocupa o resto. */
+.proximo-atendimento .acoes {
+  display: flex;
+  flex-wrap: wrap;
+}
+.proximo-atendimento .acoes a {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  min-height: 44px;
+}
+.proximo-atendimento .acoes a.principal {
+  flex: 2 1 auto;
+}

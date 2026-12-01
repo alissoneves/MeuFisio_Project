@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
-import { ProvedorLiberacoes } from "@/lib/liberacoes";
 
-/** Telas logadas. As liberações do conteúdo (revisão) continuam disponíveis para o admin. */
+/**
+ * Telas logadas. As liberações do conteúdo de estudo (revisão) só interessam às telas de admin, que as carregam
+ * sozinhas (`useLiberacoes` sem provedor). Antes, todo carregamento de tela fazia 4 chamadas ao Supabase pelo navegador.
+ */
 export default function LayoutApp({ children }: { children: ReactNode }) {
-  return (
-    <ProvedorLiberacoes>
-      <div className="app-conteudo">{children}</div>
-    </ProvedorLiberacoes>
-  );
+  return <div className="app-conteudo">{children}</div>;
 }

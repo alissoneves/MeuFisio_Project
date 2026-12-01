@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { CabecalhoApp } from "@/components/CabecalhoApp";
+import { CabecalhoAuth } from "@/components/CabecalhoAuth";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { FormCadastrar } from "./FormCadastrar";
 
@@ -23,7 +23,7 @@ async function Formulario() {
 export default function CadastrarPage() {
   return (
     <>
-      <CabecalhoApp />
+      <CabecalhoAuth />
       <main>
         <Suspense>
           <Formulario />

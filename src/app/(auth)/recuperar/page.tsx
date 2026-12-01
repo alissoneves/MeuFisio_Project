@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { CabecalhoApp } from "@/components/CabecalhoApp";
+import { CabecalhoAuth } from "@/components/CabecalhoAuth";
 import { FormRecuperar } from "./FormRecuperar";
 
 export default function RecuperarPage() {
   return (
     <>
-      <CabecalhoApp />
+      <CabecalhoAuth />
       <main>
         <Suspense>
           <FormRecuperar />

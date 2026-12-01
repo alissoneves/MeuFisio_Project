@@ -1,3 +1,4 @@
+import { cache } from "react";
 import "server-only";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { ehSegmento, type Segmento } from "@/lib/segmento";
@@ -13,8 +14,12 @@ export type Organizacao = {
 
 type LinhaOrg = Omit<Organizacao, "segmento"> & { segmento: string };
 
-/** Organização do usuário logado (a primeira em que ele é membro), ou null. */
-export async function organizacaoAtual(): Promise<Organizacao | null> {
+/**
+ * Organização do usuário logado (a primeira em que ele é membro), ou null.
+ * Dentro de uma mesma requisição roda uma vez só (React `cache`): antes, cada consulta da página repetia
+ * a ida ao Supabase Auth e ao banco, e a tela Hoje fazia isso mais de nove vezes.
+ */
+export const organizacaoAtual = cache(async (): Promise<Organizacao | null> => {
   const supabase = await criarClienteServidor();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return null;
@@ -28,7 +33,7 @@ export async function organizacaoAtual(): Promise<Organizacao | null> {
   const org = (data as { organizacoes: LinhaOrg | null } | null)?.organizacoes;
   if (!org || !ehSegmento(org.segmento)) return null;
   return { ...org, segmento: org.segmento };
-}
+});
 
 export async function exigirOrganizacao(): Promise<Organizacao> {
   const org = await organizacaoAtual();

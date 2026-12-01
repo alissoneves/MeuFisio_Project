@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { CabecalhoApp } from "@/components/CabecalhoApp";
+import { CabecalhoAuth } from "@/components/CabecalhoAuth";
 import { FormEntrar } from "./FormEntrar";
 
 export default function EntrarPage() {
   return (
     <>
-      <CabecalhoApp />
+      <CabecalhoAuth />
       <main>
         <Suspense>
           <FormEntrar />
