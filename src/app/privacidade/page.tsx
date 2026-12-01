@@ -68,9 +68,10 @@ export default function PrivacidadePage() {
 
         <h2 style={h2}>Dados guardados no seu aparelho</h2>
         <p>
-          O aplicativo guarda cópias de telas no aparelho para abrir mais rápido, inclusive telas de pacientes. Elas são apagadas quando
-          você sai da conta. Em aparelho compartilhado, saia da conta ao terminar. Arquivos baixados, como o relatório em PDF e a
-          exportação de dados, ficam na pasta de downloads do aparelho, e a guarda deles é sua responsabilidade.
+          O aplicativo não guarda telas de pacientes no aparelho: só arquivos do próprio aplicativo (imagens, estilos e programa) ficam
+          guardados para abrir mais rápido. Ele precisa de internet para mostrar dados. Arquivos baixados, como o relatório em PDF e a
+          exportação de dados, ficam na pasta de downloads do aparelho, e a guarda deles é sua responsabilidade. Em aparelho
+          compartilhado, saia da conta ao terminar.
         </p>
 
         <h2 style={h2}>Links enviados ao paciente</h2>

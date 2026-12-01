@@ -4,13 +4,10 @@ import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
 import { CacheFirst, ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist } from "serwist";
 import {
-  CACHE_TELAS,
-  chaveDaTela,
   descartarTelasDeOutraVersao,
   ehApiPrivada,
   ehDownloadPrivado,
-  ehTelaOffline,
-  respostaDeTelaGuardavel,
+  semCachesPrivados,
 } from "@/lib/caches";
 
 declare global {
@@ -44,23 +41,6 @@ const serwist = new Serwist({
       handler: new NetworkOnly(),
     },
     {
-      // Telas de início e de criar/abrir caso (I7): rede primeiro (cada visita
-      // atualiza a cópia); offline, a cópia guardada serve para qualquer query
-      // (o id do caso é lido no navegador). Guardadas após o login (AquecerTelas);
-      // redirecionamento para /entrar ou erro nunca entram no cache.
-      matcher: ehTelaOffline,
-      handler: new NetworkFirst({
-        cacheName: CACHE_TELAS,
-        networkTimeoutSeconds: 4,
-        plugins: [
-          {
-            cacheKeyWillBeUsed: async ({ request }) => chaveDaTela(request.url),
-            cacheWillUpdate: async ({ response }) => (respostaDeTelaGuardavel(response) ? response : null),
-          },
-        ],
-      }),
-    },
-    {
       // Ponteiro da versão atual: rede primeiro (para receber versões novas), cache offline.
       matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname === "/conteudo/atual.json",
       handler: new NetworkFirst({ cacheName: "meufisio-conteudo-atual", networkTimeoutSeconds: 4 }),
@@ -74,7 +54,8 @@ const serwist = new Serwist({
         plugins: [new ExpirationPlugin({ maxEntries: 200 })],
       }),
     },
-    ...defaultCache,
+    // Só arquivos estáticos (JS, CSS, imagens, fontes): telas e respostas com dados de pacientes nunca ficam no aparelho.
+    ...semCachesPrivados(defaultCache),
   ],
 });
 

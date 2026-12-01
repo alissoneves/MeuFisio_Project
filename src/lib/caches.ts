@@ -7,7 +7,18 @@
 
 /** Exportação e PDF do relatório de um paciente: dados de saúde baixados; nunca ficam em cache do aparelho. */
 export function ehDownloadPrivado(url: URL, sameOrigin: boolean): boolean {
-  return sameOrigin && /^\/pacientes\/[^/]+\/(exportar|relatorio\/pdf)$/.test(url.pathname);
+  return sameOrigin && /^\/(pacientes\/[^/]+\/(exportar|relatorio\/pdf)|financeiro\/exportar)$/.test(url.pathname);
+}
+
+/** Caches do Serwist que guardariam páginas, payload RSC e respostas genéricas: com dados de saúde, nenhum deles pode existir. */
+const CACHES_PRIVADOS = ["pages", "pages-rsc", "pages-rsc-prefetch", "others", "next-data"];
+
+/** O `defaultCache` do Serwist sem as regras que guardam telas e respostas com dados de pacientes (ficam só os arquivos estáticos). */
+export function semCachesPrivados<T extends { handler: unknown }>(entradas: readonly T[]): T[] {
+  return entradas.filter((e) => {
+    const nome = (e.handler as { cacheName?: string } | null)?.cacheName;
+    return !nome || !CACHES_PRIVADOS.includes(nome);
+  });
 }
 
 /** `/api/*` da própria origem: só rede (sem cache em runtime). */

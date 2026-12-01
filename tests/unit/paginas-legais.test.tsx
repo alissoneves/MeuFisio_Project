@@ -32,7 +32,7 @@ describe("política de privacidade", () => {
   it("fala de transferência para fora do Brasil, dos dados guardados no aparelho e da trilha de auditoria", () => {
     render(<PrivacidadePage />);
     expect(screen.getByText(/fora do Brasil/)).toBeInTheDocument();
-    expect(screen.getByText(/guarda cópias de telas no aparelho/)).toBeInTheDocument();
+    expect(screen.getByText(/não guarda telas de pacientes no aparelho/)).toBeInTheDocument();
     expect(screen.getByText(/atendimentos, turmas e pacotes/)).toBeInTheDocument();
   });
 

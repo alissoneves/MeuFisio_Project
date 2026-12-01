@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { ehDownloadPrivado, chaveDaTela, CACHE_TELAS, descartarTelasDeOutraVersao, ehTelaOffline, limparCachesPrivados, respostaDeTelaGuardavel, TELAS_OFFLINE } from "@/lib/caches";
+import { semCachesPrivados, ehDownloadPrivado, chaveDaTela, CACHE_TELAS, descartarTelasDeOutraVersao, ehTelaOffline, limparCachesPrivados, respostaDeTelaGuardavel, TELAS_OFFLINE } from "@/lib/caches";
 import { rotaAvaliacao, rotaInvestigacao, rotaNovaAvaliacao, rotaNovaInvestigacao } from "@/lib/rotas";
 
 /*
@@ -103,5 +103,23 @@ describe("ehDownloadPrivado", () => {
     expect(ehDownloadPrivado(new URL("https://x/pacientes/abc"), true)).toBe(false);
     expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/relatorio"), true)).toBe(false);
     expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/exportar"), false)).toBe(false);
+  });
+});
+
+describe("semCachesPrivados", () => {
+  const entrada = (cacheName: string | null) => ({ matcher: /x/, handler: cacheName ? { cacheName } : {} });
+
+  it("tira do cache padrão tudo o que guardaria páginas, RSC, JSON de dados e respostas genéricas", () => {
+    const todas = ["pages", "pages-rsc", "pages-rsc-prefetch", "others", "next-data", "static-image-assets", "next-static-js-assets"].map(entrada);
+    const restantes = semCachesPrivados(todas).map((e) => (e.handler as { cacheName: string }).cacheName);
+    expect(restantes).toEqual(["static-image-assets", "next-static-js-assets"]);
+  });
+
+  it("mantém entradas sem nome de cache (regras que só deixam passar)", () => {
+    expect(semCachesPrivados([entrada(null)])).toHaveLength(1);
+  });
+
+  it("financeiro/exportar (CSV com nomes e valores) também só vai pela rede", () => {
+    expect(ehDownloadPrivado(new URL("https://x/financeiro/exportar"), true)).toBe(true);
   });
 });
