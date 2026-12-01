@@ -182,6 +182,11 @@ test.describe("agenda e confirmação pelo paciente", () => {
     await page.goto(`/agenda?d=${amanha}`);
     await page.locator(".cartao-atendimento.status-agendado").first().click();
     await page.waitForURL(/\/agenda\/[0-9a-f-]{36}$/);
+    await page.waitForLoadState("networkidle");
+    // Duas visitas no mesmo horário saem em ordem indefinida: a que abriu pode ainda não ter o link de confirmação,
+    // e as mensagens com link só ficam disponíveis depois de gerá-lo (era a causa do teste instável).
+    const gerarLink = page.getByRole("button", { name: "Gerar link de confirmação" });
+    if ((await gerarLink.count()) > 0) await gerarLink.click();
     const hrefLembrete = (await page.getByRole("link", { name: "Lembrete" }).getAttribute("href"))!;
     expect(decodeURIComponent(hrefLembrete.split("?text=")[1])).toContain("Lembrete personalizado de Lourdes");
 
