@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { CabecalhoApp } from "@/components/CabecalhoApp";
 import { EmBreve } from "@/components/EmBreve";
 import { NavApp } from "@/components/NavApp";
+import { BotaoSair } from "../perfil/BotaoSair";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import { usuarioComPapel } from "@/lib/papel";
 
@@ -73,6 +74,9 @@ export default function PaginaMais() {
               <Link href="/perfil">Perfil e tema</Link>
             </li>
           </ul>
+        </section>
+        <section className="cartao campos" aria-label="Conta">
+          <BotaoSair />
         </section>
         <Suspense fallback={null}>
           <Administracao />
