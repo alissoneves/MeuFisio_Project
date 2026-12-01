@@ -5,9 +5,9 @@
  * depois não ver, offline, os casos da conta anterior.
  */
 
-/** Exportação e PDF do relatório de um paciente: dados de saúde baixados; nunca ficam em cache do aparelho. */
+/** Exportação, PDF do relatório e anexos de um paciente: dados de saúde baixados; nunca ficam em cache do aparelho. */
 export function ehDownloadPrivado(url: URL, sameOrigin: boolean): boolean {
-  return sameOrigin && /^\/(pacientes\/[^/]+\/(exportar|relatorio\/pdf)|financeiro\/exportar)$/.test(url.pathname);
+  return sameOrigin && /^\/(pacientes\/[^/]+\/(exportar|relatorio\/pdf|anexos\/[^/]+)|financeiro\/exportar)$/.test(url.pathname);
 }
 
 /** Caches do Serwist que guardariam páginas, payload RSC e respostas genéricas: com dados de saúde, nenhum deles pode existir. */

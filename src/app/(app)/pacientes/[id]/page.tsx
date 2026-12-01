@@ -19,6 +19,7 @@ import { atendimentosDoPaciente } from "../../agenda/acoes";
 import { aReceberPorPaciente, desativarPacote, pacotesDoPaciente } from "../../financeiro/acoes";
 import { evolucoesDoPaciente } from "../../prontuario/acoes";
 import { arquivarPaciente, obterPaciente, reativarPaciente } from "../acoes";
+import { anexosDoPaciente } from "./anexos/dados";
 import { agruparPorEscala, ESCALAS_PACIENTE } from "@/lib/avaliacoes";
 import { escalasAplicaveis } from "@/lib/escalas-servidor";
 import { modelosDaOrganizacao } from "@/lib/modelos-mensagem";
@@ -31,6 +32,8 @@ import { criarLinkPrograma, encerrarPrograma, programasDoPaciente } from "../../
 import { AbaExercicios } from "./AbaExercicios";
 import { AbaFinanceiro } from "./AbaFinanceiro";
 import { AbaProntuario } from "./AbaProntuario";
+import { AcoesIA } from "./AcoesIA";
+import { AnexosDoPaciente } from "./AnexosDoPaciente";
 import { BotaoArquivar } from "./BotaoArquivar";
 
 const ABAS = [
@@ -218,7 +221,13 @@ async function Ficha({
 
       {aba === "resumo" ? <Resumo p={paciente} /> : null}
       {aba === "agenda" ? <AbaAgenda pacienteId={id} /> : null}
-      {aba === "prontuario" ? <AbaProntuario evolucoes={await evolucoesDoPaciente(id)} /> : null}
+      {aba === "prontuario" ? (
+        <>
+          <AbaProntuario evolucoes={await evolucoesDoPaciente(id)} />
+          <AcoesIA pacienteId={id} />
+          <AnexosDoPaciente pacienteId={id} anexos={await anexosDoPaciente(id)} />
+        </>
+      ) : null}
       {aba === "avaliacoes" ? <Avaliacoes paciente={paciente} /> : null}
       {aba === "exercicios" ? <Exercicios paciente={paciente} /> : null}
       {aba === "financeiro" ? <Financeiro pacienteId={id} /> : null}

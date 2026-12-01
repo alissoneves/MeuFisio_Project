@@ -119,6 +119,11 @@ describe("semCachesPrivados", () => {
     expect(semCachesPrivados([entrada(null)])).toHaveLength(1);
   });
 
+  it("anexos do prontuário (redirecionamento para a URL assinada) só vão pela rede", () => {
+    expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/anexos/def"), true)).toBe(true);
+    expect(ehDownloadPrivado(new URL("https://x/pacientes/abc/anexos"), true)).toBe(false);
+  });
+
   it("financeiro/exportar (CSV com nomes e valores) também só vai pela rede", () => {
     expect(ehDownloadPrivado(new URL("https://x/financeiro/exportar"), true)).toBe(true);
   });
