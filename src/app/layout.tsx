@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Quicksand } from "next/font/google";
 import "./globals.css";
 import { RegistroSW } from "@/components/RegistroSW";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--fonte-manrope", display: "swap" });
+// Fonte só do nome da marca: traços arredondados, como o símbolo e o cuidado com o corpo.
+const marca = Quicksand({ subsets: ["latin"], weight: ["600", "700"], variable: "--fonte-marca", display: "swap" });
 
 export const metadata: Metadata = {
   title: "MeuFisio",
@@ -31,7 +33,7 @@ const SCRIPT_TEMA = `try{var t=localStorage.getItem("meufisio-tema");if(t==="cla
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={manrope.variable} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${manrope.variable} ${marca.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>

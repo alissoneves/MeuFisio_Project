@@ -9,6 +9,16 @@ describe("Logo", () => {
     expect(screen.getByText("MeuFisio")).toBeInTheDocument();
   });
 
+  it("o nome usa a fonte da marca (arredondada, como os traços do símbolo)", () => {
+    render(<Logo />);
+    expect(screen.getByText("MeuFisio").style.fontFamily).toContain("--fonte-marca");
+  });
+
+  it("a palavra pode ser menor que o símbolo (topo das telas de acesso)", () => {
+    render(<Logo tamanho={100} escalaPalavra={0.4} />);
+    expect(screen.getByText("MeuFisio").style.fontSize).toBe("40px");
+  });
+
   it("sem palavra, mostra só o símbolo", () => {
     render(<Logo comPalavra={false} />);
     expect(screen.getByRole("img", { name: "MeuFisio" })).toBeInTheDocument();

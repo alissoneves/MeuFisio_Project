@@ -1,6 +1,15 @@
 import { SimboloLogo } from "./SimboloLogo";
 
-export function Logo({ tamanho = 34, comPalavra = true }: { tamanho?: number; comPalavra?: boolean }) {
+export function Logo({
+  tamanho = 34,
+  comPalavra = true,
+  escalaPalavra = 0.7,
+}: {
+  tamanho?: number;
+  comPalavra?: boolean;
+  /** Tamanho da palavra em relação ao símbolo. */
+  escalaPalavra?: number;
+}) {
   return (
     <div className="logo" style={{ display: "flex", alignItems: "center", gap: 10 }}>
       <span
@@ -18,7 +27,12 @@ export function Logo({ tamanho = 34, comPalavra = true }: { tamanho?: number; co
         <SimboloLogo tamanho={Math.round(tamanho * 0.76)} />
       </span>
       {comPalavra ? (
-        <span className="logo-palavra" style={{ fontSize: tamanho * 0.7, fontWeight: 800, letterSpacing: "-0.04em" }}>
+        <span className="logo-palavra" style={{
+            fontFamily: "var(--fonte-marca), var(--fonte-manrope), sans-serif",
+            fontSize: tamanho * escalaPalavra,
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
+          }}>
           MeuFisio
         </span>
       ) : null}

@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 export function CabecalhoAuth() {
   return (
     <header className="cabecalho-auth">
-      <Logo tamanho={96} />
+      <Logo tamanho={96} escalaPalavra={0.5} />
       <p>Gestão do dia a dia do fisioterapeuta</p>
     </header>
   );
