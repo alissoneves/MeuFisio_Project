@@ -15,7 +15,7 @@ async function Conteudo({ params }: { params: Promise<{ token: string }> }) {
   return (
     <>
       <h1 className="grande-titulo">
-        Olá, {dados.primeiroNome}! Confirma sua {unidade} de {descreverData(dataDoInstante(dados.inicio))}, às{" "}
+        {dados.primeiroNome}, confirma sua {unidade} de {descreverData(dataDoInstante(dados.inicio))}, às{" "}
         {horaCurta(dados.inicio)}?
       </h1>
       <p className="saudacao">{dados.profissional}</p>

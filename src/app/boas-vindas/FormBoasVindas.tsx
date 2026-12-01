@@ -20,7 +20,7 @@ export function FormBoasVindas() {
   }
 
   return (
-    <form onSubmit={enviar} className="pagina" style={{ padding: 0 }} noValidate>
+    <form onSubmit={enviar} className="formulario" noValidate>
       <fieldset className="grupo-segmento">
         <legend>Como você atende?</legend>
         {SEGMENTOS.map((s) => (

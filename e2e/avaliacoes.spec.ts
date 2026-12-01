@@ -115,12 +115,12 @@ test.describe("avaliações", () => {
     const contexto = await browser.newContext({ baseURL });
     const paciente = await contexto.newPage();
     await paciente.goto(link);
-    await expect(paciente.getByRole("heading", { name: /Olá, Lourdes!/ })).toBeVisible();
+    await expect(paciente.getByRole("heading", { name: "Perguntas rápidas" })).toBeVisible();
     await expect(paciente.getByText("Pereira")).toHaveCount(0);
     await paciente.waitForLoadState("networkidle");
     await paciente.getByRole("button", { name: "3", exact: true }).click();
     await paciente.getByRole("button", { name: "Enviar respostas" }).click();
-    await expect(paciente.getByText("Suas respostas foram enviadas.")).toBeVisible();
+    await expect(paciente.getByText(/Respostas enviadas\./)).toBeVisible();
 
     // 5. O mesmo link não vale duas vezes.
     await paciente.goto(link);

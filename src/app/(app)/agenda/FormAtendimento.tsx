@@ -64,7 +64,7 @@ export function FormAtendimento({ segmento, pacientes, inicial, acao }: Props) {
   }
 
   return (
-    <form ref={formulario} onSubmit={aoEnviar} className="pagina" style={{ padding: 0 }} noValidate>
+    <form ref={formulario} onSubmit={aoEnviar} className="formulario" noValidate>
       <section className="cartao campos">
         <CampoSelect rotulo="Paciente" nome="paciente_id" erros={erros} defaultValue={inicial?.paciente_id ?? ""}>
           <option value="">Escolha o paciente</option>

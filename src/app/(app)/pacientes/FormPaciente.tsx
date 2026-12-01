@@ -97,7 +97,7 @@ export function FormPaciente({ segmento, inicial, acao }: Props) {
   );
 
   return (
-    <form onSubmit={enviar} className="pagina" style={{ padding: 0 }} noValidate>
+    <form onSubmit={enviar} className="formulario" noValidate>
       {obrigatorioEndereco ? [identificacao, endereco, contato, saude] : [identificacao, contato, endereco, saude]}
       {edicao ? null : (
         <section className="cartao campos">

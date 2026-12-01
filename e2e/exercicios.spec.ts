@@ -137,7 +137,7 @@ test.describe("exercícios", () => {
     const contexto = await browser.newContext({ baseURL });
     const paciente = await contexto.newPage();
     await paciente.goto(link);
-    await expect(paciente.getByRole("heading", { name: /Olá, Lourdes!/ })).toBeVisible();
+    await expect(paciente.getByRole("heading", { name: "Seus exercícios de hoje" })).toBeVisible();
     await expect(paciente.getByText("Pereira")).toHaveCount(0);
     await expect(paciente.getByText("3 séries de 10 repetições")).toBeVisible();
     await expect(paciente.getByTitle("Vídeo: Ponte")).toBeVisible();
@@ -146,7 +146,7 @@ test.describe("exercícios", () => {
     await paciente.getByRole("button", { name: "4", exact: true }).click();
     await paciente.getByLabel("Comentário (opcional)").fill("Senti um pouco no começo");
     await paciente.getByRole("button", { name: "Salvar o dia" }).click();
-    await expect(paciente.getByRole("status")).toContainText("Registrado. Bom trabalho, Lourdes!");
+    await expect(paciente.getByRole("status")).toContainText("Registrado. Bom trabalho, Lourdes.");
 
     // 6. Ao reabrir, o que foi marcado continua marcado.
     await paciente.goto(link);

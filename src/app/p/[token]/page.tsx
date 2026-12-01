@@ -13,7 +13,7 @@ async function Conteudo({ params }: { params: Promise<{ token: string }> }) {
     const [a, m, d] = dados.comecaEm.split("-");
     return (
       <>
-        <h1 className="grande-titulo">Olá, {dados.primeiroNome}!</h1>
+        <h1 className="grande-titulo">Seus exercícios</h1>
         <p className="grande-aviso">{`Seu programa começa em ${d}/${m}/${a}. Volte nessa data.`}</p>
       </>
     );
@@ -21,7 +21,7 @@ async function Conteudo({ params }: { params: Promise<{ token: string }> }) {
   if (!dados.diaDeTreino) {
     return (
       <>
-        <h1 className="grande-titulo">Olá, {dados.primeiroNome}!</h1>
+        <h1 className="grande-titulo">Seus exercícios</h1>
         <p className="grande-aviso">Hoje é dia de descanso. Volte no próximo dia de exercícios.</p>
       </>
     );

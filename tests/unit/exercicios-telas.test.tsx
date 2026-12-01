@@ -25,7 +25,8 @@ describe("ProgramaDoDia", () => {
 
   it("mostra cada exercício com a prescrição e o vídeo", () => {
     render(<ProgramaDoDia token="t" primeiroNome="Lourdes" nomePrograma="Fase 1" itens={itens} inicial={null} enviar={vi.fn()} />);
-    expect(screen.getByRole("heading", { name: /Olá, Lourdes!/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Seus exercícios de hoje" })).toBeInTheDocument();
+    expect(screen.getByText("Lourdes · Fase 1")).toBeInTheDocument();
     expect(screen.getByText("3 séries de 10 repetições · 2 kg")).toBeInTheDocument();
     expect(screen.getByText("30 segundos")).toBeInTheDocument();
     expect(screen.getByTitle("Vídeo: Ponte")).toBeInTheDocument();
@@ -57,7 +58,7 @@ describe("ProgramaDoDia", () => {
     await usuario.type(screen.getByLabelText("Comentário (opcional)"), "foi bem");
     await usuario.click(screen.getByRole("button", { name: "Salvar o dia" }));
     expect(enviar).toHaveBeenCalledWith("t", ["i1"], 4, "foi bem");
-    expect(await screen.findByRole("status")).toHaveTextContent("Registrado. Bom trabalho, Lourdes!");
+    expect(await screen.findByRole("status")).toHaveTextContent("Registrado. Bom trabalho, Lourdes.");
   });
 
   it("começa com o que já foi registrado hoje e deixa corrigir", async () => {

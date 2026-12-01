@@ -146,8 +146,8 @@ test.describe("agenda e confirmação pelo paciente", () => {
     const contexto = await browser.newContext();
     const paciente = await contexto.newPage();
     await paciente.goto(`${origem}${caminho}`);
-    await expect(paciente.getByRole("heading")).toContainText("Olá, Lourdes!");
-    await expect(paciente.getByRole("heading")).toContainText("Confirma sua visita");
+    await expect(paciente.getByRole("heading")).toContainText("Lourdes, confirma");
+    await expect(paciente.getByRole("heading")).toContainText("confirma sua visita");
     const textoPublico = await paciente.locator("body").innerText();
     expect(textoPublico).not.toContain("Pereira");
     expect(textoPublico).not.toContain("Itapura");

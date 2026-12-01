@@ -120,18 +120,18 @@ body {
 .titulo-pagina {
   margin: 0;
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .gi {
   border-radius: 50%;
-  background: var(--gradiente);
+  background: var(--verde);
   color: #06231a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  box-shadow: 0 5px 12px rgba(31, 182, 212, 0.28);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 .gi-escuro {
   background: #06231a;
@@ -174,7 +174,7 @@ body {
   cursor: pointer;
 }
 .botao-busca {
-  background: var(--gradiente);
+  background: var(--verde);
   color: #06231a;
 }
 .botao-icone:disabled {
@@ -212,7 +212,7 @@ body {
   border: 1px solid var(--borda);
   background: var(--card);
   color: var(--fg);
-  border-radius: 99px;
+  border-radius: 10px;
   padding: 8px 14px;
   font: inherit;
   font-weight: 600;
@@ -223,9 +223,9 @@ body {
 .botao-primario {
   display: inline-flex;
   align-items: center;
-  border-radius: 99px;
+  border-radius: 10px;
   padding: 8px 14px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   background: var(--hero-escuro);
   color: #fff;
@@ -279,7 +279,7 @@ body {
   color: #fff;
 }
 .hero-gradiente {
-  background: var(--gradiente);
+  background: var(--verde);
   color: #06231a;
 }
 .atalhos {
@@ -295,7 +295,7 @@ body {
   border: 1px solid var(--borda);
   border-radius: 14px;
   padding: 10px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--fg);
   text-decoration: none;
 }
@@ -304,9 +304,9 @@ body {
 .selo-revisao {
   display: inline-block;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: 6px;
   white-space: nowrap;
 }
 .em-breve {
@@ -321,10 +321,9 @@ body {
 .secao-resultados h2,
 .rotulo-secao {
   margin: 4px 0 6px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .secao-resultados ul,
@@ -408,7 +407,7 @@ body {
   background: var(--barra);
   border-top: 1px solid var(--borda);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .nav-inferior a {
   display: flex;
@@ -534,7 +533,7 @@ body {
   gap: 8px;
 }
 .grupo-segmento legend {
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 .opcao-segmento {
@@ -563,10 +562,10 @@ body {
   justify-content: center;
   gap: 6px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 10px;
   padding: 13px 16px;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--tinta);
   color: #fff;
   text-decoration: none;
@@ -603,7 +602,7 @@ body {
   align-items: center;
   justify-content: center;
   flex: none;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.8rem;
   background: rgba(10, 138, 95, 0.14);
   color: var(--verde);
@@ -678,7 +677,7 @@ body {
   border: 1px solid var(--borda);
   background: var(--card);
   color: var(--fg);
-  border-radius: 99px;
+  border-radius: 6px;
   padding: 7px 14px;
   font: inherit;
   font-weight: 600;
@@ -839,7 +838,7 @@ body {
   border-radius: 12px;
   padding: 10px 12px;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   text-align: center;
 }
@@ -859,7 +858,7 @@ body {
   background: transparent;
   color: var(--verde-agua);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   padding: 8px 0;
   align-self: flex-start;
@@ -903,7 +902,7 @@ body {
 button.botao-primario {
   border: 0;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -932,7 +931,7 @@ button.botao-primario {
   gap: 8px;
   margin: 0 0 8px;
   color: var(--perigo-fg);
-  font-weight: 800;
+  font-weight: 600;
 }
 /* Aviso (ex.: "Não sei" nos sinais de alerta): pede atenção, não encaminha. */
 .alerta-aviso .alerta-titulo {
@@ -945,7 +944,7 @@ button.botao-primario {
 .alerta-motivo {
   margin: 0 0 6px;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .alerta-orientacao {
   margin: 0 0 14px;
@@ -1015,9 +1014,9 @@ button.botao-primario {
 .nivel {
   flex: none;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 3px 9px;
-  border-radius: 99px;
+  border-radius: 6px;
 }
 .nivel-alta {
   background: var(--nivel-alta-bg);
@@ -1053,7 +1052,7 @@ button.botao-primario {
   align-items: center;
   gap: 8px;
   margin: 0 0 6px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.05rem;
 }
 .encaminhar ul,
@@ -1122,7 +1121,7 @@ button.botao-primario {
   padding: 8px 10px;
   color: var(--fg);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   text-align: left;
   cursor: pointer;
@@ -1213,7 +1212,7 @@ button.botao-primario {
   padding: 4px 0;
 }
 .roteiro .etapa.aberta {
-  font-weight: 800;
+  font-weight: 600;
 }
 .dot {
   width: 24px;
@@ -1224,14 +1223,14 @@ button.botao-primario {
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .dot-feita {
   background: var(--verde-agua);
   color: #fff;
 }
 .dot-atual {
-  background: var(--gradiente);
+  background: var(--verde);
   color: #06231a;
 }
 .dot-pendente {
@@ -1245,10 +1244,9 @@ button.botao-primario {
 }
 .item-contador {
   margin: 0;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .pontos {
@@ -1264,7 +1262,7 @@ button.botao-primario {
   background: var(--nivel-baixa-bg);
   color: var(--fg);
   font: inherit;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 .ponto.on {
@@ -1300,9 +1298,9 @@ button.botao-primario {
 }
 .pill-faixa {
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 4px 10px;
-  border-radius: 99px;
+  border-radius: 6px;
   text-align: right;
 }
 .faixa-baixo {
@@ -1384,12 +1382,12 @@ button.botao-primario {
   border: 1px solid var(--borda);
   background: var(--card);
   color: var(--fg);
-  border-radius: 99px;
+  border-radius: 10px;
   padding: 6px 12px;
   min-height: 36px;
   font: inherit;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .chip.on {
@@ -1441,9 +1439,9 @@ button.botao-primario {
 .tag {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: 6px;
   margin-right: 4px;
 }
 .tag.ok {
@@ -1464,11 +1462,11 @@ button.botao-primario {
 }
 .pos {
   color: var(--nivel-alta-fg);
-  font-weight: 800;
+  font-weight: 600;
 }
 .neg {
   color: var(--perigo-fg);
-  font-weight: 800;
+  font-weight: 600;
 }
 .nf {
   color: var(--muted);
@@ -1551,7 +1549,7 @@ button.botao-primario {
   background: var(--card);
   border: 1px solid var(--borda);
   color: var(--verde-agua);
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: none;
 }
 .lista-termos,
@@ -1568,7 +1566,7 @@ button.botao-primario {
 }
 .letra {
   margin: 4px 0;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--muted);
 }
 .termo {
@@ -1608,7 +1606,7 @@ button.botao-primario {
   min-height: 28px;
   font: inherit;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 .mini.ok {
@@ -1653,10 +1651,10 @@ button.botao-primario {
   list-style: none;
 }
 .grupo-nome {
-  font-weight: 700;
+  font-weight: 600;
 }
 .grupo-numeros {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--muted);
 }
 .barra {
@@ -1669,7 +1667,7 @@ button.botao-primario {
 .barra span {
   display: block;
   height: 100%;
-  background: var(--gradiente);
+  background: var(--verde);
 }
 .lista-pendentes,
 .lista-liberacoes,
@@ -1744,7 +1742,7 @@ button.botao-primario {
   transition: transform 0.15s;
 }
 .interruptor.on {
-  background: var(--gradiente);
+  background: var(--verde);
 }
 .interruptor.on span {
   transform: translateX(22px);
@@ -1833,7 +1831,7 @@ button.botao-primario {
 .abas-ficha a {
   padding: 6px 0;
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -1856,7 +1854,7 @@ button.botao-primario {
 .grande-aviso {
   margin: 0;
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .botao-grande {
   width: 100%;
@@ -1881,7 +1879,7 @@ button.botao-primario {
   text-decoration: none;
 }
 .cartao-atendimento .hora {
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .cartao-atendimento .quem {
@@ -1896,7 +1894,7 @@ button.botao-primario {
 .cartao-atendimento .pedido-remarcar {
   color: var(--ambar);
   opacity: 1;
-  font-weight: 700;
+  font-weight: 600;
 }
 .cartao-atendimento.status-confirmado {
   border-left-color: var(--verde);
@@ -1927,9 +1925,9 @@ button.botao-primario {
   display: inline-block;
   margin-left: 10px;
   padding: 2px 10px;
-  border-radius: 99px;
+  border-radius: 6px;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   vertical-align: middle;
   background: var(--borda);
   color: var(--muted);
@@ -1962,7 +1960,7 @@ button.botao-primario {
   padding: 7px 0;
   border-radius: 14px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
   text-decoration: none;
 }
@@ -2009,7 +2007,7 @@ button.botao-primario {
   align-items: center;
   padding: 6px 0;
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   border-bottom: 1px solid var(--borda);
 }
@@ -2029,7 +2027,7 @@ button.botao-primario {
   text-align: center;
   color: var(--muted);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .dia-mes {
   display: flex;
@@ -2049,7 +2047,7 @@ button.botao-primario {
   color: #fff;
   border-radius: 99px;
   padding: 0 7px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .dia-mes.hoje b {
   color: var(--verde);
@@ -2067,7 +2065,7 @@ button.botao-primario {
   gap: 8px;
 }
 .grupo-dias legend {
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 .dia-da-semana {
@@ -2099,9 +2097,9 @@ button.botao-primario {
 .botao-whats {
   display: inline-flex;
   align-items: center;
-  border-radius: 99px;
+  border-radius: 10px;
   padding: 8px 14px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   background: var(--whats);
   color: #fff;
@@ -2125,7 +2123,7 @@ button.botao-primario {
 }
 .proximo-atendimento .hora-grande {
   font-size: 1.9rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--menta);
@@ -2152,7 +2150,7 @@ button.botao-primario {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.85rem;
   text-decoration: none;
 }
@@ -2179,7 +2177,7 @@ button.botao-primario {
   font-size: 0.9rem;
 }
 .trajeto .hora {
-  font-weight: 800;
+  font-weight: 600;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -2214,7 +2212,7 @@ button.botao-primario {
   box-shadow: 0 0 0 4px rgba(62, 230, 168, 0.3);
 }
 .trajeto li[data-estado="proxima"] .nome {
-  font-weight: 800;
+  font-weight: 600;
 }
 .trajeto li[data-estado="pendente"] .ponto {
   border-color: var(--ambar);
@@ -2259,7 +2257,7 @@ button.botao-primario {
   text-decoration: none;
 }
 .hora-roteiro {
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2348,7 +2346,7 @@ button.botao-primario {
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .valor-despesa {
   color: var(--erro, #b3261e);
@@ -2357,9 +2355,9 @@ button.botao-primario {
   display: inline-block;
   margin-left: 6px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--borda);
   color: var(--muted);
 }
@@ -2419,4 +2417,35 @@ button.botao-primario {
 }
 .proximo-atendimento .acoes a.principal {
   flex: 2 1 auto;
+}
+
+
+/* Formulário: coluna que ocupa toda a largura da página (a classe .pagina centraliza e encolhe quando está dentro de outra). */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Resumo do mês: o resultado lidera, em largura total e com número maior; os outros quatro são compactos. */
+.resumo-valor.destaque {
+  grid-column: 1 / -1;
+}
+.resumo-valor.destaque strong {
+  font-size: 1.75rem;
+}
+
+/* Tema escuro: o botão principal usa o acento (menta com texto escuro), como o botão "+"; antes era verde escuro sobre cartão escuro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .botao-forte {
+    background: var(--menta);
+    border-color: var(--menta);
+    color: var(--tinta);
+  }
+}
+:root[data-tema="escuro"] .botao-forte {
+  background: var(--menta);
+  border-color: var(--menta);
+  color: var(--tinta);
 }

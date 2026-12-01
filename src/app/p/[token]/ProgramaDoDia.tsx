@@ -40,8 +40,8 @@ export function ProgramaDoDia({ token, primeiroNome, nomePrograma, itens, inicia
 
   return (
     <>
-      <h1 className="grande-titulo">Olá, {primeiroNome}! Seus exercícios de hoje.</h1>
-      <p className="saudacao">{nomePrograma}</p>
+      <h1 className="grande-titulo">Seus exercícios de hoje</h1>
+      <p className="saudacao">{`${primeiroNome} · ${nomePrograma}`}</p>
       <ul className="lista-lanc">
         {itens.map((i) => (
           <li key={i.id} className="cartao campos">
@@ -99,7 +99,7 @@ export function ProgramaDoDia({ token, primeiroNome, nomePrograma, itens, inicia
         </button>
         {salvo ? (
           <p role="status" className="grande-aviso">
-            Registrado. Bom trabalho, {primeiroNome}!
+            Registrado. Bom trabalho, {primeiroNome}.
           </p>
         ) : null}
         {erro ? (

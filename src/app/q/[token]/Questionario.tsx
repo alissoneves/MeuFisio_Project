@@ -10,13 +10,14 @@ export function Questionario({ token, primeiroNome, escala }: { token: string; p
   if (enviado) {
     return (
       <p className="grande-aviso" role="status">
-        Obrigado, {primeiroNome}! Suas respostas foram enviadas.
+        Respostas enviadas. Obrigado, {primeiroNome}.
       </p>
     );
   }
   return (
     <>
-      <h1 className="grande-titulo">Olá, {primeiroNome}! Responda rapidinho.</h1>
+      <h1 className="grande-titulo">Perguntas rápidas</h1>
+      <p className="saudacao">{primeiroNome}</p>
       <PerguntasEscala
         escala={escala}
         rotuloEnviar="Enviar respostas"

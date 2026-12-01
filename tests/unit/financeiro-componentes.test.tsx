@@ -39,6 +39,14 @@ describe("ResumoMes", () => {
     }
   });
 
+  it("o resultado lidera o resumo (primeiro e em destaque); os outros quatro são compactos", () => {
+    render(<ResumoMes resumo={{ recebido: 200, aReceber: 270, emAtraso: 70, despesas: 60, resultado: 140 }} />);
+    const cartoes = screen.getAllByText(/^(Recebido|A receber|Em atraso|Despesas|Resultado)$/).map((e) => e.closest("div")!);
+    expect(cartoes[0]).toHaveTextContent("Resultado");
+    expect(cartoes[0]).toHaveClass("destaque");
+    expect(cartoes.slice(1).some((c) => c.classList.contains("destaque"))).toBe(false);
+  });
+
   it("resultado negativo recebe a marca de negativo", () => {
     render(<ResumoMes resumo={{ recebido: 0, aReceber: 0, emAtraso: 0, despesas: 90, resultado: -90 }} />);
     expect(screen.getByText("Resultado").closest("div")).toHaveClass("negativo");
