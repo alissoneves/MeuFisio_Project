@@ -185,6 +185,22 @@ describe("TelaHoje com atendimentos", () => {
     expect(links[1]).toHaveAttribute("href", "/pacientes/p2?aba=avaliacoes");
   });
 
+  it("lembrete de reenvio: 'Reenviar END para Maria' com link para a aba Avaliações", () => {
+    render(
+      <TelaHoje
+        {...comAgenda}
+        lembretesReenvio={[{ id: "r1", pacienteId: "p1", paciente: "Maria Souza", escalaId: "end_dor", escala: "END" }]}
+      />,
+    );
+    expect(screen.getByText("Reenviar END para Maria")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Reenviar END para Maria" })).toHaveAttribute("href", "/pacientes/p1?aba=avaliacoes");
+  });
+
+  it("sem lembretes de reenvio não mostra o aviso", () => {
+    render(<TelaHoje {...comAgenda} lembretesReenvio={[]} />);
+    expect(screen.queryByText(/Reenviar/)).not.toBeInTheDocument();
+  });
+
   it("sem respostas de questionário não mostra o aviso", () => {
     render(<TelaHoje {...comAgenda} respostasQuestionarios={[]} />);
     expect(screen.queryByText(/respondeu a/)).not.toBeInTheDocument();

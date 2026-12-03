@@ -32,6 +32,8 @@ type Props = {
   alertasExercicios?: { programaId: string; pacienteId: string; paciente: string; tipo: "sem_registro" | "dor_subiu" }[];
   /** Questionários que pacientes responderam na última semana. */
   respostasQuestionarios?: { id: string; pacienteId: string; paciente: string; escala: string; total: number; antes: number | null }[];
+  /** Lembretes de reenvio do questionário que venceram até hoje. */
+  lembretesReenvio?: { id: string; pacienteId: string; paciente: string; escalaId: string; escala: string }[];
   /** Receitas abertas com vencimento antes de hoje. */
   atrasoFinanceiro?: { quantidade: number; total: number };
   modelos?: Record<TipoMensagem, string>;
@@ -54,6 +56,7 @@ export function TelaHoje({
   pendenciasEvolucao = [],
   respostasQuestionarios = [],
   alertasExercicios = [],
+  lembretesReenvio = [],
   atrasoFinanceiro = { quantidade: 0, total: 0 },
   modelos = MODELOS_PADRAO,
 }: Props) {
@@ -138,7 +141,7 @@ export function TelaHoje({
         </section>
       )}
 
-      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 || atrasoFinanceiro.quantidade > 0 || respostasQuestionarios.length > 0 || alertasExercicios.length > 0 ? (
+      {lembretesAmanha.length > 0 || pedidosRemarcacao > 0 || pendenciasEvolucao.length > 0 || atrasoFinanceiro.quantidade > 0 || respostasQuestionarios.length > 0 || alertasExercicios.length > 0 || lembretesReenvio.length > 0 ? (
         <section className="cartao" aria-label="Pendências">
           {lembretesAmanha.length > 0 ? (
             <div className="pendencia">
@@ -180,6 +183,17 @@ export function TelaHoje({
               </Link>
             </div>
           ))}
+          {lembretesReenvio.map((l) => {
+            const texto = `Reenviar ${l.escala} para ${primeiroNome(l.paciente)}`;
+            return (
+              <div className="pendencia" key={l.id}>
+                <span>{texto}</span>
+                <Link className="botao-secundario" href={`/pacientes/${l.pacienteId}?aba=avaliacoes`} aria-label={texto}>
+                  Reenviar
+                </Link>
+              </div>
+            );
+          })}
           {atrasoFinanceiro.quantidade > 0 ? (
             <div className="pendencia">
               <span>

@@ -30,6 +30,7 @@ import { AbaAvaliacoes } from "./AbaAvaliacoes";
 import { hojeSP } from "@/lib/agenda";
 import { criarLinkPrograma, encerrarPrograma, programasDoPaciente } from "../../exercicios/acoes";
 import { adicionarAoPaciente, categoriasDaOrganizacao, listarBiblioteca, pendentesDoPaciente, removerDoPaciente } from "../../exercicios/biblioteca-acoes";
+import { programarReenvio, reenviosDoPaciente } from "../../avaliacoes/reenvios";
 import { fichasDoPaciente, listarModelos } from "../../mais/fichas/acoes";
 import { AbaExercicios } from "./AbaExercicios";
 import { ListaProximoAtendimento } from "./ListaProximoAtendimento";
@@ -49,12 +50,13 @@ const ABAS = [
 ] as const;
 
 async function Avaliacoes({ paciente }: { paciente: Paciente }) {
-  const [linhas, escalas, modelos, modelosFicha, fichas] = await Promise.all([
+  const [linhas, escalas, modelos, modelosFicha, fichas, reenvios] = await Promise.all([
     avaliacoesDoPaciente(paciente.id),
     escalasAplicaveis(),
     modelosDaOrganizacao(),
     listarModelos(),
     fichasDoPaciente(paciente.id),
+    reenviosDoPaciente(paciente.id),
   ]);
   const nomes = new Map(escalas.map((e) => [e.id, e.nome]));
   return (
@@ -69,6 +71,8 @@ async function Avaliacoes({ paciente }: { paciente: Paciente }) {
       registrar={registrarMensagem}
       modelosFicha={modelosFicha.map((m) => ({ id: m.id, nome: m.nome }))}
       fichas={fichas}
+      reenvios={reenvios}
+      programar={programarReenvio}
     />
   );
 }

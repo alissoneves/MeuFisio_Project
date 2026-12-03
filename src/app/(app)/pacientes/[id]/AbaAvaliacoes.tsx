@@ -4,7 +4,9 @@ import type { PontoEvolucao } from "@/lib/avaliacoes";
 import { descreverData, type TipoMensagem } from "@/lib/whatsapp";
 import type { FichaPreenchida } from "../../mais/fichas/acoes";
 import { EnviarQuestionario } from "./EnviarQuestionario";
+import type { ResultadoAcao } from "@/lib/pacientes";
 import { HistoricoFichas } from "./HistoricoFichas";
+import { ReenvioSelect } from "./ReenvioSelect";
 
 export type GrupoAvaliacao = { escala_id: string; nome: string; pontos: PontoEvolucao[] };
 export type EscalaDisponivel = { id: string; nome: string; paciente: boolean };
@@ -27,10 +29,13 @@ type Props = {
   /** Modelos de ficha ativos da organização e as fichas já preenchidas deste paciente. */
   modelosFicha?: { id: string; nome: string }[];
   fichas?: FichaPreenchida[];
+  /** Lembretes de reenvio do paciente e a ação que os programa. */
+  reenvios?: { escala_id: string; intervalo_dias: number; proximo_em: string }[];
+  programar?: (pacienteId: string, escalaId: string, intervalo: number | null) => Promise<ResultadoAcao>;
 };
 
 /** Histórico por escala (tabela com barras), aplicar escala no app e enviar questionário ao paciente. */
-export function AbaAvaliacoes({ pacienteId, telefone, primeiroNome, modelo, historico, escalas, criar, registrar, modelosFicha = [], fichas = [] }: Props) {
+export function AbaAvaliacoes({ pacienteId, telefone, primeiroNome, modelo, historico, escalas, criar, registrar, modelosFicha = [], fichas = [], reenvios = [], programar }: Props) {
   return (
     <>
       <section className="cartao campos" aria-label="Evolução">
@@ -99,17 +104,27 @@ export function AbaAvaliacoes({ pacienteId, telefone, primeiroNome, modelo, hist
         {escalas
           .filter((e) => e.paciente)
           .map((e) => (
-            <EnviarQuestionario
-              key={e.id}
-              pacienteId={pacienteId}
-              escalaId={e.id}
-              nomeEscala={e.nome}
-              telefone={telefone}
-              primeiroNome={primeiroNome}
-              modelo={modelo}
-              criar={criar}
-              registrar={registrar}
-            />
+            <div key={e.id} className="campos">
+              <EnviarQuestionario
+                pacienteId={pacienteId}
+                escalaId={e.id}
+                nomeEscala={e.nome}
+                telefone={telefone}
+                primeiroNome={primeiroNome}
+                modelo={modelo}
+                criar={criar}
+                registrar={registrar}
+              />
+              {programar ? (
+                <ReenvioSelect
+                  pacienteId={pacienteId}
+                  escalaId={e.id}
+                  nomeEscala={e.nome}
+                  atual={reenvios.find((r) => r.escala_id === e.id)?.intervalo_dias ?? null}
+                  programar={programar}
+                />
+              ) : null}
+            </div>
           ))}
       </section>
     </>
