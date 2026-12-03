@@ -60,7 +60,7 @@ describe("modelos", () => {
   it("criarModelo valida e grava na organização com ids gerados", async () => {
     estado.fila["modelos_ficha.insert"] = [{ data: { id: MODELO } }];
     expect(await criarModelo(entrada)).toEqual({ ok: true, id: MODELO });
-    expect(ops("modelos_ficha", "insert")[0].args[0]).toMatchObject({ org_id: "org1", nome: "Medidas", campos: [{ id: "c1" }, { id: "c2" }] });
+    expect(ops("modelos_ficha", "insert")[0].args[0]).toMatchObject({ org_id: "org1", nome: "Medidas", campos: [{ id: expect.stringMatching(/^c[a-z0-9]+$/) }, { id: expect.stringMatching(/^c[a-z0-9]+$/) }] });
   });
 
   it("criarModelo inválido não consulta o banco", async () => {

@@ -5,7 +5,7 @@ import { MAX_CAMPOS, type CampoModelo, type TipoCampo } from "@/lib/fichas";
 import { MSG_SEM_REDE } from "@/lib/mensagens";
 import type { ResultadoAcao } from "@/lib/pacientes";
 
-type CampoEdicao = { rotulo: string; tipo: TipoCampo; unidade: string };
+type CampoEdicao = { id?: string; rotulo: string; tipo: TipoCampo; unidade: string };
 type Props = {
   salvar: (entrada: { nome: string; campos: CampoEdicao[] }) => Promise<ResultadoAcao>;
   inicial?: { nome: string; campos: CampoModelo[] };
@@ -18,7 +18,7 @@ const ROTULOS_TIPO: Record<TipoCampo, string> = { numero: "Número", texto: "Tex
 export function FormModeloFicha({ salvar, inicial, aoSalvar }: Props) {
   const [nome, setNome] = useState(inicial?.nome ?? "");
   const [campos, setCampos] = useState<CampoEdicao[]>(
-    inicial?.campos.map((c) => ({ rotulo: c.rotulo, tipo: c.tipo, unidade: c.unidade ?? "" })) ?? [{ rotulo: "", tipo: "texto", unidade: "" }],
+    inicial?.campos.map((c) => ({ id: c.id, rotulo: c.rotulo, tipo: c.tipo, unidade: c.unidade ?? "" })) ?? [{ rotulo: "", tipo: "texto", unidade: "" }],
   );
   const [erros, setErros] = useState<Record<string, string>>({});
   const [enviando, setEnviando] = useState(false);

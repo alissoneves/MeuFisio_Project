@@ -4,18 +4,47 @@ import { lerModelo, lerPreenchimento, type CampoModelo } from "@/lib/fichas";
 const modeloValido = { nome: "Medidas do joelho", campos: [{ rotulo: "Flexão", tipo: "numero", unidade: "graus" }, { rotulo: "Dor", tipo: "nota" }] };
 
 describe("lerModelo", () => {
-  it("aceita o modelo, apara os textos e gera os ids c1, c2…", () => {
+  it("aceita o modelo, apara os textos e gera ids únicos para campos novos", () => {
     const r = lerModelo({ nome: "  Medidas do joelho ", campos: modeloValido.campos });
     expect(r).toEqual({
       ok: true,
       dados: {
         nome: "Medidas do joelho",
         campos: [
-          { id: "c1", rotulo: "Flexão", tipo: "numero", unidade: "graus" },
-          { id: "c2", rotulo: "Dor", tipo: "nota" },
+          { id: expect.stringMatching(/^c[a-z0-9]{8}$/), rotulo: "Flexão", tipo: "numero", unidade: "graus" },
+          { id: expect.stringMatching(/^c[a-z0-9]{8}$/), rotulo: "Dor", tipo: "nota" },
         ],
       },
     });
+    if (r.ok) expect(new Set(r.dados.campos.map((c) => c.id)).size).toBe(2);
+  });
+
+  it("ao editar, mantém o id dos campos que já existiam (mesmo reordenados ou com outro rótulo) e dá id novo ao resto", () => {
+    const r = lerModelo({
+      nome: "x",
+      campos: [
+        { id: "c2", rotulo: "Altura", tipo: "numero" },
+        { id: "c1", rotulo: "Peso (kg)", tipo: "numero" },
+        { rotulo: "Observação", tipo: "texto" },
+      ],
+    });
+    expect(r.ok && r.dados.campos.map((c) => c.id).slice(0, 2)).toEqual(["c2", "c1"]);
+    expect(r.ok && r.dados.campos[2].id).toMatch(/^c[a-z0-9]{8}$/);
+  });
+
+  it("id repetido ou inválido recebido não vale: o campo ganha um id novo e único", () => {
+    const r = lerModelo({
+      nome: "x",
+      campos: [
+        { id: "c1", rotulo: "A", tipo: "texto" },
+        { id: "c1", rotulo: "B", tipo: "texto" },
+        { id: "../etc", rotulo: "C", tipo: "texto" },
+      ],
+    });
+    const ids = r.ok ? r.dados.campos.map((c) => c.id) : [];
+    expect(new Set(ids).size).toBe(3);
+    expect(ids[0]).toBe("c1");
+    expect(ids.every((i) => /^c[a-z0-9]{1,12}$/.test(i))).toBe(true);
   });
   it("recusa nome vazio, sem campos e mais de 20 campos", () => {
     expect(lerModelo({ nome: " ", campos: modeloValido.campos })).toMatchObject({ ok: false, erros: { nome: expect.any(String) } });
@@ -71,6 +100,11 @@ describe("lerPreenchimento", () => {
     expect(lerPreenchimento(campos, { c1: "1,2345" })).toMatchObject({ ok: false, erros: { c1: expect.any(String) } });
     expect(lerPreenchimento(campos, { c1: "1e999" })).toMatchObject({ ok: false, erros: { c1: expect.any(String) } });
   });
+  it("recusa valor para campo que não existe mais no modelo (formulário aberto antes de a ficha mudar)", () => {
+    const r = lerPreenchimento(campos, { c1: "5", c9: "7" });
+    expect(r).toMatchObject({ ok: false, erros: { _form: "A ficha foi alterada. Volte e preencha de novo." } });
+  });
+
   it("sim_nao aceita 'nao' como falso", () => {
     const r = lerPreenchimento(campos, { c4: "nao" });
     expect(r.ok && r.copia.find((c) => c.rotulo === "Edema")?.valor).toBe(false);

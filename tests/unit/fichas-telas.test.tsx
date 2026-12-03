@@ -53,6 +53,16 @@ describe("FormModeloFicha", () => {
     expect(screen.getByLabelText("Nome da ficha")).toHaveValue("Minha ficha");
   });
 
+  it("na edição, devolve o id dos campos que já existiam; campo novo vai sem id", async () => {
+    const salvar = vi.fn().mockResolvedValue({ ok: true, id: "m1" });
+    render(<FormModeloFicha salvar={salvar} inicial={{ nome: "Postura", campos: [{ id: "c7", rotulo: "Ombros", tipo: "sim_nao" }] }} />);
+    await userEvent.click(screen.getByRole("button", { name: "Adicionar campo" }));
+    await userEvent.type(screen.getByLabelText("Nome do campo 2"), "Quadril");
+    await userEvent.click(screen.getByRole("button", { name: "Salvar ficha" }));
+    const enviado = salvar.mock.calls[0][0] as { campos: { id?: string; rotulo: string }[] };
+    expect(enviado.campos.map((c) => [c.id, c.rotulo])).toEqual([["c7", "Ombros"], [undefined, "Quadril"]]);
+  });
+
   it("na edição, parte do modelo existente", () => {
     render(<FormModeloFicha salvar={vi.fn()} inicial={{ nome: "Postura", campos: [{ id: "c1", rotulo: "Ombros", tipo: "sim_nao" }] }} />);
     expect(screen.getByLabelText("Nome da ficha")).toHaveValue("Postura");

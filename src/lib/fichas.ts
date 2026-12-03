@@ -7,6 +7,7 @@ export const MAX_CAMPOS = 20;
 const MAX_ROTULO = 60;
 const MAX_NOME = 60;
 const MAX_UNIDADE = 20;
+const ID_CAMPO = /^c[a-z0-9]{1,12}$/;
 const MAX_TEXTO = 200;
 
 type Erros = Record<string, string>;
@@ -26,6 +27,26 @@ export function lerModelo(entrada: unknown): { ok: true; dados: { nome: string; 
   else if (bruto.length > MAX_CAMPOS) erros.campos = `No máximo ${MAX_CAMPOS} campos.`;
   const campos: CampoModelo[] = [];
   const vistos = new Set<string>();
+  // Ids estáveis: um campo que já existia guarda o id ao editar o modelo (mesmo reordenado ou renomeado), e o id de
+  // um campo apagado nunca é reaproveitado. Assim um formulário aberto antes da edição não grava valor no campo errado.
+  const reservados = new Map<number, string>();
+  const idsEmUso = new Set<string>();
+  if (!erros.campos) {
+    for (const [i, item] of bruto.entries()) {
+      const id = obj(item).id;
+      if (typeof id === "string" && ID_CAMPO.test(id) && !idsEmUso.has(id)) {
+        reservados.set(i, id);
+        idsEmUso.add(id);
+      }
+    }
+  }
+  const novoId = (): string => {
+    let id: string;
+    do id = `c${globalThis.crypto.randomUUID().replace(/-/g, "").slice(0, 8)}`;
+    while (idsEmUso.has(id));
+    idsEmUso.add(id);
+    return id;
+  };
   if (!erros.campos) {
     for (const [i, item] of bruto.entries()) {
       const c = obj(item);
@@ -49,7 +70,7 @@ export function lerModelo(entrada: unknown): { ok: true; dados: { nome: string; 
         break;
       }
       vistos.add(rotulo.toLowerCase());
-      campos.push({ id: `c${i + 1}`, rotulo, tipo, ...(unidade && tipo === "numero" ? { unidade } : {}) });
+      campos.push({ id: reservados.get(i) ?? novoId(), rotulo, tipo, ...(unidade && tipo === "numero" ? { unidade } : {}) });
     }
   }
   return Object.keys(erros).length > 0 ? { ok: false, erros } : { ok: true, dados: { nome, campos } };
@@ -86,6 +107,11 @@ export function lerPreenchimento(
 ): { ok: true; copia: CampoPreenchido[] } | { ok: false; erros: Erros } {
   const erros: Erros = {};
   const copia: CampoPreenchido[] = [];
+  // Valor para um campo que não existe mais: a ficha mudou depois de o formulário abrir. Recusa em vez de gravar torto.
+  const ids = new Set(campos.map((c) => c.id));
+  if (Object.keys(valores).some((k) => !ids.has(k))) {
+    return { ok: false, erros: { _form: "A ficha foi alterada. Volte e preencha de novo." } };
+  }
   for (const campo of campos) {
     const r = lerValor(campo, valores[campo.id]);
     if (!r.ok) {
