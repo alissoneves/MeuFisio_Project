@@ -211,16 +211,26 @@ describe("aluno que volta e edição do horário", () => {
     vi.setSystemTime(new Date("2026-12-10T15:00:00Z"));
   });
 
-  it("readicionar o aluno reativa as aulas futuras que a saída cancelou, sem tocar nas reposições", async () => {
+  it("readicionar o aluno reativa só as aulas futuras canceladas que ainda batem com o horário da turma", async () => {
     estado.lista.turma_alunos = [{ paciente_id: "p1" }];
+    estado.lista.atendimentos = [
+      { id: "a1", inicio: "2026-12-15T21:00:00Z", duracao_min: 50 }, // terça 18:00 em São Paulo: bate
+      { id: "a2", inicio: "2026-12-16T21:00:00Z", duracao_min: 50 }, // quarta: outro dia
+      { id: "a3", inicio: "2026-12-22T22:00:00Z", duracao_min: 50 }, // terça 19:00: horário antigo
+      { id: "a4", inicio: "2026-12-29T21:00:00Z", duracao_min: 60 }, // terça 18:00 mas outra duração
+    ];
     await adicionarAluno("t1", "p9");
-    const u = ops("atendimentos", "update")[0];
-    expect(u.args[0]).toEqual({ status: "agendado" });
-    expect(u.filtros).toContainEqual(["eq", "turma_id", "t1"]);
-    expect(u.filtros).toContainEqual(["eq", "paciente_id", "p9"]);
-    expect(u.filtros).toContainEqual(["eq", "status", "cancelado"]);
-    expect(u.filtros).toContainEqual(["gte", "inicio", "2026-12-10T15:00:00.000Z"]);
-    expect(u.filtros).toContainEqual(["is", "reposicao_de", null]);
+    const busca = ops("atendimentos", "select")[0];
+    expect(busca.filtros).toContainEqual(["eq", "turma_id", "t1"]);
+    expect(busca.filtros).toContainEqual(["eq", "paciente_id", "p9"]);
+    expect(busca.filtros).toContainEqual(["eq", "status", "cancelado"]);
+    expect(busca.filtros).toContainEqual(["gte", "inicio", "2026-12-10T15:00:00.000Z"]);
+    expect(busca.filtros).toContainEqual(["is", "reposicao_de", null]);
+    const atualizacoes = ops("atendimentos", "update");
+    expect(atualizacoes).toHaveLength(1);
+    expect(atualizacoes[0].args[0]).toEqual({ status: "agendado" });
+    expect(atualizacoes[0].filtros).toContainEqual(["eq", "id", "a1"]);
+    expect(atualizacoes[0].filtros).toContainEqual(["eq", "status", "cancelado"]);
   });
 
   it("mudar o horário da turma cancela as aulas futuras abertas para não dobrar", async () => {

@@ -46,7 +46,7 @@ export async function adicionarAluno(turmaId: string, pacienteId: string): Promi
   const supabase = await criarClienteServidor();
   const { data: turma } = await supabase
     .from("turmas")
-    .select("capacidade, ativa")
+    .select("capacidade, ativa, dia_semana, hora, duracao_min")
     .eq("id", turmaId)
     .eq("org_id", org.id)
     .maybeSingle();
@@ -59,16 +59,25 @@ export async function adicionarAluno(turmaId: string, pacienteId: string): Promi
   }
   const { error } = await supabase.from("turma_alunos").insert({ org_id: org.id, turma_id: turmaId, paciente_id: pacienteId });
   if (error) return { ok: false, erros: { _form: ERRO_GERAL } };
-  // Quem volta para a turma recupera as aulas futuras que a saída cancelou (reposições canceladas ficam como estão).
-  await supabase
+  // Quem volta para a turma recupera as aulas futuras que a saída cancelou, mas só as que ainda batem com o horário
+  // atual da turma (as canceladas por troca de horário ou uma a uma continuam canceladas). Uma aula por vez: se uma
+  // estiver cheia, as outras voltam mesmo assim.
+  const t = turma as { dia_semana: number; hora: string; duracao_min: number };
+  const { data: canceladas } = await supabase
     .from("atendimentos")
-    .update({ status: "agendado" })
+    .select("id, inicio, duracao_min")
     .eq("org_id", org.id)
     .eq("turma_id", turmaId)
     .eq("paciente_id", pacienteId)
     .eq("status", "cancelado")
     .gte("inicio", new Date().toISOString())
     .is("reposicao_de", null);
+  for (const aula of (canceladas ?? []) as { id: string; inicio: string; duracao_min: number }[]) {
+    const inicio = new Date(aula.inicio);
+    const diaDaSemana = new Date(`${dataDoInstante(inicio)}T12:00:00Z`).getUTCDay();
+    if (diaDaSemana !== t.dia_semana || horaCurta(inicio) !== t.hora.slice(0, 5) || aula.duracao_min !== t.duracao_min) continue;
+    await supabase.from("atendimentos").update({ status: "agendado" }).eq("id", aula.id).eq("org_id", org.id).eq("status", "cancelado");
+  }
   return { ok: true, id: turmaId };
 }
 
