@@ -47,6 +47,12 @@ describe("política de privacidade", () => {
     expect(screen.getByText(/contato de emergência/)).toBeInTheDocument();
   });
 
+  it("cita as fichas preenchidas e diz que ficam guardadas sem alteração", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/fichas de avaliação que você preenche/)).toBeInTheDocument();
+    expect(screen.getByText(/fichas preenchidas não são alteradas nem apagadas/)).toBeInTheDocument();
+  });
+
   it("avisa que a busca de vídeos envia só o termo digitado ao Google, nunca dados de paciente", () => {
     render(<PrivacidadePage />);
     expect(screen.getByText(/Busca de vídeos de exercícios/, { selector: "strong" })).toBeInTheDocument();

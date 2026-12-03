@@ -26,7 +26,7 @@ export default function PrivacidadePage() {
           <li>Do consultório: nome, CREFITO, telefone e cidade.</li>
           <li>
             Dos pacientes: identificação, CPF, convênio, contato e endereço, nome e telefone do contato de emergência (dado de outra pessoa, informado pelo paciente), queixa e diagnóstico, atendimentos, evoluções e adendos, avaliações e
-            questionários, programas de exercícios e registros de execução, pacotes e lançamentos financeiros, e fotos, exames e PDFs anexados à ficha
+            questionários, programas de exercícios e registros de execução, pacotes e lançamentos financeiros, as fichas de avaliação que você preenche (campos criados por você) e os lembretes de reenvio de questionário, e fotos, exames e PDFs anexados à ficha
             (guardados em área privada, acessíveis só por link temporário).
           </li>
           <li>
@@ -98,7 +98,7 @@ export default function PrivacidadePage() {
         <h2 style={h2}>Quanto tempo guardamos</h2>
         <p>
           O prontuário tem dever de guarda de longo prazo. Por isso o MeuFisio não apaga evolução nem anexo: a evolução assinada não pode ser
-          alterada, e correções são feitas por adendo. Arquivar um paciente mantém os dados.
+          alterada, e correções são feitas por adendo. As fichas preenchidas não são alteradas nem apagadas: mudar um modelo de ficha não muda as já preenchidas. Arquivar um paciente mantém os dados.
         </p>
 
         <h2 style={h2}>Direitos dos titulares</h2>
