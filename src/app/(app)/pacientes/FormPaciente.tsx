@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { CampoArea, CampoTexto } from "@/components/CampoForm";
 import { formatarTelefone, type DadosPaciente, type ResultadoAcao } from "@/lib/pacientes";
 import { capitalizar, rotulos, type Segmento } from "@/lib/segmento";
+import { MSG_SEM_REDE } from "@/lib/mensagens";
 
 type Inicial = Partial<Omit<DadosPaciente, "consentimento">>;
 
@@ -24,10 +25,15 @@ export function FormPaciente({ segmento, inicial, acao }: Props) {
     e.preventDefault();
     setEnviando(true);
     setErros({});
-    const resultado = await acao(new FormData(e.currentTarget));
-    // No sucesso a ação redireciona para a ficha; só chega aqui com erro.
-    if (resultado && !resultado.ok) setErros(resultado.erros);
-    setEnviando(false);
+    try {
+      const resultado = await acao(new FormData(e.currentTarget));
+      // No sucesso a ação redireciona para a ficha; só chega aqui com erro.
+      if (resultado && !resultado.ok) setErros(resultado.erros);
+    } catch {
+      setErros({ _form: MSG_SEM_REDE });
+    } finally {
+      setEnviando(false);
+    }
   }
 
   const v = (campo: keyof Inicial) => (inicial?.[campo] as string | null | undefined) ?? "";

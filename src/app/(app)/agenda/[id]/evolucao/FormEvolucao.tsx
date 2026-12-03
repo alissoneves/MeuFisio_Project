@@ -10,6 +10,7 @@ import type { ResultadoAcao } from "@/lib/pacientes";
 import { descreverData } from "@/lib/whatsapp";
 import type { EvolucaoCompleta } from "../../../prontuario/acoes";
 import { Ditado } from "./Ditado";
+import { MSG_SEM_REDE } from "@/lib/mensagens";
 
 type Campo = "subjetivo" | "objetivo" | "avaliacao" | "plano" | "dor" | "condutas";
 type Acao = (atendimentoId: string, form: FormData) => Promise<ResultadoAcao>;
@@ -119,17 +120,23 @@ export function FormEvolucao({ atendimentoId, evolucao, salvar, assinar, adendo,
     setOcupado(true);
     setErros({});
     setStatus(null);
-    const r = await acao(atendimentoId, formulario());
-    if (r.ok) {
-      if (assina) router.refresh();
-      else {
-        setStatus("Rascunho salvo.");
-        router.refresh();
+    try {
+      const r = await acao(atendimentoId, formulario());
+      if (r.ok) {
+        if (assina) router.refresh();
+        else {
+          setStatus("Rascunho salvo.");
+          router.refresh();
+        }
+      } else {
+        setErros(r.erros);
       }
-    } else {
-      setErros(r.erros);
+    } catch {
+      // Sem rede: o texto continua nos campos para tentar de novo.
+      setErros({ _form: MSG_SEM_REDE });
+    } finally {
+      setOcupado(false);
     }
-    setOcupado(false);
   }
 
   return (

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { CampoSelect, CampoTexto } from "@/components/CampoForm";
 import { FORMAS, rotuloForma } from "@/lib/financeiro";
 import type { ResultadoAcao } from "@/lib/pacientes";
+import { MSG_SEM_REDE } from "@/lib/mensagens";
 
 type Props = {
   categorias: { id: string; nome: string; tipo: string }[];
@@ -21,10 +22,15 @@ export function FormLancamento({ categorias, hoje, acao }: Props) {
     e.preventDefault();
     setEnviando(true);
     setErros({});
-    const r = await acao(new FormData(e.currentTarget));
-    // No sucesso a ação redireciona para o financeiro; só chega aqui com erro.
-    if (r && !r.ok) setErros(r.erros);
-    setEnviando(false);
+    try {
+      const r = await acao(new FormData(e.currentTarget));
+      // No sucesso a ação redireciona para o financeiro; só chega aqui com erro.
+      if (r && !r.ok) setErros(r.erros);
+    } catch {
+      setErros({ _form: MSG_SEM_REDE });
+    } finally {
+      setEnviando(false);
+    }
   }
 
   const doTipo = categorias.filter((c) => c.tipo === "ambas" || c.tipo === tipo);

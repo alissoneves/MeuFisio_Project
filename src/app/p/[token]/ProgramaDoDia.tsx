@@ -5,6 +5,7 @@ import { CampoArea } from "@/components/CampoForm";
 import { VideoYoutube } from "@/components/VideoYoutube";
 import { descreverPrescricao } from "@/lib/exercicios";
 import type { ItemDoDia } from "@/lib/programa-servidor";
+import { MSG_SEM_REDE } from "@/lib/mensagens";
 
 type Props = {
   token: string;
@@ -32,10 +33,15 @@ export function ProgramaDoDia({ token, primeiroNome, nomePrograma, itens, inicia
   async function salvar() {
     setEnviando(true);
     setErro(null);
-    const r = await enviar(token, feitos, dor, comentario.trim() || null);
-    if (r === "ok") setSalvo(true);
-    else setErro("Link inválido ou expirado.");
-    setEnviando(false);
+    try {
+      const r = await enviar(token, feitos, dor, comentario.trim() || null);
+      if (r === "ok") setSalvo(true);
+      else setErro("Link inválido ou expirado.");
+    } catch {
+      setErro(MSG_SEM_REDE);
+    } finally {
+      setEnviando(false);
+    }
   }
 
   return (

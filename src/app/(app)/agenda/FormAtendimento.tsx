@@ -5,6 +5,7 @@ import { CampoSelect, CampoTexto } from "@/components/CampoForm";
 import { LOCAIS, TIPOS, rotuloLocal, rotuloTipo, type LocalAtendimento, type TipoAtendimento } from "@/lib/agenda";
 import { rotulos, type Segmento } from "@/lib/segmento";
 import type { ConflitoInfo, ResultadoAgendar } from "./acoes";
+import { MSG_SEM_REDE } from "@/lib/mensagens";
 
 type Inicial = {
   paciente_id?: string;
@@ -49,13 +50,18 @@ export function FormAtendimento({ segmento, pacientes, inicial, acao }: Props) {
     setEnviando(true);
     setErros({});
     setConflitos([]);
-    const resultado = await acao(dados);
-    // No sucesso a ação redireciona para a agenda; só chega aqui com erro ou aviso de conflito.
-    if (resultado && !resultado.ok) {
-      setErros(resultado.erros);
-      setConflitos("conflitos" in resultado ? resultado.conflitos : []);
+    try {
+      const resultado = await acao(dados);
+      // No sucesso a ação redireciona para a agenda; só chega aqui com erro ou aviso de conflito.
+      if (resultado && !resultado.ok) {
+        setErros(resultado.erros);
+        setConflitos("conflitos" in resultado ? resultado.conflitos : []);
+      }
+    } catch {
+      setErros({ _form: MSG_SEM_REDE });
+    } finally {
+      setEnviando(false);
     }
-    setEnviando(false);
   }
 
   function aoEnviar(e: FormEvent<HTMLFormElement>) {
