@@ -15,9 +15,9 @@ const VALIDADE_LINK_DIAS = 180;
 export type ExercicioDaBiblioteca = {
   id: string;
   nome: string;
-  regiao: string;
-  objetivo: string;
-  nivel: string;
+  regiao: string | null;
+  objetivo: string | null;
+  nivel: string | null;
   instrucoes: string | null;
   cuidados: string | null;
   youtube_id: string | null;

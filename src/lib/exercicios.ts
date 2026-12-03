@@ -19,8 +19,8 @@ const ROTULOS_NIVEL: Record<(typeof NIVEIS)[number], string> = {
 };
 export const DIAS_DA_SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"] as const;
 
-export const rotuloObjetivo = (o: string): string => ROTULOS_OBJETIVO[o as keyof typeof ROTULOS_OBJETIVO] ?? o;
-export const rotuloNivel = (n: string): string => ROTULOS_NIVEL[n as keyof typeof ROTULOS_NIVEL] ?? n;
+export const rotuloObjetivo = (o: string | null): string => (o ? (ROTULOS_OBJETIVO[o as keyof typeof ROTULOS_OBJETIVO] ?? o) : "");
+export const rotuloNivel = (n: string | null): string => (n ? (ROTULOS_NIVEL[n as keyof typeof ROTULOS_NIVEL] ?? n) : "");
 
 const ID_YOUTUBE = /^[A-Za-z0-9_-]{11}$/;
 
