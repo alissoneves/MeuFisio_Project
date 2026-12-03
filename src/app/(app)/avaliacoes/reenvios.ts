@@ -45,15 +45,24 @@ export async function programarReenvio(pacienteId: string, escalaId: string, int
     .eq("paciente_id", pacienteId)
     .eq("escala_id", escalaId)
     .maybeSingle();
-  const { error } = existente
-    ? await supabase
-        .from("reenvios_programados")
-        .update({ intervalo_dias: intervalo, proximo_em })
-        .eq("id", (existente as { id: string }).id)
-        .eq("org_id", org.id)
+  const atualizar = (id: string) =>
+    supabase.from("reenvios_programados").update({ intervalo_dias: intervalo, proximo_em }).eq("id", id).eq("org_id", org.id);
+  let { error } = existente
+    ? await atualizar((existente as { id: string }).id)
     : await supabase
         .from("reenvios_programados")
         .insert({ org_id: org.id, paciente_id: pacienteId, escala_id: escalaId, intervalo_dias: intervalo, proximo_em });
+  if (!existente && error?.code === "23505") {
+    // Outro salvamento criou o lembrete no meio do caminho: relê e atualiza em vez de dar erro.
+    const { data: criado } = await supabase
+      .from("reenvios_programados")
+      .select("id")
+      .eq("org_id", org.id)
+      .eq("paciente_id", pacienteId)
+      .eq("escala_id", escalaId)
+      .maybeSingle();
+    if (criado) ({ error } = await atualizar((criado as { id: string }).id));
+  }
   if (error) return erroForm();
   revalidatePath("/pacientes");
   revalidatePath("/");

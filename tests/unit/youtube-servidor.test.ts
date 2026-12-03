@@ -27,7 +27,7 @@ describe("buscarVideos", () => {
 
   it("consulta inválida: recusa sem gastar cota", async () => {
     const r = await buscarVideos("termos", "x".repeat(200));
-    expect(r).toMatchObject({ ok: false, motivo: "consulta_invalida" });
+    expect(r).toMatchObject({ ok: false, motivo: "consulta_invalida", mensagem: "Digite uma busca de até 100 caracteres." });
     expect(fetchFalso).not.toHaveBeenCalled();
   });
 

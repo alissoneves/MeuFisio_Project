@@ -70,7 +70,15 @@ export async function renomearCategoria(id: string, nome: string): Promise<Resul
   const lido = nomeCategoria.safeParse(nome);
   if (!lido.success) return { ok: false, erros: { nome: lido.error.issues[0].message } };
   const supabase = await criarClienteServidor();
-  const { error } = await supabase.from("categorias_exercicio").update({ nome: lido.data }).eq("id", id).eq("org_id", org.id);
+  // Termos que ainda são os padrão da categoria (gerados do nome) acompanham o novo nome; os personalizados ficam.
+  const { data: atual } = await supabase.from("categorias_exercicio").select("nome, termos").eq("id", id).eq("org_id", org.id).maybeSingle();
+  const a = atual as { nome: string; termos: string } | null;
+  const termosPadrao = a && a.termos === `exercícios fisioterapia ${a.nome}`;
+  const { error } = await supabase
+    .from("categorias_exercicio")
+    .update(termosPadrao ? { nome: lido.data, termos: `exercícios fisioterapia ${lido.data}` } : { nome: lido.data })
+    .eq("id", id)
+    .eq("org_id", org.id);
   if (error?.code === DUPLICADO) return { ok: false, erros: { nome: "Já existe uma categoria com esse nome." } };
   if (error) return erroForm();
   revalidar();
@@ -147,7 +155,7 @@ export async function adicionarDoYoutube(categoriaId: string, v: VideoEncontrado
     .from("exercicios")
     .insert({
       org_id: org.id,
-      nome: v.titulo.trim().slice(0, 80) || "Exercício",
+      nome: Array.from(v.titulo.trim()).slice(0, 80).join("") || "Exercício",
       youtube_id: youtubeId,
       categoria_id: categoriaId,
       canal: v.canal.slice(0, 100) || null,
@@ -173,9 +181,11 @@ export async function definirCategoriaDoExercicio(exercicioId: string, categoria
 export async function removerDaBiblioteca(exercicioId: string): Promise<ResultadoAcao> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
+  // Primeiro limpa as listas dos pacientes: se isso falhar, o exercício continua visível e o erro aparece.
+  const { error: erroLista } = await supabase.from("exercicios_paciente").delete().eq("exercicio_id", exercicioId).eq("org_id", org.id);
+  if (erroLista) return erroForm();
   const { error } = await supabase.from("exercicios").update({ ativo: false }).eq("id", exercicioId).eq("org_id", org.id);
   if (error) return erroForm();
-  await supabase.from("exercicios_paciente").delete().eq("exercicio_id", exercicioId).eq("org_id", org.id);
   revalidar();
   return { ok: true, id: exercicioId };
 }

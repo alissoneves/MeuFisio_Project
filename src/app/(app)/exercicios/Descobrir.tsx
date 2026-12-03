@@ -72,7 +72,7 @@ export function Descobrir({ categoriaId, nomeCategoria, buscar, adicionar, defin
       <form className="campos" onSubmit={aoBuscar}>
         <div className="campo">
           <label htmlFor="busca-youtube">Buscar em {nomeCategoria}</label>
-          <input id="busca-youtube" type="search" value={consulta} maxLength={150} placeholder="ex.: equilíbrio AVC" onChange={(e) => setConsulta(e.target.value)} />
+          <input id="busca-youtube" type="search" value={consulta} maxLength={100} placeholder="ex.: equilíbrio AVC" onChange={(e) => setConsulta(e.target.value)} />
         </div>
         <button type="submit" className="botao-forte" disabled={carregando}>
           {carregando ? "Buscando…" : "Buscar"}

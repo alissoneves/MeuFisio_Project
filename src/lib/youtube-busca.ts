@@ -16,7 +16,7 @@ export type VideoEncontrado = {
   miniatura: string;
 };
 
-const LIMITE_CONSULTA = 150;
+const LIMITE_LIVRE = 100;
 
 export function duracaoISOParaSegundos(iso: string): number | null {
   const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso);
@@ -40,8 +40,10 @@ export function decodificarEntidades(t: string): string {
 }
 
 export function montarConsulta(termosDaCategoria: string, consultaLivre: string): string | null {
-  const consulta = [termosDaCategoria.trim(), consultaLivre.trim()].filter(Boolean).join(" ");
-  return consulta && consulta.length <= LIMITE_CONSULTA ? consulta : null;
+  const livre = consultaLivre.trim();
+  if (livre.length > LIMITE_LIVRE) return null;
+  const consulta = [termosDaCategoria.trim(), livre].filter(Boolean).join(" ");
+  return consulta || null;
 }
 
 type Obj = Record<string, unknown>;

@@ -105,6 +105,18 @@ describe("lerPreenchimento", () => {
     expect(r).toMatchObject({ ok: false, erros: { _form: "A ficha foi alterada. Volte e preencha de novo." } });
   });
 
+  it("tipo errado (booleano, objeto, lista) em nota, número ou texto é erro, não campo vazio", () => {
+    expect(lerPreenchimento(campos, { c2: true })).toMatchObject({ ok: false, erros: { c2: expect.any(String) } });
+    expect(lerPreenchimento(campos, { c1: { a: 1 } })).toMatchObject({ ok: false, erros: { c1: expect.any(String) } });
+    expect(lerPreenchimento(campos, { c3: ["x"] })).toMatchObject({ ok: false, erros: { c3: expect.any(String) } });
+    expect(lerPreenchimento(campos, { c4: 5 })).toMatchObject({ ok: false, erros: { c4: expect.any(String) } });
+  });
+
+  it("número com mais de 12 dígitos inteiros é recusado no servidor", () => {
+    expect(lerPreenchimento(campos, { c1: "9".repeat(13) })).toMatchObject({ ok: false, erros: { c1: expect.any(String) } });
+    expect(lerPreenchimento(campos, { c1: "9".repeat(12) })).toMatchObject({ ok: true });
+  });
+
   it("sim_nao aceita 'nao' como falso", () => {
     const r = lerPreenchimento(campos, { c4: "nao" });
     expect(r.ok && r.copia.find((c) => c.rotulo === "Edema")?.valor).toBe(false);

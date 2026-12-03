@@ -38,8 +38,9 @@ export async function atualizarModelo(id: string, entrada: unknown): Promise<Res
   const lido = lerModelo(entrada);
   if (!lido.ok) return { ok: false, erros: lido.erros };
   const supabase = await criarClienteServidor();
-  const { error } = await supabase.from("modelos_ficha").update(lido.dados).eq("id", id).eq("org_id", org.id);
+  const { data, error } = await supabase.from("modelos_ficha").update(lido.dados).eq("id", id).eq("org_id", org.id).select("id");
   if (error) return erroForm();
+  if (!data || (data as unknown[]).length === 0) return erroForm("Ficha não encontrada.");
   revalidatePath("/mais/fichas");
   return { ok: true, id };
 }
@@ -47,8 +48,9 @@ export async function atualizarModelo(id: string, entrada: unknown): Promise<Res
 export async function arquivarModelo(id: string, ativo: boolean): Promise<ResultadoAcao> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  const { error } = await supabase.from("modelos_ficha").update({ ativo }).eq("id", id).eq("org_id", org.id);
+  const { data, error } = await supabase.from("modelos_ficha").update({ ativo }).eq("id", id).eq("org_id", org.id).select("id");
   if (error) return erroForm();
+  if (!data || (data as unknown[]).length === 0) return erroForm("Ficha não encontrada.");
   revalidatePath("/mais/fichas");
   return { ok: true, id };
 }

@@ -60,15 +60,16 @@ export async function buscarPorToken(token: string): Promise<DadosConfirmacao | 
 
   const { data: a } = await admin
     .from("atendimentos")
-    .select("id, org_id, status, inicio, duracao_min, profissional_id, pacientes(nome), organizacoes(nome, segmento)")
+    .select("id, org_id, status, inicio, duracao_min, profissional_id, pacientes(nome, ativo), organizacoes(nome, segmento)")
     .eq("id", link.alvo_id)
     .eq("org_id", link.org_id)
     .maybeSingle();
   if (!a || (a.status !== "agendado" && a.status !== "confirmado")) return null;
 
-  const paciente = a.pacientes as unknown as { nome: string } | null;
+  const paciente = a.pacientes as unknown as { nome: string; ativo: boolean } | null;
   const org = a.organizacoes as unknown as { nome: string; segmento: string } | null;
-  if (!paciente || !org || !ehSegmento(org.segmento)) return null;
+  // Paciente arquivado (ex.: pedido de LGPD): o link antigo não mostra nem altera mais nada.
+  if (!paciente || !paciente.ativo || !org || !ehSegmento(org.segmento)) return null;
 
   const { data: perfil } = a.profissional_id
     ? await admin.from("perfis").select("nome_exibicao").eq("id", a.profissional_id).maybeSingle()

@@ -173,6 +173,14 @@ describe("adicionarDoYoutube", () => {
     expect((linha.nome as string).length).toBe(80);
   });
 
+  it("título longo com emoji na posição do corte não gera caractere solto", async () => {
+    estado.fila["exercicios.select"] = [{ data: [] }];
+    estado.fila["exercicios.insert"] = [{ data: { id: EX } }];
+    await adicionarDoYoutube(CAT, { ...VIDEO, titulo: `${"A".repeat(79)}😀resto` });
+    const linha = ops("exercicios", "insert")[0].args[0] as { nome: string };
+    expect(linha.nome).toBe(`${"A".repeat(79)}😀`);
+  });
+
   it("vídeo ativo sem categoria: só define a categoria, sem duplicar", async () => {
     estado.fila["exercicios.select"] = [{ data: [{ id: EX, ativo: true, categoria_id: null }] }];
     const r = await adicionarDoYoutube(CAT, VIDEO);
@@ -196,7 +204,28 @@ describe("adicionarDoYoutube", () => {
   });
 });
 
+describe("renomearCategoria e termos de busca", () => {
+  it("categoria com os termos padrão ganha termos novos junto com o nome", async () => {
+    estado.fila["categorias_exercicio.select"] = [{ data: { nome: "Neuro", termos: "exercícios fisioterapia Neuro" } }];
+    await renomearCategoria(CAT, "Cardio");
+    expect(ops("categorias_exercicio", "update")[0].args[0]).toEqual({ nome: "Cardio", termos: "exercícios fisioterapia Cardio" });
+  });
+
+  it("termos personalizados (ou das categorias iniciais) não são sobrescritos", async () => {
+    estado.fila["categorias_exercicio.select"] = [{ data: { nome: "Neuro", termos: "exercícios fisioterapia neurológica" } }];
+    await renomearCategoria(CAT, "Neurologia");
+    expect(ops("categorias_exercicio", "update")[0].args[0]).toEqual({ nome: "Neurologia" });
+  });
+});
+
 describe("removerDaBiblioteca", () => {
+  it("se não conseguir limpar as listas dos pacientes, não esconde o exercício", async () => {
+    estado.fila["exercicios_paciente.delete"] = [{ error: { code: "XX000" } }];
+    const r = await removerDaBiblioteca(EX);
+    expect(r.ok).toBe(false);
+    expect(ops("exercicios", "update")).toHaveLength(0);
+  });
+
   it("esconde o exercício e apaga as pendências, sem tocar nos programas", async () => {
     const r = await removerDaBiblioteca(EX);
     expect(r.ok).toBe(true);

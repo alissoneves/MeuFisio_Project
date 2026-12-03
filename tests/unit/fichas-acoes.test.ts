@@ -69,7 +69,14 @@ describe("modelos", () => {
     expect(estado.ops).toHaveLength(0);
   });
 
+  it("atualizar ou arquivar um modelo que não existe (ou é de outra organização) não devolve sucesso", async () => {
+    estado.fila["modelos_ficha.update"] = [{ data: [] }, { data: [] }];
+    expect(await atualizarModelo(MODELO, entrada)).toEqual({ ok: false, erros: { _form: "Ficha não encontrada." } });
+    expect(await arquivarModelo(MODELO, false)).toEqual({ ok: false, erros: { _form: "Ficha não encontrada." } });
+  });
+
   it("atualizarModelo mexe só em modelos_ficha, nunca nas fichas já preenchidas", async () => {
+    estado.fila["modelos_ficha.update"] = [{ data: [{ id: MODELO }] }];
     const r = await atualizarModelo(MODELO, entrada);
     expect(r.ok).toBe(true);
     expect(ops("modelos_ficha", "update")[0].filtros).toEqual(expect.arrayContaining([["eq", "id", MODELO], ["eq", "org_id", "org1"]]));
@@ -77,6 +84,7 @@ describe("modelos", () => {
   });
 
   it("arquivarModelo troca o ativo; listarModelos esconde os arquivados por padrão", async () => {
+    estado.fila["modelos_ficha.update"] = [{ data: [{ id: MODELO }] }];
     await arquivarModelo(MODELO, false);
     expect(ops("modelos_ficha", "update")[0].args[0]).toEqual({ ativo: false });
     estado.fila["modelos_ficha.select"] = [{ data: [modeloNoBanco] }, { data: [modeloNoBanco] }];

@@ -22,7 +22,7 @@ export async function buscarVideos(termosDaCategoria: string, consultaLivre: str
   const chave = process.env.YOUTUBE_API_KEY;
   if (!chave) return falha("sem_chave", "A busca no YouTube ainda não foi configurada (falta a chave da API).");
   const consulta = montarConsulta(termosDaCategoria, consultaLivre);
-  if (!consulta) return falha("consulta_invalida", "Digite uma busca de até 150 caracteres.");
+  if (!consulta) return falha("consulta_invalida", "Digite uma busca de até 100 caracteres.");
   try {
     const busca = await pedir(
       "search",

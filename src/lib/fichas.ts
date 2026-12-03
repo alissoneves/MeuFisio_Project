@@ -78,6 +78,10 @@ export function lerModelo(entrada: unknown): { ok: true; dados: { nome: string; 
 
 function lerValor(campo: CampoModelo, bruto: unknown): { ok: true; valor: CampoPreenchido["valor"] } | { ok: false; erro: string } {
   if (campo.tipo === "sim_nao" && typeof bruto === "boolean") return { ok: true, valor: bruto };
+  // Só texto ou número chega de um formulário honesto; qualquer outro tipo é erro, não "campo vazio".
+  if (bruto !== undefined && bruto !== null && typeof bruto !== "string" && !(typeof bruto === "number" && campo.tipo !== "sim_nao" && campo.tipo !== "texto")) {
+    return { ok: false, erro: "Valor inválido para este campo." };
+  }
   const t = typeof bruto === "number" ? String(bruto) : texto(bruto);
   if (t === "") return { ok: true, valor: null };
   switch (campo.tipo) {
@@ -88,7 +92,7 @@ function lerValor(campo: CampoModelo, bruto: unknown): { ok: true; valor: CampoP
       return { ok: true, valor: Number(t) };
     }
     case "numero": {
-      if (!/^-?\d+([.,]\d{1,3})?$/.test(t)) return { ok: false, erro: "Use um número, com até 3 casas decimais." };
+      if (!/^-?\d{1,12}([.,]\d{1,3})?$/.test(t)) return { ok: false, erro: "Use um número, com até 3 casas decimais." };
       return { ok: true, valor: Number(t.replace(",", ".")) };
     }
     case "sim_nao": {

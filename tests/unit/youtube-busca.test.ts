@@ -45,8 +45,10 @@ describe("montarConsulta", () => {
   it("junta categoria e consulta livre, aparadas", () => {
     expect(montarConsulta(" a ", " equilíbrio ")).toBe("a equilíbrio");
   });
-  it("acima de 150 caracteres é recusada", () => {
+  it("a busca livre passa de 100 caracteres: recusada; no limite, aceita mesmo com termos longos de categoria", () => {
+    expect(montarConsulta("a", "x".repeat(101))).toBeNull();
     expect(montarConsulta("a", "x".repeat(200))).toBeNull();
+    expect(montarConsulta("t".repeat(120), "x".repeat(100))).toBe(`${"t".repeat(120)} ${"x".repeat(100)}`);
   });
   it("termos vazios e consulta vazia são recusados", () => {
     expect(montarConsulta("  ", "  ")).toBeNull();

@@ -99,6 +99,14 @@ describe("programarReenvio", () => {
     expect(ops("reenvios_programados", "insert")).toHaveLength(0);
   });
 
+  it("dois salvamentos ao mesmo tempo: se o insert bate no único (23505), atualiza em vez de dar erro", async () => {
+    estado.fila["pacientes.select"] = [{ data: { id: PAC, ativo: true } }];
+    estado.fila["reenvios_programados.select"] = [{ data: null }, { data: { id: "r1" } }];
+    estado.fila["reenvios_programados.insert"] = [{ error: { code: "23505" } }];
+    expect((await programarReenvio(PAC, "end_dor", 14)).ok).toBe(true);
+    expect(ops("reenvios_programados", "update")[0].args[0]).toEqual({ intervalo_dias: 14, proximo_em: "2026-12-17" });
+  });
+
   it("erro do banco vira mensagem genérica", async () => {
     estado.fila["pacientes.select"] = [{ data: { id: PAC, ativo: true } }];
     estado.fila["reenvios_programados.select"] = [{ data: null }];
