@@ -9,6 +9,7 @@ const TABELAS: { chave: string; tabela: string; selecao: string }[] = [
   { chave: "avaliacoes", tabela: "avaliacoes", selecao: "*" },
   { chave: "questionarios_enviados", tabela: "questionarios_enviados", selecao: "*" },
   { chave: "anexos", tabela: "anexos", selecao: "*" },
+  { chave: "exercicios_paciente", tabela: "exercicios_paciente", selecao: "*, exercicios(nome, youtube_id)" },
   { chave: "programas", tabela: "programas", selecao: "*, programa_itens(*, exercicios(nome)), registros_execucao(*)" },
   { chave: "turma_alunos", tabela: "turma_alunos", selecao: "*" },
   { chave: "pacotes", tabela: "pacotes", selecao: "*" },

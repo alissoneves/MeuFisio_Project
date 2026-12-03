@@ -58,6 +58,10 @@ export default function PrivacidadePage() {
             MeuFisio só registra que você tocou no botão.
           </li>
           <li>
+            <strong>Busca de vídeos de exercícios:</strong> a aba &ldquo;Descobrir&rdquo; consulta o YouTube (Google) pelo nosso servidor.
+            Vai ao Google só o termo que você digita e o da categoria escolhida, nunca dados de pacientes.
+          </li>
+          <li>
             <strong>Vídeos de exercícios (YouTube):</strong> quando o exercício tem vídeo, a página do paciente carrega o player do
             YouTube, em modo sem cookies de rastreamento.
           </li>

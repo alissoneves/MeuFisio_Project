@@ -95,7 +95,7 @@ test.describe("exercícios", () => {
     await page.goto(`${urlFicha}/programa/novo`);
     await expect(page.getByText(/A biblioteca está vazia/)).toBeVisible();
     await page.goto("/exercicios");
-    await expect(page.getByText(/Nenhum exercício cadastrado ainda/)).toBeVisible();
+    await expect(page.getByText(/Nada aqui ainda/)).toBeVisible();
     await page.goto("/exercicios/novo");
     await page.waitForLoadState("networkidle");
     await page.getByLabel("Nome do exercício").fill("Ponte");
@@ -107,7 +107,7 @@ test.describe("exercícios", () => {
     await page.getByRole("button", { name: "Salvar exercício" }).click();
     await page.waitForURL((u) => u.pathname === "/exercicios");
     await expect(page.getByText("Ponte")).toBeVisible();
-    await expect(page.getByText(/com vídeo/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "Ver vídeo" })).toBeVisible();
 
     // 3. Programa para todos os dias da semana (hoje é dia de treino).
     await page.goto(`${urlFicha}/programa/novo`);

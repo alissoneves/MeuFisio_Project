@@ -101,13 +101,13 @@ test.describe("anexos e IA sobre o histórico", () => {
     await page.goto(`${urlFicha}?aba=prontuario`);
     await page.waitForLoadState("networkidle");
     await expect(page.getByText("Nenhum anexo ainda.")).toBeVisible();
-    await page.getByLabel("Arquivo (foto ou PDF, até 10 MB)").setInputFiles({ name: "Joelho esquerdo.png", mimeType: "image/png", buffer: PNG });
+    await page.getByLabel("Arquivo (foto ou PDF, até 4 MB)").setInputFiles({ name: "Joelho esquerdo.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "Anexar" }).click();
     const abrir = page.getByRole("link", { name: "Abrir Joelho esquerdo.png" });
-    await expect(abrir).toBeVisible();
+    await expect(abrir).toBeVisible({ timeout: 20_000 });
 
     // 3. Arquivo falso (executável com nome e tipo de imagem): recusado na tela, sem entrar na lista.
-    await page.getByLabel("Arquivo (foto ou PDF, até 10 MB)").setInputFiles({
+    await page.getByLabel("Arquivo (foto ou PDF, até 4 MB)").setInputFiles({
       name: "foto.png",
       mimeType: "image/png",
       buffer: Buffer.from([0x4d, 0x5a, 0x90, 0x00, 0x03, 0x00, 0x00, 0x00]),

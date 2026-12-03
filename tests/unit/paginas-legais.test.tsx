@@ -29,6 +29,13 @@ describe("política de privacidade", () => {
     expect(screen.getByText(/queixa principal, o diagnóstico clínico e a última evolução assinada/)).toBeInTheDocument();
   });
 
+  it("avisa que a busca de vídeos envia só o termo digitado ao Google, nunca dados de paciente", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/Busca de vídeos de exercícios/, { selector: "strong" })).toBeInTheDocument();
+    expect(screen.getByText(/só o termo que você digita e o da categoria/)).toBeInTheDocument();
+    expect(screen.getByText(/nunca dados de pacientes/)).toBeInTheDocument();
+  });
+
   it("cita os anexos, diz que eles não vão à IA e que a IA também resume e sugere plano", () => {
     render(<PrivacidadePage />);
     expect(screen.getByText(/fotos, exames e PDFs anexados/)).toBeInTheDocument();
