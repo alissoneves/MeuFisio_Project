@@ -29,6 +29,24 @@ describe("política de privacidade", () => {
     expect(screen.getByText(/queixa principal, o diagnóstico clínico e a última evolução assinada/)).toBeInTheDocument();
   });
 
+  it("diz que o endereço vai ao Google Maps ao abrir a rota, e que a hospedagem passa pela Vercel", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/Rota no mapa/, { selector: "strong" })).toBeInTheDocument();
+    expect(screen.getByText(/endereço do paciente é enviado ao Google Maps/)).toBeInTheDocument();
+    expect(screen.getByText(/Hospedagem do aplicativo \(Vercel\)/, { selector: "strong" })).toBeInTheDocument();
+  });
+
+  it("lista o que a IA recebe do histórico, inclusive os resultados de avaliações", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/resultados das avaliações mais recentes \(escala, pontuação e data\)/)).toBeInTheDocument();
+  });
+
+  it("cita CPF, convênio e o contato de emergência (dado de terceiro)", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/CPF, convênio/)).toBeInTheDocument();
+    expect(screen.getByText(/contato de emergência/)).toBeInTheDocument();
+  });
+
   it("avisa que a busca de vídeos envia só o termo digitado ao Google, nunca dados de paciente", () => {
     render(<PrivacidadePage />);
     expect(screen.getByText(/Busca de vídeos de exercícios/, { selector: "strong" })).toBeInTheDocument();

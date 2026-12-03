@@ -25,7 +25,7 @@ export default function PrivacidadePage() {
           <li>Da sua conta: nome, e-mail e a data em que você aceitou estes termos.</li>
           <li>Do consultório: nome, CREFITO, telefone e cidade.</li>
           <li>
-            Dos pacientes: identificação, contato e endereço, queixa e diagnóstico, atendimentos, evoluções e adendos, avaliações e
+            Dos pacientes: identificação, CPF, convênio, contato e endereço, nome e telefone do contato de emergência (dado de outra pessoa, informado pelo paciente), queixa e diagnóstico, atendimentos, evoluções e adendos, avaliações e
             questionários, programas de exercícios e registros de execução, pacotes e lançamentos financeiros, e fotos, exames e PDFs anexados à ficha
             (guardados em área privada, acessíveis só por link temporário).
           </li>
@@ -43,15 +43,23 @@ export default function PrivacidadePage() {
             consultório.
           </li>
           <li>
+            <strong>Hospedagem do aplicativo (Vercel):</strong> as páginas e a lógica do app rodam na Vercel, por onde passam as
+            requisições do app, inclusive as que levam dados de pacientes.
+          </li>
+          <li>
             <strong>Ditado por voz:</strong> usa o reconhecimento de voz do seu navegador (por exemplo, Chrome ou Edge). O áudio é
             enviado ao fornecedor do navegador para virar texto, e o MeuFisio não recebe nem guarda o áudio.
           </li>
           <li>
             <strong>Organizar com IA (opcional):</strong> se você usar, o texto do ditado, a queixa principal, o diagnóstico clínico e a última evolução assinada
             do paciente são enviados à Anthropic (Claude) para virar uma evolução. O mesmo vale ao pedir para resumir o histórico ou sugerir objetivos e plano:
-            nesses casos seguem a queixa, o diagnóstico e as evoluções assinadas mais recentes. Os anexos nunca são enviados à IA. O pedido não leva nome, CPF, telefone nem endereço
+            nesses casos seguem a queixa, o diagnóstico, as evoluções assinadas mais recentes e os resultados das avaliações mais recentes (escala, pontuação e data). Os anexos nunca são enviados à IA. O pedido não leva nome, CPF, telefone nem endereço
             do cadastro do paciente, mas esses textos foram escritos por você e podem conter nomes: evite escrevê-los. Não guardamos
             o que foi enviado além da evolução que você revisar e salvar. A decisão clínica é sempre sua.
+          </li>
+          <li>
+            <strong>Rota no mapa:</strong> o botão de rota abre o Google Maps. O endereço do paciente é enviado ao Google Maps quando
+            você toca nele.
           </li>
           <li>
             <strong>WhatsApp:</strong> os botões abrem o seu WhatsApp com a mensagem pronta. A mensagem passa pelo WhatsApp (Meta), e o
