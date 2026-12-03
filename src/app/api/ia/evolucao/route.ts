@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { hojeSP, mesDe, paraInstante } from "@/lib/agenda";
+import { anotarTokens, reservarUso } from "@/lib/ia/cota";
 import { chamarClaude } from "@/lib/ia/cliente";
-import { MAX_TRANSCRICAO, lerSaidaIA, limiteAtingido, montarPrompt } from "@/lib/ia/evolucao";
+import { MAX_TRANSCRICAO, lerSaidaIA, montarPrompt } from "@/lib/ia/evolucao";
 import { organizacaoAtual } from "@/lib/organizacao";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
@@ -40,13 +41,7 @@ export async function POST(req: Request) {
 
   const { data: config } = await supabase.from("config_app").select("valor").eq("chave", "ia_limite_mensal").maybeSingle();
   const limite = typeof config?.valor === "number" ? config.valor : LIMITE_PADRAO;
-  const desdeMes = paraInstante(mesDe(hojeSP(new Date())).primeiro, "00:00").toISOString();
-  const { count } = await supabase
-    .from("uso_ia")
-    .select("id", { count: "exact", head: true })
-    .eq("org_id", org.id)
-    .gte("criado_em", desdeMes);
-  if (limiteAtingido(count ?? 0, limite)) return erro("Limite mensal de IA atingido.", 429);
+  const desdeMes = paraInstante(mesDe(hojeSP(new Date())).primeiro, "00:00");
 
   const { paciente_id, pacientes } = atendimento as unknown as {
     paciente_id: string;
@@ -70,17 +65,21 @@ export async function POST(req: Request) {
       : null,
   });
 
+  // A vaga é reservada antes da chamada (conta mesmo que a chamada ou a saída falhem: o pedido pode ter custado).
+  const reserva = await reservarUso(supabase, org.id, "evolucao", limite, desdeMes);
+  if (!reserva.ok) {
+    return reserva.motivo === "limite"
+      ? erro("Limite mensal de IA atingido.", 429)
+      : erro("Não foi possível consultar a IA agora. Seu ditado foi mantido.", 503);
+  }
+
   let resposta: Awaited<ReturnType<typeof chamarClaude>>;
   try {
     resposta = await chamarClaude(prompt);
   } catch {
     return erro("Não foi possível consultar a IA agora. Seu ditado foi mantido.", 502);
   }
-
-  // A chamada foi feita e custou, mesmo que a saída não sirva: conta na cota.
-  await supabase
-    .from("uso_ia")
-    .insert({ org_id: org.id, tipo: "evolucao", tokens_entrada: resposta.tokensEntrada, tokens_saida: resposta.tokensSaida });
+  await anotarTokens(supabase, reserva.id, resposta.tokensEntrada, resposta.tokensSaida);
 
   const saida = lerSaidaIA(resposta.texto);
   if (!saida.ok) return erro("A IA não devolveu um texto utilizável. Seu ditado foi mantido.", 502);

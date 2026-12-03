@@ -8,12 +8,18 @@ const estado = vi.hoisted(() => ({
   fila: {} as Record<string, Resp[]>,
   ops: [] as Op[],
   claude: vi.fn(),
+  rpcs: [] as { nome: string; args: Record<string, unknown> }[],
+  rpcFila: {} as Record<string, { data?: unknown; error?: unknown }[]>,
 }));
 
 vi.mock("@/lib/organizacao", () => ({ organizacaoAtual: async () => estado.org }));
 vi.mock("@/lib/ia/cliente", () => ({ chamarClaude: estado.claude }));
 vi.mock("@/lib/supabase/servidor", () => ({
   criarClienteServidor: async () => ({
+    rpc: async (nome: string, args: Record<string, unknown>) => {
+      estado.rpcs.push({ nome, args });
+      return estado.rpcFila[nome]?.shift() ?? { data: nome === "reservar_uso_ia" ? "uso1" : null, error: null };
+    },
     from: (tabela: string) => {
       const filtros: unknown[][] = [];
       const op: Op = { tabela, op: "select", args: [], filtros };
@@ -54,6 +60,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
 
 import { POST } from "@/app/api/ia/evolucao/route";
 
+const rpcs = (n: string) => estado.rpcs.filter((r) => r.nome === n);
 const ATENDIMENTO = "20000000-0000-4000-8000-0000000000a1";
 const SUGESTAO = { subjetivo: "Dor 5/10.", objetivo: "", avaliacao: "Melhora.", plano: "Manter.", dor: 5, condutas: ["TENS"] };
 
@@ -72,7 +79,6 @@ function cenarioFeliz() {
     { data: { id: ATENDIMENTO, paciente_id: "p1", pacientes: { queixa_principal: "Lombalgia", diagnostico_clinico: "Hérnia L4-L5" } } },
   ];
   estado.fila.config_app = [{ data: { valor: 100 } }];
-  estado.fila.uso_ia = [{ count: 3 }, {}];
   estado.fila.evolucoes = [{ data: [{ subjetivo: "Dor 8/10", objetivo: "", avaliacao: "", plano: "Cinesio" }] }];
   estado.claude.mockResolvedValue({ texto: JSON.stringify(SUGESTAO), tokensEntrada: 900, tokensSaida: 300 });
 }
@@ -80,6 +86,8 @@ function cenarioFeliz() {
 beforeEach(() => {
   estado.org = { id: "org1" };
   estado.fila = {};
+  estado.rpcs.length = 0;
+  estado.rpcFila = {};
   estado.ops.length = 0;
   estado.claude.mockReset();
   process.env.ANTHROPIC_API_KEY = "chave-de-teste";
@@ -116,7 +124,7 @@ describe("POST /api/ia/evolucao", () => {
 
   it("429 quando o uso do mês alcança o limite, sem chamar o Claude", async () => {
     cenarioFeliz();
-    estado.fila.uso_ia = [{ count: 100 }];
+    estado.rpcFila.reservar_uso_ia = [{ data: null }];
     const r = await pedir({ transcricao: "x", atendimentoId: ATENDIMENTO });
     expect(r.status).toBe(429);
     expect(await r.json()).toEqual({ erro: "Limite mensal de IA atingido." });
@@ -126,13 +134,10 @@ describe("POST /api/ia/evolucao", () => {
   it("sem limite configurado vale 100 e a contagem é do mês corrente da organização", async () => {
     cenarioFeliz();
     estado.fila.config_app = [{ data: null }];
-    estado.fila.uso_ia = [{ count: 99 }, {}];
     expect((await pedir({ transcricao: "x", atendimentoId: ATENDIMENTO })).status).toBe(200);
-    const contagem = estado.ops.find((o) => o.tabela === "uso_ia")!;
-    expect(contagem.filtros).toContainEqual(["eq", "org_id", "org1"]);
-    const desde = contagem.filtros.find((f) => f[0] === "gte" && f[1] === "criado_em");
-    expect(desde).toBeTruthy();
-    expect(String(desde![2])).toMatch(/-01T03:00:00\.000Z$/);
+    const reserva = rpcs("reservar_uso_ia")[0].args;
+    expect(reserva).toMatchObject({ p_org: "org1", p_tipo: "evolucao", p_limite: 100 });
+    expect(String(reserva.p_desde)).toMatch(/-01T03:00:00\.000Z$/);
   });
 
   it("200 devolve a sugestão e registra o uso", async () => {
@@ -140,8 +145,7 @@ describe("POST /api/ia/evolucao", () => {
     const r = await pedir({ transcricao: "paciente refere dor 5", atendimentoId: ATENDIMENTO });
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({ sugestao: SUGESTAO });
-    const uso = estado.ops.find((o) => o.tabela === "uso_ia" && o.op === "insert")!;
-    expect(uso.args[0]).toEqual({ org_id: "org1", tipo: "evolucao", tokens_entrada: 900, tokens_saida: 300 });
+    expect(rpcs("anotar_tokens_ia")[0].args).toEqual({ p_id: "uso1", p_entrada: 900, p_saida: 300 });
   });
 
   it("o prompt leva a transcrição, a queixa e a última evolução do banco, e nunca o nome do paciente", async () => {
@@ -166,12 +170,36 @@ describe("POST /api/ia/evolucao", () => {
     expect(e.filtros).toContainEqual(["order", "assinada_em", { ascending: false }]);
   });
 
-  it("502 quando a chamada ao Claude falha, sem registrar uso", async () => {
+  it("503 quando a reserva da cota falha: não chama o Claude (falha fechada)", async () => {
+    cenarioFeliz();
+    estado.rpcFila.reservar_uso_ia = [{ data: null, error: { code: "XX000" } }];
+    const r = await pedir({ transcricao: "x", atendimentoId: ATENDIMENTO });
+    expect(r.status).toBe(503);
+    expect(estado.claude).not.toHaveBeenCalled();
+  });
+
+  it("a reserva acontece antes de chamar o Claude (pedidos paralelos não furam o limite)", async () => {
+    cenarioFeliz();
+    const ordem: string[] = [];
+    estado.claude.mockImplementation(async () => {
+      ordem.push("claude");
+      return { texto: JSON.stringify(SUGESTAO), tokensEntrada: 1, tokensSaida: 1 };
+    });
+    const original = estado.rpcs.push.bind(estado.rpcs);
+    estado.rpcs.push = (...itens) => {
+      ordem.push(itens[0].nome);
+      return original(...itens);
+    };
+    await pedir({ transcricao: "x", atendimentoId: ATENDIMENTO });
+    expect(ordem.slice(0, 2)).toEqual(["reservar_uso_ia", "claude"]);
+  });
+
+  it("502 quando a chamada ao Claude falha, sem anotar tokens", async () => {
     cenarioFeliz();
     estado.claude.mockRejectedValue(new Error("rede"));
     const r = await pedir({ transcricao: "x", atendimentoId: ATENDIMENTO });
     expect(r.status).toBe(502);
-    expect(estado.ops.some((o) => o.tabela === "uso_ia" && o.op === "insert")).toBe(false);
+    expect(rpcs("anotar_tokens_ia")).toHaveLength(0);
   });
 
   it("502 quando a saída não é utilizável, mantendo a mensagem de que o ditado foi preservado", async () => {
@@ -181,6 +209,6 @@ describe("POST /api/ia/evolucao", () => {
     expect(r.status).toBe(502);
     expect(await r.json()).toEqual({ erro: "A IA não devolveu um texto utilizável. Seu ditado foi mantido." });
     // a chamada foi feita e custou: o uso conta mesmo assim
-    expect(estado.ops.some((o) => o.tabela === "uso_ia" && o.op === "insert")).toBe(true);
+    expect(rpcs("anotar_tokens_ia")).toHaveLength(1);
   });
 });

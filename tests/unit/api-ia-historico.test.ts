@@ -8,6 +8,8 @@ const estado = vi.hoisted(() => ({
   fila: {} as Record<string, Resp[]>,
   ops: [] as Op[],
   claude: vi.fn(),
+  rpcs: [] as { nome: string; args: Record<string, unknown> }[],
+  rpcFila: {} as Record<string, { data?: unknown; error?: unknown }[]>,
 }));
 
 vi.mock("@/lib/organizacao", () => ({ organizacaoAtual: async () => estado.org }));
@@ -20,6 +22,10 @@ vi.mock("@/lib/escalas-servidor", () => ({
 }));
 vi.mock("@/lib/supabase/servidor", () => ({
   criarClienteServidor: async () => ({
+    rpc: async (nome: string, args: Record<string, unknown>) => {
+      estado.rpcs.push({ nome, args });
+      return estado.rpcFila[nome]?.shift() ?? { data: nome === "reservar_uso_ia" ? "uso1" : null, error: null };
+    },
     from: (tabela: string) => {
       const filtros: unknown[][] = [];
       const op: Op = { tabela, op: "select", args: [], filtros };
@@ -60,6 +66,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
 
 import { POST } from "@/app/api/ia/historico/route";
 
+const rpcs = (n: string) => estado.rpcs.filter((r) => r.nome === n);
 const PACIENTE = "10000000-0000-4000-8000-0000000000a1";
 const pedir = (corpo: unknown) =>
   POST(
@@ -74,7 +81,6 @@ const ops = (t: string, o: string) => estado.ops.filter((x) => x.tabela === t &&
 function cenarioFeliz() {
   estado.fila.pacientes = [{ data: { id: PACIENTE, queixa_principal: "Lombalgia", diagnostico_clinico: "Hérnia L4-L5" } }];
   estado.fila.config_app = [{ data: { valor: 100 } }];
-  estado.fila.uso_ia = [{ count: 3 }, {}];
   estado.fila.evolucoes = [
     { data: [{ subjetivo: "Dor 8/10", objetivo: "", avaliacao: "Melhora", plano: "Cinesio", dor: 8, assinada_em: "2026-11-20T15:00:00Z" }] },
   ];
@@ -85,6 +91,8 @@ function cenarioFeliz() {
 beforeEach(() => {
   estado.org = { id: "org1" };
   estado.fila = {};
+  estado.rpcs.length = 0;
+  estado.rpcFila = {};
   estado.ops.length = 0;
   estado.claude.mockReset();
   process.env.ANTHROPIC_API_KEY = "chave-de-teste";
@@ -115,15 +123,33 @@ describe("POST /api/ia/historico", () => {
     process.env.ANTHROPIC_API_KEY = "x";
     estado.fila.pacientes = [{ data: { id: PACIENTE, queixa_principal: null, diagnostico_clinico: null } }];
     estado.fila.config_app = [{ data: { valor: 2 } }];
-    estado.fila.uso_ia = [{ count: 2 }];
+    estado.fila.evolucoes = [{ data: [{ subjetivo: "x", objetivo: "", avaliacao: "", plano: "", dor: null, assinada_em: "2026-11-20T15:00:00Z" }] }];
+    estado.fila.avaliacoes = [{ data: [] }];
+    estado.rpcFila.reservar_uso_ia = [{ data: null }];
     expect((await pedir({ pacienteId: PACIENTE, tipo: "resumo" })).status).toBe(429);
+    expect(rpcs("reservar_uso_ia")[0].args).toMatchObject({ p_org: "org1", p_tipo: "resumo", p_limite: 2 });
     expect(estado.claude).not.toHaveBeenCalled();
+  });
+
+  it("503 quando a reserva da cota falha: não chama o Claude", async () => {
+    cenarioFeliz();
+    estado.rpcFila.reservar_uso_ia = [{ data: null, error: { code: "XX000" } }];
+    expect((await pedir({ pacienteId: PACIENTE, tipo: "resumo" })).status).toBe(503);
+    expect(estado.claude).not.toHaveBeenCalled();
+  });
+
+  it("paciente sem nada registrado (422) não gasta a cota", async () => {
+    estado.fila.pacientes = [{ data: { id: PACIENTE, queixa_principal: null, diagnostico_clinico: null } }];
+    estado.fila.config_app = [{ data: { valor: 100 } }];
+    estado.fila.evolucoes = [{ data: [] }];
+    estado.fila.avaliacoes = [{ data: [] }];
+    expect((await pedir({ pacienteId: PACIENTE, tipo: "plano" })).status).toBe(422);
+    expect(rpcs("reservar_uso_ia")).toHaveLength(0);
   });
 
   it("422 quando o paciente ainda não tem nada registrado", async () => {
     estado.fila.pacientes = [{ data: { id: PACIENTE, queixa_principal: null, diagnostico_clinico: null } }];
     estado.fila.config_app = [{ data: { valor: 100 } }];
-    estado.fila.uso_ia = [{ count: 0 }];
     estado.fila.evolucoes = [{ data: [] }];
     estado.fila.avaliacoes = [{ data: [] }];
     expect((await pedir({ pacienteId: PACIENTE, tipo: "plano" })).status).toBe(422);
@@ -139,7 +165,8 @@ describe("POST /api/ia/historico", () => {
     expect(enviado.usuario).toContain("Lombalgia | Hérnia L4-L5");
     expect(enviado.usuario).toContain("Dor 8/10");
     expect(enviado.usuario).toContain("Escala de dor: 7/10");
-    expect(ops("uso_ia", "insert")[0].args[0]).toMatchObject({ org_id: "org1", tipo: "plano", tokens_entrada: 800, tokens_saida: 200 });
+    expect(rpcs("reservar_uso_ia")[0].args).toMatchObject({ p_org: "org1", p_tipo: "plano" });
+    expect(rpcs("anotar_tokens_ia")[0].args).toEqual({ p_id: "uso1", p_entrada: 800, p_saida: 200 });
     const evo = ops("evolucoes", "select")[0].filtros;
     expect(evo).toContainEqual(["eq", "org_id", "org1"]);
     expect(evo).toContainEqual(["eq", "paciente_id", PACIENTE]);
@@ -158,10 +185,10 @@ describe("POST /api/ia/historico", () => {
     cenarioFeliz();
     estado.claude.mockRejectedValue(new Error("x"));
     expect((await pedir({ pacienteId: PACIENTE, tipo: "resumo" })).status).toBe(502);
-    expect(ops("uso_ia", "insert")).toHaveLength(0);
+    expect(rpcs("anotar_tokens_ia")).toHaveLength(0);
     cenarioFeliz();
     estado.claude.mockResolvedValue({ texto: "   ", tokensEntrada: 10, tokensSaida: 0 });
     expect((await pedir({ pacienteId: PACIENTE, tipo: "resumo" })).status).toBe(502);
-    expect(ops("uso_ia", "insert")).toHaveLength(1);
+    expect(rpcs("anotar_tokens_ia")).toHaveLength(1);
   });
 });
