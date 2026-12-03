@@ -89,6 +89,13 @@ describe("categoriasDaOrganizacao", () => {
     expect(lote.every((c) => c.org_id === "org1")).toBe(true);
   });
 
+  it("duas primeiras cargas ao mesmo tempo: se o insert perde a corrida (23505), lê de novo", async () => {
+    estado.fila["categorias_exercicio.select"] = [{ data: [] }, { data: [{ id: CAT, nome: "Neuro", termos: "t" }] }];
+    estado.fila["categorias_exercicio.insert"] = [{ error: { code: "23505" } }];
+    estado.fila["exercicios.select"] = [{ data: [] }];
+    expect(await categoriasDaOrganizacao()).toEqual([{ id: CAT, nome: "Neuro", termos: "t", total: 0 }]);
+  });
+
   it("já existindo categorias, não insere e conta os exercícios ativos de cada uma", async () => {
     estado.fila["categorias_exercicio.select"] = [{ data: [{ id: CAT, nome: "Neuro", termos: "t" }] }];
     estado.fila["exercicios.select"] = [{ data: [{ categoria_id: CAT }, { categoria_id: CAT }, { categoria_id: null }] }];
@@ -119,11 +126,20 @@ describe("categorias: criar, renomear, excluir", () => {
     expect(ops("categorias_exercicio", "delete")).toHaveLength(0);
   });
 
+  it("se a checagem de exercícios falhar, não exclui (falha fechada)", async () => {
+    estado.fila["exercicios.select"] = [{ error: { code: "XX000" } }];
+    const r = await excluirCategoria(CAT);
+    expect(r.ok).toBe(false);
+    expect(ops("categorias_exercicio", "delete")).toHaveLength(0);
+    expect(ops("exercicios", "update")).toHaveLength(0);
+  });
+
   it("excluir categoria vazia solta os exercícios inativos e apaga", async () => {
     estado.fila["exercicios.select"] = [{ data: [] }];
     const r = await excluirCategoria(CAT);
     expect(r.ok).toBe(true);
     expect(ops("exercicios", "update")[0].args[0]).toEqual({ categoria_id: null });
+    expect(ops("exercicios", "update")[0].filtros).toContainEqual(["eq", "ativo", false]);
     expect(ops("categorias_exercicio", "delete")).toHaveLength(1);
   });
 });

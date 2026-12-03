@@ -31,6 +31,7 @@ export async function criarExercicio(form: FormData): Promise<ResultadoAcao> {
   if (!lido.success) return { ok: false, erros: errosPorCampo(lido.error) };
   const supabase = await criarClienteServidor();
   const { error } = await supabase.from("exercicios").insert({ org_id: org.id, ...lido.data });
+  if (error?.code === "23505") return { ok: false, erros: { video: "Este vídeo já está na biblioteca." } };
   if (error) return { ok: false, erros: { _form: ERRO_GERAL } };
   redirect("/exercicios");
 }

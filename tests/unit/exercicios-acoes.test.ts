@@ -86,6 +86,11 @@ describe("criarExercicio", () => {
     await expect(criarExercicio(form(base))).rejects.toThrow("REDIRECT:/exercicios");
     expect(ops("exercicios", "insert")[0].args[0]).toMatchObject({ org_id: "org1", nome: "Ponte", youtube_id: "dQw4w9WgXcQ" });
   });
+  it("vídeo que já está na biblioteca (23505) explica o motivo em vez de erro genérico", async () => {
+    estado.fila.exercicios = [{ error: { code: "23505" } }];
+    const r = await criarExercicio(form(base));
+    expect(r).toEqual({ ok: false, erros: { video: "Este vídeo já está na biblioteca." } });
+  });
   it("devolve os erros por campo e não grava", async () => {
     const r = await criarExercicio(form({ ...base, nome: "" }));
     expect(!r.ok && Object.keys(r.erros)).toEqual(["nome"]);

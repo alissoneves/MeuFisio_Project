@@ -33,11 +33,17 @@ export async function categoriasDaOrganizacao(): Promise<Categoria[]> {
   const { data } = await supabase.from("categorias_exercicio").select("id, nome, termos").eq("org_id", org.id).order("nome");
   let categorias = (data ?? []) as { id: string; nome: string; termos: string }[];
   if (categorias.length === 0) {
-    const { data: criadas } = await supabase
+    const { data: criadas, error } = await supabase
       .from("categorias_exercicio")
       .insert(CATEGORIAS_INICIAIS.map((c) => ({ org_id: org.id, ...c })))
       .select("id, nome, termos");
-    categorias = (criadas ?? []) as typeof categorias;
+    if (error?.code === DUPLICADO) {
+      // Outra carga criou as iniciais ao mesmo tempo: só ler de novo.
+      const { data: lidas } = await supabase.from("categorias_exercicio").select("id, nome, termos").eq("org_id", org.id).order("nome");
+      categorias = (lidas ?? []) as typeof categorias;
+    } else {
+      categorias = (criadas ?? []) as typeof categorias;
+    }
   }
   const { data: usados } = await supabase.from("exercicios").select("categoria_id").eq("org_id", org.id).eq("ativo", true);
   const contagem = new Map<string, number>();
@@ -74,18 +80,19 @@ export async function renomearCategoria(id: string, nome: string): Promise<Resul
 export async function excluirCategoria(id: string): Promise<ResultadoAcao> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  const { data: ativos } = await supabase
+  const { data: ativos, error: erroLeitura } = await supabase
     .from("exercicios")
     .select("id")
     .eq("org_id", org.id)
     .eq("categoria_id", id)
     .eq("ativo", true)
     .limit(1);
+  if (erroLeitura) return erroForm("Não foi possível excluir a categoria.");
   if (((ativos ?? []) as unknown[]).length > 0) {
     return erroForm("Esta categoria ainda tem exercícios. Mova ou remova antes de excluir.");
   }
   // Exercícios já escondidos não devem travar a exclusão.
-  await supabase.from("exercicios").update({ categoria_id: null }).eq("org_id", org.id).eq("categoria_id", id);
+  await supabase.from("exercicios").update({ categoria_id: null }).eq("org_id", org.id).eq("categoria_id", id).eq("ativo", false);
   const { error } = await supabase.from("categorias_exercicio").delete().eq("id", id).eq("org_id", org.id);
   if (error) return erroForm("Não foi possível excluir a categoria.");
   revalidar();

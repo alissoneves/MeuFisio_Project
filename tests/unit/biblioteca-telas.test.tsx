@@ -24,6 +24,14 @@ describe("Descobrir", () => {
     definir.mockReset().mockResolvedValue({ ok: true, id: "e1" });
   });
 
+  it("ao escolher a categoria já busca, sem precisar tocar em Buscar", async () => {
+    const buscar = vi.fn().mockResolvedValue({ ok: true, videos: [V1], naBiblioteca: {} });
+    render(<Descobrir categoriaId="c1" nomeCategoria="Neuro" buscar={buscar} adicionar={adicionar} definirCategoria={definir} />);
+    expect(await screen.findByText("Treino de equilíbrio")).toBeInTheDocument();
+    expect(buscar).toHaveBeenCalledTimes(1);
+    expect(buscar).toHaveBeenCalledWith("c1", "");
+  });
+
   it("mostra '+ Biblioteca', 'Na biblioteca' e 'Definir categoria' conforme o vídeo", async () => {
     const buscar = vi.fn().mockResolvedValue({
       ok: true,
@@ -31,7 +39,7 @@ describe("Descobrir", () => {
       naBiblioteca: { lmnopqrstuv: { id: "e2", categoriaId: "c1" }, zzzzzzzzzzz: { id: "e3", categoriaId: null } },
     });
     render(<Descobrir categoriaId="c1" nomeCategoria="Neuro" buscar={buscar} adicionar={adicionar} definirCategoria={definir} />);
-    await userEvent.click(screen.getByRole("button", { name: "Buscar" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Buscar" }));
     const novo = (await screen.findByText("Treino de equilíbrio")).closest("li")!;
     expect(within(novo).getByRole("button", { name: "+ Biblioteca" })).toBeInTheDocument();
     expect(within(novo).getByText("Canal A · 6:12")).toBeInTheDocument();
@@ -44,7 +52,7 @@ describe("Descobrir", () => {
     const buscar = vi.fn().mockResolvedValue({ ok: true, videos: [V1], naBiblioteca: {} });
     render(<Descobrir categoriaId="c1" nomeCategoria="Neuro" buscar={buscar} adicionar={adicionar} definirCategoria={definir} />);
     await userEvent.type(screen.getByLabelText("Buscar em Neuro"), "equilíbrio AVC");
-    await userEvent.click(screen.getByRole("button", { name: "Buscar" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Buscar" }));
     await userEvent.click(await screen.findByRole("button", { name: "+ Biblioteca" }));
     expect(buscar).toHaveBeenCalledWith("c1", "equilíbrio AVC");
     expect(adicionar).toHaveBeenCalledWith("c1", V1);
@@ -54,14 +62,14 @@ describe("Descobrir", () => {
   it("erro de cota aparece em alerta com o texto do aviso", async () => {
     const buscar = vi.fn().mockResolvedValue({ ok: false, motivo: "cota", mensagem: "Limite diário do YouTube atingido. Volta amanhã.", naBiblioteca: {} });
     render(<Descobrir categoriaId="c1" nomeCategoria="Neuro" buscar={buscar} adicionar={adicionar} definirCategoria={definir} />);
-    await userEvent.click(screen.getByRole("button", { name: "Buscar" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Buscar" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Limite diário do YouTube atingido. Volta amanhã.");
   });
 
   it("sem resultados avisa em vez de ficar em branco", async () => {
     const buscar = vi.fn().mockResolvedValue({ ok: true, videos: [], naBiblioteca: {} });
     render(<Descobrir categoriaId="c1" nomeCategoria="Neuro" buscar={buscar} adicionar={adicionar} definirCategoria={definir} />);
-    await userEvent.click(screen.getByRole("button", { name: "Buscar" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Buscar" }));
     expect(await screen.findByText("Nenhum vídeo encontrado. Tente outras palavras.")).toBeInTheDocument();
   });
 });

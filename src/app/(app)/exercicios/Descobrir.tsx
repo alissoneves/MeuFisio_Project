@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { ResultadoAcao } from "@/lib/pacientes";
 import { formatarDuracao, type VideoEncontrado } from "@/lib/youtube-busca";
 import type { ResultadoBusca } from "@/lib/youtube-servidor";
@@ -22,12 +22,16 @@ export function Descobrir({ categoriaId, nomeCategoria, buscar, adicionar, defin
   const [videos, setVideos] = useState<VideoEncontrado[] | null>(null);
   const [guardados, setGuardados] = useState<NaBiblioteca>({});
 
-  async function aoBuscar(e: FormEvent) {
+  function aoBuscar(e: FormEvent) {
     e.preventDefault();
+    void executarBusca(consulta);
+  }
+
+  async function executarBusca(texto: string) {
     setCarregando(true);
     setErro(null);
     try {
-      const r = await buscar(categoriaId, consulta);
+      const r = await buscar(categoriaId, texto);
       if (r.ok) {
         setVideos(r.videos);
         setGuardados(r.naBiblioteca);
@@ -42,6 +46,12 @@ export function Descobrir({ categoriaId, nomeCategoria, buscar, adicionar, defin
       setCarregando(false);
     }
   }
+
+  // Escolher a categoria já busca (o cache de 24 h do servidor torna a repetição de graça).
+  useEffect(() => {
+    void executarBusca("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categoriaId]);
 
   async function guardar(v: VideoEncontrado) {
     setErro(null);
@@ -59,7 +69,7 @@ export function Descobrir({ categoriaId, nomeCategoria, buscar, adicionar, defin
 
   return (
     <section className="campos" aria-label="Descobrir no YouTube">
-      <form className="campos" onSubmit={(e) => void aoBuscar(e)}>
+      <form className="campos" onSubmit={aoBuscar}>
         <div className="campo">
           <label htmlFor="busca-youtube">Buscar em {nomeCategoria}</label>
           <input id="busca-youtube" type="search" value={consulta} maxLength={150} placeholder="ex.: equilíbrio AVC" onChange={(e) => setConsulta(e.target.value)} />
