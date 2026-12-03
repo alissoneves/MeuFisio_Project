@@ -98,6 +98,13 @@ Regras: conduta só com artigo do PubMed listado em `artigos.yaml`; escalas com 
 3. Domínio: adicione `meufisio.com.br` em Settings → Domains e configure o DNS indicado.
 4. O build (`npm run build`) valida e compila o conteúdo; um erro no YAML impede o deploy.
 
+### Busca de vídeos no YouTube (biblioteca de exercícios)
+
+1. No [Google Cloud Console](https://console.cloud.google.com/), crie um projeto e ative a **YouTube Data API v3** (APIs e serviços → Biblioteca).
+2. Em Credenciais, crie uma **chave de API** e restrinja-a à YouTube Data API v3.
+3. Coloque a chave em `YOUTUBE_API_KEY` (`.env.local` e variáveis da Vercel). Ela só é lida no servidor.
+4. A cota gratuita (10.000 unidades por dia) dá cerca de 100 buscas por dia; as buscas ficam em cache por 24 h. Sem a chave, a aba Descobrir avisa e o resto do app funciona.
+
 ### Antes de abrir ao público
 
 - Revisão dos **Termos de uso** e da **Política de privacidade** por advogado de LGPD.
