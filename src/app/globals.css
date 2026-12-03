@@ -1384,7 +1384,9 @@ button.botao-primario {
   color: var(--fg);
   border-radius: 10px;
   padding: 6px 12px;
-  min-height: 36px;
+  min-height: 44px; /* alvo de toque confortável no celular */
+  display: inline-flex;
+  align-items: center;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;

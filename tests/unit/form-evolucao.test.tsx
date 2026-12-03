@@ -189,8 +189,23 @@ describe("FormEvolucao — rascunho", () => {
     expect((salvar.mock.calls[0][1] as FormData).get("origem")).toBe("manual");
   });
 
+  it("Assinar pede confirmação (a assinatura não se desfaz) e, se cancelar, não assina", async () => {
+    const usuario = userEvent.setup();
+    const confirmar = vi.spyOn(window, "confirm");
+    const { assinar } = montar();
+    confirmar.mockReturnValueOnce(false);
+    await usuario.click(screen.getByRole("button", { name: "Assinar" }));
+    expect(confirmar).toHaveBeenCalledWith(expect.stringContaining("adendo"));
+    expect(assinar).not.toHaveBeenCalled();
+    confirmar.mockReturnValueOnce(true);
+    await usuario.click(screen.getByRole("button", { name: "Assinar" }));
+    await waitFor(() => expect(assinar).toHaveBeenCalledTimes(1));
+    confirmar.mockRestore();
+  });
+
   it("Assinar mostra o erro do campo e, no sucesso, atualiza a página", async () => {
     const usuario = userEvent.setup();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
     const { assinar } = montar({
       assinar: vi
         .fn()
@@ -203,6 +218,7 @@ describe("FormEvolucao — rascunho", () => {
     await usuario.type(screen.getByLabelText("Plano"), "Manter");
     await usuario.click(screen.getByRole("button", { name: "Assinar" }));
     await waitFor(() => expect(refresh).toHaveBeenCalled());
+    vi.mocked(window.confirm).mockRestore();
   });
 });
 

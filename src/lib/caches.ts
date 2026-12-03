@@ -27,10 +27,8 @@ export function ehApiPrivada(url: URL, sameOrigin: boolean): boolean {
 }
 
 /**
- * Telas que abrem offline (I7): início e criar/abrir caso. São páginas fixas
- * (dados na query, lidos no navegador — ver `rotas.ts`). O app pede ao SW para
- * guardá-las depois do login (`AquecerTelas`); offline, a navegação recebe a
- * cópia guardada, qualquer que seja a query.
+ * LEGADO DA v1 (sem uso no app atual): telas que abriam offline. Hoje o SW não guarda páginas (há dados de
+ * saúde); `ehTelaOffline` e companhia ficam só porque seus testes e o `rotas.ts` da v1 ainda existem.
  */
 export const TELAS_OFFLINE: readonly string[] = [
   "/",
@@ -84,8 +82,8 @@ export async function limparCachesPrivados(): Promise<void> {
 
 /**
  * Deploy novo: o SW novo descarta as telas guardadas pela versão anterior (o
- * HTML aponta para chunks que o precache novo já removeu). `AquecerTelas`
- * guarda as telas novas quando o SW novo assume (controllerchange).
+ * HTML aponta para chunks que o precache novo já removeu). Hoje só apaga esse cache antigo nos aparelhos
+ * que ainda o tinham.
  */
 export async function descartarTelasDeOutraVersao(api: Pick<CacheStorage, "delete">): Promise<void> {
   await api.delete(CACHE_TELAS);

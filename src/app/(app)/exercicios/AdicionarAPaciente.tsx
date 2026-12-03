@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ResultadoAcao } from "@/lib/pacientes";
 
 type Props = {
@@ -16,9 +16,14 @@ export function AdicionarAPaciente({ exercicioId, buscarPacientes, adicionar }: 
   const [erro, setErro] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
 
+  // Só vale a resposta da última busca: uma resposta lenta de antes não pode sobrescrever a mais nova.
+  const ultimaBusca = useRef(0);
+
   async function procurar(q: string) {
     setAviso(null);
-    setPacientes(q.trim() ? await buscarPacientes(q).catch(() => []) : []);
+    const minha = ++ultimaBusca.current;
+    const lista = q.trim() ? await buscarPacientes(q).catch(() => []) : [];
+    if (minha === ultimaBusca.current) setPacientes(lista);
   }
 
   async function escolher(p: { id: string; nome: string }) {

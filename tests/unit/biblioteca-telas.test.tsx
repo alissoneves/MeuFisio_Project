@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AdicionarAPaciente } from "@/app/(app)/exercicios/AdicionarAPaciente";
@@ -85,6 +85,23 @@ describe("AdicionarAPaciente", () => {
     expect(buscarPacientes).toHaveBeenLastCalledWith("lou");
     expect(adicionar).toHaveBeenCalledWith("p1", "e1", "com apoio");
     expect(await screen.findByRole("status")).toHaveTextContent("Adicionado a Dona Lourdes.");
+  });
+
+  it("resposta atrasada de uma busca antiga não sobrescreve a mais nova", async () => {
+    let liberarLento: (v: { id: string; nome: string }[]) => void = () => {};
+    const buscarPacientes = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise((r) => (liberarLento = r)))
+      .mockResolvedValueOnce([{ id: "p2", nome: "Lourdes Pereira" }]);
+    render(<AdicionarAPaciente exercicioId="e1" buscarPacientes={buscarPacientes} adicionar={vi.fn()} />);
+    const campo = screen.getByLabelText("Buscar paciente");
+    fireEvent.change(campo, { target: { value: "l" } });
+    fireEvent.change(campo, { target: { value: "lou" } });
+    expect(await screen.findByRole("button", { name: "Lourdes Pereira" })).toBeInTheDocument();
+    liberarLento([{ id: "p1", nome: "Lauro Antigo" }]);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByRole("button", { name: "Lauro Antigo" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Lourdes Pereira" })).toBeInTheDocument();
   });
 
   it("mostra o erro devolvido (ex.: já está na lista)", async () => {

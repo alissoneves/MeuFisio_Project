@@ -141,6 +141,7 @@ test.describe("prontuário: evolução com IA, assinatura e adendo", () => {
     await page.getByRole("button", { name: "Salvar rascunho" }).click();
     await expect(page.getByRole("status")).toHaveText("Rascunho salvo.");
     await page.waitForLoadState("networkidle");
+    page.once("dialog", (d) => void d.accept());
     await page.getByRole("button", { name: "Assinar" }).click();
     await expect(page.getByText(/Assinada em/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Assinar" })).toHaveCount(0);

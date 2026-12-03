@@ -57,7 +57,7 @@ function linkValido(status = "agendado") {
       inicio: daqui(86_400_000),
       duracao_min: 50,
       profissional_id: "u1",
-      pacientes: { nome: "Lourdes Maria Pereira" },
+      pacientes: { nome: "Lourdes Maria Pereira", ativo: true },
       organizacoes: { nome: "Fisio Teste", segmento: "domiciliar" },
     },
     perfis: { nome_exibicao: "Ana Nogueira" },

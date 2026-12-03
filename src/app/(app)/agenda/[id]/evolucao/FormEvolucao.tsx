@@ -257,7 +257,16 @@ export function FormEvolucao({ atendimentoId, evolucao, salvar, assinar, adendo,
         <button type="button" className="botao-secundario" disabled={ocupado} onClick={() => void enviar(salvar, false)}>
           Salvar rascunho
         </button>
-        <button type="button" className="botao-forte" disabled={ocupado} onClick={() => void enviar(assinar, true)}>
+        <button
+          type="button"
+          className="botao-forte"
+          disabled={ocupado}
+          onClick={() => {
+            // A assinatura não se desfaz: um toque sem querer não pode assinar.
+            if (!window.confirm("Assinar a evolução? Depois de assinada, ela não pode ser alterada: só dá para corrigir por adendo.")) return;
+            void enviar(assinar, true);
+          }}
+        >
           Assinar
         </button>
       </div>
