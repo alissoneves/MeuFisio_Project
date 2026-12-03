@@ -49,14 +49,24 @@ async function conflitosNoPeriodo(
   // Um atendimento longo (até 8 h) que começou antes ainda pode atravessar a primeira janela.
   const de = new Date(Math.min(...inicios) - 480 * 60_000);
   const ate = new Date(Math.max(...inicios) + 480 * 60_000);
-  const { data } = await supabase
-    .from("atendimentos")
-    .select("id, inicio, duracao_min, status, pacientes(nome)")
-    .eq("org_id", orgId)
-    .eq("profissional_id", profissionalId)
-    .gte("inicio", de.toISOString())
-    .lt("inicio", ate.toISOString());
-  const existentes = ((data ?? []) as Record<string, unknown>[])
+  // O PostgREST devolve no máximo 1000 linhas por consulta: pagina para não perder conflitos em séries longas.
+  const todos: Record<string, unknown>[] = [];
+  for (let pagina = 0; pagina < 50; pagina++) {
+    const { data } = await supabase
+      .from("atendimentos")
+      .select("id, inicio, duracao_min, status, pacientes(nome)")
+      .eq("org_id", orgId)
+      .eq("profissional_id", profissionalId)
+      .gte("inicio", de.toISOString())
+      .lt("inicio", ate.toISOString())
+      .order("inicio")
+      .order("id")
+      .range(pagina * 1000, (pagina + 1) * 1000 - 1);
+    const lote = (data ?? []) as Record<string, unknown>[];
+    todos.push(...lote);
+    if (lote.length < 1000) break;
+  }
+  const existentes = todos
     .filter((e) => e.id !== ignorarId)
     .map((e) => ({
       id: e.id as string,

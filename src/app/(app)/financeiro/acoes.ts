@@ -173,7 +173,7 @@ export async function lancamentosDoPeriodo(de: string, ate: string): Promise<Lan
   // O PostgREST devolve no máximo 1000 linhas por consulta: pagina até esgotar (ordem estável por vencimento e id).
   const linhas: LinhaLancamento[] = [];
   for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("lancamentos")
       .select(`${COLUNAS}, categorias(nome), pacientes(nome)`)
       .eq("org_id", org.id)
@@ -181,6 +181,8 @@ export async function lancamentosDoPeriodo(de: string, ate: string): Promise<Lan
       .order("vencimento")
       .order("id")
       .range(pagina * TAMANHO_PAGINA, (pagina + 1) * TAMANHO_PAGINA - 1);
+    // Totais, caixa e CSV não podem sair incompletos sem aviso: erro de leitura derruba a tela.
+    if (error) throw new Error("Falha ao ler os lançamentos.");
     const lote = (data ?? []) as unknown as LinhaLancamento[];
     linhas.push(...lote);
     if (lote.length < TAMANHO_PAGINA) break;
@@ -215,15 +217,24 @@ export type DevedorPaciente = {
 export async function aReceberPorPaciente(): Promise<DevedorPaciente[]> {
   const org = await exigirOrganizacao();
   const supabase = await criarClienteServidor();
-  const { data } = await supabase
-    .from("lancamentos")
-    .select(`${COLUNAS}, paciente_id, pacientes(id, nome, telefone)`)
-    .eq("org_id", org.id)
-    .eq("tipo", "receita")
-    .is("pago_em", null)
-    .is("cancelado_em", null)
-    .not("paciente_id", "is", null)
-    .order("vencimento");
+  const dados: unknown[] = [];
+  for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
+    const { data: lote, error } = await supabase
+      .from("lancamentos")
+      .select(`${COLUNAS}, paciente_id, pacientes(id, nome, telefone)`)
+      .eq("org_id", org.id)
+      .eq("tipo", "receita")
+      .is("pago_em", null)
+      .is("cancelado_em", null)
+      .not("paciente_id", "is", null)
+      .order("vencimento")
+      .order("id")
+      .range(pagina * TAMANHO_PAGINA, (pagina + 1) * TAMANHO_PAGINA - 1);
+    if (error) throw new Error("Falha ao ler os lançamentos.");
+    dados.push(...(lote ?? []));
+    if ((lote ?? []).length < TAMANHO_PAGINA) break;
+  }
+  const data = dados;
   const hoje = hojeSP(new Date());
   const grupos = new Map<string, DevedorPaciente>();
   type Linha = LinhaLancamento & { paciente_id: string; pacientes: { id: string; nome: string; telefone: string | null } };

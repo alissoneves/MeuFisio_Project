@@ -296,6 +296,25 @@ describe("consultas", () => {
     expect(consultas[0].filtros).toContainEqual(["order", "id"]);
   });
 
+  it("lancamentosDoPeriodo falha em vez de devolver totais incompletos quando a leitura dá erro", async () => {
+    estado.fila.lancamentos = [{ error: { code: "XX000" } }];
+    await expect(lancamentosDoPeriodo("2026-12-01", "2026-12-31")).rejects.toThrow("Falha ao ler os lançamentos.");
+  });
+
+  it("aReceberPorPaciente pagina de 1000 em 1000 e falha se a leitura der erro", async () => {
+    const linha = (id: string) => ({
+      id, tipo: "receita", descricao: "x", valor: "1", vencimento: "2000-01-01", pago_em: null, forma: null, cancelado_em: null,
+      paciente_id: "p1", pacientes: { id: "p1", nome: "Nome", telefone: null },
+    });
+    estado.fila.lancamentos = [{ data: Array.from({ length: 1000 }, (_, i) => linha(`a${i}`)) }, { data: [linha("z1")] }];
+    const [p1] = await aReceberPorPaciente();
+    expect(p1.total).toBe(1001);
+    const consultas = ops("lancamentos", "select");
+    expect(consultas[1].filtros).toContainEqual(["range", 1000, 1999]);
+    estado.fila.lancamentos = [{ error: { code: "XX000" } }];
+    await expect(aReceberPorPaciente()).rejects.toThrow("Falha ao ler os lançamentos.");
+  });
+
   it("aReceberPorPaciente separa o vencido (até hoje) do que ainda vai vencer", async () => {
     const linha = (id: string, valor: string, vencimento: string) => ({
       id, tipo: "receita", descricao: "Pacote", valor, vencimento, pago_em: null, forma: null, cancelado_em: null,

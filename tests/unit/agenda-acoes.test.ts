@@ -7,6 +7,7 @@ const estado = vi.hoisted(() => ({
   paciente: null as Linha | null,
   atendimentoUnico: null as Linha | null,
   atendimentosLista: [] as Linha[],
+  paginasAtendimentos: [] as Linha[][],
   mensagens: [] as Linha[],
   inseridos: [] as Linha[],
   atualizacoes: [] as { valores: Linha; filtros: [string, unknown][] }[],
@@ -48,6 +49,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
         not: registrar("not"),
         order: registrar("order"),
         limit: registrar("limit"),
+        range: registrar("range"),
         insert: (linhas: Linha | Linha[]) => {
           if (tabela === "atendimentos" || tabela === "mensagens_enviadas") {
             estado.inseridos.push(...(Array.isArray(linhas) ? linhas : [linhas]).map((l) => ({ tabela, ...l })));
@@ -63,7 +65,7 @@ vi.mock("@/lib/supabase/servidor", () => ({
           error: null,
         }),
         then: (ok: (v: unknown) => unknown) =>
-          ok({ data: tabela === "atendimentos" ? estado.atendimentosLista : tabela === "mensagens_enviadas" ? estado.mensagens : [], error: null }),
+          ok({ data: tabela === "atendimentos" ? (estado.paginasAtendimentos.length ? estado.paginasAtendimentos.shift() : estado.atendimentosLista) : tabela === "mensagens_enviadas" ? estado.mensagens : [], error: null }),
       };
       return cadeia;
     },
@@ -98,6 +100,7 @@ beforeEach(() => {
   estado.paciente = { id: PACIENTE, nome: "Lourdes Pereira", logradouro: null };
   estado.atendimentoUnico = null;
   estado.atendimentosLista = [];
+  estado.paginasAtendimentos = [];
   estado.mensagens = [];
   estado.inseridos.length = 0;
   estado.atualizacoes.length = 0;
@@ -147,6 +150,18 @@ describe("criarAtendimento", () => {
     expect(r.ok).toBe(false);
     expect("conflitos" in r && r.conflitos).toEqual([{ id: "x", hora: "09:00", nome: "Jorge Alves" }]);
     expect(linhas()).toHaveLength(0);
+  });
+
+  it("acima de 1000 atendimentos no período, o conflito da 2ª página também é achado", async () => {
+    const outros = Array.from({ length: 1000 }, (_, i) => ({ id: `o${i}`, inicio: "2026-11-20T12:00:00Z", duracao_min: 50, status: "agendado", pacientes: { nome: "Outro" } }));
+    estado.paginasAtendimentos = [
+      outros,
+      [{ id: "x", inicio: "2026-11-30T12:00:00Z", duracao_min: 50, status: "agendado", pacientes: { nome: "Jorge Alves" } }],
+    ];
+    const r = await criarAtendimento(formulario({ ...basico, hora: "09:30" }));
+    expect("conflitos" in r && r.conflitos).toEqual([{ id: "x", hora: "09:00", nome: "Jorge Alves" }]);
+    const faixas = estado.consultas.filter((c) => c[0] === "range").map((c) => [c[1], c[2]]);
+    expect(faixas).toEqual([[0, 999], [1000, 1999]]);
   });
 
   it("com ignorar_conflito grava mesmo assim", async () => {
