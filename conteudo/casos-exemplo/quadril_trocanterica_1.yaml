@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { faixa_etaria: de_41_60, local_dor: lateral, piora: deitar_lado }
+testes: { palpacao_trocanter: positivo }
+espera: { primeira: dor_trocanterica, nivel: alta }

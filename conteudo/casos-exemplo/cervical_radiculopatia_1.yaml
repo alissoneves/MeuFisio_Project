@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: gradual, faixa_etaria: de_40_60, irradiacao: abaixo_cotovelo, alivio_mao_cabeca: sim, piora: olhar_cima_lado }
+testes: { spurling: positivo }
+espera: { primeira: radiculopatia_cervical, nivel: alta }

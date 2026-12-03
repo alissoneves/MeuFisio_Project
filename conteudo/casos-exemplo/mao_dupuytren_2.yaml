@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { local_queixa: dedos_nao_esticam, inicio: gradual }
+testes: {}
+espera: { primeira: contratura_dupuytren, nivel: alta }

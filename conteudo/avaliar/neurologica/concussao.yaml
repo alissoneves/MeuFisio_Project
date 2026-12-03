@@ -1,0 +1,19 @@
+id: concussao
+area: neurologica
+nome: "Concussão (TCE leve)"
+sinonimos: ["concussão", "TCE leve", "traumatismo craniano leve", "pancada na cabeça"]
+seguranca:
+  - "Piora da dor de cabeça, vômitos repetidos, convulsão, sonolência ou confusão crescente: urgência"
+  - "Fraqueza, formigamento ou dor cervical intensa após o trauma: descarte lesão cervical antes"
+  - "Retorno ao esporte só após liberação, em etapas"
+etapas:
+  - { id: sintomas, titulo: "Sintomas", tipo: checklist, itens: ["Dor de cabeça", "Tontura", "Náusea", "Sensibilidade à luz ou ao barulho", "Dificuldade de concentração", "Alterações do sono"] }
+  - { id: rastreio_cervical_vestibular, titulo: "Rastreio cervical e vestibular", tipo: checklist, itens: ["Dor cervical e amplitude do pescoço", "Tontura com movimentos da cabeça ou dos olhos", "Equilíbrio em pé com olhos fechados"] }
+  - { id: dor_cabeca, titulo: "Intensidade da dor de cabeça", tipo: escala, escala: end_dor }
+  - { id: esforco, titulo: "Tolerância ao esforço", tipo: escala, escala: borg_rpe }
+objetivos:
+  - { fase: "Primeiros dias", texto: "Repouso relativo e retorno gradual às atividades leves" }
+  - { fase: "Sintomas persistentes", texto: "Reabilitação cervical e vestibular e exercício aeróbico progressivo" }
+  - { fase: "Retorno", texto: "Volta à escola, ao trabalho e ao esporte em etapas" }
+conduta:
+  - { id: reabilitacao_cervicovestibular, descricao: "Reabilitação cervical e vestibular individualizada é recomendada para adolescentes e adultos com tontura, dor cervical ou dor de cabeça por mais de 10 dias.", pmids: ["37316188"] }

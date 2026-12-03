@@ -1,0 +1,19 @@
+id: torcicolo_congenito
+area: pediatrica
+nome: "Torcicolo muscular congênito"
+sinonimos: ["torcicolo congênito", "torcicolo do bebê", "torcicolo muscular"]
+seguranca:
+  - "Torcicolo com início tardio, vômitos, alteração dos olhos ou atraso do desenvolvimento: descarte causas não musculares com o pediatra"
+  - "Nódulo no esternocleidomastoideo que cresce ou não melhora: avise o pediatra"
+etapas:
+  - { id: historia, titulo: "História", tipo: checklist, itens: ["Idade em que a assimetria foi percebida", "Posição preferida da cabeça", "Parto difícil ou posição no útero"] }
+  - { id: rotacao_cervical, titulo: "Rotação cervical passiva", tipo: medida, medida: { rotulo: "Diferença de rotação passiva entre os lados", unidade: "graus" } }
+  - { id: inclinacao_cervical, titulo: "Inclinação lateral passiva", tipo: medida, medida: { rotulo: "Diferença de inclinação lateral entre os lados", unidade: "graus" } }
+  - { id: associados, titulo: "Achados associados", tipo: checklist, itens: ["Nódulo no esternocleidomastoideo", "Assimetria do crânio (plagiocefalia)", "Assimetria do quadril"] }
+  - { id: desenvolvimento_motor, titulo: "Desenvolvimento motor", tipo: escala, escala: aims }
+objetivos:
+  - { fase: "Curto prazo", texto: "Ganhar a amplitude passiva do pescoço e orientar a família sobre posicionamento" }
+  - { fase: "Longo prazo", texto: "Movimento simétrico da cabeça e desenvolvimento motor normal" }
+conduta:
+  - { id: encaminhar_cedo_torcicolo, descricao: "Bebês com torcicolo congênito devem ser encaminhados à fisioterapia assim que a assimetria for identificada.", pmids: ["30277962"] }
+  - { id: amplitude_passiva_torcicolo, descricao: "O alongamento para ganhar a amplitude passiva do pescoço é a intervenção com a evidência mais forte.", pmids: ["36637442"] }

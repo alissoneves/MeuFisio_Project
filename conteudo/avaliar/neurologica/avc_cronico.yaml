@@ -1,0 +1,20 @@
+id: avc_cronico
+area: neurologica
+nome: "AVC — fase crônica (mais de 6 meses)"
+sinonimos: ["AVC crônico", "sequela de AVC", "sequela de derrame"]
+seguranca:
+  - "Piora neurológica nova (fraqueza, fala, visão ou consciência): interrompa e chame a equipe médica"
+  - "Dor no peito, falta de ar desproporcional ou tontura durante o exercício: interrompa"
+  - "Monitore a PA antes e depois do treino aeróbico"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: capacidade, titulo: "Capacidade de exercício", tipo: escala, escala: tc6m }
+  - { id: esforco, titulo: "Percepção de esforço no treino", tipo: escala, escala: borg_rpe }
+  - { id: marcha, titulo: "Velocidade de marcha", tipo: escala, escala: velocidade_marcha_10m }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: participacao, titulo: "Participação", tipo: checklist, itens: ["Sai de casa sozinho", "Atividade física regular", "Retorno a trabalho, lazer ou atividades sociais"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Iniciar um programa regular de treino aeróbico e de força" }
+  - { fase: "Longo prazo", texto: "Manter-se ativo e melhorar a marcha e o equilíbrio" }
+conduta:
+  - { id: treino_condicionamento_avc, descricao: "Treino cardiorrespiratório reduziu a incapacidade e, junto com o treino de força, melhorou a capacidade física, a velocidade de marcha e o equilíbrio.", pmids: ["32196635"] }

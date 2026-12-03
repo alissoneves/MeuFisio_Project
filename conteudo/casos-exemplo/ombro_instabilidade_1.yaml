@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: trauma, deformidade: saiu_voltou, faixa_etaria: ate_40, instabilidade: sim }
+testes: { apreensao: positivo, recolocacao: positivo }
+espera: { primeira: instabilidade_anterior, nivel: alta }

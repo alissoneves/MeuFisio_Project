@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { sinais_alarme: medular, faixa_etaria: mais_60, irradiacao: duas_maos }
+testes: { hoffmann: positivo }
+espera: { primeira: mielopatia_cervical, nivel: alta, encaminhar: true }

@@ -1,0 +1,9 @@
+id: jobe
+nome: "Teste de Jobe (lata vazia)"
+sinonimos: ["empty can", "lata vazia", "Jobe"]
+regiao: ombro
+como_fazer: "Braços a 90° de elevação no plano da escápula (30° à frente do plano frontal), polegares para baixo. O examinador empurra os braços para baixo enquanto o paciente resiste."
+interpretacao: "Positivo se há fraqueza (mais que dor) comparada ao outro lado. Fraqueza sugere ruptura do supraespinhal; só dor sugere tendinopatia."
+pesos:
+  positivo: { ruptura_manguito: 2, dor_subacromial: 1 }
+  negativo: { ruptura_manguito: -1 }

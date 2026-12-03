@@ -1,0 +1,23 @@
+id: artroplastia_joelho
+area: ortopedia
+nome: "Artroplastia total do joelho"
+sinonimos: ["ATJ", "prótese de joelho", "artroplastia de joelho"]
+seguranca:
+  - "Panturrilha inchada, dolorida e quente (possível trombose): encaminhe com urgência"
+  - "Febre, vermelhidão, calor ou secreção na ferida (possível infecção): encaminhe hoje"
+  - "Falta de ar súbita ou dor no peito (possível embolia pulmonar): acione urgência"
+  - "Siga as orientações de carga do cirurgião"
+etapas:
+  - { id: ferida_edema, titulo: "Ferida e inchaço", tipo: checklist, itens: ["Ferida cirúrgica sem sinais de infecção", "Edema do joelho e da perna", "Panturrilha sem sinais de trombose"] }
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: extensao, titulo: "Extensão do joelho", tipo: medida, medida: { rotulo: "Déficit de extensão", unidade: "graus" } }
+  - { id: flexao, titulo: "Flexão do joelho", tipo: medida, medida: { rotulo: "Flexão ativa do joelho", unidade: "graus" } }
+  - { id: forca_quadriceps, titulo: "Força do quadríceps", tipo: escala, escala: mrc_forca }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: funcao, titulo: "Atividades", tipo: checklist, itens: ["Levanta da cadeira sem ajuda", "Sobe e desce escada", "Anda sem dispositivo de apoio"] }
+objetivos:
+  - { fase: "Curto prazo (até 6 semanas)", texto: "Extensão completa, flexão de 90° ou mais e marcha segura com dispositivo" }
+  - { fase: "Médio prazo (6–12 semanas)", texto: "Flexão de 110° ou mais, subir escada e andar sem dispositivo" }
+  - { fase: "Longo prazo", texto: "Recuperar a força e voltar às atividades do dia a dia e ao lazer" }
+conduta:
+  - { id: exercicio_resistido_atj, descricao: "Exercício resistido ativo para os membros inferiores melhorou a dor, a força e a amplitude do joelho depois da artroplastia, e pode ajudar a mobilidade e a função.", pmids: ["39267026"] }

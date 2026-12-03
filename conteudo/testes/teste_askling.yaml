@@ -1,0 +1,9 @@
+id: teste_askling
+nome: "Teste H de Askling"
+sinonimos: ["Askling H-test", "flexibilidade ativa dos isquiotibiais"]
+regiao: quadril
+como_fazer: "Paciente deitado de costas com uma órtese mantendo o joelho estendido. Ele eleva a perna o mais rápido que conseguir, de forma ativa."
+interpretacao: "Positivo se sente insegurança ou dor atrás da coxa. Indica lesão recente dos isquiotibiais ou que ainda não é seguro voltar ao esporte."
+pesos:
+  positivo: { lesao_isquiotibiais_aguda: 3 }
+  negativo: { lesao_isquiotibiais_aguda: -1 }

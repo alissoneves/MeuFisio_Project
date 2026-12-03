@@ -1,0 +1,4 @@
+regiao: toracica
+respostas: { faixa_etaria: ate_18, queixa: corcunda, curva_corrige: rigida }
+testes: { correcao_cifose: negativo }
+espera: { primeira: doenca_scheuermann, nivel: alta }

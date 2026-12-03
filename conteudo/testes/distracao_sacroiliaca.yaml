@@ -1,0 +1,9 @@
+id: distracao_sacroiliaca
+nome: "Distração sacroilíaca"
+sinonimos: ["gapping test", "distração das sacroilíacas"]
+regiao: lombar
+como_fazer: "Paciente deitado de costas. O examinador apoia as mãos nas espinhas ilíacas anterossuperiores e empurra para fora e para baixo por alguns segundos."
+interpretacao: "Positivo se reproduz a dor na nádega. Faz parte do conjunto de Laslett: 3 ou mais testes positivos sugerem dor sacroilíaca."
+pesos:
+  positivo: { dor_sacroiliaca: 2 }
+  negativo: { dor_sacroiliaca: -1 }

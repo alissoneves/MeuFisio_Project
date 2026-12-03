@@ -1,0 +1,9 @@
+id: teste_mulder
+nome: "Teste de Mulder"
+sinonimos: ["Mulder", "clique de Mulder"]
+regiao: tornozelo_pe
+como_fazer: "Comprima o antepé lateralmente com uma mão e pressione com o polegar o espaço entre o 3º e o 4º metatarsos com a outra."
+interpretacao: "Positivo se reproduz a dor em choque e há um clique palpável. Sugere neuroma de Morton."
+pesos:
+  positivo: { neuroma_morton: 4 }
+  negativo: { neuroma_morton: -2 }

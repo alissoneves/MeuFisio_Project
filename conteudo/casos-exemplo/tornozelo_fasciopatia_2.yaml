@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { local_dor: calcanhar_embaixo, piora: primeiros_passos }
+testes: {}
+espera: { primeira: fasciopatia_plantar, nivel: alta }

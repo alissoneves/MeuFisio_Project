@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: gradual, faixa_etaria: mais_60, irradiacao: duas_maos }
+testes: { lhermitte: positivo }
+espera: { primeira: mielopatia_cervical, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { irradiacao: abaixo_cotovelo }
+testes: { ultt_mediano: positivo, distracao_cervical: positivo, spurling: positivo }
+espera: { primeira: radiculopatia_cervical, nivel: alta }

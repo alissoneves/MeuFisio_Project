@@ -1,0 +1,9 @@
+id: ponto_gatilho_trapezio
+nome: "Palpação de pontos-gatilho do trapézio superior"
+sinonimos: ["ponto-gatilho", "trigger point", "pinçamento do trapézio"]
+regiao: cervical
+como_fazer: "Palpe o trapézio superior em pinça, procurando uma banda tensa com um ponto muito sensível."
+interpretacao: "Positivo se a pressão no ponto reproduz a dor conhecida do paciente, às vezes irradiada para a cabeça ou o ombro. Sugere dor miofascial."
+pesos:
+  positivo: { dor_miofascial_cervical: 4 }
+  negativo: { dor_miofascial_cervical: -2 }

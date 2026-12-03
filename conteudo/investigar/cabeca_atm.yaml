@@ -1,0 +1,163 @@
+id: cabeca_atm
+nome: Cabeça e ATM
+lados: false
+palavras_chave: [cabeca, cefaleia, enxaqueca, enxaquecas, atm, mandibula, mandibular, maxilar, tontura, vertigem, labirintite]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a queixa?"
+    porque: "Dor de cabeça e tontura podem ser sinal de AVC, hemorragia, meningite ou lesão após trauma. Esses sinais exigem atendimento médico antes de qualquer tratamento."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: cefaleia_subita
+        rotulo: "Dor de cabeça súbita e muito forte, a pior da vida"
+        pesos: {}
+        red_flag: { motivo: "Possível hemorragia dentro da cabeça.", orientacao: "Urgência: encaminhe imediatamente ao pronto-socorro." }
+      - id: neurologico
+        rotulo: "Fraqueza, fala enrolada, visão dupla, desequilíbrio forte ou confusão"
+        pesos: {}
+        red_flag: { motivo: "Possível AVC ou outra causa neurológica central.", orientacao: "Urgência: encaminhe imediatamente ao pronto-socorro." }
+      - id: febre_rigidez
+        rotulo: "Febre com rigidez na nuca"
+        pesos: {}
+        red_flag: { motivo: "Possível meningite.", orientacao: "Urgência: encaminhe imediatamente ao pronto-socorro." }
+      - id: cefaleia_nova
+        rotulo: "Dor de cabeça nova depois dos 50 anos, ou que vem piorando a cada semana"
+        pesos: {}
+        red_flag: { motivo: "Dor de cabeça nova ou progressiva pode ter causa secundária (arterite, tumor).", orientacao: "Encaminhe para avaliação médica antes de seguir." }
+      - id: trauma_cabeca
+        rotulo: "Pancada na cabeça com desmaio, vômitos ou confusão"
+        pesos: {}
+        red_flag: { motivo: "Possível traumatismo craniano ou concussão.", orientacao: "Encaminhe para avaliação médica; não faça manobras nem exercícios intensos." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
+  - id: queixa_principal
+    texto: "Qual é a queixa principal?"
+    porque: "Separa três grupos: mandíbula (articulação temporomandibular e músculos da mastigação), dor de cabeça e tontura."
+    opcoes:
+      - { id: mandibula, rotulo: "Dor ou estalos na mandíbula, ao mastigar ou abrir a boca", pesos: { dtm_muscular: 2, deslocamento_disco_com_reducao: 2, deslocamento_disco_sem_reducao: 2, artralgia_atm: 2 } }
+      - { id: cabeca, rotulo: "Dor de cabeça", pesos: { cefaleia_tensional: 2, cefaleia_cervicogenica: 2, enxaqueca: 2 } }
+      - { id: tontura, rotulo: "Tontura ou sensação de que tudo gira", pesos: { vppb: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [mandibula, atm, mastigar, maxilar], opcao: mandibula }
+      - { termos: ["dor de cabeca", cefaleia, enxaqueca], opcao: cabeca }
+      - { termos: [tontura, vertigem, labirintite], opcao: tontura }
+  - id: mandibula_sintoma
+    texto: "Como é o problema na mandíbula?"
+    porque: "Estalo ao abrir e fechar sugere deslocamento do disco com redução; boca que travou e abre pouco, deslocamento sem redução; dor muscular ao mastigar, DTM muscular; dor na frente da orelha com rangido, articulação."
+    mostrar_se: { resposta: { pergunta: queixa_principal, em: [mandibula] } }
+    opcoes:
+      - { id: estalo, rotulo: "Estalo ao abrir e ao fechar a boca", pesos: { deslocamento_disco_com_reducao: 4 } }
+      - { id: travou, rotulo: "A boca travou: abre pouco e desvia para um lado", pesos: { deslocamento_disco_sem_reducao: 4 } }
+      - { id: dor_musculo, rotulo: "Dor na bochecha ou na têmpora que piora ao mastigar", pesos: { dtm_muscular: 4 } }
+      - { id: dor_articulacao, rotulo: "Dor na frente da orelha, com rangido", pesos: { artralgia_atm: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [estalo, estala, estalando], opcao: estalo }
+      - { termos: [travou, travada, "nao abre"], opcao: travou }
+  - id: habitos
+    texto: "A pessoa aperta ou range os dentes, ou masca chiclete com frequência?"
+    porque: "Hábitos que sobrecarregam a mastigação mantêm a dor muscular e o estalo da ATM e entram na orientação do tratamento."
+    mostrar_se: { resposta: { pergunta: queixa_principal, em: [mandibula] } }
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { dtm_muscular: 2, deslocamento_disco_com_reducao: 1 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [bruxismo, "range os dentes", "aperta os dentes"], opcao: sim }
+  - id: cefaleia_tipo
+    texto: "Como é a dor de cabeça?"
+    porque: "Aperto dos dois lados é típico da cefaleia tensional; latejante de um lado com náusea ou incômodo com luz, da enxaqueca; começando na nuca de um lado só, sem trocar de lado, da cefaleia cervicogênica."
+    mostrar_se: { resposta: { pergunta: queixa_principal, em: [cabeca] } }
+    opcoes:
+      - { id: pressao_bilateral, rotulo: "Aperto ou pressão dos dois lados, leve a moderada", pesos: { cefaleia_tensional: 4 } }
+      - { id: pulsatil_unilateral, rotulo: "Latejante, de um lado, com náusea ou incômodo com luz e barulho", pesos: { enxaqueca: 5 } }
+      - { id: nuca_um_lado, rotulo: "Começa na nuca e vai para a frente, sempre do mesmo lado", pesos: { cefaleia_cervicogenica: 5 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: gatilho_cefaleia
+    texto: "O que desencadeia a dor de cabeça?"
+    porque: "Movimentos e posturas do pescoço desencadeiam a cefaleia cervicogênica; ciclo menstrual, jejum, sono irregular e alguns alimentos são gatilhos clássicos da enxaqueca."
+    mostrar_se: { resposta: { pergunta: queixa_principal, em: [cabeca] } }
+    opcoes:
+      - { id: pescoco, rotulo: "Movimentos ou posturas do pescoço", pesos: { cefaleia_cervicogenica: 3 } }
+      - { id: estresse, rotulo: "Estresse e cansaço", pesos: { cefaleia_tensional: 2, enxaqueca: 1 } }
+      - { id: ciclo_alimentos, rotulo: "Menstruação, jejum, sono irregular ou alimentos", pesos: { enxaqueca: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: aura
+    texto: "Antes da dor aparecem sinais visuais (pontos brilhantes, linhas em zigue-zague) que somem em até uma hora?"
+    porque: "Aura visual reversível que precede a dor é característica da enxaqueca com aura."
+    mostrar_se: { resposta: { pergunta: queixa_principal, em: [cabeca] } }
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { enxaqueca: 3 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: tontura_tipo
+    texto: "Como é a tontura?"
+    porque: "Vertigem de segundos ao deitar, virar na cama ou olhar para cima é típica da VPPB; tontura contínua por horas ou dias, com desequilíbrio forte ou perda de audição, precisa de avaliação médica."
+    mostrar_se: { resposta: { pergunta: queixa_principal, em: [tontura] } }
+    opcoes:
+      - { id: posicional_curta, rotulo: "Gira por segundos ao deitar, virar na cama ou olhar para cima", pesos: { vppb: 5 } }
+      - id: continua
+        rotulo: "Contínua por horas ou dias, com desequilíbrio forte ou perda de audição"
+        pesos: {}
+        red_flag: { motivo: "Tontura contínua pode ser neurite vestibular ou ter causa central.", orientacao: "Encaminhe para avaliação médica antes de qualquer manobra." }
+      - { id: ao_levantar, rotulo: "A vista escurece ao levantar rápido", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Estalo da ATM e enxaqueca são mais comuns em adultos jovens; VPPB e artrose da ATM aumentam com a idade."
+    opcoes:
+      - { id: ate_40, rotulo: "Até 40 anos", pesos: { deslocamento_disco_com_reducao: 1, dtm_muscular: 1, enxaqueca: 1 } }
+      - { id: de_40_60, rotulo: "De 40 a 60 anos", pesos: { cefaleia_cervicogenica: 1, cefaleia_tensional: 1 } }
+      - { id: mais_60, rotulo: "Mais de 60 anos", pesos: { vppb: 2, artralgia_atm: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: dtm_muscular
+    nome: "Disfunção temporomandibular muscular"
+    descricao: "Dor nos músculos da mastigação (masseter e temporal) que piora ao mastigar, muitas vezes ligada a apertar ou ranger os dentes."
+    testes: [palpacao_masseter_temporal]
+    conduta:
+      - { id: exercicio_mandibular_dtm, descricao: "Na dor crônica: exercícios mandibulares e alongamento supervisionados, terapia manual dos pontos-gatilho, exercício postural e educação (recomendações fortes). Placas oclusais reversíveis são recomendadas contra.", pmids: ["38101929"] }
+  - id: deslocamento_disco_com_reducao
+    nome: "Deslocamento de disco da ATM com redução"
+    descricao: "O disco articular sai da posição de boca fechada e volta ao abrir, causando estalo ao abrir e ao fechar."
+    testes: [estalido_reciproco]
+    conduta:
+      - { id: exercicio_ddcr, descricao: "Exercício terapêutico mandibular reduz a dor e aumenta a abertura da boca nas disfunções temporomandibulares.", pmids: ["36263523"] }
+      - { id: evidencia_ddcr, descricao: "Nenhum tratamento específico se mostrou claramente superior para o deslocamento com redução doloroso (evidência de qualidade muito baixa).", pmids: ["37802670"] }
+  - id: deslocamento_disco_sem_reducao
+    nome: "Deslocamento de disco da ATM sem redução (travamento fechado)"
+    descricao: "O disco fica à frente e não volta, limitando a abertura da boca (menos de 40 mm) com desvio para o lado afetado."
+    testes: [abertura_boca, desvio_abertura]
+    conduta:
+      - { id: simples_primeiro_ddsr, descricao: "Comece pelo tratamento mais simples e menos invasivo (informação, controle de hábitos e analgesia); os resultados das opções são parecidos.", pmids: ["24659775"] }
+      - { id: evolucao_ddsr, descricao: "Num ensaio de um ano, dor e abertura melhoraram com o tempo, e a fisioterapia não acrescentou benefício além da orientação.", pmids: ["22318373"] }
+  - id: artralgia_atm
+    nome: "Artralgia ou artrose da ATM"
+    descricao: "Dor na própria articulação, na frente da orelha, que piora ao mastigar ou abrir a boca, às vezes com rangido (artrose)."
+    testes: [palpacao_atm, crepitacao_atm]
+    conduta:
+      - { id: mobilizacao_atm, descricao: "Mobilização feita pelo terapeuta, exercícios mandibulares supervisionados e cuidados usuais (exercícios em casa, alongamento, educação) são recomendações fortes para a dor crônica da ATM.", pmids: ["38101929"] }
+  - id: cefaleia_tensional
+    nome: "Cefaleia do tipo tensional"
+    descricao: "Dor de cabeça em aperto ou pressão, dos dois lados, leve a moderada, sem náusea, muitas vezes ligada a estresse e à sensibilidade dos músculos do crânio."
+    testes: [palpacao_pericraniana]
+    conduta:
+      - { id: mobilizacao_exercicio_tensional, descricao: "Mobilização articular associada a exercício foi a intervenção que mais reduziu a frequência das crises no curto prazo.", pmids: ["35236143"] }
+  - id: cefaleia_cervicogenica
+    nome: "Cefaleia cervicogênica"
+    descricao: "Dor de cabeça de um lado só, que começa na nuca e é desencadeada por movimentos ou posturas do pescoço, com rotação de C1–C2 reduzida."
+    testes: [flexao_rotacao_cervical, palpacao_pericraniana]
+    conduta:
+      - { id: manipulacao_cervicogenica, descricao: "Terapia manual da coluna cervical (com evidência de qualidade moderada para manipulação comparada a placebo) e exercícios para o pescoço.", pmids: ["36419164"] }
+  - id: enxaqueca
+    nome: "Enxaqueca"
+    descricao: "Dor de cabeça latejante, de um lado, com náusea ou incômodo com luz e barulho, às vezes com aura; o diagnóstico e o remédio preventivo ficam com o médico."
+    testes: [flexao_rotacao_cervical, palpacao_pericraniana]
+    conduta:
+      - { id: exercicio_enxaqueca, descricao: "Exercício regular reduz a carga da enxaqueca: treino de força teve o maior efeito, seguido do aeróbico de alta intensidade. O acompanhamento médico continua.", pmids: ["36229774"] }
+  - id: vppb
+    nome: "Vertigem posicional paroxística benigna (VPPB)"
+    descricao: "Crises de vertigem de segundos desencadeadas por mudanças de posição da cabeça, por cristais soltos no canal semicircular (geralmente o posterior)."
+    testes: [dix_hallpike]
+    conduta:
+      - { id: manobra_epley, descricao: "Manobra de reposicionamento de Epley para o canal posterior: segura e eficaz, comparável à de Semont e melhor que os exercícios de Brandt-Daroff; a recidiva é comum (cerca de 36%).", pmids: ["25485940"] }

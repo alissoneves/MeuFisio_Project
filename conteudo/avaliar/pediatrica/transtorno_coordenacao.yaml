@@ -1,0 +1,16 @@
+id: transtorno_coordenacao
+area: pediatrica
+nome: "Transtorno do desenvolvimento da coordenação"
+sinonimos: ["TDC", "transtorno do desenvolvimento da coordenação", "dispraxia", "criança desajeitada"]
+seguranca:
+  - "Perda de habilidades, fraqueza ou sinais neurológicos novos: encaminhe para avaliação médica (não é TDC)"
+etapas:
+  - { id: criterios, titulo: "Critérios", tipo: checklist, itens: ["Coordenação abaixo do esperado para a idade e as oportunidades", "Atrapalha as atividades do dia a dia, a escola ou o lazer", "Começou cedo no desenvolvimento", "Não é explicado por outra condição neurológica ou intelectual"] }
+  - { id: atividades, titulo: "Atividades com dificuldade", tipo: checklist, itens: ["Escrever e desenhar", "Vestir-se e amarrar o cadarço", "Andar de bicicleta", "Esportes com bola"] }
+  - { id: forca, titulo: "Força dos grupos principais", tipo: escala, escala: mrc_forca }
+  - { id: psicossocial, titulo: "Aspectos psicossociais", tipo: checklist, itens: ["Autoestima", "Ansiedade", "Participação com outras crianças"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Treinar as atividades escolhidas pela criança" }
+  - { fase: "Longo prazo", texto: "Mais participação na escola, no esporte e no lazer" }
+conduta:
+  - { id: intervencao_tdc, descricao: "Intervenções orientadas à atividade e à participação são a base; jogos de videogame ativos podem ser usados como complemento.", pmids: ["30671947"] }

@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { faixa_etaria: ate_40, irradiacao: braco_todo, piora: braco_elevado }
+testes: { roos: positivo }
+espera: { primeira: sindrome_desfiladeiro_toracico, nivel: alta }

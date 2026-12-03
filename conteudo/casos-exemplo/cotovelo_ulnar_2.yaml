@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { formigamento: sim }
+testes: { tinel_cubital: positivo, flexao_cotovelo_ulnar: positivo }
+espera: { primeira: neuropatia_ulnar, nivel: alta }

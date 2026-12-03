@@ -1,0 +1,9 @@
+id: palpacao_calcaneo_medial
+nome: "Palpação da inserção medial da fáscia plantar"
+sinonimos: ["palpação do tubérculo medial do calcâneo", "windlass"]
+regiao: tornozelo_pe
+como_fazer: "Com o pé relaxado e depois com os dedos estendidos passivamente (windlass), palpe o tubérculo medial do calcâneo, embaixo do calcanhar."
+interpretacao: "Positivo se reproduz a dor conhecida na inserção da fáscia. Sugere fasciopatia plantar."
+pesos:
+  positivo: { fasciopatia_plantar: 3 }
+  negativo: { fasciopatia_plantar: -2 }

@@ -1,0 +1,9 @@
+id: correcao_cifose
+nome: "Correção ativa da cifose"
+sinonimos: ["teste de correção postural", "extensão torácica ativa"]
+regiao: toracica
+como_fazer: "Peça ao paciente que endireite ativamente as costas em pé e depois, deitado de barriga para baixo, que eleve o tronco. Observe se a curva torácica se corrige."
+interpretacao: "Positivo (corrige) se a cifose diminui bastante: sugere hipercifose postural. Se a curva continua rígida, pense em doença de Scheuermann."
+pesos:
+  positivo: { hipercifose_postural: 3, doenca_scheuermann: -2 }
+  negativo: { doenca_scheuermann: 3 }

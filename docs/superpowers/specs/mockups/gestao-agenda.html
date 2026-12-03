@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Agenda</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  /* tira de dias */
+  .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .dia{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:14px;font-size:10.5px;color:var(--suave);font-weight:700}
+  .dia b{font-size:16px;color:var(--tinta)}
+  .dia.on{background:var(--tinta);color:rgba(255,255,255,.7)}.dia.on b{color:var(--menta)}
+  .dia .ocup{display:flex;gap:2px;height:4px}.dia .ocup i{width:4px;height:4px;border-radius:50%;background:var(--verde)}
+  .dia.on .ocup i{background:var(--menta)}
+  .abas{display:grid;grid-template-columns:repeat(3,1fr);background:#e5ede9;border-radius:12px;padding:3px;font-size:11.5px;font-weight:700;text-align:center}
+  .abas span{padding:6px;border-radius:9px;color:var(--suave)}.abas span.on{background:var(--cartao);color:var(--tinta);box-shadow:0 1px 3px rgba(15,42,34,.12)}
+
+  /* linha do tempo do dia */
+  .tl{position:relative;display:grid;grid-template-columns:38px 1fr;row-gap:0;font-size:12px}
+  .tl .hr{font-size:10.5px;color:var(--suave);font-weight:700;height:46px;padding-top:0;transform:translateY(-6px)}
+  .tl .faixa{height:46px;border-top:1px dashed var(--borda);position:relative}
+  .ev{position:absolute;left:4px;right:0;border-radius:14px;padding:7px 10px;display:flex;flex-direction:column;justify-content:center;gap:1px;border-left:4px solid;z-index:1}
+  .ev b{font-size:12.5px}.ev span{font-size:10.5px;opacity:.75}
+  .ev.feito{background:#0a8a5f;border-color:var(--menta);color:#fff}
+  .ev.conf{background:#dff7ec;border-color:var(--verde)}
+  .ev.agend{background:var(--cartao);border-color:var(--borda);box-shadow:0 1px 0 var(--borda)}
+  .ev.falta{background:var(--ambar-bg);border-color:var(--ambar)}
+  .trecho{position:absolute;left:14px;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--agua);z-index:3}
+  .trecho em{font-style:normal;background:#e3f6fb;padding:1px 7px;border-radius:99px}
+  .trecho i{width:3px;align-self:stretch;background:repeating-linear-gradient(var(--agua) 0 4px,transparent 4px 7px)}
+  .agora{position:absolute;left:-6px;right:0;height:2px;background:#e5484d;z-index:2}
+  .agora::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#e5484d}
+
+  /* folha de novo atendimento */
+  .vel{position:absolute;inset:0;background:rgba(15,42,34,.45)}
+  .folha{position:absolute;left:0;right:0;bottom:0;background:var(--papel);border-radius:26px 26px 0 0;padding:10px 16px 22px;display:flex;flex-direction:column;gap:10px}
+  .folha .puxa{width:40px;height:5px;border-radius:9px;background:var(--borda);margin:0 auto}
+  .campo{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:9px 12px}
+  .campo small{display:block;font-size:10.5px;color:var(--suave);font-weight:700}
+  .campo div{font-weight:700;margin-top:2px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .semana-mini{display:flex;gap:5px;margin-top:6px}
+  .semana-mini span{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#eef4f1;color:var(--suave)}
+  .semana-mini span.on{background:var(--tinta);color:var(--menta)}
+  .aviso{display:flex;gap:8px;align-items:flex-start;background:var(--ambar-bg);color:#8a5600;border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.4}
+
+  /* desktop semana */
+  .desk{width:1100px;max-width:100%;border-radius:18px;overflow:hidden;background:var(--papel);box-shadow:0 24px 50px rgba(15,42,34,.22);display:grid;grid-template-columns:200px 1fr;font-size:12px}
+  .lado{background:var(--tinta);color:#cfe3da;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+  .lado .marca{font-size:18px;color:#fff;margin-bottom:14px}.lado .marca b{color:var(--menta)}
+  .lado a{padding:9px 10px;border-radius:10px;font-weight:700}.lado a.on{background:rgba(62,230,168,.14);color:var(--menta)}
+  .grade-topo{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px}
+  .grade{display:grid;grid-template-columns:48px repeat(6,1fr);padding:0 20px 20px}
+  .grade .cab{padding:8px 6px;font-weight:700;color:var(--suave);border-bottom:1px solid var(--borda)}
+  .grade .cab b{display:block;font-size:18px;color:var(--tinta)}
+  .grade .cab.hoje b{color:var(--verde)}
+  .grade .h{font-size:10.5px;color:var(--suave);font-weight:700;height:44px;transform:translateY(-6px)}
+  .grade .c{height:44px;border-top:1px dashed var(--borda);border-left:1px solid var(--borda);position:relative}
+  .grade .ev{left:3px;right:3px;padding:4px 7px;border-radius:9px;border-left-width:3px}
+  .grade .ev b{font-size:11px}.grade .ev span{font-size:9.5px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-hoje" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+  <symbol id="i-rota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
+</svg>
+
+<main class="pagina">
+  <h1>Agenda</h1>
+  <p class="nota">Três visões: <b>dia</b> (linha do tempo com o deslocamento entre visitas), <b>semana</b> e <b>mês</b>. A tira de dias no topo desliza para os lados e os pontinhos mostram quantos atendimentos há em cada dia. A cor do cartão é o status: branco agendado, verde-claro confirmado, verde cheio realizado, âmbar faltou.</p>
+
+  <div class="telas">
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>09:12</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div class="linha entre"><h2 class="titulo">Novembro</h2><a class="btn" style="padding:7px 10px"><svg><use href="#i-rota"/></svg>Roteiro</a></div>
+          <div class="dias">
+            <div class="dia">D<b>29</b><span class="ocup"></span></div>
+            <div class="dia on">S<b>30</b><span class="ocup"><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="dia">T<b>1</b><span class="ocup"><i></i><i></i><i></i><i></i></span></div>
+            <div class="dia">Q<b>2</b><span class="ocup"><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="dia">Q<b>3</b><span class="ocup"><i></i><i></i><i></i></span></div>
+            <div class="dia">S<b>4</b><span class="ocup"><i></i><i></i><i></i><i></i></span></div>
+            <div class="dia">S<b>5</b><span class="ocup"><i></i></span></div>
+          </div>
+          <div class="abas"><span class="on">Dia</span><span>Semana</span><span>Mês</span></div>
+          <div class="tl">
+            <span class="hr num">08h</span><div class="faixa"><div class="ev feito" style="top:1px;height:44px"><b>Jorge Alves</b><span>Realizada · AVC, marcha</span></div></div>
+            <span class="hr num">09h</span><div class="faixa"><div class="trecho" style="top:1px;height:20px"><i></i><em>18 min · 6,2 km</em></div><div class="agora" style="top:9px"></div><div class="ev conf" style="top:24px;height:38px"><b>Lourdes Pereira</b><span>Confirmou · Tatuapé</span></div></div>
+            <span class="hr num">10h</span><div class="faixa"><div class="trecho" style="top:22px;height:20px"><i></i><em>12 min · 3,8 km</em></div></div>
+            <span class="hr num">11h</span><div class="faixa"><div class="ev conf" style="top:1px;height:44px"><b>Marta Siqueira</b><span>Confirmou · Mooca</span></div></div>
+            <span class="hr num">12h</span><div class="faixa"></div>
+            <span class="hr num">13h</span><div class="faixa"><div class="trecho" style="top:22px;height:20px"><i></i><em>22 min · 9,1 km</em></div></div>
+            <span class="hr num">14h</span><div class="faixa"><div class="ev agend" style="top:1px;height:44px"><b>Helena Duarte</b><span>Lembrete enviado ontem 18h12</span></div></div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a><svg><use href="#i-hoje"/></svg>Hoje</a>
+          <a class="on"><svg><use href="#i-agenda"/></svg>Agenda</a>
+          <a><span class="mais"><svg><use href="#i-mais"/></svg></span></a>
+          <a><svg><use href="#i-pac"/></svg>Pacientes</a>
+          <a><svg><use href="#i-menu"/></svg>Mais</a>
+        </nav>
+      </div></div>
+      <figcaption><b>Dia.</b> A linha vermelha é a hora atual. O botão Roteiro abre a lista das visitas em ordem com Maps e Waze.</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>09:14</span><span>●●● 5G</span></div>
+        <div class="conteudo" style="opacity:.5">
+          <h2 class="titulo">Novembro</h2>
+          <div class="dias">
+            <div class="dia">D<b>29</b></div><div class="dia on">S<b>30</b></div><div class="dia">T<b>1</b></div><div class="dia">Q<b>2</b></div><div class="dia">Q<b>3</b></div><div class="dia">S<b>4</b></div><div class="dia">S<b>5</b></div>
+          </div>
+        </div>
+        <div class="vel"></div>
+        <div class="folha">
+          <div class="puxa"></div>
+          <div class="linha entre"><h3 class="titulo" style="font-size:18px">Novo atendimento</h3><span class="chip">Domicílio</span></div>
+          <div class="campo"><small>Paciente</small><div>Rita Fonseca</div></div>
+          <div class="duas">
+            <div class="campo"><small>Data</small><div class="num">Ter, 1 dez</div></div>
+            <div class="campo"><small>Horário</small><div class="num">10:00 · 50 min</div></div>
+          </div>
+          <div class="campo"><small>Repetir</small><div>Toda semana até 26 fev</div>
+            <div class="semana-mini"><span>D</span><span>S</span><span class="on">T</span><span>Q</span><span class="on">Q</span><span>S</span><span>S</span></div></div>
+          <div class="duas">
+            <div class="campo"><small>Tipo</small><div>Sessão</div></div>
+            <div class="campo"><small>Valor</small><div class="num">Pacote 10 · 4 restam</div></div>
+          </div>
+          <div class="aviso"><span>⚠</span><span>Quinta 3/12 às 10:00 já tem <b>Jorge Alves</b>. Você pode salvar mesmo assim.</span></div>
+          <div class="duas"><a class="btn">Cancelar</a><a class="btn forte">Agendar 24 sessões</a></div>
+        </div>
+      </div></div>
+      <figcaption><b>Novo atendimento</b> pelo botão +. Recorrência por dias da semana, vínculo com pacote e aviso de conflito que não bloqueia.</figcaption>
+    </figure>
+  </div>
+
+  <h2 style="margin:44px 0 6px">Semana no computador</h2>
+  <p class="nota">No desktop a barra inferior vira lateral. Arrastar um cartão remarca e pergunta se deve avisar o paciente pelo WhatsApp.</p>
+  <div class="desk">
+    <aside class="lado">
+      <div class="marca">Meu<b>Fisio</b></div>
+      <a>Hoje</a><a class="on">Agenda</a><a>Pacientes</a><a>Financeiro</a><a>Exercícios</a><a>Avaliações</a><a>Relatórios</a><a>Configurações</a>
+    </aside>
+    <section>
+      <div class="grade-topo">
+        <div><h2 class="titulo">30 nov – 5 dez</h2><p class="sub num">23 atendimentos · R$ 2.760 previstos</p></div>
+        <div class="linha"><div class="abas" style="width:220px"><span>Dia</span><span class="on">Semana</span><span>Mês</span></div><a class="btn forte">+ Novo atendimento</a></div>
+      </div>
+      <div class="grade">
+        <span></span>
+        <div class="cab hoje">Seg<b>30</b></div><div class="cab">Ter<b>1</b></div><div class="cab">Qua<b>2</b></div><div class="cab">Qui<b>3</b></div><div class="cab">Sex<b>4</b></div><div class="cab">Sáb<b>5</b></div>
+
+        <span class="h">08h</span>
+        <div class="c"><div class="ev feito" style="top:2px;height:40px"><b>Jorge Alves</b><span>realizada</span></div></div>
+        <div class="c"><div class="ev conf" style="top:2px;height:40px"><b>Jorge Alves</b><span>confirmou</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Jorge Alves</b><span>agendado</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Avaliação: Sônia</b><span>agendado</span></div></div>
+
+        <span class="h">09h</span>
+        <div class="c"><div class="ev conf" style="top:22px;height:40px"><b>Lourdes Pereira</b><span>confirmou</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev conf" style="top:22px;height:40px"><b>Lourdes Pereira</b><span>confirmou</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:22px;height:40px"><b>Lourdes Pereira</b><span>agendado</span></div></div>
+        <div class="c"></div>
+
+        <span class="h">10h</span>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Rita Fonseca</b><span>agendado</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Rita Fonseca</b><span>agendado</span></div></div>
+        <div class="c"></div>
+        <div class="c"></div>
+
+        <span class="h">11h</span>
+        <div class="c"><div class="ev conf" style="top:2px;height:40px"><b>Marta Siqueira</b><span>confirmou</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev falta" style="top:2px;height:40px"><b>Paulo Sérgio</b><span>faltou</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev conf" style="top:2px;height:40px"><b>Marta Siqueira</b><span>confirmou</span></div></div>
+        <div class="c"></div>
+
+        <span class="h">14h</span>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Helena Duarte</b><span>agendado</span></div></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Helena Duarte</b><span>agendado</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Helena Duarte</b><span>agendado</span></div></div>
+        <div class="c"></div>
+        <div class="c"></div>
+
+        <span class="h">16h</span>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Paulo Sérgio</b><span>agendado</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Avaliação: Ivo</b><span>agendado</span></div></div>
+        <div class="c"></div>
+        <div class="c"><div class="ev agend" style="top:2px;height:40px"><b>Paulo Sérgio</b><span>agendado</span></div></div>
+        <div class="c"></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body></html>

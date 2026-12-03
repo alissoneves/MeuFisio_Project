@@ -1,0 +1,9 @@
+id: obrien
+nome: "Teste de O'Brien (compressão ativa)"
+sinonimos: ["O'Brien", "compressão ativa", "active compression test"]
+regiao: ombro
+como_fazer: "Braço a 90° de flexão e 10–15° de adução, cotovelo estendido. 1) Polegar para baixo: o paciente resiste a uma força para baixo. 2) Repete com a palma para cima."
+interpretacao: "Positivo se dói na primeira posição e melhora na segunda. Dor profunda sugere SLAP; dor em cima do ombro sugere acromioclavicular."
+pesos:
+  positivo: { lesao_slap: 2, disfuncao_acromioclavicular: 1 }
+  negativo: { lesao_slap: -2 }

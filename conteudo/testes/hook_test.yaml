@@ -1,0 +1,9 @@
+id: hook_test
+nome: "Hook test"
+sinonimos: ["hook test", "teste do gancho"]
+regiao: cotovelo
+como_fazer: "Cotovelo a 90° e antebraço supinado ativamente. O examinador tenta enganchar o dedo indicador por baixo do tendão do bíceps, pelo lado lateral."
+interpretacao: "Positivo se não consegue enganchar o tendão (ausente). Muito preciso para ruptura completa do tendão distal do bíceps."
+pesos:
+  positivo: { ruptura_biceps_distal: 5 }
+  negativo: { ruptura_biceps_distal: -3 }

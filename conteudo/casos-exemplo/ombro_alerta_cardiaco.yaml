@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { sinais_alarme: toracica, local_dor: superior }
+testes: {}
+espera: { primeira: disfuncao_acromioclavicular, nivel: alta, encaminhar: true }

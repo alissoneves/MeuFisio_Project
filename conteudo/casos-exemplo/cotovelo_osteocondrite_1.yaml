@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { faixa_etaria: de_7_20, local_dor: lateral, inicio: arremesso, travamento: sim }
+testes: { compressao_radiocapitular: positivo }
+espera: { primeira: osteocondrite_capitulo, nivel: alta }

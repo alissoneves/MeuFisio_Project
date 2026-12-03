@@ -1,0 +1,7 @@
+id: meem
+nome: Miniexame do Estado Mental (MEEM)
+referencia: "Folstein MF et al., 1975; pontos de corte por escolaridade no Brasil: Brucki SM et al., 2003"
+licenca: protegida
+fonte_licenca: "Mini-Mental State Examination: direitos da Psychological Assessment Resources (PAR); uso dos itens exige licença"
+faixas:
+  - { min: 0, max: 30, nivel: neutro, interpretacao: "Interprete pelo ponto de corte da escolaridade do paciente" }

@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: trauma, deformidade: deformidade }
+testes: {}
+espera: { primeira: ruptura_manguito, nivel: alta, encaminhar: true }

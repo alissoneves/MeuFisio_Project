@@ -1,0 +1,9 @@
+id: extensao_dedo_medio
+nome: "Extensão resistida do dedo médio (Maudsley)"
+sinonimos: ["Maudsley", "teste do dedo médio"]
+regiao: cotovelo
+como_fazer: "Cotovelo estendido. O paciente estende o dedo médio contra a resistência do examinador."
+interpretacao: "Positivo se reproduz a dor no epicôndilo lateral (extensor radial curto do carpo). Reforça a epicondilalgia lateral."
+pesos:
+  positivo: { epicondilalgia_lateral: 2 }
+  negativo: {}

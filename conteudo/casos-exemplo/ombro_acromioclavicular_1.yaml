@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: trauma, deformidade: nao, local_dor: superior, elevacao: dor_final }
+testes: { aducao_horizontal: positivo }
+espera: { primeira: disfuncao_acromioclavicular, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { duracao: mais_3_meses }
+testes: { flexao_craniocervical: positivo, rotacao_cervical_reduzida: negativo }
+espera: { primeira: cervicalgia_controle_motor, nivel: alta }

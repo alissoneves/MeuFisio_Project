@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: cabeca, cefaleia_tipo: pressao_bilateral, gatilho_cefaleia: estresse }
+testes: { palpacao_pericraniana: positivo }
+espera: { primeira: cefaleia_tensional, nivel: alta }

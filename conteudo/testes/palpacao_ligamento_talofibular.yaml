@@ -1,0 +1,9 @@
+id: palpacao_ligamento_talofibular
+nome: "Palpação do ligamento talofibular anterior"
+sinonimos: ["palpação do LTFA", "ATFL"]
+regiao: tornozelo_pe
+como_fazer: "Palpe logo à frente e abaixo do maléolo lateral, sobre o ligamento talofibular anterior; observe também hematoma."
+interpretacao: "Positivo se há dor localizada no ligamento (com hematoma, aumenta a chance de ruptura). Sugere entorse lateral; examine também os pontos de Ottawa."
+pesos:
+  positivo: { entorse_lateral: 3 }
+  negativo: { entorse_lateral: -1 }

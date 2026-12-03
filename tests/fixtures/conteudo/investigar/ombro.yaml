@@ -1,0 +1,51 @@
+id: ombro
+nome: Ombro
+lados: true
+palavras_chave: [ombro, manguito, deltoide]
+perguntas:
+  - id: local_dor
+    texto: "Onde a dor é mais forte?"
+    porque: "A localização orienta quais estruturas são mais prováveis."
+    mostrar_se: null
+    opcoes:
+      - { id: anterior, rotulo: "Na frente", pesos: { tendinopatia_biceps: 2 } }
+      - { id: lateral, rotulo: "Do lado", pesos: { slap: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+      - { id: trauma_deformidade, rotulo: "Após queda, com deformidade", pesos: {}, red_flag: { motivo: "Possível fratura ou luxação", orientacao: "Encaminhar para avaliação médica" } }
+    pre_resposta: [{ termos: ["na frente", "anterior"], opcao: anterior }]
+  - id: dor_noturna
+    texto: "A dor piora à noite?"
+    porque: "Dor noturna intensa pode indicar quadro inflamatório."
+    mostrar_se: { resposta: { pergunta: local_dor, em: [anterior, lateral] } }
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { slap: 1 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+  - id: estalo
+    texto: "Sente estalos?"
+    porque: "Estalos podem acompanhar lesões labrais."
+    mostrar_se:
+      todas:
+        - { resposta: { pergunta: local_dor, em: [lateral] } }
+        - { nao: { resposta: { pergunta: dor_noturna, em: [nao] } } }
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { slap: 2 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+  - id: irradia
+    texto: "A dor desce pelo braço?"
+    porque: "Dor que irradia pode vir da coluna cervical."
+    mostrar_se: null
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: {} }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: tendinopatia_biceps
+    nome: "Tendinopatia da cabeça longa do bíceps"
+    descricao: "Dor na região anterior do ombro, piora com elevação."
+    testes: [speed, yergason]
+    conduta: [{ id: excentrico_biceps, descricao: "Exercício excêntrico progressivo.", pmids: ["11111111"] }]
+  - id: slap
+    nome: "Lesão SLAP"
+    descricao: "Lesão do lábio superior da glenoide."
+    testes: [speed]
+    conduta: [{ id: estabilizacao_escapular, descricao: "Estabilização escapular.", pmids: ["22222222"] }]

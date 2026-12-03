@@ -1,0 +1,9 @@
+id: rotacao_externa_passiva
+nome: "Rotação externa passiva"
+sinonimos: ["perda de rotação externa", "ADM passiva de rotação externa"]
+regiao: ombro
+como_fazer: "Paciente deitado de costas, cotovelo a 90° junto ao corpo. O examinador roda o ombro passivamente para fora e compara com o outro lado."
+interpretacao: "Positivo se a rotação externa passiva está bem menor que a do lado bom (cerca de metade ou menos). Sugere capsulite adesiva ou artrose."
+pesos:
+  positivo: { capsulite_adesiva: 3, artrose_glenoumeral: 2 }
+  negativo: { capsulite_adesiva: -3, artrose_glenoumeral: -2 }

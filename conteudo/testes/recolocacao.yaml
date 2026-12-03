@@ -1,0 +1,9 @@
+id: recolocacao
+nome: "Teste de recolocação (relocation)"
+sinonimos: ["relocation test", "Jobe relocation"]
+regiao: ombro
+como_fazer: "Logo após uma apreensão positiva, na mesma posição, o examinador empurra a cabeça do úmero para trás com a mão sobre a frente do ombro."
+interpretacao: "Positivo se a apreensão diminui e o paciente tolera mais rotação externa. Confirma a instabilidade anterior."
+pesos:
+  positivo: { instabilidade_anterior: 3 }
+  negativo: { instabilidade_anterior: -1 }

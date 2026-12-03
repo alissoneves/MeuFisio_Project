@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { sinais_alarme: deformidade, inicio: queda_mao }
+testes: {}
+espera: { primeira: fratura_escafoide, nivel: alta, encaminhar: true }

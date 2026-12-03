@@ -1,0 +1,9 @@
+id: ober
+nome: "Teste de Ober"
+sinonimos: ["Ober"]
+regiao: joelho
+como_fazer: "Paciente deitado de lado, sobre o lado não testado. O examinador estende e abduz o quadril de cima e depois o deixa cair em adução."
+interpretacao: "Positivo se a coxa não desce até a horizontal ou reproduz a dor lateral. Indica encurtamento do trato iliotibial."
+pesos:
+  positivo: { sindrome_banda_iliotibial: 2 }
+  negativo: { sindrome_banda_iliotibial: -1 }

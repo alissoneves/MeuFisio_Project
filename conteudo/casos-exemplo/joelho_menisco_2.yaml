@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: desgaste, faixa_etaria: mais_50, local_dor: medial, piora: girar, travamento: trava, rigidez_matinal: nao }
+testes: { mcmurray: positivo }
+espera: { primeira: lesao_meniscal, nivel: alta }

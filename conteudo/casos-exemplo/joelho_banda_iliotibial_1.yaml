@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: sobrecarga, faixa_etaria: ate_35, local_dor: lateral, piora: correr }
+testes: { noble: positivo }
+espera: { primeira: sindrome_banda_iliotibial, nivel: alta }

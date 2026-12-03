@@ -1,0 +1,9 @@
+id: gaveta_anterior
+nome: "Gaveta anterior"
+sinonimos: ["anterior drawer", "gaveta anterior do joelho"]
+regiao: joelho
+como_fazer: "Paciente deitado de costas, quadril a 45° e joelho a 90°, pé apoiado. O examinador senta sobre o pé e puxa a tíbia para a frente."
+interpretacao: "Positivo se a tíbia desliza para a frente mais que no outro lado. Sugere lesão do LCA; é menos sensível que o Lachman na lesão aguda."
+pesos:
+  positivo: { lesao_lca: 3 }
+  negativo: { lesao_lca: -1 }

@@ -1,0 +1,20 @@
+id: mrc_forca
+nome: Escala de Força Muscular (MRC 0–5)
+referencia: "Medical Research Council, 1976 (Aids to the examination of the peripheral nervous system). Used with the permission of the Medical Research Council. Tradução para o português."
+licenca: livre
+fonte_licenca: "UKRI/MRC (ukri.org, página 'MRC Muscle Scale'): Open Government Licence 3.0, com o crédito 'Used with the permission of the Medical Research Council' e indicação de alterações — verificado em 29/11/2026"
+itens:
+  - id: grau
+    texto: "Força do grupo muscular avaliado (registre o músculo nas anotações)"
+    opcoes:
+      - { valor: 0, rotulo: "0 — Nenhuma contração" }
+      - { valor: 1, rotulo: "1 — Esboço de contração, sem movimento" }
+      - { valor: 2, rotulo: "2 — Movimento ativo sem a ação da gravidade" }
+      - { valor: 3, rotulo: "3 — Movimento ativo contra a gravidade" }
+      - { valor: 4, rotulo: "4 — Movimento ativo contra a gravidade e alguma resistência" }
+      - { valor: 5, rotulo: "5 — Força normal" }
+faixas:
+  - { min: 0, max: 1, nivel: alto, interpretacao: "Paralisia ou contração sem movimento" }
+  - { min: 2, max: 3, nivel: moderado, interpretacao: "Movimento presente, mas não vence resistência" }
+  - { min: 4, max: 4, nivel: baixo, interpretacao: "Vence alguma resistência, abaixo do normal" }
+  - { min: 5, max: 5, nivel: neutro, interpretacao: "Força normal" }

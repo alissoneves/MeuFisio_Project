@@ -1,0 +1,9 @@
+id: grind_trapeziometacarpal
+nome: "Teste de compressão e rotação da base do polegar (grind)"
+sinonimos: ["grind test", "teste de moagem"]
+regiao: punho_mao
+como_fazer: "Estabilize o trapézio e segure o primeiro metacarpo. Comprima no eixo do polegar e rode, como se moesse."
+interpretacao: "Positivo se reproduz dor ou crepitação na base do polegar. Sugere artrose trapeziometacarpal (rizartrose)."
+pesos:
+  positivo: { rizartrose: 4 }
+  negativo: { rizartrose: -2 }

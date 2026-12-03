@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { faixa_etaria: de_21_60, local_dor: medial, inicio: repetitivo, piora: flexionar_punho }
+testes: { teste_golfista: positivo }
+espera: { primeira: epicondilalgia_medial, nivel: alta }

@@ -1,0 +1,18 @@
+id: bexiga_hiperativa
+area: pelvica
+nome: "Bexiga hiperativa e incontinência de urgência"
+sinonimos: ["bexiga hiperativa", "incontinência de urgência", "incontinência urinária de urgência", "urgência para urinar"]
+seguranca:
+  - "Sangue na urina, dor ao urinar com febre ou retenção urinária: encaminhe ao médico"
+  - "Exame intracavitário só com consentimento explícito, explicação prévia e competência ou supervisão adequadas"
+  - "Sintomas neurológicos associados (fraqueza, formigamento nas pernas): encaminhe"
+etapas:
+  - { id: diario_miccional, titulo: "Diário miccional (3 dias)", tipo: checklist, itens: ["Número de micções de dia e à noite", "Episódios de perda e o que estava fazendo", "Urgência para urinar", "Volume de líquidos e de cafeína"] }
+  - { id: urgencia, titulo: "Urgência", tipo: checklist, itens: ["Vontade súbita e difícil de segurar", "Perde urina antes de chegar ao banheiro", "Acorda à noite para urinar (quantas vezes)"] }
+  - { id: forca_assoalho, titulo: "Força do assoalho pélvico", tipo: escala, escala: oxford_modificada }
+  - { id: habitos, titulo: "Hábitos", tipo: checklist, itens: ["Consumo de cafeína e álcool", "Ingestão de líquidos", "Constipação"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Ajustar líquidos e cafeína e começar o treino vesical (aumentar o intervalo entre as micções)" }
+  - { fase: "Longo prazo", texto: "Intervalos de micção normais, com menos urgência e perdas" }
+conduta:
+  - { id: treino_vesical, descricao: "Treino vesical pode curar ou melhorar a bexiga hiperativa, talvez com eficácia maior e menos efeitos adversos que os anticolinérgicos, e semelhante ao TMAP (evidência de baixa certeza).", pmids: ["37811598"] }

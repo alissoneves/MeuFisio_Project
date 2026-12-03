@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { inicio: repetitivo, faixa_etaria: de_40_60, local_queixa: formigamento_dedos, noturno: sim }
+testes: { phalen: positivo }
+espera: { primeira: tunel_carpo, nivel: alta }

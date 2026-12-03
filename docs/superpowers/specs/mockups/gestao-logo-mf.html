@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Logo A com M e F</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  .opcao{background:var(--cartao);border-radius:28px;padding:28px;display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;margin-bottom:28px;box-shadow:0 10px 30px rgba(15,42,34,.08)}
+  .opcao h2{margin:0 0 6px;font-size:22px;letter-spacing:-.4px}
+  .opcao p{margin:0 0 18px;color:var(--suave);line-height:1.55;max-width:60ch}
+  .icone{width:200px;height:200px;border-radius:46px;background:var(--tinta);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 36px rgba(15,42,34,.3)}
+  .icone svg{width:150px;height:150px}
+  .usos{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .marca{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:18px}
+  .marca.claro{background:var(--papel)}
+  .marca.escuro{background:var(--tinta);color:#fff}
+  .marca .sel{width:44px;height:44px;border-radius:13px;background:var(--tinta);display:flex;align-items:center;justify-content:center}
+  .marca.escuro .sel{background:rgba(255,255,255,.08)}
+  .marca .sel svg{width:34px;height:34px}
+  .palavra{font-size:28px;font-weight:800;letter-spacing:-1.2px}
+  .mini{display:flex;gap:10px;align-items:end}
+  .mini span{display:flex;align-items:center;justify-content:center;background:var(--tinta)}
+  .mini .m32{width:32px;height:32px;border-radius:8px}.mini .m32 svg{width:24px;height:24px}
+  .mini .m16{width:18px;height:18px;border-radius:5px}.mini .m16 svg{width:14px;height:14px}
+  .mini small{font-size:10px;color:var(--suave);margin-left:4px}
+  .ref{opacity:.75}
+  @media (max-width:720px){.opcao{grid-template-columns:1fr}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee6a8"/><stop offset="1" stop-color="#1fb6d4"/></linearGradient>
+    <linearGradient id="gu" gradientUnits="userSpaceOnUse" x1="8" y1="12" x2="56" y2="50"><stop offset="0" stop-color="#3ee6a8"/><stop offset="1" stop-color="#1fb6d4"/></linearGradient>
+  </defs>
+  <!-- A original -->
+  <symbol id="logo-a" viewBox="0 0 64 64">
+    <path d="M14 47V21.5L32 39.5L50 21.5V47" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="47" r="6" fill="#3ee6a8"/>
+    <circle cx="50" cy="47" r="6.5" fill="#0f2a22" stroke="#1fb6d4" stroke-width="4"/>
+  </symbol>
+  <!-- A1: ligadura — a perna direita do M é a haste do F -->
+  <symbol id="logo-a1" viewBox="0 0 64 64">
+    <g fill="none" stroke="url(#gu)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 47V20L23 34L37 20V47"/>
+      <path d="M37 20H55"/>
+      <path d="M37 33.5H50"/>
+    </g>
+    <circle cx="9" cy="47" r="5.5" fill="#3ee6a8"/>
+    <circle cx="37" cy="47" r="6" fill="#0f2a22" stroke="#1fb6d4" stroke-width="3.8"/>
+  </symbol>
+  <!-- A2: bandeira — o trajeto do M termina na bandeira F -->
+  <symbol id="logo-a2" viewBox="0 0 64 64">
+    <g fill="none" stroke="url(#gu)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 47V25L22 38L35 25"/>
+      <path d="M35 49V12"/>
+      <path d="M35 12H55"/>
+      <path d="M35 25.5H50"/>
+    </g>
+    <circle cx="9" cy="47" r="5.5" fill="#3ee6a8"/>
+  </symbol>
+</svg>
+
+<main class="pagina">
+  <h1>Logo A com M e F</h1>
+  <p class="nota">Duas formas de juntar o F ao trajeto da proposta A, sem perder a leitura em tamanho pequeno. A primeira linha é a A original, para comparar.</p>
+
+  <section class="opcao ref">
+    <div class="icone"><svg><use href="#logo-a"/></svg></div>
+    <div>
+      <h2>A original</h2>
+      <p>Só o M, do ponto de partida ao destino.</p>
+      <div class="usos">
+        <div class="marca claro"><span class="sel"><svg><use href="#logo-a"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="mini"><span class="m32"><svg><use href="#logo-a"/></svg></span><span class="m16"><svg><use href="#logo-a"/></svg></span><small>32 e 16 px</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opcao">
+    <div class="icone"><svg><use href="#logo-a1"/></svg></div>
+    <div>
+      <h2>A1 · M e F unidos</h2>
+      <p>A última perna do M é também a haste do F: as duas letras dividem o mesmo traço. O trajeto sai do ponto verde e termina no anel azul, na base do F. Fica compacto e lê "MF" à primeira vista.</p>
+      <div class="usos">
+        <div class="marca claro"><span class="sel"><svg><use href="#logo-a1"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="marca escuro"><span class="sel"><svg><use href="#logo-a1"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="mini"><span class="m32"><svg><use href="#logo-a1"/></svg></span><span class="m16"><svg><use href="#logo-a1"/></svg></span><small>32 e 16 px</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opcao">
+    <div class="icone"><svg><use href="#logo-a2"/></svg></div>
+    <div>
+      <h2>A2 · Bandeira de chegada</h2>
+      <p>O M é o caminho percorrido e o F, mais alto, é a bandeira fincada no destino: chegou à casa do paciente, ou à meta do tratamento. Conta uma pequena história e tem mais movimento; é um pouco menos simétrica.</p>
+      <div class="usos">
+        <div class="marca claro"><span class="sel"><svg><use href="#logo-a2"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="marca escuro"><span class="sel"><svg><use href="#logo-a2"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="mini"><span class="m32"><svg><use href="#logo-a2"/></svg></span><span class="m16"><svg><use href="#logo-a2"/></svg></span><small>32 e 16 px</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body></html>

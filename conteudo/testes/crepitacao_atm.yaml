@@ -1,0 +1,9 @@
+id: crepitacao_atm
+nome: "Crepitação da ATM"
+sinonimos: ["crepitação", "rangido da ATM"]
+regiao: cabeca_atm
+como_fazer: "Com os dedos sobre as ATMs (ou com estetoscópio), peça movimentos de abertura, fechamento e lateralidade."
+interpretacao: "Positivo se há rangido áspero (crepitação), diferente de um estalo único. Sugere alteração degenerativa da articulação."
+pesos:
+  positivo: { artralgia_atm: 3 }
+  negativo: {}

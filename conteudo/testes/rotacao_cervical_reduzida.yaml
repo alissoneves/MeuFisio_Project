@@ -1,0 +1,9 @@
+id: rotacao_cervical_reduzida
+nome: "Rotação cervical ativa"
+sinonimos: ["ADM de rotação cervical", "rotação cervical"]
+regiao: cervical
+como_fazer: "Paciente sentado gira a cabeça para cada lado até o máximo; meça com goniômetro ou inclinômetro."
+interpretacao: "Positivo se a rotação é menor que 60° para o lado afetado ou bem menor que a do outro lado. Indica perda de mobilidade e entra no conjunto clínico da radiculopatia."
+pesos:
+  positivo: { cervicalgia_mobilidade: 3, radiculopatia_cervical: 1 }
+  negativo: { cervicalgia_mobilidade: -2 }

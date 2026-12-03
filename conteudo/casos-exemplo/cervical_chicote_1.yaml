@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: acidente, regra_canadense: nao, faixa_etaria: ate_40, duracao: ate_6_semanas }
+testes: {}
+espera: { primeira: lesao_chicote, nivel: alta }

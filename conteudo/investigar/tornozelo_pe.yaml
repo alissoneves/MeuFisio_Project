@@ -1,0 +1,127 @@
+id: tornozelo_pe
+nome: Tornozelo e pé
+lados: true
+palavras_chave: [tornozelo, tornozelos, calcanhar, aquiles, "sola do pe", "planta do pe", fascite, "no pe", "nos pes", "dedo do pe", "dedos do pe"]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a queixa no tornozelo ou no pé?"
+    porque: "Pela regra de Ottawa, alguns achados após torção indicam radiografia; pé frio, infecção em diabético e trombose precisam de avaliação médica antes de qualquer tratamento."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: ottawa
+        rotulo: "Após torção: não consegue dar 4 passos, ou dói ao apertar a borda de trás dos maléolos ou a base do 5º metatarso"
+        pesos: {}
+        red_flag: { motivo: "A regra de Ottawa para tornozelo e pé indica radiografia para descartar fratura.", orientacao: "Imobilize e encaminhe para avaliação médica e radiografia." }
+      - id: vascular
+        rotulo: "Pé frio, pálido ou dormente"
+        pesos: {}
+        red_flag: { motivo: "Possível lesão vascular ou nervosa.", orientacao: "Urgência: encaminhe imediatamente para avaliação médica." }
+      - id: diabetes
+        rotulo: "Pé vermelho, quente e inchado em pessoa com diabetes, ou ferida que não cicatriza"
+        pesos: {}
+        red_flag: { motivo: "Possível infecção ou pé de Charcot.", orientacao: "Encaminhe hoje para avaliação médica." }
+      - id: trombose
+        rotulo: "Panturrilha inchada, dolorida e quente"
+        pesos: {}
+        red_flag: { motivo: "Possível trombose venosa profunda.", orientacao: "Interrompa a avaliação e encaminhe com urgência para avaliação médica." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
+  - id: inicio
+    texto: "Como começou?"
+    porque: "Torção com o pé virando para dentro é entorse lateral; sensação de pancada atrás do tornozelo ao impulsionar é típica da ruptura do tendão de Aquiles; início aos poucos com corrida aponta para tendinopatia e fasciopatia."
+    opcoes:
+      - { id: torcao, rotulo: "Torção, com o pé virando para dentro", pesos: { entorse_lateral: 5, instabilidade_cronica_tornozelo: 2 } }
+      - { id: estalo_panturrilha, rotulo: "Pancada ou estalo atrás do tornozelo, ao correr ou saltar", pesos: { ruptura_aquiles: 5 } }
+      - { id: gradual_corrida, rotulo: "Aos poucos, com corrida ou aumento de atividade", pesos: { tendinopatia_aquiles: 3, fasciopatia_plantar: 2, apofisite_calcaneo: 1 } }
+      - { id: gradual, rotulo: "Aos poucos, sem causa clara", pesos: { disfuncao_tibial_posterior: 2, fasciopatia_plantar: 1, neuroma_morton: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [torceu, torcao, virou, entorse], opcao: torcao }
+      - { termos: [pedrada, "levou uma pancada atras", estalo], opcao: estalo_panturrilha }
+      - { termos: [correr, corrida, corredor], opcao: gradual_corrida }
+  - id: entorses_repetidas
+    texto: "Já torceu o mesmo tornozelo várias vezes ou ele falseia?"
+    porque: "Entorses de repetição e sensação de falseio depois de uma entorse indicam instabilidade crônica do tornozelo."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { instabilidade_cronica_tornozelo: 5 } }
+      - { id: nao, rotulo: "Não", pesos: { instabilidade_cronica_tornozelo: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Dor no calcanhar entre 8 e 14 anos, em criança ativa, é quase sempre apofisite (doença de Sever); fasciopatia, ruptura do Aquiles e neuroma de Morton são mais comuns na meia-idade; disfunção do tibial posterior, depois dos 50."
+    opcoes:
+      - { id: de_8_14, rotulo: "De 8 a 14 anos", pesos: { apofisite_calcaneo: 5 } }
+      - { id: de_15_40, rotulo: "De 15 a 40 anos", pesos: { entorse_lateral: 1, instabilidade_cronica_tornozelo: 1, tendinopatia_aquiles: 1 } }
+      - { id: de_41_60, rotulo: "De 41 a 60 anos", pesos: { fasciopatia_plantar: 2, ruptura_aquiles: 2, tendinopatia_aquiles: 1, neuroma_morton: 1, disfuncao_tibial_posterior: 1 } }
+      - { id: mais_60, rotulo: "Mais de 60 anos", pesos: { disfuncao_tibial_posterior: 2, fasciopatia_plantar: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: local_dor
+    texto: "Onde a dor é mais forte?"
+    porque: "Lateral do tornozelo aponta ligamentos laterais; atrás do tornozelo, tendão de Aquiles; embaixo do calcanhar, fáscia plantar (ou apofisite na criança); entre o 3º e o 4º dedos com queimação, neuroma de Morton; lado de dentro e arco, tibial posterior."
+    opcoes:
+      - { id: lateral, rotulo: "No lado de fora do tornozelo", pesos: { entorse_lateral: 3, instabilidade_cronica_tornozelo: 2 } }
+      - { id: atras, rotulo: "Atrás do tornozelo, no tendão de Aquiles", pesos: { tendinopatia_aquiles: 4, ruptura_aquiles: 2 } }
+      - { id: calcanhar_embaixo, rotulo: "Embaixo do calcanhar", pesos: { fasciopatia_plantar: 4, apofisite_calcaneo: 2 } }
+      - { id: entre_dedos, rotulo: "Entre o 3º e o 4º dedos, com queimação ou choque", pesos: { neuroma_morton: 5 } }
+      - { id: medial_arco, rotulo: "No lado de dentro do tornozelo e no arco do pé", pesos: { disfuncao_tibial_posterior: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [calcanhar, "sola do pe", "planta do pe"], opcao: calcanhar_embaixo }
+      - { termos: [aquiles], opcao: atras }
+  - id: piora
+    texto: "O que mais piora a dor?"
+    porque: "Dor nos primeiros passos da manhã é marca da fasciopatia plantar; sapato apertado comprime o neuroma de Morton; corrida e saltos carregam o tendão de Aquiles e a apófise do calcâneo; andar muito com o arco caindo sugere disfunção do tibial posterior."
+    opcoes:
+      - { id: primeiros_passos, rotulo: "Primeiros passos ao levantar de manhã", pesos: { fasciopatia_plantar: 4 } }
+      - { id: sapato_apertado, rotulo: "Sapato apertado ou salto alto", pesos: { neuroma_morton: 3 } }
+      - { id: correr_saltar, rotulo: "Correr ou saltar", pesos: { tendinopatia_aquiles: 2, apofisite_calcaneo: 2, fasciopatia_plantar: 1 } }
+      - { id: andar_arco, rotulo: "Andar muito; o arco do pé está caindo", pesos: { disfuncao_tibial_posterior: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: entorse_lateral
+    nome: "Entorse lateral do tornozelo"
+    descricao: "Lesão dos ligamentos laterais (principalmente o talofibular anterior) por torção com o pé virando para dentro."
+    testes: [palpacao_ligamento_talofibular, gaveta_anterior_tornozelo]
+    conduta:
+      - { id: exercicio_entorse, descricao: "Tratamento com exercícios é preferível a modalidades passivas, porque recupera a estabilidade funcional; cirurgia só para quem não responde ao exercício. Para prevenir novas entorses, considere a órtese (tornozeleira).", pmids: ["29514819"] }
+  - id: instabilidade_cronica_tornozelo
+    nome: "Instabilidade crônica do tornozelo"
+    descricao: "Entorses de repetição e sensação de falseio que persistem depois de uma entorse lateral."
+    testes: [equilibrio_unipodal_tornozelo, gaveta_anterior_tornozelo]
+    conduta:
+      - { id: treino_equilibrio, descricao: "Treino de equilíbrio melhora a estabilidade dinâmica (semelhante ao treino de força) e tem efeito maior nas escalas de função.", pmids: ["38347564"] }
+  - id: tendinopatia_aquiles
+    nome: "Tendinopatia do tendão de Aquiles"
+    descricao: "Dor e espessamento do tendão de Aquiles, geralmente 2 a 6 cm acima do calcanhar, ligados a corrida e aumento de carga."
+    testes: [palpacao_tendao_aquiles]
+    conduta:
+      - { id: carga_aquiles, descricao: "Programa de carga com exercícios excêntricos-concêntricos, junto ou no lugar do excêntrico isolado.", pmids: ["23494258"] }
+  - id: ruptura_aquiles
+    nome: "Ruptura do tendão de Aquiles"
+    descricao: "Sensação de pancada atrás do tornozelo ao impulsionar, com fraqueza para ficar na ponta do pé e falha palpável no tendão."
+    testes: [thompson, elevacao_unipodal_calcanhar]
+    conduta:
+      - { id: decisao_ruptura_aquiles, descricao: "Encaminhe ao ortopedista: a cirurgia reduziu a nova ruptura, e a decisão entre operar ou não deve considerar as características do paciente, de forma compartilhada.", pmids: ["30617123"] }
+  - id: fasciopatia_plantar
+    nome: "Fasciopatia plantar (dor plantar no calcanhar)"
+    descricao: "Dor embaixo do calcanhar, na inserção da fáscia plantar, que piora nos primeiros passos da manhã."
+    testes: [palpacao_calcaneo_medial]
+    conduta:
+      - { id: autocuidado_fascia, descricao: "Base do tratamento: educação, orientação de calçado, bandagem e alongamento específico da fáscia plantar; ondas de choque focadas e palmilhas sob medida são passos seguintes, de curto prazo.", pmids: ["33785535"] }
+  - id: neuroma_morton
+    nome: "Neuroma de Morton"
+    descricao: "Dor em queimação ou choque entre o 3º e o 4º dedos, que piora com sapato apertado e salto alto."
+    testes: [teste_mulder]
+    conduta:
+      - { id: encaminhar_morton, descricao: "Nos estudos disponíveis (poucos ensaios), os tratamentos invasivos (infiltração e cirurgia) tiveram melhores resultados; discuta com o médico depois de ajustar o calçado.", pmids: ["29409240"] }
+  - id: disfuncao_tibial_posterior
+    nome: "Disfunção do tendão tibial posterior"
+    descricao: "Dor no lado de dentro do tornozelo e queda progressiva do arco do pé (pé plano adquirido), mais comum depois dos 50."
+    testes: [elevacao_unipodal_calcanhar, sinal_dedos_demais]
+    conduta:
+      - { id: ortese_exercicio_tibial, descricao: "Nas fases iniciais, órtese e alongamento ajudaram, e exercícios resistidos progressivos (excêntricos e concêntricos) reduziram mais a dor e melhoraram a função.", pmids: ["19022863"] }
+  - id: apofisite_calcaneo
+    nome: "Apofisite do calcâneo (doença de Sever)"
+    descricao: "Dor no calcanhar em criança de 8 a 14 anos, ativa em esportes de corrida e salto, por sobrecarga na placa de crescimento."
+    testes: [compressao_calcaneo]
+    conduta:
+      - { id: conservador_sever, descricao: "Tratamento conservador (controle de carga, bandagem, palmilhas e calcanheiras) é eficaz para aliviar os sintomas.", pmids: ["38592198"] }

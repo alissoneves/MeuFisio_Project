@@ -1,0 +1,20 @@
+id: risco_quedas
+area: geriatria
+nome: "Risco de quedas"
+sinonimos: ["quedas", "risco de queda", "idoso que cai", "desequilíbrio"]
+seguranca:
+  - "Queda recente com dor no quadril ou na coluna, ou batida na cabeça (principalmente com anticoagulante): encaminhe para avaliação médica"
+  - "Tontura ao ficar em pé: meça a PA deitado e em pé"
+  - "Treine o equilíbrio com proteção (perto de apoio, com supervisão)"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA (deitado e em pé, se houver tontura)", "FC", "SpO₂"] }
+  - { id: historia_quedas, titulo: "Quedas e fatores de risco", tipo: checklist, itens: ["Quedas no último ano (quantas e como)", "Medo de cair", "Uso de 4 ou mais medicamentos ou de remédios para dormir", "Problemas de visão", "Riscos em casa (tapetes, iluminação, escadas)"] }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: marcha, titulo: "Velocidade de marcha", tipo: escala, escala: velocidade_marcha_10m }
+  - { id: sentar_levantar, titulo: "Sentar e levantar 5 vezes", tipo: medida, medida: { rotulo: "Tempo para sentar e levantar 5 vezes sem usar os braços (mais de 15 s indica fraqueza)", unidade: "s" } }
+objetivos:
+  - { fase: "Curto prazo", texto: "Ajustar a casa e iniciar treino de equilíbrio e força" }
+  - { fase: "Longo prazo", texto: "Manter o exercício de equilíbrio por mais de 3 horas por semana e reduzir as quedas" }
+conduta:
+  - { id: exercicio_quedas, descricao: "Exercício (principalmente de equilíbrio e funcional, com ou sem força) reduz em cerca de 23% a taxa de quedas em idosos da comunidade.", pmids: ["30703272"] }

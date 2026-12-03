@@ -1,0 +1,9 @@
+id: noble
+nome: "Teste de Noble"
+sinonimos: ["Noble compression test"]
+regiao: joelho
+como_fazer: "Paciente deitado de costas, joelho a 90°. O examinador pressiona o epicôndilo lateral do fêmur e estende o joelho devagar."
+interpretacao: "Positivo se dói no lado de fora do joelho por volta de 30° de flexão. Sugere síndrome do trato iliotibial."
+pesos:
+  positivo: { sindrome_banda_iliotibial: 3 }
+  negativo: { sindrome_banda_iliotibial: -1 }

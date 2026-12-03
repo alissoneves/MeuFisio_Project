@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { local_queixa: punho_lado_minimo, piora: girar_antebraco }
+testes: { sinal_fovea_ulnar: positivo }
+espera: { primeira: lesao_tfcc, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: acordou, movimento: limitado, duracao: ate_6_semanas, irradiacao: nao }
+testes: { rotacao_cervical_reduzida: positivo }
+espera: { primeira: cervicalgia_mobilidade, nivel: alta }

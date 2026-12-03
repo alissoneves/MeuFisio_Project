@@ -1,0 +1,9 @@
+id: pivot_shift
+nome: "Pivot shift"
+sinonimos: ["pivot shift", "ressalto"]
+regiao: joelho
+como_fazer: "Paciente deitado e relaxado. Com o joelho estendido, o examinador aplica rotação interna da tíbia e valgo e vai flexionando o joelho."
+interpretacao: "Positivo se, por volta de 20–30° de flexão, a tíbia subluxada volta ao lugar com um ressalto. Muito específico para lesão do LCA; difícil com o paciente tenso."
+pesos:
+  positivo: { lesao_lca: 4 }
+  negativo: {}

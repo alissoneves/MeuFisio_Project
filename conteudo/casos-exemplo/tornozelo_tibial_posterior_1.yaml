@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { inicio: gradual, faixa_etaria: mais_60, local_dor: medial_arco, piora: andar_arco }
+testes: { elevacao_unipodal_calcanhar: positivo }
+espera: { primeira: disfuncao_tibial_posterior, nivel: alta }

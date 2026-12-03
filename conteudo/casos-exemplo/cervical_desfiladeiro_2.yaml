@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { irradiacao: braco_todo }
+testes: { adson: positivo, roos: positivo, ultt_mediano: positivo }
+espera: { primeira: sindrome_desfiladeiro_toracico, nivel: alta }

@@ -1,0 +1,9 @@
+id: palpacao_masseter_temporal
+nome: "Palpação do masseter e do temporal"
+sinonimos: ["palpação muscular mastigatória", "DC/TMD palpação"]
+regiao: cabeca_atm
+como_fazer: "Com o paciente relaxado, palpe o masseter e o temporal de cada lado com pressão firme (cerca de 1 kg) por 2 segundos."
+interpretacao: "Positivo se reproduz a dor conhecida do paciente (dor familiar). É o achado do exame que confirma a DTM muscular (mialgia)."
+pesos:
+  positivo: { dtm_muscular: 3, cefaleia_tensional: 1 }
+  negativo: { dtm_muscular: -2 }

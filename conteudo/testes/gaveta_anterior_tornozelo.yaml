@@ -1,0 +1,9 @@
+id: gaveta_anterior_tornozelo
+nome: "Gaveta anterior do tornozelo"
+sinonimos: ["anterior drawer do tornozelo"]
+regiao: tornozelo_pe
+como_fazer: "Paciente sentado com o pé relaxado em leve flexão plantar. Estabilize a tíbia e puxe o calcanhar para a frente. Mais confiável 4 a 5 dias após a entorse."
+interpretacao: "Positivo se o tálus desliza para a frente mais que no outro lado, às vezes com uma covinha na pele. Sugere ruptura do talofibular anterior."
+pesos:
+  positivo: { entorse_lateral: 2, instabilidade_cronica_tornozelo: 2 }
+  negativo: {}

@@ -1,0 +1,4 @@
+regiao: toracica
+respostas: { sinais_alarme: aorta, faixa_etaria: mais_50 }
+testes: {}
+espera: { primeira: fratura_vertebral_toracica, nivel: alta, encaminhar: true }

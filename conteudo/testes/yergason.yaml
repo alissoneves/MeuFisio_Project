@@ -1,0 +1,9 @@
+id: yergason
+nome: "Teste de Yergason"
+sinonimos: ["Yergason"]
+regiao: ombro
+como_fazer: "Cotovelo a 90° junto ao corpo, antebraço em pronação. O paciente faz supinação contra a resistência do examinador."
+interpretacao: "Positivo se dói no sulco do bíceps ou o tendão parece deslizar. Sugere tendinopatia ou instabilidade do tendão do bíceps."
+pesos:
+  positivo: { tendinopatia_biceps: 3, lesao_slap: 1 }
+  negativo: { tendinopatia_biceps: -1 }

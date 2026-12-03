@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { local_dor: virilha, estalo: sim }
+testes: { fadir: positivo, faber: positivo }
+espera: { primeira: sindrome_ifa, nivel: alta }

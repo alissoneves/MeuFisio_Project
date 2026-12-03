@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { inicio: esporte_chute, piora: chutar }
+testes: { squeeze_adutores: positivo }
+espera: { primeira: dor_inguinal_adutores, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { local_dor: lateral, piora: segurar }
+testes: { mill: positivo }
+espera: { primeira: epicondilalgia_lateral, nivel: alta }

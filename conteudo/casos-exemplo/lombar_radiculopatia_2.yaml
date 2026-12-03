@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { inicio: gradual, faixa_etaria: de_45_65, irradiacao: abaixo_joelho }
+testes: { slr_cruzado: positivo, slump: positivo }
+espera: { primeira: radiculopatia_lombar, nivel: alta }

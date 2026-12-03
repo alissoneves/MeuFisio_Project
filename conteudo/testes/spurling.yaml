@@ -1,0 +1,9 @@
+id: spurling
+nome: "Teste de Spurling"
+sinonimos: ["Spurling", "compressão foraminal"]
+regiao: cervical
+como_fazer: "Paciente sentado. O examinador inclina e estende levemente o pescoço para o lado dos sintomas e aplica compressão suave sobre a cabeça."
+interpretacao: "Positivo se reproduz a dor ou o formigamento no braço. Muito específico para radiculopatia cervical. Não faça se houver suspeita de instabilidade ou de problema arterial."
+pesos:
+  positivo: { radiculopatia_cervical: 4 }
+  negativo: { radiculopatia_cervical: -1 }

@@ -1,0 +1,9 @@
+id: uso_espontaneo_braco
+nome: "Observação do uso espontâneo do braço"
+sinonimos: ["pseudoparalisia do braço"]
+regiao: cotovelo
+como_fazer: "Ofereça um brinquedo à criança e observe se ela usa o braço afetado; palpe com cuidado a cabeça do rádio e o restante do membro."
+interpretacao: "Positivo se a criança não usa o braço, que fica junto ao corpo com o cotovelo pouco dobrado e a palma para baixo, sem deformidade nem inchaço. Sugere pronação dolorosa."
+pesos:
+  positivo: { pronacao_dolorosa: 4 }
+  negativo: { pronacao_dolorosa: -2 }

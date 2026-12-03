@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { local_dor: anterior, inicio: esforco_subito }
+testes: {}
+espera: { primeira: ruptura_biceps_distal, nivel: alta }

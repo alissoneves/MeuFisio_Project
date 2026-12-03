@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { inicio: acidente, regra_canadense: nao, duracao: mais_3_meses }
+testes: { flexao_craniocervical: positivo }
+espera: { primeira: lesao_chicote, nivel: alta }

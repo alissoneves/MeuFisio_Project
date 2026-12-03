@@ -1,0 +1,9 @@
+id: sinal_dedos_demais
+nome: "Sinal dos dedos demais"
+sinonimos: ["too many toes sign"]
+regiao: tornozelo_pe
+como_fazer: "Paciente em pé. Observe os pés por trás, na altura dos calcanhares."
+interpretacao: "Positivo se aparecem mais dedos do lado de fora no pé afetado (antepé abduzido e calcanhar em valgo). Sugere pé plano adquirido por disfunção do tibial posterior."
+pesos:
+  positivo: { disfuncao_tibial_posterior: 2 }
+  negativo: {}

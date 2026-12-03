@@ -1,0 +1,9 @@
+id: dor_linha_articular
+nome: "Dor à palpação da linha articular"
+sinonimos: ["joint line tenderness", "palpação da interlinha"]
+regiao: joelho
+como_fazer: "Joelho a cerca de 90°. Palpe a interlinha articular medial e lateral, de frente para trás."
+interpretacao: "Positivo se a palpação reproduz a dor localizada na interlinha. Sugere lesão de menisco; também pode aparecer na artrose."
+pesos:
+  positivo: { lesao_meniscal: 2, artrose_joelho: 1 }
+  negativo: { lesao_meniscal: -1 }

@@ -1,0 +1,9 @@
+id: palpacao_atm
+nome: "Palpação da ATM"
+sinonimos: ["palpação do polo lateral do côndilo"]
+regiao: cabeca_atm
+como_fazer: "Palpe o polo lateral do côndilo, logo à frente da orelha, com a boca fechada e depois com a boca levemente aberta."
+interpretacao: "Positivo se reproduz a dor conhecida na própria articulação. Sugere artralgia da ATM."
+pesos:
+  positivo: { artralgia_atm: 3, deslocamento_disco_sem_reducao: 1 }
+  negativo: { artralgia_atm: -2 }

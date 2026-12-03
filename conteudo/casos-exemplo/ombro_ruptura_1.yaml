@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: trauma, deformidade: nao, faixa_etaria: mais_60, local_dor: lateral, elevacao: nao_eleva, fraqueza: sim }
+testes: { queda_braco: positivo }
+espera: { primeira: ruptura_manguito, nivel: alta }

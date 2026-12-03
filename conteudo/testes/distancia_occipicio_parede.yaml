@@ -1,0 +1,9 @@
+id: distancia_occipicio_parede
+nome: "Distância occipício-parede"
+sinonimos: ["occiput-to-wall", "teste da parede"]
+regiao: toracica
+como_fazer: "Paciente em pé de costas para a parede, calcanhares e nádegas encostados, olhando para a frente. Meça a distância entre a parte de trás da cabeça e a parede."
+interpretacao: "Positivo se a cabeça não encosta na parede (distância maior que 0 cm). Indica hipercifose; em idoso, também se associa a fraturas vertebrais."
+pesos:
+  positivo: { hipercifose_postural: 2, fratura_vertebral_toracica: 1 }
+  negativo: { hipercifose_postural: -1 }

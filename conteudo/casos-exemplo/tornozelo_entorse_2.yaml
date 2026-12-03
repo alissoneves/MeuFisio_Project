@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { inicio: torcao, local_dor: lateral }
+testes: { gaveta_anterior_tornozelo: positivo }
+espera: { primeira: entorse_lateral, nivel: alta }

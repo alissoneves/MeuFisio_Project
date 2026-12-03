@@ -1,0 +1,138 @@
+id: cotovelo
+nome: Cotovelo
+lados: true
+palavras_chave: [cotovelo, cotovelos, epicondilo, epicondilite, "cotovelo de tenista", "cotovelo de golfista", olecrano]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a dor no cotovelo?"
+    porque: "Depois de queda, não conseguir estender o cotovelo, deformidade ou inchaço grande sugerem fratura; bolsa quente e vermelha com febre sugere infecção. Os dois precisam de avaliação médica antes."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: fratura
+        rotulo: "Após queda: deformidade, inchaço grande ou não consegue estender o cotovelo"
+        pesos: {}
+        red_flag: { motivo: "Possível fratura ou luxação do cotovelo.", orientacao: "Imobilize na posição confortável e encaminhe para avaliação médica e radiografia." }
+      - id: infeccao
+        rotulo: "Ponta do cotovelo quente e vermelha, com febre ou ferida"
+        pesos: {}
+        red_flag: { motivo: "Possível bursite infecciosa (séptica).", orientacao: "Encaminhe hoje para avaliação médica; não comprima nem puncione." }
+      - id: sistemica
+        rotulo: "Perda de peso sem explicação ou história de câncer"
+        pesos: {}
+        red_flag: { motivo: "Possível causa sistêmica ou tumoral.", orientacao: "Encaminhe para avaliação médica antes de seguir." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Pronação dolorosa é de crianças pequenas; osteocondrite e lesão ligamentar, de jovens que arremessam; epicondilalgias e ruptura do bíceps, de adultos."
+    opcoes:
+      - { id: ate_6, rotulo: "Criança de até 6 anos", pesos: { pronacao_dolorosa: 4 } }
+      - { id: de_7_20, rotulo: "De 7 a 20 anos", pesos: { osteocondrite_capitulo: 3, lesao_lcu: 2 } }
+      - { id: de_21_60, rotulo: "De 21 a 60 anos", pesos: { epicondilalgia_lateral: 2, ruptura_biceps_distal: 2, epicondilalgia_medial: 1, neuropatia_ulnar: 1, bursite_olecraniana: 1 } }
+      - { id: mais_60, rotulo: "Mais de 60 anos", pesos: { neuropatia_ulnar: 1, bursite_olecraniana: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: inicio
+    texto: "Como começou?"
+    porque: "Puxão pela mão em criança sugere pronação dolorosa; estalo súbito ao levantar peso, ruptura do bíceps; uso repetido do punho, epicondilalgia; arremesso, sobrecarga medial e osteocondrite; apoio na ponta do cotovelo, bursite."
+    opcoes:
+      - { id: puxao, rotulo: "A criança foi puxada ou levantada pela mão", pesos: { pronacao_dolorosa: 5 } }
+      - { id: esforco_subito, rotulo: "Estalo súbito ao levantar peso com o cotovelo dobrado", pesos: { ruptura_biceps_distal: 5 } }
+      - { id: repetitivo, rotulo: "Aos poucos, com esforço repetido de punho e mão (trabalho, raquete)", pesos: { epicondilalgia_lateral: 2, epicondilalgia_medial: 2 } }
+      - { id: arremesso, rotulo: "Com arremessos (beisebol, handebol, vôlei, dardo)", pesos: { lesao_lcu: 4, osteocondrite_capitulo: 2, epicondilalgia_medial: 1 } }
+      - { id: apoio, rotulo: "Apoiar o cotovelo por muito tempo ou pancada na ponta", pesos: { bursite_olecraniana: 3, neuropatia_ulnar: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [puxou, puxada, puxado, "levantou pela mao"], opcao: puxao }
+      - { termos: [tenis, raquete, digitar, digitacao], opcao: repetitivo }
+      - { termos: [arremesso, arremessar, beisebol, handebol], opcao: arremesso }
+  - id: local_dor
+    texto: "Onde a dor é mais forte?"
+    porque: "Lado de fora aponta epicondilalgia lateral (ou osteocondrite em jovem); lado de dentro, epicondilalgia medial, ligamento colateral ulnar e nervo ulnar; frente, tendão do bíceps; ponta, bursa do olécrano."
+    opcoes:
+      - { id: lateral, rotulo: "No lado de fora do cotovelo", pesos: { epicondilalgia_lateral: 4, osteocondrite_capitulo: 2 } }
+      - { id: medial, rotulo: "No lado de dentro do cotovelo", pesos: { epicondilalgia_medial: 3, lesao_lcu: 2, neuropatia_ulnar: 1 } }
+      - { id: anterior, rotulo: "Na frente, na dobra do cotovelo", pesos: { ruptura_biceps_distal: 4 } }
+      - { id: posterior, rotulo: "Atrás, na ponta do cotovelo", pesos: { bursite_olecraniana: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: ["lado de fora", "parte de fora", lateral], opcao: lateral }
+      - { termos: ["lado de dentro", "parte de dentro", medial], opcao: medial }
+      - { termos: ["ponta do cotovelo"], opcao: posterior }
+  - id: piora
+    texto: "O que mais piora a dor?"
+    porque: "Segurar e apertar carregam os extensores do punho (epicondilalgia lateral); dobrar o punho com força e girar a palma para baixo, os flexores-pronadores (medial); manter o cotovelo dobrado comprime o nervo ulnar; virar a palma para cima com força usa o bíceps."
+    opcoes:
+      - { id: segurar, rotulo: "Segurar ou apertar objetos, girar a maçaneta", pesos: { epicondilalgia_lateral: 3 } }
+      - { id: flexionar_punho, rotulo: "Dobrar o punho com força ou girar a palma para baixo", pesos: { epicondilalgia_medial: 3 } }
+      - { id: cotovelo_dobrado, rotulo: "Manter o cotovelo dobrado (celular, dormir)", pesos: { neuropatia_ulnar: 3 } }
+      - { id: palma_cima, rotulo: "Virar a palma para cima com força (chave de fenda)", pesos: { ruptura_biceps_distal: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: formigamento
+    texto: "Há formigamento no dedo mínimo e no anelar?"
+    porque: "Formigamento no território do nervo ulnar (dedo mínimo e metade do anelar) aponta para compressão do nervo no cotovelo."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { neuropatia_ulnar: 4 } }
+      - { id: nao, rotulo: "Não", pesos: { neuropatia_ulnar: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: travamento
+    texto: "O cotovelo trava ou tem estalos?"
+    porque: "Travamento em jovem que arremessa sugere fragmento solto por osteocondrite dissecante do capítulo."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { osteocondrite_capitulo: 3 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: inchaco_ponta
+    texto: "Há um inchaço mole, como uma bolsa, na ponta do cotovelo?"
+    porque: "Bolsa macia e bem delimitada sobre o olécrano é o achado típico da bursite olecraniana."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { bursite_olecraniana: 4 } }
+      - { id: nao, rotulo: "Não", pesos: { bursite_olecraniana: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: epicondilalgia_lateral
+    nome: "Epicondilalgia lateral (cotovelo de tenista)"
+    descricao: "Tendinopatia dos extensores do punho no epicôndilo lateral, com dor ao segurar e apertar objetos."
+    testes: [cozen, mill, extensao_dedo_medio]
+    conduta:
+      - { id: exercicio_epicondilalgia_lateral, descricao: "Exercício (fortalecimento progressivo) teve resultado melhor que intervenções passivas, com ou sem injeções, mas o efeito é pequeno.", pmids: ["33148599"] }
+  - id: epicondilalgia_medial
+    nome: "Epicondilalgia medial (cotovelo de golfista)"
+    descricao: "Tendinopatia dos flexores-pronadores no epicôndilo medial, com dor ao dobrar o punho com força."
+    testes: [teste_golfista]
+    conduta:
+      - { id: exercicio_epicondilalgia_medial, descricao: "Exercícios de alongamento e fortalecimento progressivos; quase todos os estudos são da epicondilalgia lateral e os resultados ainda não são conclusivos.", pmids: ["23709519"] }
+  - id: neuropatia_ulnar
+    nome: "Neuropatia do nervo ulnar no cotovelo (túnel cubital)"
+    descricao: "Compressão do nervo ulnar no cotovelo, com formigamento no dedo mínimo e no anelar, pior com o cotovelo dobrado."
+    testes: [flexao_cotovelo_ulnar, tinel_cubital]
+    conduta:
+      - { id: orientacao_ulnar, descricao: "Nos casos leves, orientar sobre movimentos e posições a evitar (como manter o cotovelo muito dobrado) pode reduzir o desconforto; ainda não se sabe qual tratamento conservador é melhor.", pmids: ["40298125"] }
+  - id: ruptura_biceps_distal
+    nome: "Ruptura do tendão distal do bíceps"
+    descricao: "Estalo súbito ao levantar peso com o cotovelo dobrado, com dor na dobra do cotovelo, hematoma e fraqueza para virar a palma para cima."
+    testes: [hook_test]
+    conduta:
+      - { id: encaminhar_biceps_distal, descricao: "Encaminhe logo ao ortopedista: a cirurgia deu mais força de flexão e de supinação e melhores resultados relatados que o tratamento não cirúrgico.", pmids: ["34734095"] }
+  - id: bursite_olecraniana
+    nome: "Bursite olecraniana"
+    descricao: "Inchaço mole na ponta do cotovelo por inflamação da bursa, geralmente por apoio prolongado ou pancada."
+    testes: [flutuacao_olecrano]
+    conduta:
+      - { id: conservador_bursite, descricao: "Sem infecção, costuma melhorar com medidas conservadoras (repouso, gelo, compressão e órtese); injeção na bursa e cirurgia tiveram mais efeitos adversos como primeiro tratamento.", pmids: ["33840568"] }
+  - id: lesao_lcu
+    nome: "Lesão do ligamento colateral ulnar (medial) do cotovelo"
+    descricao: "Sobrecarga em valgo do lado de dentro do cotovelo, típica de quem arremessa, com dor medial na fase de armar o braço."
+    testes: [estresse_valgo_cotovelo]
+    conduta:
+      - { id: reabilitacao_lcu, descricao: "Em atletas que não arremessam, reabilitação focada com tratamento não cirúrgico teve alto retorno ao esporte em séries pequenas (evidência baixa); em arremessadores, discuta o caso com o ortopedista.", pmids: ["31755025"] }
+  - id: osteocondrite_capitulo
+    nome: "Osteocondrite dissecante do capítulo umeral"
+    descricao: "Lesão do osso e da cartilagem do capítulo em jovens que arremessam ou fazem ginástica, com dor lateral e travamento."
+    testes: [compressao_radiocapitular]
+    conduta:
+      - { id: conservador_osteocondrite, descricao: "O tratamento não cirúrgico é indicado principalmente para a lesão estável (cartilagem íntegra na ressonância); a imagem e a decisão ficam com o ortopedista.", pmids: ["38425733"] }
+  - id: pronacao_dolorosa
+    nome: "Pronação dolorosa (subluxação da cabeça do rádio)"
+    descricao: "Criança pequena que para de usar o braço depois de ser puxada pela mão, mantendo o cotovelo levemente dobrado e a palma para baixo."
+    testes: [uso_espontaneo_braco]
+    conduta:
+      - { id: manobra_hiperpronacao, descricao: "Redução pela manobra de hiperpronação, que falhou menos na primeira tentativa que a supinação com flexão (evidência de baixa qualidade). Se houve queda ou há inchaço, descarte fratura antes.", pmids: ["28753234"] }

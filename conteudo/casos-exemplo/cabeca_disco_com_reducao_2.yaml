@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: mandibula, mandibula_sintoma: estalo, faixa_etaria: ate_40 }
+testes: { abertura_boca: negativo }
+espera: { primeira: deslocamento_disco_com_reducao, nivel: alta }

@@ -1,0 +1,7 @@
+id: aims
+nome: Alberta Infant Motor Scale (AIMS)
+referencia: "Piper MC, Darrah J, 1994"
+licenca: protegida
+fonte_licenca: "Alberta Infant Motor Scale: © Martha Piper e Johanna Darrah, publicada pela Saunders/Elsevier; uso dos itens exige o manual"
+faixas:
+  - { min: 0, max: 58, nivel: neutro, interpretacao: "Converta o escore em percentil para a idade (curvas normativas da escala)" }

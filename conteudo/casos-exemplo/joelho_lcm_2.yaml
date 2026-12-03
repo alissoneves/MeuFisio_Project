@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: torcao, estalo_inchaco: nao, local_dor: medial }
+testes: { lachman: negativo, estresse_valgo: positivo }
+espera: { primeira: lesao_lcm, nivel: alta }

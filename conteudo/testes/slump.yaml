@@ -1,0 +1,9 @@
+id: slump
+nome: "Teste de Slump"
+sinonimos: ["slump test"]
+regiao: lombar
+como_fazer: "Paciente sentado na beira da maca: flexiona o tronco e o pescoço, estende o joelho e faz dorsiflexão do tornozelo; depois estende o pescoço para ver se os sintomas mudam."
+interpretacao: "Positivo se reproduz a dor na perna e ela diminui ao estender o pescoço. Sugere sensibilidade neural (radiculopatia)."
+pesos:
+  positivo: { radiculopatia_lombar: 3 }
+  negativo: { radiculopatia_lombar: -2, lombalgia_inespecifica: 1 }

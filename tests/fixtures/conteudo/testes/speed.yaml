@@ -1,0 +1,7 @@
+id: speed
+nome: Teste de Speed
+sinonimos: ["Speed's test", Speed]
+regiao: ombro
+como_fazer: "Flexão do ombro contra resistência com o antebraço supinado."
+interpretacao: "Dor no sulco bicipital sugere tendinopatia da cabeça longa."
+pesos: { positivo: { tendinopatia_biceps: 3, slap: 1 }, negativo: { tendinopatia_biceps: -2 } }

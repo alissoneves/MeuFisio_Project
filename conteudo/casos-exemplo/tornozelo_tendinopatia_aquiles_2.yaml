@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { inicio: gradual_corrida, local_dor: atras }
+testes: { palpacao_tendao_aquiles: positivo }
+espera: { primeira: tendinopatia_aquiles, nivel: alta }

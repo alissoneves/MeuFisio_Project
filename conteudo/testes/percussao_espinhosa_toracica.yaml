@@ -1,0 +1,9 @@
+id: percussao_espinhosa_toracica
+nome: "Dor à percussão dos processos espinhosos torácicos"
+sinonimos: ["percussão da coluna torácica"]
+regiao: toracica
+como_fazer: "Paciente sentado, levemente inclinado para a frente. Percuta suavemente cada processo espinhoso torácico com o punho fechado ou com o martelo."
+interpretacao: "Positivo se provoca dor aguda e localizada numa vértebra. Em idoso com osteoporose, sugere fratura vertebral e pede avaliação médica."
+pesos:
+  positivo: { fratura_vertebral_toracica: 3 }
+  negativo: { fratura_vertebral_toracica: -1 }

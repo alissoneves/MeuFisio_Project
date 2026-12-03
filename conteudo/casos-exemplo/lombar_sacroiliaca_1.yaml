@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { faixa_etaria: de_20_45, local_dor: nadega, irradiacao: ate_coxa, piora: apoio_uma_perna }
+testes: { thigh_thrust: positivo, distracao_sacroiliaca: positivo }
+espera: { primeira: dor_sacroiliaca, nivel: alta }

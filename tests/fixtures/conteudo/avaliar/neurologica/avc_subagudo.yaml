@@ -1,0 +1,11 @@
+id: avc_subagudo
+area: neurologica
+nome: "AVC — fase subaguda"
+sinonimos: [AVC, AVE, derrame]
+seguranca: ["PA > 180/110 mmHg"]
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: equilibrio, titulo: "Equilíbrio", tipo: escala, escala: berg }
+  - { id: marcha, titulo: "Marcha", tipo: medida, medida: { rotulo: "Velocidade em 10 m", unidade: "m/s" } }
+objetivos: [{ fase: "Curto prazo", texto: "Marcha com supervisão" }]
+conduta: [{ id: treino_marcha, descricao: "Treino de marcha orientado a tarefa.", pmids: ["22222222"] }]

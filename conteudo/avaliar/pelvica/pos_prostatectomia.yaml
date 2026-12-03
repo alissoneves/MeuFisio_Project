@@ -1,0 +1,17 @@
+id: pos_prostatectomia
+area: pelvica
+nome: "Incontinência urinária após prostatectomia"
+sinonimos: ["pós-prostatectomia", "prostatectomia", "incontinência após cirurgia de próstata"]
+seguranca:
+  - "Sangue na urina, febre ou retenção urinária: encaminhe ao urologista"
+  - "Exame intracavitário só com consentimento explícito, explicação prévia e competência ou supervisão adequadas"
+etapas:
+  - { id: diario_miccional, titulo: "Diário miccional (3 dias)", tipo: checklist, itens: ["Número de micções de dia e à noite", "Episódios de perda e o que estava fazendo", "Urgência para urinar", "Volume de líquidos e de cafeína"] }
+  - { id: perdas, titulo: "Perdas", tipo: checklist, itens: ["Absorventes por dia", "Perde ao levantar da cadeira, tossir ou andar", "Perde à noite"] }
+  - { id: teste_absorvente, titulo: "Teste do absorvente", tipo: medida, medida: { rotulo: "Perda no teste do absorvente de 1 hora", unidade: "g" } }
+  - { id: contracao, titulo: "Contração do assoalho pélvico", tipo: checklist, itens: ["Contrai corretamente (sem prender a respiração)", "Sustenta a contração (segundos)"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Aprender a contração correta e a travar antes dos esforços" }
+  - { fase: "Longo prazo", texto: "Reduzir as perdas e o uso de absorventes" }
+conduta:
+  - { id: tmap_prostatectomia, descricao: "A evidência sobre o TMAP e outros tratamentos conservadores para a incontinência após prostatectomia é conflitante; ainda faltam bons ensaios.", pmids: ["25602133"] }

@@ -1,0 +1,9 @@
+id: schober
+nome: "Teste de Schober modificado"
+sinonimos: ["Schober", "Schober modificado"]
+regiao: lombar
+como_fazer: "Paciente em pé. Marque a linha entre as covinhas lombares e outra 10 cm acima. Peça a flexão máxima do tronco e meça de novo a distância."
+interpretacao: "Positivo se o aumento é menor que 5 cm (mobilidade lombar reduzida). Usado para acompanhar a espondiloartrite axial."
+pesos:
+  positivo: { espondiloartrite_axial: 3 }
+  negativo: { espondiloartrite_axial: -1 }

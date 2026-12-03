@@ -1,0 +1,21 @@
+id: paciente_uti
+area: cardiorrespiratoria
+nome: "Paciente crítico na UTI (ventilação mecânica)"
+sinonimos: ["UTI", "paciente crítico", "ventilação mecânica", "intubado", "pneumonia grave"]
+seguranca:
+  - "Mobilize só dentro dos critérios de segurança definidos pela equipe (hemodinâmicos, respiratórios e neurológicos)"
+  - "Queda de SpO₂, arritmia ou instabilidade da PA durante a mobilização: interrompa"
+  - "Cuidado com tubos, drenos e cateteres em todas as transferências"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais em repouso", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: consciencia, titulo: "Sedação e colaboração", tipo: checklist, itens: ["Desperto e segue comandos simples", "Nível de sedação definido pela equipe", "Sinais de delirium"] }
+  - { id: forca, titulo: "Força muscular: soma MRC (gradue de 0 a 5 abdução do ombro, flexão do cotovelo, extensão do punho, flexão do quadril, extensão do joelho e dorsiflexão, dos dois lados; soma menor que 48 sugere fraqueza adquirida na UTI)", tipo: medida, medida: { rotulo: "Soma MRC (0–60)", unidade: "pontos" } }
+  - { id: nivel_mobilidade, titulo: "Nível de mobilidade alcançado", tipo: checklist, itens: ["Exercícios no leito", "Sentado na beira do leito", "Transferência para a poltrona", "Em pé", "Marcha"] }
+  - { id: respiratorio, titulo: "Avaliação respiratória", tipo: checklist, itens: ["Ausculta e secreção", "Parâmetros do ventilador", "Tolerância ao desmame"] }
+objetivos:
+  - { fase: "Durante a ventilação", texto: "Prevenir fraqueza e complicações, conforme a estabilidade" }
+  - { fase: "Após o desmame", texto: "Sentar, ficar em pé e andar" }
+  - { fase: "Alta da UTI", texto: "Independência nas transferências e na marcha" }
+conduta:
+  - { id: mobilizacao_precoce_uti, descricao: "Interromper a sedação e fazer fisioterapia e terapia ocupacional desde os primeiros dias foi seguro e melhorou a função na alta hospitalar.", pmids: ["19446324"] }
+  - { id: dose_mobilizacao_uti, descricao: "Aumentar ainda mais a mobilização ativa precoce não aumentou os dias vivo e fora do hospital e teve mais eventos adversos: siga o nível de mobilização usual, dentro dos critérios de segurança.", pmids: ["36286256"] }

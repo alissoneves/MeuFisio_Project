@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { local_dor: posterior, inchaco_ponta: sim }
+testes: {}
+espera: { primeira: bursite_olecraniana, nivel: alta }

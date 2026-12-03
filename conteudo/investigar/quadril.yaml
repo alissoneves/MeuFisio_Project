@@ -1,0 +1,139 @@
+id: quadril
+nome: Quadril
+lados: true
+palavras_chave: [quadril, quadris, virilha, trocanter, gluteo, isquiotibial, isquiotibiais, "posterior da coxa"]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a dor no quadril?"
+    porque: "Fratura do colo do fêmur, infecção da articulação (principalmente em crianças) e tumor exigem avaliação médica antes de qualquer tratamento."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: fratura
+        rotulo: "Após queda, não consegue apoiar, ou a perna está mais curta e virada para fora"
+        pesos: {}
+        red_flag: { motivo: "Possível fratura do colo do fêmur.", orientacao: "Não deixe apoiar; encaminhe com urgência ao pronto-socorro." }
+      - id: febre
+        rotulo: "Febre, ou criança que parou de andar com dor no quadril"
+        pesos: {}
+        red_flag: { motivo: "Possível artrite séptica do quadril.", orientacao: "Urgência: encaminhe hoje para avaliação médica." }
+      - id: sistemica
+        rotulo: "Perda de peso sem explicação, história de câncer ou dor noturna constante"
+        pesos: {}
+        red_flag: { motivo: "Possível tumor ou metástase.", orientacao: "Encaminhe para avaliação médica antes de seguir." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Em criança pequena, a dor no quadril precisa de avaliação médica (sinovite transitória, doença de Legg-Calvé-Perthes e artrite séptica se confundem); epifisiólise acontece entre 9 e 16 anos; impacto femoroacetabular, dor inguinal e lesões musculares, em adultos jovens ativos; dor trocantérica, na meia-idade; artrose, depois dos 60."
+    opcoes:
+      - id: menos_9
+        rotulo: "Menos de 9 anos"
+        pesos: {}
+        red_flag: { motivo: "Dor no quadril em criança pequena: sinovite transitória, doença de Legg-Calvé-Perthes e artrite séptica se confundem e pedem avaliação médica.", orientacao: "Encaminhe ao pediatra ou ao ortopedista antes de tratar; com febre ou recusa em apoiar a perna, no mesmo dia." }
+      - { id: de_9_16, rotulo: "De 9 a 16 anos", pesos: { epifisiolise: 4 } }
+      - { id: de_17_40, rotulo: "De 17 a 40 anos", pesos: { sindrome_ifa: 3, dor_inguinal_adutores: 2, lesao_isquiotibiais_aguda: 2, fratura_estresse_femur: 1, tendinopatia_isquiotibial_proximal: 1 } }
+      - { id: de_41_60, rotulo: "De 41 a 60 anos", pesos: { dor_trocanterica: 3, tendinopatia_isquiotibial_proximal: 1, artrose_quadril: 1 } }
+      - { id: mais_60, rotulo: "Mais de 60 anos", pesos: { artrose_quadril: 3, dor_trocanterica: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: local_dor
+    texto: "Onde a dor é mais forte?"
+    porque: "Dor na virilha aponta para a articulação (artrose, impacto), os adutores ou fratura por estresse; na lateral, para os tendões glúteos; na nádega perto do osso de sentar, para os isquiotibiais; dor no joelho em adolescente pode vir do quadril (epifisiólise)."
+    opcoes:
+      - { id: virilha, rotulo: "Na virilha", pesos: { sindrome_ifa: 3, artrose_quadril: 3, dor_inguinal_adutores: 2, fratura_estresse_femur: 2, epifisiolise: 1 } }
+      - { id: lateral, rotulo: "Na lateral do quadril", pesos: { dor_trocanterica: 5 } }
+      - { id: nadega_sentar, rotulo: "Na nádega, perto do osso de sentar", pesos: { tendinopatia_isquiotibial_proximal: 4 } }
+      - { id: posterior_coxa, rotulo: "Atrás da coxa", pesos: { lesao_isquiotibiais_aguda: 4 } }
+      - { id: joelho_adolescente, rotulo: "No joelho, em criança ou adolescente", pesos: { epifisiolise: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [virilha], opcao: virilha }
+      - { termos: ["lado do quadril", "lateral do quadril", trocanter], opcao: lateral }
+      - { termos: ["atras da coxa", "posterior da coxa"], opcao: posterior_coxa }
+  - id: inicio
+    texto: "Como começou?"
+    porque: "Dor súbita atrás da coxa correndo em velocidade é lesão muscular; dor que aparece depois de aumentar muito o treino de corrida pode ser fratura por estresse; esporte com chute e mudança de direção aponta adutores e impacto."
+    opcoes:
+      - { id: subito_corrida, rotulo: "De repente, correndo em velocidade ou chutando", pesos: { lesao_isquiotibiais_aguda: 5 } }
+      - { id: aumento_treino, rotulo: "Depois de aumentar muito a corrida ou o treino", pesos: { fratura_estresse_femur: 4, dor_inguinal_adutores: 1 } }
+      - { id: esporte_chute, rotulo: "Em esporte com chutes e mudanças de direção", pesos: { dor_inguinal_adutores: 3, sindrome_ifa: 2 } }
+      - { id: gradual, rotulo: "Aos poucos, sem causa clara", pesos: { artrose_quadril: 2, dor_trocanterica: 2, sindrome_ifa: 1, tendinopatia_isquiotibial_proximal: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [futebol, chute, chutar], opcao: esporte_chute }
+      - { termos: [maratona, "aumentou a corrida", "aumentou o treino"], opcao: aumento_treino }
+  - id: piora
+    texto: "O que mais piora a dor?"
+    porque: "Deitar de lado e subir escada comprimem os tendões glúteos; sentar baixo e agachar fundo levam o quadril à flexão do impacto; rigidez ao começar a andar é típica da artrose; impacto piora a fratura por estresse; chute carrega os adutores."
+    opcoes:
+      - { id: deitar_lado, rotulo: "Deitar sobre o lado dolorido, subir escada, cruzar as pernas", pesos: { dor_trocanterica: 3 } }
+      - { id: sentar_baixo, rotulo: "Sentar muito tempo ou agachar fundo", pesos: { sindrome_ifa: 2, tendinopatia_isquiotibial_proximal: 2 } }
+      - { id: comecar_andar, rotulo: "Começar a andar, com rigidez de manhã por menos de 1 hora", pesos: { artrose_quadril: 3 } }
+      - { id: impacto, rotulo: "Correr, saltar ou qualquer impacto", pesos: { fratura_estresse_femur: 3 } }
+      - { id: chutar, rotulo: "Chutar ou fechar as pernas com força", pesos: { dor_inguinal_adutores: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: mancando_adolescente
+    texto: "O adolescente está mancando, com o pé virado para fora?"
+    porque: "Marcha com o pé rodado para fora em adolescente com dor no quadril ou no joelho é sinal clássico de epifisiólise, que precisa de cirurgia logo."
+    mostrar_se: { resposta: { pergunta: faixa_etaria, em: [de_9_16] } }
+    opcoes:
+      - id: sim
+        rotulo: "Sim"
+        pesos: { epifisiolise: 4 }
+        red_flag: { motivo: "Possível epifisiólise (escorregamento da cabeça do fêmur).", orientacao: "Encaminhe com urgência ao ortopedista e evite carga até a avaliação." }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: estalo
+    texto: "Há estalo, travamento ou sensação de que algo prende na virilha?"
+    porque: "Sintomas mecânicos na virilha sugerem lesão do lábio acetabular, comum na síndrome do impacto femoroacetabular."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { sindrome_ifa: 3 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: dor_trocanterica
+    nome: "Síndrome da dor trocantérica (tendinopatia glútea)"
+    descricao: "Dor na lateral do quadril, sobre o trocanter maior, que piora ao deitar de lado, subir escada e ficar em pé numa perna só; comum em mulheres na meia-idade."
+    testes: [palpacao_trocanter, apoio_unipodal_30s]
+    conduta:
+      - { id: educacao_exercicio_glutea, descricao: "Educação sobre controle de carga (evitar compressão do tendão, como cruzar as pernas) mais exercício teve melhor resultado global que a infiltração de corticoide e que esperar.", pmids: ["29720374"] }
+  - id: artrose_quadril
+    nome: "Osteoartrite (artrose) do quadril"
+    descricao: "Dor na virilha de início gradual depois dos 50 anos, com rigidez matinal curta e perda da rotação interna."
+    testes: [rotacao_interna_quadril, faber]
+    conduta:
+      - { id: exercicio_artrose_quadril, descricao: "Exercício terapêutico em terra reduz a dor e melhora a função física na artrose sintomática do quadril.", pmids: ["24756895"] }
+  - id: sindrome_ifa
+    nome: "Síndrome do impacto femoroacetabular"
+    descricao: "Dor na virilha em adulto jovem ativo, pior ao sentar baixo e agachar fundo, às vezes com estalo por lesão do lábio acetabular."
+    testes: [fadir, faber]
+    conduta:
+      - { id: fisioterapia_ifa, descricao: "A fisioterapia personalizada é uma opção, mas a artroscopia do quadril teve melhora maior e clinicamente importante em 1 ano; discuta as opções com o ortopedista.", pmids: ["29893223"] }
+  - id: dor_inguinal_adutores
+    nome: "Dor inguinal relacionada aos adutores"
+    descricao: "Dor na virilha e na origem dos adutores em atletas de esportes com chute e mudança de direção, pior ao fechar as pernas contra resistência."
+    testes: [squeeze_adutores]
+    conduta:
+      - { id: treino_ativo_adutores, descricao: "Treino ativo de força e coordenação dos músculos da pelve, principalmente os adutores, foi muito eficaz na dor inguinal persistente de atletas.", pmids: ["9989713"] }
+  - id: tendinopatia_isquiotibial_proximal
+    nome: "Tendinopatia proximal dos isquiotibiais"
+    descricao: "Dor profunda na nádega, perto do osso de sentar, que piora ao sentar muito tempo e ao correr em subida."
+    testes: [teste_puranen_orava]
+    conduta:
+      - { id: carga_isquiotibial_proximal, descricao: "Ainda não há evidência para preferir uma intervenção; comece com abordagens que funcionam em outras tendinopatias (exercício com carga progressiva).", pmids: ["33842025"] }
+  - id: lesao_isquiotibiais_aguda
+    nome: "Lesão muscular aguda dos isquiotibiais"
+    descricao: "Dor súbita atrás da coxa ao correr em velocidade ou chutar, com dor ao alongar e ao contrair os isquiotibiais."
+    testes: [teste_askling]
+    conduta:
+      - { id: protocolo_alongamento_excentrico, descricao: "Protocolo de reabilitação com exercícios de alongamento sob carga (tipo L-protocol) levou a retorno ao esporte mais rápido que exercícios convencionais.", pmids: ["24620041"] }
+  - id: fratura_estresse_femur
+    nome: "Fratura por estresse do colo do fêmur"
+    descricao: "Dor na virilha em corredor, que piora com impacto e aparece depois de aumentar muito o treino; pode evoluir para fratura completa."
+    testes: [teste_fulcro]
+    conduta:
+      - { id: encaminhar_fratura_estresse, descricao: "Na suspeita, suspenda o impacto e encaminhe ao médico: a radiografia tem sensibilidade limitada, e o reconhecimento precoce evita complicações.", pmids: ["33673892"] }
+  - id: epifisiolise
+    nome: "Epifisiólise proximal do fêmur"
+    descricao: "Escorregamento da cabeça do fêmur em adolescentes (geralmente com sobrepeso), com dor no quadril, na coxa ou só no joelho e marcha com o pé virado para fora."
+    testes: [drehmann, rotacao_interna_quadril]
+    conduta:
+      - { id: encaminhar_epifisiolise, descricao: "Encaminhe com urgência ao ortopedista; desconfie em adolescente com sobrepeso e dor no joelho, porque a demora no diagnóstico aumenta as complicações.", pmids: ["40423092"] }

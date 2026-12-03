@@ -1,0 +1,9 @@
+id: cozen
+nome: "Teste de Cozen"
+sinonimos: ["Cozen", "extensão resistida do punho"]
+regiao: cotovelo
+como_fazer: "Cotovelo estendido, antebraço pronado e punho fechado. O paciente estende o punho contra a resistência do examinador, que palpa o epicôndilo lateral."
+interpretacao: "Positivo se reproduz a dor no epicôndilo lateral. Sugere epicondilalgia lateral."
+pesos:
+  positivo: { epicondilalgia_lateral: 3 }
+  negativo: { epicondilalgia_lateral: -2 }

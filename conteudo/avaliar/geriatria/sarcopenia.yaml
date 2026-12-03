@@ -1,0 +1,18 @@
+id: sarcopenia
+area: geriatria
+nome: "Sarcopenia"
+sinonimos: ["sarcopenia", "perda de massa muscular", "fraqueza muscular do idoso"]
+seguranca:
+  - "Perda de peso sem explicação: encaminhe para avaliação médica e nutricional"
+  - "Queda recente com dor no quadril ou na coluna, ou batida na cabeça (principalmente com anticoagulante): encaminhe para avaliação médica"
+etapas:
+  - { id: rastreio_sarcf, titulo: "Rastreio SARC-F", tipo: checklist, itens: ["Dificuldade para levantar e carregar 5 kg", "Precisa de ajuda para atravessar um cômodo", "Dificuldade para levantar da cadeira ou da cama", "Dificuldade para subir 10 degraus", "Quedas no último ano"] }
+  - { id: preensao, titulo: "Força de preensão", tipo: medida, medida: { rotulo: "Força de preensão no dinamômetro (baixa: menos de 27 kgf em homens e 16 kgf em mulheres)", unidade: "kgf" } }
+  - { id: sentar_levantar, titulo: "Sentar e levantar 5 vezes", tipo: medida, medida: { rotulo: "Tempo para sentar e levantar 5 vezes sem usar os braços (mais de 15 s indica fraqueza)", unidade: "s" } }
+  - { id: marcha, titulo: "Velocidade de marcha", tipo: escala, escala: velocidade_marcha_10m }
+  - { id: nutricao, titulo: "Nutrição", tipo: checklist, itens: ["Perda de peso recente", "Consumo de proteína nas refeições"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Iniciar treino de força progressivo, 2 a 3 vezes por semana" }
+  - { fase: "Longo prazo", texto: "Ganhar força e manter a independência nas atividades" }
+conduta:
+  - { id: treino_resistido_sarcopenia, descricao: "Atividade física baseada em treino de força é fortemente recomendada para tratar a sarcopenia; dieta rica em proteína é recomendação condicional.", pmids: ["30498820"] }

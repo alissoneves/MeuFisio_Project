@@ -1,0 +1,9 @@
+id: equilibrio_unipodal_tornozelo
+nome: "Equilíbrio unipodal (olhos fechados ou Star Excursion)"
+sinonimos: ["Star Excursion Balance Test", "SEBT", "apoio unipodal"]
+regiao: tornozelo_pe
+como_fazer: "O paciente fica numa perna só com os olhos fechados por 30 segundos, ou alcança com a outra perna em várias direções (Star Excursion), comparando os lados."
+interpretacao: "Positivo se o equilíbrio ou o alcance é bem pior no lado afetado. Indica déficit de controle postural, comum na instabilidade crônica do tornozelo."
+pesos:
+  positivo: { instabilidade_cronica_tornozelo: 2 }
+  negativo: { instabilidade_cronica_tornozelo: -1 }

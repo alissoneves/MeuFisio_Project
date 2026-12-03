@@ -1,0 +1,4 @@
+regiao: toracica
+respostas: { faixa_etaria: mais_50, queixa: corcunda, curva_corrige: corrige, risco_fratura: nao }
+testes: { correcao_cifose: positivo }
+espera: { primeira: hipercifose_postural, nivel: alta }

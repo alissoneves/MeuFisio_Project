@@ -1,0 +1,9 @@
+id: teste_fulcro
+nome: "Teste do fulcro"
+sinonimos: ["fulcrum test"]
+regiao: quadril
+como_fazer: "Paciente sentado na beira da maca. O examinador coloca o antebraço sob a coxa, como fulcro, e pressiona suavemente o joelho para baixo, mudando a posição do fulcro."
+interpretacao: "Positivo se provoca dor aguda localizada no fêmur. Sugere fratura por estresse; precisa de confirmação por imagem."
+pesos:
+  positivo: { fratura_estresse_femur: 3 }
+  negativo: { fratura_estresse_femur: -1 }

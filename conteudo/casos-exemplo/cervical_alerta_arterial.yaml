@@ -1,0 +1,4 @@
+regiao: cervical
+respostas: { sinais_alarme: arterial, movimento: limitado }
+testes: {}
+espera: { primeira: cervicalgia_mobilidade, nivel: alta, encaminhar: true }

@@ -1,0 +1,9 @@
+id: palpacao_tendao_aquiles
+nome: "Palpação do tendão de Aquiles"
+sinonimos: ["palpação do Aquiles", "sinal do arco"]
+regiao: tornozelo_pe
+como_fazer: "Palpe o tendão de Aquiles em toda a extensão, com o pé relaxado e depois em movimento de flexão e extensão."
+interpretacao: "Positivo se há dor e espessamento localizados, geralmente 2 a 6 cm acima do calcanhar, que acompanham o tendão no movimento. Sugere tendinopatia do Aquiles."
+pesos:
+  positivo: { tendinopatia_aquiles: 3 }
+  negativo: { tendinopatia_aquiles: -2 }

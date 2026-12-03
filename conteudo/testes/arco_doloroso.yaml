@@ -1,0 +1,9 @@
+id: arco_doloroso
+nome: "Arco doloroso"
+sinonimos: ["painful arc", "arco doloroso de abdução"]
+regiao: ombro
+como_fazer: "Paciente em pé eleva ativamente o braço para o lado (abdução) até o máximo e depois desce devagar."
+interpretacao: "Positivo se dói entre cerca de 60° e 120° e alivia acima disso. É um dos achados mais úteis para dor subacromial."
+pesos:
+  positivo: { dor_subacromial: 3, ruptura_manguito: 1 }
+  negativo: { dor_subacromial: -2 }

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Financeiro</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  .resultado{background:var(--tinta);color:#fff;border-radius:22px;padding:14px}
+  .resultado small{font-size:11px;opacity:.7}
+  .resultado .v{font-size:30px;font-weight:800;letter-spacing:-1px;color:var(--menta);line-height:1.1}
+  .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+  .tres div{background:rgba(255,255,255,.07);border-radius:12px;padding:7px 8px}
+  .tres b{display:block;font-size:13px}.tres span{font-size:10px;opacity:.7}
+  .graf{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:120px;padding:4px 4px 0;border-bottom:1px solid var(--borda)}
+  .col{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%}
+  .col .r{background:var(--verde);border-radius:6px 6px 2px 2px}
+  .col .p{border:2px dashed var(--verde);border-bottom:0;border-radius:6px 6px 0 0;background:#eaf7f1}
+  .col .d{background:var(--ambar);border-radius:2px;opacity:.85}
+  .eixo{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:10px;color:var(--suave);font-weight:700;text-align:center;padding-top:4px}
+  .leg{display:flex;gap:12px;font-size:10.5px;color:var(--suave);font-weight:600}
+  .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+  .item{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--borda);font-size:12px}
+  .item:first-child{border-top:0}
+  .item .val{font-weight:800;text-align:right}
+  .item .val small{display:block;font-weight:600;color:var(--suave);font-size:10px}
+  .ent{color:var(--verde)}.sai{color:#b23b3b}
+  .caixa-l{display:flex;justify-content:space-between;font-size:12px;padding:6px 0}
+  .caixa-l b{font-weight:800}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-whats" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></symbol>
+</svg>
+
+<main class="pagina">
+  <h1>Financeiro</h1>
+  <p class="nota">O resultado do mês em uma frase, o fluxo de caixa por semana (o que já entrou e o que a agenda prevê) e a lista de quem falta pagar, com cobrança pelo WhatsApp. Cada sessão marcada como realizada vira um valor a receber, a menos que já esteja coberta por um pacote pago.</p>
+
+  <div class="telas">
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>19:05</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div class="linha entre"><h2 class="titulo">Dezembro</h2><span class="chip">‹ mês ›</span></div>
+          <section class="resultado">
+            <small>Resultado previsto do mês</small>
+            <div class="v num">R$ 9.180</div>
+            <div class="tres">
+              <div><b class="num">R$ 2.160</b><span>recebido</span></div>
+              <div><b class="num">R$ 8.440</b><span>a receber</span></div>
+              <div><b class="num">R$ 1.420</b><span>despesas</span></div>
+            </div>
+          </section>
+          <section class="bloco">
+            <div class="linha entre" style="margin-bottom:8px"><b>Fluxo de caixa</b><span class="sub">por semana</span></div>
+            <div class="graf">
+              <div class="col"><div class="r" style="height:62px"></div><div class="d" style="height:10px"></div></div>
+              <div class="col"><div class="p" style="height:20px"></div><div class="r" style="height:28px"></div><div class="d" style="height:6px"></div></div>
+              <div class="col"><div class="p" style="height:66px"></div><div class="d" style="height:14px"></div></div>
+              <div class="col"><div class="p" style="height:72px"></div><div class="d" style="height:5px"></div></div>
+              <div class="col"><div class="p" style="height:40px"></div><div class="d" style="height:8px"></div></div>
+            </div>
+            <div class="eixo num"><span>1–6</span><span>7–13</span><span>14–20</span><span>21–27</span><span>28–31</span></div>
+            <div class="leg" style="margin-top:8px"><span><i style="background:var(--verde)"></i>recebido</span><span><i style="border:2px dashed var(--verde);background:#eaf7f1"></i>previsto pela agenda</span><span><i style="background:var(--ambar)"></i>despesas</span></div>
+          </section>
+        </div>
+      </div></div>
+      <figcaption><b>Resumo do mês.</b> A barra tracejada é a previsão: atendimentos agendados × valor, mais lançamentos em aberto.</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr">
+        <div class="status"><span>19:06</span><span>●●● 5G</span></div>
+        <div class="conteudo">
+          <div><h2 class="titulo">A receber</h2><p class="sub num">R$ 1.080 vencidos · 3 pacientes</p></div>
+          <section class="bloco">
+            <div class="item"><span class="av">PS</span><span><b>Paulo Sérgio Lima</b><br><span class="sub">2 visitas · venceu 20/11</span></span><span class="val num" style="color:#b23b3b">R$ 240<small>10 dias</small></span></div>
+            <div class="item"><span class="av">HD</span><span><b>Helena Duarte</b><br><span class="sub">Pacote 10 · 2ª parcela</span></span><span class="val num">R$ 600<small>venceu 28/11</small></span></div>
+            <div class="item"><span class="av">JA</span><span><b>Jorge Alves</b><br><span class="sub">Avaliação domiciliar</span></span><span class="val num">R$ 240<small>venceu 29/11</small></span></div>
+          </section>
+          <a class="btn whats"><svg><use href="#i-whats"/></svg>Cobrar Paulo pelo WhatsApp</a>
+          <div class="linha entre" style="margin-top:4px"><b>Caixa de hoje</b><span class="chip ok">aberto</span></div>
+          <section class="bloco">
+            <div class="caixa-l"><span>Abertura</span><b class="num">R$ 0,00</b></div>
+            <div class="caixa-l"><span class="ent">+ Jorge Alves · pix</span><b class="num ent">R$ 120,00</b></div>
+            <div class="caixa-l"><span class="ent">+ Lourdes Pereira · pacote</span><b class="num ent">R$ 0,00</b></div>
+            <div class="caixa-l"><span class="sai">− Combustível</span><b class="num sai">R$ 85,00</b></div>
+            <div class="caixa-l" style="border-top:1px solid var(--borda);margin-top:4px;padding-top:8px"><span><b>Saldo</b></span><b class="num">R$ 35,00</b></div>
+          </section>
+          <a class="btn forte">Fechar caixa do dia</a>
+        </div>
+      </div></div>
+      <figcaption><b>A receber e caixa.</b> Cobrar abre o WhatsApp com o modelo de cobrança e o valor. O histórico guarda cada caixa fechado por dia.</figcaption>
+    </figure>
+  </div>
+</main>
+</body></html>

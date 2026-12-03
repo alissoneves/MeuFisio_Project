@@ -1,0 +1,9 @@
+id: thigh_thrust
+nome: "Thigh thrust (impulso na coxa)"
+sinonimos: ["thigh thrust", "posterior shear test", "teste de impulso femoral"]
+regiao: lombar
+como_fazer: "Paciente deitado de costas, quadril flexionado a 90°. O examinador apoia uma mão sob o sacro e empurra o joelho no eixo do fêmur, em direção à maca."
+interpretacao: "Positivo se reproduz a dor na nádega do lado testado. É o teste isolado mais sensível do conjunto de Laslett."
+pesos:
+  positivo: { dor_sacroiliaca: 3 }
+  negativo: { dor_sacroiliaca: -2 }

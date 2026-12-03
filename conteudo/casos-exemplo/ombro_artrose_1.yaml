@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: gradual, faixa_etaria: mais_60, local_dor: profunda, estalo: rangido, elevacao: limitado_sempre, rotacao_externa: muito }
+testes: {}
+espera: { primeira: artrose_glenoumeral, nivel: alta }

@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: repetitivo, faixa_etaria: ate_40, instabilidade: sim, elevacao: sem_dor }
+testes: { apreensao: positivo }
+espera: { primeira: instabilidade_anterior, nivel: alta }

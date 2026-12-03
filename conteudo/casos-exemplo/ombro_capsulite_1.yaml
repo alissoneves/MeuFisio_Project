@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: rigidez_progressiva, faixa_etaria: de_40_60, local_dor: profunda, elevacao: limitado_sempre, rotacao_externa: muito, dor_noturna: sim }
+testes: { rotacao_externa_passiva: positivo }
+espera: { primeira: capsulite_adesiva, nivel: alta }

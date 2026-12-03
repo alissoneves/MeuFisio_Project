@@ -1,0 +1,9 @@
+id: phalen
+nome: "Teste de Phalen"
+sinonimos: ["Phalen", "flexão do punho"]
+regiao: punho_mao
+como_fazer: "O paciente mantém os dois punhos em flexão máxima, com o dorso das mãos encostados, por até 60 segundos."
+interpretacao: "Positivo se surge ou piora o formigamento no território do nervo mediano (polegar ao anelar). Sugere síndrome do túnel do carpo."
+pesos:
+  positivo: { tunel_carpo: 3 }
+  negativo: { tunel_carpo: -1 }

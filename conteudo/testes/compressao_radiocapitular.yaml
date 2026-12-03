@@ -1,0 +1,9 @@
+id: compressao_radiocapitular
+nome: "Teste de compressão radiocapitular ativa"
+sinonimos: ["active radiocapitellar compression test"]
+regiao: cotovelo
+como_fazer: "Com o cotovelo estendido, o paciente faz pronação e supinação ativas enquanto apoia o peso do corpo no braço (por exemplo, numa posição de flexão de braço)."
+interpretacao: "Positivo se reproduz dor ou estalo lateral. Sugere lesão do capítulo (osteocondrite) em jovem atleta; a confirmação é por imagem."
+pesos:
+  positivo: { osteocondrite_capitulo: 3 }
+  negativo: { osteocondrite_capitulo: -1 }

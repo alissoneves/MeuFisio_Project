@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { local_dor: medial_arco }
+testes: { sinal_dedos_demais: positivo, elevacao_unipodal_calcanhar: positivo }
+espera: { primeira: disfuncao_tibial_posterior, nivel: alta }

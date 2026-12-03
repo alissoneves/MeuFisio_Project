@@ -1,0 +1,4 @@
+regiao: tornozelo_pe
+respostas: { inicio: gradual_corrida, faixa_etaria: de_41_60, local_dor: atras, piora: correr_saltar }
+testes: { palpacao_tendao_aquiles: positivo }
+espera: { primeira: tendinopatia_aquiles, nivel: alta }

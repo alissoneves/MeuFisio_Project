@@ -1,0 +1,9 @@
+id: hawkins_kennedy
+nome: "Teste de Hawkins-Kennedy"
+sinonimos: ["Hawkins", "Hawkins-Kennedy"]
+regiao: ombro
+como_fazer: "Paciente sentado ou em pé. O examinador eleva o braço a 90° de flexão, com o cotovelo a 90°, e faz rotação interna passiva do ombro."
+interpretacao: "Positivo se reproduz a dor na região anterolateral do ombro. Sensível para dor subacromial: um resultado negativo ajuda a afastar a hipótese."
+pesos:
+  positivo: { dor_subacromial: 2, tendinopatia_biceps: 1 }
+  negativo: { dor_subacromial: -2 }

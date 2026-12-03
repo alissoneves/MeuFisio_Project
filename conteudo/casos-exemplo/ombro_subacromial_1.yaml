@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: repetitivo, faixa_etaria: de_40_60, local_dor: lateral, elevacao: arco_meio, rotacao_externa: normal, fraqueza: nao }
+testes: { hawkins_kennedy: positivo, arco_doloroso: positivo }
+espera: { primeira: dor_subacromial, nivel: alta }

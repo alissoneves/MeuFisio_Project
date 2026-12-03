@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { faixa_etaria: de_17_40, local_dor: posterior_coxa, inicio: subito_corrida }
+testes: { teste_askling: positivo }
+espera: { primeira: lesao_isquiotibiais_aguda, nivel: alta }

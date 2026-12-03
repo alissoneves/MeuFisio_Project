@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: repetitivo, faixa_etaria: ate_40, local_dor: profunda, estalo: estalo_doloroso }
+testes: { obrien: positivo, crank: positivo }
+espera: { primeira: lesao_slap, nivel: alta }

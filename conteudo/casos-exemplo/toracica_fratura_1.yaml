@@ -1,0 +1,4 @@
+regiao: toracica
+respostas: { faixa_etaria: mais_50, queixa: dor_subita, risco_fratura: sim }
+testes: { percussao_espinhosa_toracica: positivo }
+espera: { primeira: fratura_vertebral_toracica, nivel: alta, encaminhar: true }

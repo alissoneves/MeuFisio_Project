@@ -1,0 +1,9 @@
+id: tinel_cubital
+nome: "Sinal de Tinel no túnel cubital"
+sinonimos: ["Tinel no cotovelo"]
+regiao: cotovelo
+como_fazer: "Percuta levemente o nervo ulnar no sulco atrás do epicôndilo medial."
+interpretacao: "Positivo se provoca formigamento no dedo mínimo e no anelar. Sugere neuropatia ulnar (pode ser positivo em pessoas sem sintomas)."
+pesos:
+  positivo: { neuropatia_ulnar: 2 }
+  negativo: { neuropatia_ulnar: -1 }

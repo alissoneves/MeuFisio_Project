@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: sobrecarga, local_dor: abaixo_patela, piora: saltar }
+testes: { agachamento_declinado: positivo }
+espera: { primeira: tendinopatia_patelar, nivel: alta }

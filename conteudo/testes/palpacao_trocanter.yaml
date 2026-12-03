@@ -1,0 +1,9 @@
+id: palpacao_trocanter
+nome: "Palpação do trocanter maior"
+sinonimos: ["palpação trocantérica"]
+regiao: quadril
+como_fazer: "Paciente deitado de lado, sobre o lado não doloroso. Palpe o trocanter maior e a região logo acima dele."
+interpretacao: "Positivo se reproduz a dor lateral conhecida. Sensível para dor trocantérica: negativo ajuda a afastá-la."
+pesos:
+  positivo: { dor_trocanterica: 3 }
+  negativo: { dor_trocanterica: -3 }

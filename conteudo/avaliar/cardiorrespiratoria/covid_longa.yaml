@@ -1,0 +1,20 @@
+id: covid_longa
+area: cardiorrespiratoria
+nome: "Condição pós-COVID-19 (COVID longa)"
+sinonimos: ["COVID longa", "pós-COVID", "síndrome pós-COVID", "sequela de COVID"]
+seguranca:
+  - "Mal-estar pós-esforço (piora dos sintomas 12 a 48 horas depois do esforço): não progrida a carga; ajuste a atividade"
+  - "Taquicardia ou tontura ao ficar em pé: avalie a FC e a PA deitado e em pé"
+  - "Dor ou aperto no peito, tontura forte ou arritmia durante o esforço: interrompa e avalie"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais em repouso", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: sintomas, titulo: "Sintomas", tipo: checklist, itens: ["Fadiga", "Falta de ar", "Mal-estar pós-esforço", "Palpitações ou tontura ao ficar em pé", "Dificuldade de memória e concentração"] }
+  - { id: dispneia_dia_a_dia, titulo: "Falta de ar no dia a dia", tipo: escala, escala: mmrc }
+  - { id: capacidade, titulo: "Capacidade de exercício", tipo: escala, escala: tc6m }
+  - { id: esforco, titulo: "Percepção de esforço", tipo: escala, escala: borg_rpe }
+objetivos:
+  - { fase: "Curto prazo", texto: "Identificar o mal-estar pós-esforço e organizar a rotina de atividades" }
+  - { fase: "Médio prazo", texto: "Aumentar a capacidade de exercício aos poucos, se não houver piora pós-esforço" }
+  - { fase: "Longo prazo", texto: "Voltar ao trabalho e às atividades" }
+conduta:
+  - { id: reabilitacao_pos_covid, descricao: "Reabilitação (exercício e treino respiratório) melhorou a capacidade funcional de exercício, a falta de ar e a qualidade de vida em comparação ao cuidado usual.", pmids: ["37725376"] }

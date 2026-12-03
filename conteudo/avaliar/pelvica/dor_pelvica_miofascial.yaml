@@ -1,0 +1,18 @@
+id: dor_pelvica_miofascial
+area: pelvica
+nome: "Dor pélvica crônica miofascial"
+sinonimos: ["dor pélvica crônica", "dor na relação sexual", "dispareunia", "vaginismo", "dor pélvica"]
+seguranca:
+  - "Dor pélvica nova com febre, sangramento anormal ou corrimento: encaminhe ao ginecologista"
+  - "História de violência sexual pode estar presente: acolha, explique cada passo e respeite a recusa"
+  - "Exame intracavitário só com consentimento explícito, explicação prévia e competência ou supervisão adequadas"
+etapas:
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: caracteristicas, titulo: "Características da dor", tipo: checklist, itens: ["Há mais de 6 meses", "Dor na penetração ou no exame", "Piora com o ciclo menstrual", "Dor ao urinar ou evacuar"] }
+  - { id: palpacao, titulo: "Palpação do assoalho pélvico", tipo: checklist, itens: ["Pontos dolorosos que reproduzem a dor", "Dificuldade para relaxar a musculatura"] }
+  - { id: psicossocial, titulo: "Fatores associados", tipo: checklist, itens: ["Ansiedade ou depressão", "Impacto na vida sexual e no relacionamento"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Entender a dor e aprender a relaxar o assoalho pélvico" }
+  - { fase: "Longo prazo", texto: "Menos dor e melhora da função sexual e da qualidade de vida" }
+conduta:
+  - { id: intervencao_miofascial_pelvica, descricao: "Intervenções para a dor miofascial do assoalho pélvico melhoraram a função sexual (evidência de baixa certeza); não houve diferença na dor nem na qualidade de vida em 4 semanas.", pmids: ["33640993"] }

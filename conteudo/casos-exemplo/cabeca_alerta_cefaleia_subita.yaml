@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { sinais_alarme: cefaleia_subita, queixa_principal: cabeca, cefaleia_tipo: pulsatil_unilateral }
+testes: {}
+espera: { primeira: enxaqueca, nivel: alta, encaminhar: true }

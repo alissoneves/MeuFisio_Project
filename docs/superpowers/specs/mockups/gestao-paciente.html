@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Páginas do paciente</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  .scr.pac{background:#fff}
+  .prof{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--borda)}
+  .prof .av{width:40px;height:40px;border-radius:50%;background:var(--tinta);color:var(--menta)}
+  .grande{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin:0}
+  .quando{background:var(--papel);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+  .quando b{font-size:20px}
+  .btn.g{padding:15px;font-size:15px;border-radius:16px}
+  .prog{height:6px;border-radius:9px;background:var(--borda);overflow:hidden}.prog i{display:block;height:100%;background:var(--verde)}
+  .nota10{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .nota10 span{height:46px;border-radius:14px;border:1px solid var(--borda);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+  .nota10 span.on{background:var(--tinta);color:var(--menta);border-color:var(--tinta)}
+  .extremos{display:flex;justify-content:space-between;font-size:11px;color:var(--suave)}
+  .video{height:150px;border-radius:18px;background:linear-gradient(135deg,#1b3a30,#0f2a22);display:flex;align-items:center;justify-content:center;position:relative}
+  .video .play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+  .video small{position:absolute;left:12px;bottom:10px;color:#fff;font-size:11px;opacity:.8}
+  .exe{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--borda);font-size:13px}
+  .exe .feito{width:58px;height:34px;border-radius:12px;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--borda)}
+  .exe .feito.on{background:var(--verde);border-color:var(--verde);color:#fff}
+</style></head>
+<body>
+<main class="pagina">
+  <h1>O que o paciente recebe</h1>
+  <p class="nota">Três páginas abertas por link no WhatsApp, sem login e sem instalar nada. Letras grandes, um assunto por tela, botões de tocar com o dedão: pensadas para quem tem 78 anos ou para o cuidador que segura o celular. Só aparece o primeiro nome do paciente; nenhum dado clínico vai na página de confirmação.</p>
+
+  <div class="telas">
+    <figure class="tela">
+      <div class="cel"><div class="scr pac">
+        <div class="status"><span>18:12</span><span>●●● 5G</span></div>
+        <div class="conteudo" style="gap:16px">
+          <div class="prof"><span class="av">AN</span><div><b>Ana Nogueira</b><p class="sub">Fisioterapeuta · CREFITO-3 123456-F</p></div></div>
+          <p class="grande">Olá, Lourdes! Confirma sua sessão de amanhã?</p>
+          <div class="quando"><span class="sub">Terça-feira</span><b class="num">1 de dezembro, 09:30</b><span class="sub">Na sua casa</span></div>
+          <a class="btn forte g">Confirmar</a>
+          <a class="btn g">Preciso remarcar</a>
+          <p class="sub" style="text-align:center">Ao remarcar, a Ana recebe o aviso e combina outro horário com você.</p>
+        </div>
+      </div></div>
+      <figcaption><b>Confirmação</b> (/c/…). O toque em Confirmar muda o cartão da agenda para verde na hora.</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr pac">
+        <div class="status"><span>20:31</span><span>●●● 5G</span></div>
+        <div class="conteudo" style="gap:16px">
+          <div class="linha entre"><span class="sub">Pergunta 2 de 3</span><span class="sub">Ana Nogueira</span></div>
+          <div class="prog"><i style="width:66%"></i></div>
+          <p class="grande">Quanto você consegue <u>subir a escada de casa</u> hoje?</p>
+          <p class="sub" style="font-size:13px;line-height:1.5">0 é "não consigo de jeito nenhum" e 10 é "consigo como antes do problema".</p>
+          <div class="nota10 num">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span class="on">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span style="border:0"></span>
+          </div>
+          <div class="extremos"><span>não consigo</span><span>como antes</span></div>
+          <a class="btn forte g" style="margin-top:auto;margin-bottom:18px">Próxima</a>
+        </div>
+      </div></div>
+      <figcaption><b>Questionário</b> (/q/…). Exemplo com a PSFS: as atividades foram escolhidas com a fisio na avaliação. O escore é calculado no servidor.</figcaption>
+    </figure>
+
+    <figure class="tela">
+      <div class="cel"><div class="scr pac">
+        <div class="status"><span>08:05</span><span>●●● 5G</span></div>
+        <div class="conteudo" style="gap:10px">
+          <div><p class="grande" style="font-size:21px">Seus exercícios de hoje</p><p class="sub">3 de 5 feitos · terça, 1 dez</p></div>
+          <div class="video"><span class="play"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#0f2a22"/></svg></span><small>Agachamento na cadeira · 0:48</small></div>
+          <section>
+            <div class="exe"><span><b>Ponte de glúteo</b><br><span class="sub">3 × 10</span></span><span class="feito on">✓ Fiz</span></div>
+            <div class="exe"><span><b>Extensão de joelho sentada</b><br><span class="sub">3 × 12 · caneleira 1 kg</span></span><span class="feito on">✓ Fiz</span></div>
+            <div class="exe"><span><b>Marcha no lugar</b><br><span class="sub">2 min · apoiada na pia</span></span><span class="feito on">✓ Fiz</span></div>
+            <div class="exe"><span><b>Agachamento na cadeira</b><br><span class="sub">3 × 8</span></span><span class="feito">Fiz</span></div>
+            <div class="exe"><span><b>Subir degrau</b><br><span class="sub">2 × 10 · com corrimão</span></span><span class="feito">Fiz</span></div>
+          </section>
+        </div>
+      </div></div>
+      <figcaption><b>Exercícios</b> (/p/…). Pode ser adicionado à tela inicial. Ao terminar, pergunta a dor de 0 a 10. É o começo do futuro app do paciente.</figcaption>
+    </figure>
+  </div>
+</main>
+</body></html>

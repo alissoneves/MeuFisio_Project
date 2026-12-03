@@ -1,0 +1,4 @@
+regiao: cabeca_atm
+respostas: { queixa_principal: mandibula, mandibula_sintoma: estalo, habitos: sim }
+testes: { estalido_reciproco: positivo }
+espera: { primeira: deslocamento_disco_com_reducao, nivel: alta }

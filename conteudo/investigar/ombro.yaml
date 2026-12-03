@@ -1,0 +1,176 @@
+id: ombro
+nome: Ombro
+lados: true
+palavras_chave: [ombro, ombros, manguito, deltoide, escapula, clavicula, acromio, supraespinhal]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a dor no ombro?"
+    porque: "Antes de pensar em lesão musculoesquelética, descarte causas que precisam de atendimento médico: infecção, problema cardíaco ou pulmonar e tumor."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: febre
+        rotulo: "Febre, calor e vermelhidão no ombro"
+        pesos: {}
+        red_flag: { motivo: "Possível infecção da articulação (artrite séptica).", orientacao: "Encaminhe hoje para avaliação médica; não faça testes provocativos." }
+      - id: toracica
+        rotulo: "Dor no peito, falta de ar ou suor frio"
+        pesos: {}
+        red_flag: { motivo: "A dor no ombro pode ser dor referida do coração ou do pulmão.", orientacao: "Interrompa a avaliação e acione atendimento de urgência." }
+      - id: sistemica
+        rotulo: "Perda de peso sem explicação ou história de câncer"
+        pesos: {}
+        red_flag: { motivo: "Possível tumor ou metástase.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
+  - id: inicio
+    texto: "Como a dor começou?"
+    porque: "O jeito como começou separa lesões traumáticas (luxação, ruptura) de quadros por sobrecarga ou desgaste."
+    opcoes:
+      - { id: trauma, rotulo: "Depois de queda ou trauma", pesos: { ruptura_manguito: 2, instabilidade_anterior: 2, disfuncao_acromioclavicular: 2, lesao_slap: 1 } }
+      - { id: repetitivo, rotulo: "Após esforço repetido com o braço acima da cabeça", pesos: { dor_subacromial: 2, lesao_slap: 2, tendinopatia_biceps: 1 } }
+      - { id: gradual, rotulo: "Aos poucos, sem causa clara", pesos: { dor_subacromial: 2, artrose_glenoumeral: 2, capsulite_adesiva: 1, tendinopatia_biceps: 1 } }
+      - { id: rigidez_progressiva, rotulo: "Dor e rigidez que pioram semana a semana, sem trauma", pesos: { capsulite_adesiva: 4 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [caiu, cair, queda, tombo, pancada, trauma, acidente], opcao: trauma }
+      - { termos: [academia, musculacao, natacao, nadar, arremesso, volei, handebol], opcao: repetitivo }
+  - id: deformidade
+    texto: "Depois do trauma houve deformidade, o ombro saiu do lugar ou o braço ficou dormente?"
+    porque: "Deformidade, incapacidade total de mexer ou alteração de sensibilidade após trauma sugerem luxação, fratura ou lesão de nervo e precisam de avaliação médica antes de qualquer teste."
+    mostrar_se: { resposta: { pergunta: inicio, em: [trauma] } }
+    opcoes:
+      - id: deformidade
+        rotulo: "Deformidade ou não consegue mexer o braço"
+        pesos: {}
+        red_flag: { motivo: "Possível luxação ou fratura.", orientacao: "Mantenha o braço na posição mais confortável e encaminhe ao pronto-socorro; não teste o ombro." }
+      - id: dormencia
+        rotulo: "Dormência ou formigamento no braço"
+        pesos: {}
+        red_flag: { motivo: "Possível lesão de nervo (por exemplo, o nervo axilar) ou de vaso.", orientacao: "Encaminhe para avaliação médica urgente." }
+      - { id: saiu_voltou, rotulo: "O ombro saiu do lugar e voltou", pesos: { instabilidade_anterior: 4 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "A idade muda as hipóteses: instabilidade e lesão do lábio predominam em jovens; capsulite entre 40 e 60 anos; ruptura degenerativa e artrose depois dos 60."
+    opcoes:
+      - { id: ate_40, rotulo: "Até 40 anos", pesos: { instabilidade_anterior: 2, lesao_slap: 2, tendinopatia_biceps: 1 } }
+      - { id: de_40_60, rotulo: "De 40 a 60 anos", pesos: { capsulite_adesiva: 2, dor_subacromial: 2 } }
+      - { id: mais_60, rotulo: "Mais de 60 anos", pesos: { ruptura_manguito: 3, artrose_glenoumeral: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: local_dor
+    texto: "Onde a dor é mais forte?"
+    porque: "A localização aponta a estrutura: frente (bíceps), lateral do braço (manguito), em cima do ombro (acromioclavicular), profunda e difusa (cápsula ou articulação)."
+    opcoes:
+      - { id: anterior, rotulo: "Na frente do ombro", pesos: { tendinopatia_biceps: 3, lesao_slap: 1, dor_subacromial: 1 } }
+      - { id: lateral, rotulo: "Na lateral do braço (região do deltoide)", pesos: { dor_subacromial: 3, ruptura_manguito: 2 } }
+      - { id: superior, rotulo: "Em cima do ombro, onde a clavícula termina", pesos: { disfuncao_acromioclavicular: 4 } }
+      - { id: profunda, rotulo: "Profunda ou difusa, difícil de apontar", pesos: { capsulite_adesiva: 2, artrose_glenoumeral: 2, lesao_slap: 2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: ["na frente", "frente do ombro", anterior], opcao: anterior }
+      - { termos: [lateral, deltoide, "do lado do braco"], opcao: lateral }
+      - { termos: ["em cima do ombro", clavicula], opcao: superior }
+  - id: elevacao
+    texto: "O que acontece ao elevar o braço para o lado e para cima?"
+    porque: "Dor no meio do movimento (arco doloroso) é típica do manguito; dor só no fim, da acromioclavicular; não conseguir elevar sozinho sugere ruptura; limitação também quando outra pessoa move sugere cápsula ou artrose."
+    opcoes:
+      - { id: arco_meio, rotulo: "Dói no meio do movimento e alivia no fim", pesos: { dor_subacromial: 3, ruptura_manguito: 1 } }
+      - { id: dor_final, rotulo: "Dói só no fim, com o braço lá em cima", pesos: { disfuncao_acromioclavicular: 3 } }
+      - { id: nao_eleva, rotulo: "Não eleva sozinho, mas outra pessoa consegue elevar", pesos: { ruptura_manguito: 4 } }
+      - { id: limitado_sempre, rotulo: "Limitado mesmo quando outra pessoa move o braço", pesos: { capsulite_adesiva: 3, artrose_glenoumeral: 3 } }
+      - { id: sem_dor, rotulo: "Eleva sem dor", pesos: { instabilidade_anterior: 1, tendinopatia_biceps: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: rotacao_externa
+    texto: "Rodar o braço para fora, com o cotovelo junto ao corpo, está limitado?"
+    porque: "A perda de rotação externa, mesmo quando o examinador move o braço, é o sinal mais característico da capsulite adesiva; na artrose também ocorre, com rangido."
+    opcoes:
+      - { id: muito, rotulo: "Muito limitado, mesmo com ajuda", pesos: { capsulite_adesiva: 3, artrose_glenoumeral: 2 } }
+      - { id: pouco, rotulo: "Um pouco limitado ou só dolorido", pesos: { dor_subacromial: 1 } }
+      - { id: normal, rotulo: "Normal", pesos: { capsulite_adesiva: -3, artrose_glenoumeral: -1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: instabilidade
+    texto: "O ombro parece sair do lugar ou falsear com o braço para cima e para trás?"
+    porque: "Sensação de instabilidade na posição de arremesso (braço elevado e rodado para fora) é a queixa central da instabilidade anterior."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { instabilidade_anterior: 4, lesao_slap: 1 } }
+      - { id: nao, rotulo: "Não", pesos: { instabilidade_anterior: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: ["sai do lugar", "saiu do lugar", deslocou, luxou, luxacao, falseia], opcao: sim }
+  - id: estalo
+    texto: "Há estalo, travamento ou rangido no ombro?"
+    porque: "Estalo com dor sugere lesão do lábio (SLAP) ou do bíceps; rangido ao mexer (crepitação) sugere desgaste da articulação."
+    opcoes:
+      - { id: estalo_doloroso, rotulo: "Estalo ou travamento com dor", pesos: { lesao_slap: 3, tendinopatia_biceps: 1, instabilidade_anterior: 1 } }
+      - { id: rangido, rotulo: "Rangido ao mexer", pesos: { artrose_glenoumeral: 3 } }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: fraqueza
+    texto: "Há fraqueza para levantar ou rodar o braço (não só por causa da dor)?"
+    porque: "Fraqueza real sugere ruptura do manguito, principalmente depois dos 60 anos."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { ruptura_manguito: 3, dor_subacromial: 1 } }
+      - { id: nao, rotulo: "Não", pesos: { ruptura_manguito: -2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: dor_noturna
+    texto: "Dói à noite ou ao deitar sobre o ombro?"
+    porque: "Dor ao deitar sobre o ombro é comum no manguito e na capsulite; dor noturna constante, que não muda com nenhuma posição, é sinal de alerta."
+    opcoes:
+      - { id: sim, rotulo: "Sim, ao deitar sobre o ombro", pesos: { dor_subacromial: 1, ruptura_manguito: 1, capsulite_adesiva: 1 } }
+      - id: constante
+        rotulo: "Constante, não alivia com nenhuma posição"
+        pesos: {}
+        red_flag: { motivo: "Dor noturna sem alívio pode indicar tumor ou infecção.", orientacao: "Encaminhe para avaliação médica." }
+      - { id: nao, rotulo: "Não", pesos: {} }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: ["a noite", "ao deitar"], opcao: sim }
+condicoes:
+  - id: dor_subacromial
+    nome: "Dor relacionada ao manguito rotador (síndrome do impacto subacromial)"
+    descricao: "Dor na lateral do ombro ao elevar o braço, ligada à tendinopatia do manguito e à bursa subacromial, sem perda importante de força."
+    testes: [hawkins_kennedy, neer, arco_doloroso]
+    conduta:
+      - { id: exercicio_controle_motor, descricao: "Programa de exercícios progressivo e individualizado, com foco no controle motor do ombro e da escápula; o ganho na incapacidade é pequeno, mas consistente.", pmids: ["38848304"] }
+  - id: ruptura_manguito
+    nome: "Ruptura do manguito rotador"
+    descricao: "Lesão de espessura total de um ou mais tendões do manguito, com fraqueza para elevar ou rodar o braço; pode ser traumática ou degenerativa."
+    testes: [queda_braco, lag_rotacao_externa, jobe]
+    conduta:
+      - { id: conservador_ruptura, descricao: "Em rupturas pequenas e não traumáticas do supraespinhal depois dos 55 anos, a fisioterapia é opção inicial razoável: a cirurgia não foi melhor em 5 anos. Ruptura traumática em pessoa ativa deve ser discutida logo com o ortopedista.", pmids: ["33774172"] }
+  - id: capsulite_adesiva
+    nome: "Capsulite adesiva (ombro congelado)"
+    descricao: "Dor e perda progressiva do movimento ativo e passivo, principalmente da rotação externa, comum entre 40 e 60 anos e em pessoas com diabetes."
+    testes: [rotacao_externa_passiva]
+    conduta:
+      - { id: mobilidade_capsulite, descricao: "Terapia manual com exercício provavelmente melhora menos que a infiltração de corticoide (indicação médica) nas primeiras semanas, com eventos adversos parecidos.", pmids: ["25157702"] }
+  - id: tendinopatia_biceps
+    nome: "Tendinopatia da cabeça longa do bíceps"
+    descricao: "Dor na frente do ombro, no sulco do bíceps, que piora com a flexão do ombro contra resistência; costuma vir junto com outras lesões do ombro."
+    testes: [speed, yergason]
+    conduta:
+      - { id: conservador_biceps, descricao: "Tratamento inicial conservador, com controle de carga e exercícios para o complexo do ombro, procurando lesões associadas; a cirurgia fica para casos que não melhoram.", pmids: ["30059449"] }
+  - id: lesao_slap
+    nome: "Lesão do lábio superior (SLAP)"
+    descricao: "Lesão do lábio glenoidal superior, na inserção do bíceps, típica de atletas de arremesso; dor profunda com estalos."
+    testes: [obrien, crank]
+    conduta:
+      - { id: reabilitacao_slap, descricao: "Tratamento não cirúrgico como primeira linha: recuperar a rotação interna e a adução horizontal, fortalecer a musculatura do manguito e da escápula e treinar o controle neuromuscular.", pmids: ["29624450"] }
+  - id: instabilidade_anterior
+    nome: "Instabilidade anterior do ombro"
+    descricao: "Sensação de que o ombro sai do lugar com o braço elevado e rodado para fora, geralmente depois de uma luxação traumática."
+    testes: [apreensao, recolocacao]
+    conduta:
+      - { id: exercicios_instabilidade, descricao: "Após a primeira luxação traumática, programa de exercícios de estabilização; discuta com o ortopedista a cirurgia, que junto com os exercícios reduz o risco de nova luxação.", pmids: ["37451706"] }
+  - id: disfuncao_acromioclavicular
+    nome: "Dor ou artrose da articulação acromioclavicular"
+    descricao: "Dor localizada em cima do ombro, na ponta da clavícula, que piora ao cruzar o braço na frente do corpo e no fim da elevação."
+    testes: [aducao_horizontal, obrien]
+    conduta:
+      - { id: conservador_ac, descricao: "A revisão não mostrou que os tratamentos não cirúrgicos ou cirúrgicos sejam eficazes: os estudos variam muito em indicação e qualidade. O tratamento conservador costuma ser tentado antes da cirurgia.", pmids: ["38655415"] }
+  - id: artrose_glenoumeral
+    nome: "Artrose glenoumeral"
+    descricao: "Desgaste da articulação do ombro, com dor profunda, rangido e perda de movimento ativo e passivo, mais comum depois dos 60 anos."
+    testes: [rotacao_externa_passiva]
+    conduta:
+      - { id: exercicio_educacao_artrose, descricao: "Exercício e educação, centrados no paciente, são a base do cuidado da artrose; remédios e cirurgia ficam para quadros incapacitantes que não melhoram.", pmids: ["36762545"] }

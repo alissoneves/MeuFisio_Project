@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: torcao, apoio_apos_trauma: sim, estalo_inchaco: inchou_depois, faixa_etaria: de_35_50, local_dor: medial, piora: girar, travamento: trava }
+testes: { thessaly: positivo }
+espera: { primeira: lesao_meniscal, nivel: alta }

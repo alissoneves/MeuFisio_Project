@@ -1,0 +1,9 @@
+id: estresse_valgo_cotovelo
+nome: "Teste de estresse em valgo em movimento"
+sinonimos: ["moving valgus stress test", "estresse em valgo do cotovelo"]
+regiao: cotovelo
+como_fazer: "Ombro abduzido a 90° com rotação externa máxima. O examinador aplica valgo constante no cotovelo enquanto o estende rapidamente de flexão total até cerca de 30°."
+interpretacao: "Positivo se reproduz a dor medial entre 120° e 70° de flexão. Sugere lesão do ligamento colateral ulnar."
+pesos:
+  positivo: { lesao_lcu: 4 }
+  negativo: { lesao_lcu: -2 }

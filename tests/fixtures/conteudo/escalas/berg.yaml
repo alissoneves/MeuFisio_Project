@@ -1,0 +1,12 @@
+id: berg
+nome: Escala de Equilíbrio de Berg (versão reduzida de teste)
+referencia: "Berg KO et al., 1992"
+licenca: livre
+fonte_licenca: "Domínio público conforme verificado na publicação original"
+itens:
+  - { id: sentado_para_em_pe, texto: "Sentado para em pé", opcoes: [{ valor: 0, rotulo: "Incapaz" }, { valor: 2, rotulo: "Com ajuda" }, { valor: 4, rotulo: "Independente" }] }
+  - { id: em_pe_sem_apoio, texto: "Em pé sem apoio", opcoes: [{ valor: 0, rotulo: "Incapaz" }, { valor: 2, rotulo: "Com supervisão" }, { valor: 4, rotulo: "Seguro" }] }
+faixas:
+  - { min: 0, max: 3, nivel: alto, interpretacao: "Alto risco de queda" }
+  - { min: 4, max: 6, nivel: moderado, interpretacao: "Risco moderado de queda" }
+  - { min: 7, max: 8, nivel: baixo, interpretacao: "Baixo risco de queda" }

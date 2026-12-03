@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Relatório de evolução (PDF)</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  .a4{width:794px;max-width:100%;min-height:1123px;background:#fff;box-shadow:0 24px 50px rgba(15,42,34,.22);padding:56px 60px;display:flex;flex-direction:column;gap:26px;font-size:13px;line-height:1.55}
+  .cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--tinta);padding-bottom:16px}
+  .cab h2{margin:0;font-size:26px;letter-spacing:-.6px}
+  .cab .prof{text-align:right;font-size:11.5px;color:var(--suave)}
+  .cab .prof b{color:var(--tinta);font-size:13px}
+  .ident{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;font-size:12px}
+  .ident small{display:block;color:var(--suave);font-size:10.5px;font-weight:700}
+  h3{margin:0 0 8px;font-size:15px}
+  .comp{width:100%;border-collapse:collapse;font-size:12.5px}
+  .comp th{text-align:left;font-size:11px;color:var(--suave);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--borda)}
+  .comp td{padding:9px 8px;border-bottom:1px solid var(--borda)}
+  .comp td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .melhor{color:var(--verde)}
+  .barra{height:8px;border-radius:9px;background:#e8efeb;position:relative;width:140px}
+  .barra i{position:absolute;top:0;bottom:0;border-radius:9px}
+  .duas{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+  .resumo{background:var(--papel);border-radius:14px;padding:16px 18px}
+  .resumo p{margin:0 0 8px}
+  .rodape{margin-top:auto;font-size:10.5px;color:var(--suave);display:flex;justify-content:space-between;border-top:1px solid var(--borda);padding-top:10px}
+</style></head>
+<body>
+<main class="pagina">
+  <h1>Relatório de evolução</h1>
+  <p class="nota">O PDF que a fisio entrega ao paciente ou à família ao fim de um ciclo. Começa pelo que mudou (avaliação inicial × atual), mostra a dor e a adesão aos exercícios e termina com um resumo em linguagem simples, que a IA rascunha e a fisio revisa. Vai pelo WhatsApp como link e fica guardado na ficha.</p>
+
+  <article class="a4">
+    <header class="cab">
+      <div><h2>Relatório de evolução</h2><span class="sub">Período de 3/11 a 30/11/2026 · 10 visitas domiciliares</span></div>
+      <div class="prof"><b>Ana Nogueira</b><br>Fisioterapeuta · CREFITO-3 123456-F<br>(11) 98765-4321</div>
+    </header>
+
+    <section class="ident">
+      <div><small>Paciente</small>Lourdes Pereira</div>
+      <div><small>Idade</small>78 anos</div>
+      <div><small>Motivo</small>Artroplastia total de joelho D</div>
+      <div><small>Objetivo combinado</small>Subir a escada de casa sozinha</div>
+    </section>
+
+    <section>
+      <h3>O que mudou</h3>
+      <table class="comp">
+        <thead><tr><th>Medida</th><th style="text-align:right">3/11</th><th style="text-align:right">30/11</th><th></th><th>Variação</th></tr></thead>
+        <tbody>
+          <tr><td>Dor (0 a 10)</td><td class="n">7</td><td class="n">3</td><td><div class="barra"><i style="left:30%;right:30%;background:var(--menta)"></i></div></td><td class="melhor"><b>−4 pontos</b></td></tr>
+          <tr><td>Dobrar o joelho (flexão)</td><td class="n">70°</td><td class="n">95°</td><td><div class="barra"><i style="left:52%;right:30%;background:var(--menta)"></i></div></td><td class="melhor"><b>+25°</b></td></tr>
+          <tr><td>Levantar, andar 3 m e sentar (TUG)</td><td class="n">22,4 s</td><td class="n">14,2 s</td><td><div class="barra"><i style="left:35%;right:44%;background:var(--menta)"></i></div></td><td class="melhor"><b>8,2 s mais rápida</b></td></tr>
+          <tr><td>Atividades do dia a dia (PSFS)</td><td class="n">2,3</td><td class="n">6,3</td><td><div class="barra"><i style="left:23%;right:37%;background:var(--menta)"></i></div></td><td class="melhor"><b>+4,0</b></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="duas">
+      <div>
+        <h3>Dor ao longo das visitas</h3>
+        <svg viewBox="0 0 360 140" width="100%" role="img" aria-label="Dor caiu de 7 para 3 em 10 visitas">
+          <g stroke="#e1e9e5"><line x1="24" y1="20" x2="356" y2="20"/><line x1="24" y1="70" x2="356" y2="70"/><line x1="24" y1="120" x2="356" y2="120"/></g>
+          <g font-size="10" fill="#5d6f67" font-family="Manrope"><text x="4" y="24">10</text><text x="10" y="74">5</text><text x="10" y="124">0</text><text x="26" y="136">1ª</text><text x="338" y="136">10ª</text></g>
+          <polyline fill="none" stroke="#0a8a5f" stroke-width="2.5" stroke-linejoin="round" points="30,50 66,40 102,50 138,60 174,60 210,70 246,80 282,80 318,90 350,90"/>
+          <g fill="#0a8a5f"><circle cx="30" cy="50" r="3.5"/><circle cx="350" cy="90" r="3.5"/></g>
+          <text x="26" y="40" font-size="11" font-weight="700" fill="#0f2a22" font-family="Manrope">7</text>
+          <text x="346" y="80" font-size="11" font-weight="700" fill="#0f2a22" font-family="Manrope">3</text>
+        </svg>
+      </div>
+      <div>
+        <h3>Exercícios em casa</h3>
+        <p style="margin:0;font-size:34px;font-weight:800;letter-spacing:-1px" class="num">82%</p>
+        <p class="sub" style="font-size:12.5px">dos dias prescritos com exercícios feitos (23 de 28). A semana mais difícil foi a 2ª, depois da queda leve.</p>
+      </div>
+    </section>
+
+    <section class="resumo">
+      <h3>Resumo</h3>
+      <p>Em quatro semanas, a dona Lourdes passou a dobrar mais o joelho, sente bem menos dor e ficou mais rápida e segura para levantar e andar. Hoje ela já sobe a escada de casa segurando no corrimão, com alguém por perto.</p>
+      <p><b>Próximos passos:</b> mais quatro semanas, duas visitas por semana, para fortalecer a perna e subir a escada sem ajuda. Continue os exercícios em casa todos os dias.</p>
+    </section>
+
+    <footer class="rodape"><span>Gerado em 30/11/2026 pelo MeuFisio · revisado por Ana Nogueira</span><span>Página 1 de 1</span></footer>
+  </article>
+</main>
+</body></html>

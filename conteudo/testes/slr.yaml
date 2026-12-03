@@ -1,0 +1,9 @@
+id: slr
+nome: "Elevação da perna estendida (Lasègue)"
+sinonimos: ["SLR", "Lasègue", "straight leg raise"]
+regiao: lombar
+como_fazer: "Paciente deitado de costas. O examinador eleva a perna com o joelho estendido até reproduzir sintomas, anotando o ângulo; pode associar dorsiflexão do tornozelo."
+interpretacao: "Positivo se reproduz a dor na perna (abaixo do joelho) entre 30° e 70°. Muito sensível para radiculopatia lombar: negativo ajuda a afastá-la; dor só nas costas ou na parte de trás da coxa não conta."
+pesos:
+  positivo: { radiculopatia_lombar: 3 }
+  negativo: { radiculopatia_lombar: -2, lombalgia_inespecifica: 1 }

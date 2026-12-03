@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { sinais_alarme: panturrilha, local_dor: patela }
+testes: {}
+espera: { primeira: dor_patelofemoral, nivel: alta, encaminhar: true }

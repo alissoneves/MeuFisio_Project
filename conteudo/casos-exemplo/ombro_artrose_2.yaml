@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: gradual, faixa_etaria: mais_60, estalo: rangido, fraqueza: nao }
+testes: { rotacao_externa_passiva: positivo }
+espera: { primeira: artrose_glenoumeral, nivel: alta }

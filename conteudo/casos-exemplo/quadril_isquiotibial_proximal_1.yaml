@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { faixa_etaria: de_41_60, local_dor: nadega_sentar, piora: sentar_baixo }
+testes: { teste_puranen_orava: positivo }
+espera: { primeira: tendinopatia_isquiotibial_proximal, nivel: alta }

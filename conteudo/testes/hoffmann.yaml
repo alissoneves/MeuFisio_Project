@@ -1,0 +1,9 @@
+id: hoffmann
+nome: "Sinal de Hoffmann"
+sinonimos: ["Hoffmann"]
+regiao: cervical
+como_fazer: "Com a mão do paciente relaxada e o dedo médio estendido, o examinador dá um peteleco na unha do dedo médio."
+interpretacao: "Positivo se o polegar e o indicador flexionam. Sinal de neurônio motor superior que sugere mielopatia cervical."
+pesos:
+  positivo: { mielopatia_cervical: 4 }
+  negativo: { mielopatia_cervical: -1 }

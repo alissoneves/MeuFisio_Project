@@ -1,0 +1,19 @@
+id: paralisia_cerebral
+area: pediatrica
+nome: "Paralisia cerebral"
+sinonimos: ["paralisia cerebral", "encefalopatia crônica não progressiva"]
+seguranca:
+  - "Dor ou perda de movimento do quadril (possível luxação): siga a vigilância do quadril com o ortopedista"
+  - "Convulsões, engasgos ou infecções respiratórias frequentes: alinhe com a equipe médica"
+  - "Perda de habilidades já adquiridas: encaminhe para reavaliação médica"
+etapas:
+  - { id: classificacao, titulo: "Classificação funcional (GMFCS)", tipo: checklist, itens: ["I: anda sem limitações", "II: anda com limitações", "III: anda com dispositivo manual", "IV: mobilidade limitada, pode usar cadeira motorizada", "V: transportado em cadeira de rodas"] }
+  - { id: tipo_distribuicao, titulo: "Tipo e distribuição", tipo: checklist, itens: ["Espástica, discinética ou atáxica", "Unilateral ou bilateral"] }
+  - { id: tonus, titulo: "Espasticidade", tipo: escala, escala: ashworth_modificada }
+  - { id: forca, titulo: "Força dos grupos principais", tipo: escala, escala: mrc_forca }
+  - { id: objetivos_familia, titulo: "Objetivos da criança e da família", tipo: checklist, itens: ["Atividades que a criança quer fazer", "Participação na escola e no lazer"] }
+objetivos:
+  - { fase: "Curto prazo", texto: "Treinar as tarefas escolhidas pela criança e pela família" }
+  - { fase: "Longo prazo", texto: "Mais participação e independência nas atividades" }
+conduta:
+  - { id: intervencoes_eficazes_pc, descricao: "Intervenções com eficácia comprovada incluem treino orientado a objetivos, treino bimanual, terapia por contenção induzida, treino de mobilidade, condicionamento físico, gessos seriados e programas domiciliares.", pmids: ["32086598"] }

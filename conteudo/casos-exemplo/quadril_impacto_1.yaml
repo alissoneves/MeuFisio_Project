@@ -1,0 +1,4 @@
+regiao: quadril
+respostas: { faixa_etaria: de_17_40, local_dor: virilha, piora: sentar_baixo, estalo: sim }
+testes: { fadir: positivo }
+espera: { primeira: sindrome_ifa, nivel: alta }

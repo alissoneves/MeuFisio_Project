@@ -1,0 +1,4 @@
+regiao: punho_mao
+respostas: { inicio: gradual, faixa_etaria: mais_60, local_queixa: base_polegar, piora: pinca }
+testes: { grind_trapeziometacarpal: positivo }
+espera: { primeira: rizartrose, nivel: alta }

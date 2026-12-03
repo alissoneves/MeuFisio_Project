@@ -1,0 +1,20 @@
+id: gestacao
+area: pelvica
+nome: "Gestação"
+sinonimos: ["gestante", "gravidez", "gestação", "pré-natal"]
+seguranca:
+  - "Contraindicações ao exercício (sangramento persistente, placenta prévia após 28 semanas, pré-eclâmpsia, ruptura de membranas, trabalho de parto prematuro): não faça o treino e alinhe com o obstetra"
+  - "Pare o exercício se houver sangramento, perda de líquido, contrações regulares dolorosas, tontura, dor no peito ou dor e inchaço na panturrilha"
+  - "Exame intracavitário só com consentimento explícito, explicação prévia e competência ou supervisão adequadas"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA", "FC"] }
+  - { id: historia_obstetrica, titulo: "História obstétrica", tipo: checklist, itens: ["Idade gestacional", "Gestações e partos anteriores", "Liberação do obstetra para exercício"] }
+  - { id: queixas, titulo: "Queixas", tipo: checklist, itens: ["Dor lombar ou na cintura pélvica", "Perda de urina", "Inchaço nas pernas"] }
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: atividade, titulo: "Atividade física atual", tipo: checklist, itens: ["Minutos de atividade moderada por semana", "Tipo de atividade"] }
+objetivos:
+  - { fase: "Gestação", texto: "Manter-se ativa com segurança e fazer o treino do assoalho pélvico desde o início" }
+  - { fase: "Preparação para o parto", texto: "Conhecer posições e respiração para o trabalho de parto" }
+conduta:
+  - { id: atividade_gestacao, descricao: "Atividade física na gestação, sem contraindicação, tem benefício moderado e nenhum dano identificado.", pmids: ["30337460"] }
+  - { id: tmap_gestacao, descricao: "Treino estruturado do assoalho pélvico começado cedo na gestação, em mulheres continentes, pode prevenir a incontinência urinária no fim da gestação e no pós-parto.", pmids: ["32378735"] }

@@ -1,0 +1,9 @@
+id: flexao_craniocervical
+nome: "Teste de flexão craniocervical"
+sinonimos: ["CCFT", "teste dos flexores profundos", "craniocervical flexion test"]
+regiao: cervical
+como_fazer: "Paciente deitado de costas, com um biofeedback de pressão inflado a 20 mmHg atrás do pescoço. Pede-se um aceno de sim suave, subindo de 2 em 2 mmHg até 30 mmHg, mantendo cada nível por 10 s."
+interpretacao: "Positivo (desempenho reduzido) se não passa de 24–26 mmHg ou usa a musculatura superficial. Indica déficit dos flexores profundos, comum na dor crônica e após whiplash."
+pesos:
+  positivo: { cervicalgia_controle_motor: 3, lesao_chicote: 2, cervicalgia_ocupacional: 1 }
+  negativo: { cervicalgia_controle_motor: -2 }

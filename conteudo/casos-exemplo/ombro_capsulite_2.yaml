@@ -1,0 +1,4 @@
+regiao: ombro
+respostas: { inicio: gradual, faixa_etaria: de_40_60, rotacao_externa: muito, estalo: nao, elevacao: limitado_sempre }
+testes: {}
+espera: { primeira: capsulite_adesiva, nivel: alta }

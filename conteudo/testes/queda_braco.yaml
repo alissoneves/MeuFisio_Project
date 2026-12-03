@@ -1,0 +1,9 @@
+id: queda_braco
+nome: "Teste da queda do braço"
+sinonimos: ["drop arm", "drop arm test"]
+regiao: ombro
+como_fazer: "O examinador eleva passivamente o braço a cerca de 90° de abdução e pede ao paciente que desça o braço lentamente."
+interpretacao: "Positivo se o braço cai de repente ou o paciente não consegue controlar a descida. Muito sugestivo de ruptura extensa do manguito."
+pesos:
+  positivo: { ruptura_manguito: 4 }
+  negativo: {}

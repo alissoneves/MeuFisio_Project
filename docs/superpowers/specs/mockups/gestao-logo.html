@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeuFisio — Propostas de logo</title>
+<link rel="stylesheet" href="gestao-base.css">
+<style>
+  .opcao{background:var(--cartao);border-radius:28px;padding:28px;display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;margin-bottom:28px;box-shadow:0 10px 30px rgba(15,42,34,.08)}
+  .opcao h2{margin:0 0 6px;font-size:22px;letter-spacing:-.4px}
+  .opcao p{margin:0 0 18px;color:var(--suave);line-height:1.55;max-width:60ch}
+  .icone{width:200px;height:200px;border-radius:46px;background:var(--tinta);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 36px rgba(15,42,34,.3)}
+  .icone svg{width:150px;height:150px}
+  .usos{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .marca{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:18px}
+  .marca.claro{background:var(--papel)}
+  .marca.escuro{background:var(--tinta);color:#fff}
+  .marca .sel{width:44px;height:44px;border-radius:13px;background:var(--tinta);display:flex;align-items:center;justify-content:center}
+  .marca.escuro .sel{background:rgba(255,255,255,.08)}
+  .marca .sel svg{width:34px;height:34px}
+  .palavra{font-size:28px;font-weight:800;letter-spacing:-1.2px}
+  .marca.escuro .palavra{color:#fff}
+  .mini{display:flex;gap:10px;align-items:end}
+  .mini span{display:flex;align-items:center;justify-content:center;background:var(--tinta)}
+  .mini .m32{width:32px;height:32px;border-radius:8px}.mini .m32 svg{width:24px;height:24px}
+  .mini .m16{width:18px;height:18px;border-radius:5px}.mini .m16 svg{width:14px;height:14px}
+  .mini small{font-size:10px;color:var(--suave);margin-left:4px}
+  @media (max-width:720px){.opcao{grid-template-columns:1fr}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee6a8"/><stop offset="1" stop-color="#1fb6d4"/></linearGradient>
+  </defs>
+  <!-- A: Trajeto — o M é o caminho do dia, da primeira à última visita -->
+  <symbol id="logo-a" viewBox="0 0 64 64">
+    <path d="M14 47V21.5L32 39.5L50 21.5V47" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="47" r="6" fill="#3ee6a8"/>
+    <circle cx="50" cy="47" r="6.5" fill="#0f2a22" stroke="#1fb6d4" stroke-width="4"/>
+  </symbol>
+  <!-- B: Casa e articulação — o telhado da casa sobre um joelho em movimento -->
+  <symbol id="logo-b" viewBox="0 0 64 64">
+    <path d="M10 31L32 12L54 31" fill="none" stroke="#3ee6a8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 53L30 37L46 47" fill="none" stroke="url(#g)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="30" cy="37" r="5.5" fill="#0f2a22" stroke="#3ee6a8" stroke-width="3.5"/>
+  </symbol>
+  <!-- C: Marcador de lugar — o atendimento vai até a pessoa -->
+  <symbol id="logo-c" viewBox="0 0 64 64">
+    <path d="M32 58C32 58 12 39.5 12 26a20 20 0 0 1 40 0C52 39.5 32 58 32 58Z" fill="url(#g)"/>
+    <circle cx="32" cy="19" r="4.2" fill="#0f2a22"/>
+    <path d="M21 27.5c4 1.8 7 2.3 11 2.3s7-.5 11-2.3" fill="none" stroke="#0f2a22" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M32 30v6l-5 8M32 36l5 8" fill="none" stroke="#0f2a22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<main class="pagina">
+  <h1>Propostas de logo</h1>
+  <p class="nota">Três caminhos, todos no verde-água que já é do MeuFisio. Cada um aparece como ícone do app no celular, ao lado do nome em fundo claro e escuro, e nos tamanhos pequenos (aba do navegador), onde muita logo deixa de funcionar.</p>
+
+  <section class="opcao">
+    <div class="icone"><svg><use href="#logo-a"/></svg></div>
+    <div>
+      <h2>A · Trajeto</h2>
+      <p>O M de MeuFisio desenhado como o caminho do dia: sai do ponto da primeira visita e chega ao destino. Conversa direto com a tela Hoje, onde o dia é um trajeto. É a mais simples e a que melhor resiste em tamanho pequeno.</p>
+      <div class="usos">
+        <div class="marca claro"><span class="sel"><svg><use href="#logo-a"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="marca escuro"><span class="sel"><svg><use href="#logo-a"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="mini"><span class="m32"><svg><use href="#logo-a"/></svg></span><span class="m16"><svg><use href="#logo-a"/></svg></span><small>32 e 16 px</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opcao">
+    <div class="icone"><svg><use href="#logo-b"/></svg></div>
+    <div>
+      <h2>B · Casa e movimento</h2>
+      <p>Um telhado sobre uma articulação dobrando, como um joelho em reabilitação. Diz "fisioterapia em casa" sem palavras. Mais ilustrativa; pode parecer focada só no domiciliar para clínicas e estúdios.</p>
+      <div class="usos">
+        <div class="marca claro"><span class="sel"><svg><use href="#logo-b"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="marca escuro"><span class="sel"><svg><use href="#logo-b"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="mini"><span class="m32"><svg><use href="#logo-b"/></svg></span><span class="m16"><svg><use href="#logo-b"/></svg></span><small>32 e 16 px</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opcao">
+    <div class="icone"><svg><use href="#logo-c"/></svg></div>
+    <div>
+      <h2>C · Onde você está</h2>
+      <p>O boneco da logo atual, de braços abertos, dentro de um marcador de mapa: o atendimento vai até a pessoa. Mantém a continuidade com a v1. Em 16 px o boneco some e fica só o marcador.</p>
+      <div class="usos">
+        <div class="marca claro"><span class="sel"><svg><use href="#logo-c"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="marca escuro"><span class="sel"><svg><use href="#logo-c"/></svg></span><span class="palavra">MeuFisio</span></div>
+        <div class="mini"><span class="m32"><svg><use href="#logo-c"/></svg></span><span class="m16"><svg><use href="#logo-c"/></svg></span><small>32 e 16 px</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body></html>

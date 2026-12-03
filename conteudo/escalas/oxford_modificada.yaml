@@ -1,0 +1,9 @@
+id: oxford_modificada
+nome: Escala de Oxford Modificada (força do assoalho pélvico)
+referencia: "Laycock J, Jerwood D, 2001"
+licenca: protegida
+fonte_licenca: "Nenhuma licença aberta encontrada; tratada como protegida por precaução — verificado em 29/11/2026"
+faixas:
+  - { min: 0, max: 1, nivel: alto, interpretacao: "Contração ausente ou apenas esboço" }
+  - { min: 2, max: 3, nivel: moderado, interpretacao: "Contração fraca a moderada" }
+  - { min: 4, max: 5, nivel: baixo, interpretacao: "Contração boa a forte" }

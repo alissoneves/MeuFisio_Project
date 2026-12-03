@@ -1,0 +1,9 @@
+id: sinal_fovea_ulnar
+nome: "Sinal da fóvea ulnar"
+sinonimos: ["ulnar fovea sign"]
+regiao: punho_mao
+como_fazer: "Com o antebraço em rotação neutra, pressione a área mole entre o processo estiloide da ulna e o tendão flexor ulnar do carpo."
+interpretacao: "Positivo se reproduz a dor conhecida no lado do dedo mínimo do punho. Sugere lesão da fibrocartilagem triangular (inserção na fóvea) ou do ligamento ulnotriquetral."
+pesos:
+  positivo: { lesao_tfcc: 4 }
+  negativo: { lesao_tfcc: -2 }

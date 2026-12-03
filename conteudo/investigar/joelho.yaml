@@ -1,0 +1,173 @@
+id: joelho
+nome: Joelho
+lados: true
+palavras_chave: [joelho, joelhos, patela, rotula, menisco, lca, "ligamento cruzado", "tendao patelar"]
+perguntas:
+  - id: sinais_alarme
+    texto: "Há algum destes sinais junto com a dor no joelho?"
+    porque: "Antes de pensar em lesão musculoesquelética, descarte infecção, trombose e tumor, que precisam de avaliação médica."
+    opcoes:
+      - { id: nenhum, rotulo: "Nenhum destes", pesos: {} }
+      - id: febre_calor
+        rotulo: "Febre, ou joelho quente, vermelho e muito inchado sem trauma"
+        pesos: {}
+        red_flag: { motivo: "Possível infecção da articulação (artrite séptica) ou crise inflamatória.", orientacao: "Encaminhe hoje para avaliação médica; não faça testes no joelho." }
+      - id: panturrilha
+        rotulo: "Panturrilha inchada, dolorida e quente"
+        pesos: {}
+        red_flag: { motivo: "Possível trombose venosa profunda.", orientacao: "Interrompa a avaliação e encaminhe com urgência para avaliação médica." }
+      - id: sistemica
+        rotulo: "Perda de peso sem explicação, história de câncer ou dor noturna constante"
+        pesos: {}
+        red_flag: { motivo: "Possível tumor.", orientacao: "Encaminhe para avaliação médica antes de seguir com o tratamento." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {}, aviso: { motivo: "Os sinais de alerta ainda não foram descartados.", orientacao: "Pergunte ao paciente sobre cada um antes de seguir. Se não der para descartá-los, discuta o caso com o preceptor antes de tratar." } }
+  - id: inicio
+    texto: "Como a dor começou?"
+    porque: "Torção com o pé fixo aponta ligamento cruzado anterior e menisco; pancada direta, colaterais e cruzado posterior; início aos poucos, sobrecarga ou desgaste."
+    opcoes:
+      - { id: torcao, rotulo: "Torção com o pé fixo no chão (giro, mudança de direção, salto)", pesos: { lesao_lca: 3, lesao_meniscal: 2, lesao_lcm: 1 } }
+      - { id: impacto_direto, rotulo: "Pancada direta no joelho (por fora ou na frente da tíbia)", pesos: { lesao_lcp: 3, lesao_lcm: 3 } }
+      - { id: sobrecarga, rotulo: "Aos poucos, com corrida, saltos ou escadas", pesos: { dor_patelofemoral: 2, tendinopatia_patelar: 2, sindrome_banda_iliotibial: 2 } }
+      - { id: desgaste, rotulo: "Aos poucos, com rigidez, sem um esporte por trás", pesos: { artrose_joelho: 3, lesao_meniscal: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [torceu, torcao, girou, "virou o joelho"], opcao: torcao }
+      - { termos: [pancada, bateu, batida, chute], opcao: impacto_direto }
+      - { termos: [correr, corrida, corredor, saltar, pular], opcao: sobrecarga }
+  - id: apoio_apos_trauma
+    texto: "Depois do trauma, conseguiu apoiar o peso e dar 4 passos?"
+    porque: "Pela regra de Ottawa para o joelho, não conseguir apoiar e dar 4 passos (logo após o trauma e na avaliação) indica radiografia para descartar fratura."
+    mostrar_se: { resposta: { pergunta: inicio, em: [torcao, impacto_direto] } }
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: {} }
+      - id: nao_apoia
+        rotulo: "Não consegue apoiar nem dar 4 passos"
+        pesos: {}
+        red_flag: { motivo: "Possível fratura (regra de Ottawa para o joelho).", orientacao: "Encaminhe para avaliação médica e radiografia antes de seguir." }
+      - id: deformidade
+        rotulo: "Deformidade, ou pé frio ou dormente"
+        pesos: {}
+        red_flag: { motivo: "Possível luxação do joelho com lesão de vaso ou nervo.", orientacao: "Urgência: encaminhe imediatamente ao pronto-socorro." }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: estalo_inchaco
+    texto: "Na hora do trauma sentiu um estalo, e o joelho inchou em poucas horas?"
+    porque: "Estalo seguido de inchaço rápido (sangue na articulação) é muito sugestivo de lesão do ligamento cruzado anterior; inchaço só no dia seguinte é mais comum na lesão de menisco."
+    mostrar_se: { resposta: { pergunta: inicio, em: [torcao, impacto_direto] } }
+    opcoes:
+      - { id: sim, rotulo: "Sim, estalo e inchaço rápido", pesos: { lesao_lca: 4 } }
+      - { id: inchou_depois, rotulo: "Inchou só no dia seguinte", pesos: { lesao_meniscal: 2 } }
+      - { id: nao, rotulo: "Não", pesos: { lesao_lca: -1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: faixa_etaria
+    texto: "Qual a faixa de idade do paciente?"
+    porque: "Dor patelofemoral, tendinopatia e lesões ligamentares predominam em jovens ativos; lesão degenerativa de menisco na meia-idade; artrose depois dos 50 anos."
+    opcoes:
+      - { id: ate_35, rotulo: "Até 35 anos", pesos: { dor_patelofemoral: 2, tendinopatia_patelar: 2, lesao_lca: 1, sindrome_banda_iliotibial: 1 } }
+      - { id: de_35_50, rotulo: "De 35 a 50 anos", pesos: { lesao_meniscal: 2 } }
+      - { id: mais_50, rotulo: "Mais de 50 anos", pesos: { artrose_joelho: 4, lesao_meniscal: 1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: local_dor
+    texto: "Onde a dor é mais forte?"
+    porque: "Frente do joelho aponta a articulação patelofemoral; logo abaixo da patela, o tendão patelar; lado de dentro, menisco medial e colateral medial; lado de fora, trato iliotibial."
+    opcoes:
+      - { id: patela, rotulo: "Na frente, ao redor ou atrás da patela", pesos: { dor_patelofemoral: 3 } }
+      - { id: abaixo_patela, rotulo: "Logo abaixo da patela, no tendão", pesos: { tendinopatia_patelar: 4 } }
+      - { id: medial, rotulo: "No lado de dentro do joelho", pesos: { lesao_lcm: 3, lesao_meniscal: 2, artrose_joelho: 1 } }
+      - { id: lateral, rotulo: "No lado de fora do joelho", pesos: { sindrome_banda_iliotibial: 3, lesao_meniscal: 1 } }
+      - { id: difusa, rotulo: "Difusa, no joelho todo", pesos: { artrose_joelho: 2 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: ["abaixo da patela", "tendao patelar"], opcao: abaixo_patela }
+      - { termos: [patela, rotula, "frente do joelho"], opcao: patela }
+      - { termos: ["lado de dentro", "parte de dentro", medial], opcao: medial }
+      - { termos: ["lado de fora", "parte de fora", lateral], opcao: lateral }
+  - id: piora
+    texto: "O que mais piora a dor?"
+    porque: "Cada estrutura tem sua carga típica: agachar e escadas (patelofemoral), saltos (tendão patelar), correr por alguns minutos (trato iliotibial), girar (menisco), começar a andar depois do repouso (artrose)."
+    opcoes:
+      - { id: escadas_agachar, rotulo: "Agachar, escadas ou ficar muito tempo sentado", pesos: { dor_patelofemoral: 3, tendinopatia_patelar: 1 } }
+      - { id: saltar, rotulo: "Saltar ou chutar", pesos: { tendinopatia_patelar: 3 } }
+      - { id: correr, rotulo: "Correr, depois de alguns minutos", pesos: { sindrome_banda_iliotibial: 3 } }
+      - { id: girar, rotulo: "Girar sobre o joelho ou agachar fundo", pesos: { lesao_meniscal: 3 } }
+      - { id: comecar_andar, rotulo: "Começar a andar depois do repouso", pesos: { artrose_joelho: 3 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+  - id: falseio
+    texto: "O joelho falseia, como se fosse ceder?"
+    porque: "Falseio em giros e mudanças de direção sugere instabilidade por lesão do ligamento cruzado anterior."
+    opcoes:
+      - { id: sim, rotulo: "Sim", pesos: { lesao_lca: 3, lesao_lcp: 1 } }
+      - { id: nao, rotulo: "Não", pesos: { lesao_lca: -1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [falseia, falseio], opcao: sim }
+  - id: travamento
+    texto: "O joelho trava (fica preso e não estica) ou dá estalos com dor?"
+    porque: "Travamento verdadeiro sugere um fragmento de menisco preso dentro da articulação."
+    opcoes:
+      - { id: trava, rotulo: "Trava e não estica", pesos: { lesao_meniscal: 4 } }
+      - { id: estalo, rotulo: "Estalos com dor, sem travar", pesos: { lesao_meniscal: 1, dor_patelofemoral: 1 } }
+      - { id: nao, rotulo: "Não", pesos: { lesao_meniscal: -1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+    pre_resposta:
+      - { termos: [trava, travou, travando], opcao: trava }
+  - id: rigidez_matinal
+    texto: "Há rigidez ao acordar? Quanto tempo dura?"
+    porque: "Rigidez matinal curta (menos de 30 minutos) depois dos 50 anos é critério clínico de artrose; rigidez longa sugere doença inflamatória."
+    opcoes:
+      - { id: curta, rotulo: "Menos de 30 minutos", pesos: { artrose_joelho: 3 } }
+      - id: longa
+        rotulo: "Mais de 30 minutos"
+        pesos: {}
+        red_flag: { motivo: "Rigidez matinal longa pode indicar artrite inflamatória.", orientacao: "Encaminhe para avaliação médica (reumatologia)." }
+      - { id: nao, rotulo: "Não tem rigidez", pesos: { artrose_joelho: -1 } }
+      - { id: nao_sei, rotulo: "Não sei", pesos: {} }
+condicoes:
+  - id: dor_patelofemoral
+    nome: "Dor patelofemoral"
+    descricao: "Dor ao redor ou atrás da patela que piora ao agachar, subir e descer escadas e ficar muito tempo sentado; comum em jovens ativos."
+    testes: [agachamento_doloroso, crepitacao_joelho]
+    conduta:
+      - { id: exercicio_quadril_joelho, descricao: "Exercícios combinando fortalecimento de quadril e de joelho; palmilhas podem ajudar no curto prazo. Mobilizações isoladas e eletroterapia não são recomendadas.", pmids: ["29925502"] }
+  - id: tendinopatia_patelar
+    nome: "Tendinopatia patelar"
+    descricao: "Dor no tendão patelar, logo abaixo da patela, ligada a saltos e chutes (\"joelho de saltador\")."
+    testes: [palpacao_tendao_patelar, agachamento_declinado]
+    conduta:
+      - { id: carga_progressiva_tendao, descricao: "Exercício terapêutico com monitoramento e controle da carga, progredindo conforme a dor no tendão.", pmids: ["34942594"] }
+  - id: lesao_lca
+    nome: "Lesão do ligamento cruzado anterior (LCA)"
+    descricao: "Ruptura do LCA após torção com o pé fixo, com estalo, inchaço rápido e falseio em giros."
+    testes: [lachman, gaveta_anterior, pivot_shift]
+    conduta:
+      - { id: reabilitacao_lca, descricao: "Reabilitação estruturada. Em adultos jovens ativos, reabilitação com reconstrução tardia (só se necessária) teve resultado igual ao da reconstrução precoce em 2 anos; decida junto com o ortopedista.", pmids: ["20660401"] }
+  - id: lesao_meniscal
+    nome: "Lesão de menisco"
+    descricao: "Lesão do menisco por torção (em jovens) ou degenerativa (na meia-idade), com dor na linha articular, dor ao girar e travamento."
+    testes: [thessaly, mcmurray, dor_linha_articular]
+    conduta:
+      - { id: exercicio_menisco, descricao: "Na lesão degenerativa (35 a 60 anos, sem artrose definida), 12 semanas de exercício supervisionado tiveram resultado igual ao da meniscectomia artroscópica em 2 anos. Joelho travado de verdade deve ser discutido com o ortopedista.", pmids: ["27440192"] }
+  - id: lesao_lcm
+    nome: "Lesão do ligamento colateral medial (LCM)"
+    descricao: "Lesão do lado de dentro do joelho por força em valgo (pancada por fora ou torção), com dor e frouxidão no estresse em valgo."
+    testes: [estresse_valgo]
+    conduta:
+      - { id: conservador_lcm, descricao: "Lesões isoladas de grau I e II: apoio conforme a tolerância e fortalecimento progressivo; o uso de órtese varia entre os estudos.", pmids: ["38933372"] }
+  - id: artrose_joelho
+    nome: "Osteoartrite (artrose) do joelho"
+    descricao: "Dor de início gradual depois dos 50 anos, com rigidez matinal curta, rangido e piora ao começar a andar."
+    testes: [crepitacao_joelho, dor_linha_articular]
+    conduta:
+      - { id: exercicio_artrose_joelho, descricao: "Exercício terapêutico (fortalecimento e condicionamento), que melhora um pouco a dor, a função e a qualidade de vida no curto prazo.", pmids: ["39625083"] }
+      - { id: educacao_peso, descricao: "Educação sobre a doença e perda de peso quando indicada, junto com o exercício.", pmids: ["36762545"] }
+  - id: sindrome_banda_iliotibial
+    nome: "Síndrome do trato iliotibial"
+    descricao: "Dor no lado de fora do joelho em corredores, que aparece depois de alguns minutos de corrida."
+    testes: [noble, ober]
+    conduta:
+      - { id: fortalecimento_abdutores, descricao: "Fortalecimento dos abdutores do quadril, podendo ser associado a outras técnicas, para reduzir a dor e melhorar a função em corredores.", pmids: ["39247485"] }
+  - id: lesao_lcp
+    nome: "Lesão do ligamento cruzado posterior (LCP)"
+    descricao: "Lesão por pancada na frente da tíbia com o joelho dobrado (por exemplo, no painel do carro) ou queda sobre o joelho."
+    testes: [gaveta_posterior, sinal_afundamento_posterior]
+    conduta:
+      - { id: reabilitacao_lcp, descricao: "Lesão isolada: no início, evite a translação posterior da tíbia; depois progrida amplitude de movimento e fortalecimento de quadríceps e tronco, com corrida intervalada por volta de 12 semanas.", pmids: ["29721691"] }

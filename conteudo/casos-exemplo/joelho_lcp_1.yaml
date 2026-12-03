@@ -1,0 +1,4 @@
+regiao: joelho
+respostas: { inicio: impacto_direto, apoio_apos_trauma: sim, estalo_inchaco: nao, falseio: sim }
+testes: { gaveta_posterior: positivo }
+espera: { primeira: lesao_lcp, nivel: alta }

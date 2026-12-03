@@ -1,0 +1,9 @@
+id: flexao_rotacao_cervical
+nome: "Teste de flexão-rotação cervical"
+sinonimos: ["flexion-rotation test", "FRT", "teste C1-C2"]
+regiao: cabeca_atm
+como_fazer: "Paciente deitado de costas. O examinador flexiona totalmente o pescoço e, mantendo a flexão, roda a cabeça para cada lado, medindo a amplitude."
+interpretacao: "Positivo se a rotação é menor que cerca de 32° ou mais de 10° menor que a do outro lado. Indica disfunção em C1–C2, comum na cefaleia cervicogênica."
+pesos:
+  positivo: { cefaleia_cervicogenica: 4 }
+  negativo: { cefaleia_cervicogenica: -2, enxaqueca: 1 }

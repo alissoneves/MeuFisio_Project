@@ -1,0 +1,4 @@
+regiao: lombar
+respostas: { local_dor: nadega, piora: apoio_uma_perna }
+testes: { compressao_sacroiliaca: positivo, thigh_thrust: positivo }
+espera: { primeira: dor_sacroiliaca, nivel: alta }

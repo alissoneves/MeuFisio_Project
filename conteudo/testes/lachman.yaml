@@ -1,0 +1,9 @@
+id: lachman
+nome: "Teste de Lachman"
+sinonimos: ["Lachman"]
+regiao: joelho
+como_fazer: "Paciente deitado de costas, joelho a 20–30° de flexão. Uma mão segura a coxa e a outra puxa a tíbia para a frente."
+interpretacao: "Positivo se a tíbia anterioriza mais que no outro lado ou sem um batente firme no fim. É o teste clínico mais preciso para lesão do LCA."
+pesos:
+  positivo: { lesao_lca: 4 }
+  negativo: { lesao_lca: -3 }

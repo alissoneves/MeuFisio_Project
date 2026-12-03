@@ -1,0 +1,20 @@
+id: avc_agudo
+area: neurologica
+nome: "AVC — fase aguda (internação)"
+sinonimos: ["AVC agudo", "AVE agudo", "derrame recente"]
+seguranca:
+  - "Piora neurológica nova (fraqueza, fala, visão ou consciência): interrompa e chame a equipe médica"
+  - "Pressão arterial, frequência cardíaca ou saturação fora dos limites definidos pela equipe: não mobilize"
+  - "Depois de trombólise, siga o protocolo da equipe para iniciar a mobilização"
+etapas:
+  - { id: sinais_vitais, titulo: "Sinais vitais", tipo: checklist, itens: ["PA", "FC", "SpO₂", "FR"] }
+  - { id: consciencia, titulo: "Consciência e colaboração", tipo: checklist, itens: ["Nível de consciência", "Compreende e segue comandos simples"] }
+  - { id: forca, titulo: "Força do lado afetado", tipo: escala, escala: mrc_forca }
+  - { id: tonus, titulo: "Tônus", tipo: escala, escala: ashworth_modificada }
+  - { id: controle_tronco, titulo: "Controle de tronco e transferências", tipo: checklist, itens: ["Rola na cama", "Passa de deitado para sentado", "Senta sem apoio", "Transfere da cama para a cadeira"] }
+  - { id: complicacoes, titulo: "Prevenção de complicações", tipo: checklist, itens: ["Posicionamento do ombro afetado (evitar tração)", "Pele em pontos de pressão", "Sinais de trombose na perna afetada"] }
+objetivos:
+  - { fase: "Primeiros dias", texto: "Sentar fora do leito e fazer transferências com segurança, conforme liberação da equipe" }
+  - { fase: "Antes da alta", texto: "Ficar em pé e dar os primeiros passos com ajuda, se possível" }
+conduta:
+  - { id: mobilizacao_avert, descricao: "A mobilização muito precoce (nas primeiras 24 horas) e em dose alta reduziu a chance de bom resultado em 3 meses; siga o protocolo da equipe sobre quando e quanto mobilizar.", pmids: ["25892679"] }

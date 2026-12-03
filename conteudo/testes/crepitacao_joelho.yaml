@@ -1,0 +1,9 @@
+id: crepitacao_joelho
+nome: "Crepitação ao movimento ativo"
+sinonimos: ["crepitação", "crepitus"]
+regiao: joelho
+como_fazer: "Com a mão sobre a patela, peça ao paciente que dobre e estique o joelho algumas vezes."
+interpretacao: "Positivo se há rangido palpável. É um dos critérios clínicos de artrose; pode aparecer na dor patelofemoral."
+pesos:
+  positivo: { artrose_joelho: 2, dor_patelofemoral: 1 }
+  negativo: { artrose_joelho: -1 }

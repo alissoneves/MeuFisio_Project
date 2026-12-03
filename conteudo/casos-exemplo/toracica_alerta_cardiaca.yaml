@@ -1,0 +1,4 @@
+regiao: toracica
+respostas: { sinais_alarme: cardiaca, queixa: corcunda }
+testes: {}
+espera: { primeira: hipercifose_postural, nivel: alta, encaminhar: true }

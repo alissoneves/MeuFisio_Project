@@ -1,0 +1,4 @@
+regiao: cotovelo
+respostas: { local_dor: medial, formigamento: sim, piora: cotovelo_dobrado }
+testes: { flexao_cotovelo_ulnar: positivo }
+espera: { primeira: neuropatia_ulnar, nivel: alta }

@@ -1,0 +1,9 @@
+id: compressao_sacroiliaca
+nome: "Compressão sacroilíaca"
+sinonimos: ["compression test", "compressão das sacroilíacas"]
+regiao: lombar
+como_fazer: "Paciente deitado de lado. O examinador apoia as mãos sobre a crista ilíaca de cima e empurra em direção à maca por alguns segundos."
+interpretacao: "Positivo se reproduz a dor na nádega. Faz parte do conjunto de Laslett."
+pesos:
+  positivo: { dor_sacroiliaca: 2 }
+  negativo: { dor_sacroiliaca: -1 }

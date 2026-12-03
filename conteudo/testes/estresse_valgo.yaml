@@ -1,0 +1,9 @@
+id: estresse_valgo
+nome: "Estresse em valgo"
+sinonimos: ["valgus stress test", "abdução do joelho"]
+regiao: joelho
+como_fazer: "Paciente deitado. O examinador empurra o joelho para dentro e a perna para fora, com o joelho estendido e depois a 30° de flexão."
+interpretacao: "Positivo se dói no lado de dentro ou abre mais que no outro lado. A 30° testa o LCM; abertura também em extensão sugere lesão associada (cruzados, cápsula)."
+pesos:
+  positivo: { lesao_lcm: 4 }
+  negativo: { lesao_lcm: -2 }

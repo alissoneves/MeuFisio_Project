@@ -1,0 +1,9 @@
+id: roos
+nome: "Teste de Roos (EAST)"
+sinonimos: ["Roos", "EAST", "elevated arm stress test"]
+regiao: cervical
+como_fazer: "Braços em abdução a 90° e cotovelos a 90° (posição de rendição). O paciente abre e fecha as mãos devagar por até 3 minutos."
+interpretacao: "Positivo se reproduz o formigamento, o peso ou a dor no braço, ou se o paciente precisa abaixar os braços. Sugere síndrome do desfiladeiro torácico."
+pesos:
+  positivo: { sindrome_desfiladeiro_toracico: 3 }
+  negativo: { sindrome_desfiladeiro_toracico: -2 }

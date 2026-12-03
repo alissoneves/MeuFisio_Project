@@ -1,0 +1,9 @@
+id: flutuacao_olecrano
+nome: "Palpação da bursa do olécrano"
+sinonimos: ["inspeção da bursa olecraniana"]
+regiao: cotovelo
+como_fazer: "Inspecione e palpe a ponta do cotovelo, comparando com o outro lado; observe calor e vermelhidão."
+interpretacao: "Positivo se há uma bolsa macia e flutuante sobre o olécrano. Sugere bursite; calor, vermelhidão e febre sugerem infecção."
+pesos:
+  positivo: { bursite_olecraniana: 4 }
+  negativo: { bursite_olecraniana: -2 }

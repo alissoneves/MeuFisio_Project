@@ -1,0 +1,9 @@
+id: rotacao_interna_quadril
+nome: "Rotação interna passiva do quadril"
+sinonimos: ["ADM de rotação interna", "rotação medial do quadril"]
+regiao: quadril
+como_fazer: "Paciente deitado de costas, quadril e joelho a 90°. O examinador roda o quadril para dentro e compara com o outro lado."
+interpretacao: "Positivo se a rotação interna é dolorosa e menor que cerca de 15° a 24°, ou bem menor que a do outro lado. Sugere artrose; em adolescente, epifisiólise."
+pesos:
+  positivo: { artrose_quadril: 3, epifisiolise: 2 }
+  negativo: { artrose_quadril: -2 }

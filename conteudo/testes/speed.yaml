@@ -1,0 +1,9 @@
+id: speed
+nome: "Teste de Speed"
+sinonimos: ["Speed's test", "Speed"]
+regiao: ombro
+como_fazer: "Cotovelo estendido e antebraço supinado, braço a 90° de flexão. O paciente resiste enquanto o examinador empurra o braço para baixo."
+interpretacao: "Positivo se dói no sulco do bíceps, na frente do ombro. Sugere tendinopatia da cabeça longa do bíceps (ou lesão SLAP)."
+pesos:
+  positivo: { tendinopatia_biceps: 3, lesao_slap: 1 }
+  negativo: { tendinopatia_biceps: -2 }

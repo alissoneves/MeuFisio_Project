@@ -1,0 +1,9 @@
+id: thompson
+nome: "Teste de Thompson"
+sinonimos: ["Thompson", "Simmonds"]
+regiao: tornozelo_pe
+como_fazer: "Paciente de barriga para baixo, pés para fora da maca. Aperte a panturrilha e observe o pé."
+interpretacao: "Positivo se o pé não faz flexão plantar ao apertar a panturrilha. Muito preciso para ruptura completa do tendão de Aquiles."
+pesos:
+  positivo: { ruptura_aquiles: 5 }
+  negativo: { ruptura_aquiles: -3 }

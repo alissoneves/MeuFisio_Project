@@ -1,0 +1,23 @@
+id: artroplastia_quadril
+area: ortopedia
+nome: "Artroplastia total do quadril"
+sinonimos: ["ATQ", "prótese de quadril", "artroplastia de quadril"]
+seguranca:
+  - "Panturrilha inchada, dolorida e quente (possível trombose): encaminhe com urgência"
+  - "Febre, vermelhidão, calor ou secreção na ferida (possível infecção): encaminhe hoje"
+  - "Falta de ar súbita ou dor no peito (possível embolia pulmonar): acione urgência"
+  - "Dor súbita com a perna mais curta e rodada (possível luxação da prótese): urgência"
+  - "Siga as precauções de movimento indicadas pelo cirurgião (dependem da via de acesso)"
+etapas:
+  - { id: ferida_edema, titulo: "Ferida e inchaço", tipo: checklist, itens: ["Ferida cirúrgica sem sinais de infecção", "Panturrilha sem sinais de trombose"] }
+  - { id: dor, titulo: "Dor", tipo: escala, escala: end_dor }
+  - { id: forca_abdutores, titulo: "Força dos abdutores do quadril", tipo: escala, escala: mrc_forca }
+  - { id: transferencias, titulo: "Transferências", tipo: checklist, itens: ["Deita e levanta da cama respeitando as precauções", "Senta e levanta de cadeira alta", "Anda com andador ou muletas com segurança"] }
+  - { id: mobilidade, titulo: "Mobilidade funcional", tipo: escala, escala: tug }
+  - { id: equilibrio, titulo: "Equilíbrio (idosos)", tipo: escala, escala: berg }
+objetivos:
+  - { fase: "Curto prazo (até 6 semanas)", texto: "Transferências e marcha seguras respeitando as precauções" }
+  - { fase: "Médio prazo (6–12 semanas)", texto: "Marcha sem dispositivo e força dos abdutores" }
+  - { fase: "Longo prazo", texto: "Voltar às atividades do dia a dia com equilíbrio e confiança" }
+conduta:
+  - { id: exercicio_atq, descricao: "Os programas formais de exercício depois da artroplastia de quadril não melhoraram a função relatada pelo paciente mais que o cuidado usual (evidência de baixa a moderada qualidade).", pmids: ["33635329"] }
