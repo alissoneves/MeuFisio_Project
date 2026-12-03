@@ -29,6 +29,20 @@ describe("política de privacidade", () => {
     expect(screen.getByText(/queixa principal, o diagnóstico clínico e a última evolução assinada/)).toBeInTheDocument();
   });
 
+  it("cita os anexos, diz que eles não vão à IA e que a IA também resume e sugere plano", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/fotos, exames e PDFs anexados/)).toBeInTheDocument();
+    expect(screen.getByText(/resumir o histórico ou sugerir objetivos e plano/)).toBeInTheDocument();
+    expect(screen.getByText(/evoluções assinadas mais recentes/)).toBeInTheDocument();
+    expect(screen.getByText(/Os anexos nunca são enviados à IA/)).toBeInTheDocument();
+  });
+
+  it("diz que anexo não se apaga e que a exportação traz a lista deles", () => {
+    render(<PrivacidadePage />);
+    expect(screen.getByText(/não apaga evolução nem anexo/)).toBeInTheDocument();
+    expect(screen.getByText(/lista dos anexos/)).toBeInTheDocument();
+  });
+
   it("fala de transferência para fora do Brasil, dos dados guardados no aparelho e da trilha de auditoria", () => {
     render(<PrivacidadePage />);
     expect(screen.getByText(/fora do Brasil/)).toBeInTheDocument();

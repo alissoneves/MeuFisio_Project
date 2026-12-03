@@ -54,7 +54,11 @@ export function AcoesIA({ pacienteId }: { pacienteId: string }) {
           Sugerir objetivos e plano
         </button>
       </div>
-      {carregando ? <p className="vazio">Consultando a IA…</p> : null}
+      {carregando ? (
+        <p role="status" className="vazio">
+          Consultando a IA…
+        </p>
+      ) : null}
       {erro ? (
         <p role="alert" className="erro-campo">
           {erro}

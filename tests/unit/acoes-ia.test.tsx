@@ -25,6 +25,17 @@ describe("AcoesIA", () => {
     expect(screen.getByText("Sugestão gerada por IA. A decisão clínica é sua.")).toBeInTheDocument();
   });
 
+  it("avisa que está consultando com um status (leitor de tela) enquanto espera", async () => {
+    const usuario = userEvent.setup();
+    let liberar: (r: Response) => void = () => {};
+    fetchFalso.mockReturnValue(new Promise<Response>((r) => (liberar = r)));
+    render(<AcoesIA pacienteId="p1" />);
+    await usuario.click(screen.getByRole("button", { name: "Resumir histórico" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Consultando a IA…");
+    liberar(ok("Pronto."));
+    expect(await screen.findByText("Pronto.")).toBeInTheDocument();
+  });
+
   it("sugerir objetivos e plano usa o tipo plano", async () => {
     const usuario = userEvent.setup();
     fetchFalso.mockResolvedValue(ok("Objetivo 1."));

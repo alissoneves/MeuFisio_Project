@@ -38,11 +38,23 @@ describe("validarArquivo", () => {
   it("recusa quando o tipo declarado difere do conteúdo", () => {
     expect(validarArquivo({ nome: "x.pdf", tipo: "application/pdf", bytes: PNG }).ok).toBe(false);
   });
-  it("recusa arquivo vazio e arquivo acima de 10 MB", () => {
+  it("o limite é de 4 MB: acima disso a hospedagem corta o pedido antes de chegar ao servidor", () => {
+    expect(MAX_BYTES).toBe(4 * 1024 * 1024);
+  });
+  it("aceita tipo declarado vazio, genérico ou image/jpg quando o conteúdo é válido (alguns celulares e gerenciadores mandam assim)", () => {
+    for (const tipo of ["", "application/octet-stream", "image/jpg"]) {
+      expect(validarArquivo({ nome: "a.jpg", tipo, bytes: JPEG })).toEqual({ ok: true, tipo: "image/jpeg" });
+    }
+    expect(validarArquivo({ nome: "a.pdf", tipo: "", bytes: PDF })).toEqual({ ok: true, tipo: "application/pdf" });
+  });
+  it("mesmo com tipo genérico, conteúdo que não é foto nem PDF é recusado", () => {
+    expect(validarArquivo({ nome: "a.jpg", tipo: "application/octet-stream", bytes: EXE }).ok).toBe(false);
+  });
+  it("recusa arquivo vazio e arquivo acima do limite", () => {
     expect(validarArquivo({ nome: "a.png", tipo: "image/png", bytes: new Uint8Array() })).toEqual({ ok: false, erro: "O arquivo está vazio." });
     const grande = new Uint8Array(MAX_BYTES + 1);
     grande.set([0xff, 0xd8, 0xff]);
-    expect(validarArquivo({ nome: "a.jpg", tipo: "image/jpeg", bytes: grande })).toEqual({ ok: false, erro: "O arquivo passa de 10 MB." });
+    expect(validarArquivo({ nome: "a.jpg", tipo: "image/jpeg", bytes: grande })).toEqual({ ok: false, erro: "O arquivo passa de 4 MB." });
   });
 });
 

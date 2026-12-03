@@ -1,4 +1,4 @@
-export const MAX_BYTES = 10 * 1024 * 1024;
+export const MAX_BYTES = 4 * 1024 * 1024; // a hospedagem corta pedidos maiores antes de chegarem ao servidor
 export const TIPOS_ACEITOS = ["image/jpeg", "image/png", "image/webp", "application/pdf"] as const;
 export type TipoAnexo = (typeof TIPOS_ACEITOS)[number];
 
@@ -16,9 +16,11 @@ export function tipoPeloConteudo(b: Uint8Array): TipoAnexo | null {
 
 export function validarArquivo(a: { nome: string; tipo: string; bytes: Uint8Array }): { ok: true; tipo: TipoAnexo } | { ok: false; erro: string } {
   if (a.bytes.length === 0) return { ok: false, erro: "O arquivo está vazio." };
-  if (a.bytes.length > MAX_BYTES) return { ok: false, erro: "O arquivo passa de 10 MB." };
+  if (a.bytes.length > MAX_BYTES) return { ok: false, erro: "O arquivo passa de 4 MB." };
   const tipo = tipoPeloConteudo(a.bytes);
-  if (!tipo || a.tipo !== tipo) return { ok: false, erro: ERRO_TIPO };
+  // Alguns celulares mandam o tipo vazio, genérico ou image/jpg: o que vale é o conteúdo.
+  const declaradoOk = a.tipo === tipo || a.tipo === "" || a.tipo === "application/octet-stream" || (a.tipo === "image/jpg" && tipo === "image/jpeg");
+  if (!tipo || !declaradoOk) return { ok: false, erro: ERRO_TIPO };
   return { ok: true, tipo };
 }
 

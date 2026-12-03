@@ -27,7 +27,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
   const arquivo = form.get("arquivo");
   if (!(arquivo instanceof File)) return erro("Escolha um arquivo.", 400);
-  if (arquivo.size > MAX_BYTES) return erro("O arquivo passa de 10 MB.", 400);
+  if (arquivo.size > MAX_BYTES) return erro("O arquivo passa de 4 MB.", 400);
 
   const bytes = new Uint8Array(await arquivo.arrayBuffer());
   const valido = validarArquivo({ nome: arquivo.name, tipo: arquivo.type, bytes });

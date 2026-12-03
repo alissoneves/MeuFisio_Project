@@ -45,7 +45,7 @@ describe("FormAnexo", () => {
     const usuario = userEvent.setup();
     fetchFalso.mockResolvedValue(new Response(JSON.stringify({ id: "a1" }), { status: 201 }));
     render(<FormAnexo pacienteId="p1" />);
-    await usuario.upload(screen.getByLabelText("Arquivo (foto ou PDF, até 10 MB)"), arquivo());
+    await usuario.upload(screen.getByLabelText("Arquivo (foto ou PDF, até 4 MB)"), arquivo());
     await usuario.click(screen.getByRole("button", { name: "Anexar" }));
     await waitFor(() => expect(fetchFalso).toHaveBeenCalled());
     const [url, init] = fetchFalso.mock.calls[0];
@@ -53,6 +53,38 @@ describe("FormAnexo", () => {
     expect(init.method).toBe("POST");
     expect((init.body as FormData).get("arquivo")).toBeInstanceOf(File);
     await waitFor(() => expect(refresh).toHaveBeenCalled());
+  });
+
+  it("arquivo acima de 4 MB: avisa antes de gastar dados e não envia", async () => {
+    const usuario = userEvent.setup();
+    render(<FormAnexo pacienteId="p1" />);
+    const grande = new File([new Uint8Array(4 * 1024 * 1024 + 1)], "foto.jpg", { type: "image/jpeg" });
+    await usuario.upload(screen.getByLabelText("Arquivo (foto ou PDF, até 4 MB)"), grande);
+    await usuario.click(screen.getByRole("button", { name: "Anexar" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("O arquivo passa de 4 MB. Reduza a foto ou envie um PDF menor.");
+    expect(fetchFalso).not.toHaveBeenCalled();
+  });
+
+  it("confirma o envio e desativa o botão enquanto envia", async () => {
+    const usuario = userEvent.setup();
+    let liberar: (r: Response) => void = () => {};
+    fetchFalso.mockReturnValue(new Promise<Response>((r) => (liberar = r)));
+    render(<FormAnexo pacienteId="p1" />);
+    await usuario.upload(screen.getByLabelText("Arquivo (foto ou PDF, até 4 MB)"), arquivo());
+    await usuario.click(screen.getByRole("button", { name: "Anexar" }));
+    expect(screen.getByRole("button", { name: "Enviando…" })).toBeDisabled();
+    liberar(new Response(JSON.stringify({ id: "a1" }), { status: 201 }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Anexo enviado.");
+  });
+
+  it("o erro fica ligado ao campo (aria-invalid e aria-describedby)", async () => {
+    const usuario = userEvent.setup();
+    render(<FormAnexo pacienteId="p1" />);
+    await usuario.click(screen.getByRole("button", { name: "Anexar" }));
+    const alerta = await screen.findByRole("alert");
+    const campo = screen.getByLabelText("Arquivo (foto ou PDF, até 4 MB)");
+    expect(campo).toHaveAttribute("aria-invalid", "true");
+    expect(campo.getAttribute("aria-describedby")).toBe(alerta.id);
   });
 
   it("sem arquivo escolhido, avisa e não envia", async () => {
@@ -65,11 +97,11 @@ describe("FormAnexo", () => {
 
   it("mostra o erro do servidor e a falha de rede", async () => {
     const usuario = userEvent.setup();
-    fetchFalso.mockResolvedValueOnce(new Response(JSON.stringify({ erro: "O arquivo passa de 10 MB." }), { status: 400 }));
+    fetchFalso.mockResolvedValueOnce(new Response(JSON.stringify({ erro: "O arquivo passa de 4 MB." }), { status: 400 }));
     render(<FormAnexo pacienteId="p1" />);
-    await usuario.upload(screen.getByLabelText("Arquivo (foto ou PDF, até 10 MB)"), arquivo());
+    await usuario.upload(screen.getByLabelText("Arquivo (foto ou PDF, até 4 MB)"), arquivo());
     await usuario.click(screen.getByRole("button", { name: "Anexar" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("O arquivo passa de 10 MB.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("O arquivo passa de 4 MB.");
     expect(refresh).not.toHaveBeenCalled();
     fetchFalso.mockRejectedValueOnce(new Error("offline"));
     await usuario.click(screen.getByRole("button", { name: "Anexar" }));

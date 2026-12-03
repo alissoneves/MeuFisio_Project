@@ -26,7 +26,8 @@ export default function PrivacidadePage() {
           <li>Do consultório: nome, CREFITO, telefone e cidade.</li>
           <li>
             Dos pacientes: identificação, contato e endereço, queixa e diagnóstico, atendimentos, evoluções e adendos, avaliações e
-            questionários, programas de exercícios e registros de execução, pacotes e lançamentos financeiros.
+            questionários, programas de exercícios e registros de execução, pacotes e lançamentos financeiros, e fotos, exames e PDFs anexados à ficha
+            (guardados em área privada, acessíveis só por link temporário).
           </li>
           <li>
             Registros de uso: quem alterou os prontuários, os pacientes, os lançamentos e os atendimentos, turmas e pacotes, e quando
@@ -47,7 +48,8 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong>Organizar com IA (opcional):</strong> se você usar, o texto do ditado, a queixa principal, o diagnóstico clínico e a última evolução assinada
-            do paciente são enviados à Anthropic (Claude) para virar uma evolução. O pedido não leva nome, CPF, telefone nem endereço
+            do paciente são enviados à Anthropic (Claude) para virar uma evolução. O mesmo vale ao pedir para resumir o histórico ou sugerir objetivos e plano:
+            nesses casos seguem a queixa, o diagnóstico e as evoluções assinadas mais recentes. Os anexos nunca são enviados à IA. O pedido não leva nome, CPF, telefone nem endereço
             do cadastro do paciente, mas esses textos foram escritos por você e podem conter nomes: evite escrevê-los. Não guardamos
             o que foi enviado além da evolução que você revisar e salvar. A decisão clínica é sempre sua.
           </li>
@@ -83,14 +85,14 @@ export default function PrivacidadePage() {
 
         <h2 style={h2}>Quanto tempo guardamos</h2>
         <p>
-          O prontuário tem dever de guarda de longo prazo. Por isso o MeuFisio não apaga evolução: a evolução assinada não pode ser
+          O prontuário tem dever de guarda de longo prazo. Por isso o MeuFisio não apaga evolução nem anexo: a evolução assinada não pode ser
           alterada, e correções são feitas por adendo. Arquivar um paciente mantém os dados.
         </p>
 
         <h2 style={h2}>Direitos dos titulares</h2>
         <p>
           O paciente pode pedir acesso, correção e cópia dos seus dados ao profissional que o atende. O profissional exporta tudo em um
-          arquivo pelo botão &ldquo;Exportar dados do paciente&rdquo;, na ficha. Pedidos de eliminação respeitam o dever de guarda do
+          arquivo (com a lista dos anexos) pelo botão &ldquo;Exportar dados do paciente&rdquo;, na ficha. Pedidos de eliminação respeitam o dever de guarda do
           prontuário. Para dados da sua conta, fale com quem convidou você para o MeuFisio.
         </p>
       </main>
