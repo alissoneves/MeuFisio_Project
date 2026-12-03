@@ -29,7 +29,9 @@ import { avaliacoesDoPaciente, criarQuestionario } from "../../avaliacoes/acoes"
 import { AbaAvaliacoes } from "./AbaAvaliacoes";
 import { hojeSP } from "@/lib/agenda";
 import { criarLinkPrograma, encerrarPrograma, programasDoPaciente } from "../../exercicios/acoes";
+import { adicionarAoPaciente, categoriasDaOrganizacao, listarBiblioteca, pendentesDoPaciente, removerDoPaciente } from "../../exercicios/biblioteca-acoes";
 import { AbaExercicios } from "./AbaExercicios";
+import { ListaProximoAtendimento } from "./ListaProximoAtendimento";
 import { AbaFinanceiro } from "./AbaFinanceiro";
 import { AbaProntuario } from "./AbaProntuario";
 import { AcoesIA } from "./AcoesIA";
@@ -67,7 +69,13 @@ async function Avaliacoes({ paciente }: { paciente: Paciente }) {
 }
 
 async function Exercicios({ paciente }: { paciente: Paciente }) {
-  const [programas, modelos] = await Promise.all([programasDoPaciente(paciente.id), modelosDaOrganizacao()]);
+  const [programas, modelos, pendentes, biblioteca, categorias] = await Promise.all([
+    programasDoPaciente(paciente.id),
+    modelosDaOrganizacao(),
+    pendentesDoPaciente(paciente.id),
+    listarBiblioteca(null),
+    categoriasDaOrganizacao(),
+  ]);
   return (
     <AbaExercicios
       pacienteId={paciente.id}
@@ -79,6 +87,16 @@ async function Exercicios({ paciente }: { paciente: Paciente }) {
       criarLink={criarLinkPrograma}
       registrar={registrarMensagem}
       encerrar={encerrarPrograma}
+      proximoAtendimento={
+        <ListaProximoAtendimento
+          pacienteId={paciente.id}
+          pendentes={pendentes}
+          biblioteca={biblioteca}
+          categorias={categorias}
+          adicionar={adicionarAoPaciente}
+          remover={removerDoPaciente}
+        />
+      }
     />
   );
 }

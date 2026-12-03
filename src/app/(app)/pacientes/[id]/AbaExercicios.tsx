@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { semanaDe } from "@/lib/agenda";
 import { DIAS_DA_SEMANA, adesaoSemanal, descreverPrescricao, diasPrescritos } from "@/lib/exercicios";
 import type { TipoMensagem } from "@/lib/whatsapp";
@@ -16,13 +17,16 @@ type Props = {
   criarLink: (programaId: string) => Promise<{ ok: true; caminho: string } | { ok: false; erro: string }>;
   registrar: (pacienteId: string, atendimentoId: string | null, tipo: TipoMensagem) => Promise<void>;
   encerrar: (programaId: string) => Promise<void>;
+  /** Lista "Para o próximo atendimento", mostrada acima dos programas. */
+  proximoAtendimento?: ReactNode;
 };
 
 /** Programas de exercícios do paciente: prescrição, adesão da semana, última dor e envio do link. */
-export function AbaExercicios({ pacienteId, telefone, primeiroNome, modelo, hoje, programas, criarLink, registrar, encerrar }: Props) {
+export function AbaExercicios({ pacienteId, telefone, primeiroNome, modelo, hoje, programas, criarLink, registrar, encerrar, proximoAtendimento }: Props) {
   const segunda = semanaDe(hoje)[0];
   return (
     <>
+      {proximoAtendimento}
       {programas.length === 0 ? <p className="vazio">Nenhum programa de exercícios ainda.</p> : null}
       {programas.map((p) => {
         const prescritos = diasPrescritos(p, segunda, hoje);
