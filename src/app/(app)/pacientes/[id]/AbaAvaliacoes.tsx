@@ -2,7 +2,9 @@ import Link from "next/link";
 import { dataDoInstante } from "@/lib/agenda";
 import type { PontoEvolucao } from "@/lib/avaliacoes";
 import { descreverData, type TipoMensagem } from "@/lib/whatsapp";
+import type { FichaPreenchida } from "../../mais/fichas/acoes";
 import { EnviarQuestionario } from "./EnviarQuestionario";
+import { HistoricoFichas } from "./HistoricoFichas";
 
 export type GrupoAvaliacao = { escala_id: string; nome: string; pontos: PontoEvolucao[] };
 export type EscalaDisponivel = { id: string; nome: string; paciente: boolean };
@@ -22,10 +24,13 @@ type Props = {
   escalas: EscalaDisponivel[];
   criar: (pacienteId: string, escalaId: string) => Promise<{ ok: true; caminho: string } | { ok: false; erro: string }>;
   registrar: (pacienteId: string, atendimentoId: string | null, tipo: TipoMensagem) => Promise<void>;
+  /** Modelos de ficha ativos da organização e as fichas já preenchidas deste paciente. */
+  modelosFicha?: { id: string; nome: string }[];
+  fichas?: FichaPreenchida[];
 };
 
 /** Histórico por escala (tabela com barras), aplicar escala no app e enviar questionário ao paciente. */
-export function AbaAvaliacoes({ pacienteId, telefone, primeiroNome, modelo, historico, escalas, criar, registrar }: Props) {
+export function AbaAvaliacoes({ pacienteId, telefone, primeiroNome, modelo, historico, escalas, criar, registrar, modelosFicha = [], fichas = [] }: Props) {
   return (
     <>
       <section className="cartao campos" aria-label="Evolução">
@@ -57,6 +62,25 @@ export function AbaAvaliacoes({ pacienteId, telefone, primeiroNome, modelo, hist
             </tbody>
           </table>
         ))}
+      </section>
+      <section className="cartao campos" aria-label="Fichas">
+        <h2 className="rotulo-secao">Fichas</h2>
+        {modelosFicha.length === 0 ? (
+          <p className="vazio">
+            Você ainda não criou fichas. <Link href="/mais/fichas">Criar fichas</Link>
+          </p>
+        ) : (
+          <ul className="lista-links">
+            {modelosFicha.map((m) => (
+              <li key={m.id}>
+                <Link href={`/pacientes/${pacienteId}/ficha/${m.id}`} aria-label={`Preencher ${m.nome}`}>
+                  {`Preencher: ${m.nome}`}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <HistoricoFichas fichas={fichas} />
       </section>
       <section className="cartao campos" aria-label="Aplicar escala">
         <h2 className="rotulo-secao">Aplicar escala</h2>
