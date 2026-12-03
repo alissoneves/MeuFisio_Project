@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { ESCALAS_PACIENTE, pontuar, type LinhaAvaliacao } from "@/lib/avaliacoes";
 import { obterEscala } from "@/lib/escalas-servidor";
 import { gerarToken, hashToken } from "@/lib/links";
+import { avancarLembrete } from "@/lib/reenvios-servidor";
 import { exigirOrganizacao } from "@/lib/organizacao";
 import type { ResultadoAcao } from "@/lib/pacientes";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
@@ -80,6 +81,8 @@ export async function criarQuestionario(
     expira_em: expira,
   });
   if (erroLink) return { ok: false, erro: ERRO_GERAL };
+  // Enviar cumpre o lembrete de reenvio (se houver): a próxima data vai para hoje + intervalo.
+  await avancarLembrete(supabase, org.id, pacienteId, escalaId);
   return { ok: true, caminho: `/q/${token}` };
 }
 

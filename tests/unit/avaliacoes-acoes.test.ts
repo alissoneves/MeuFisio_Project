@@ -42,6 +42,7 @@ function cliente(quem: string) {
       const cadeia: Record<string, unknown> = {
         select: () => cadeia,
         insert: (v: unknown) => ((op.op = "insert"), (op.args = [v]), cadeia),
+        update: (v: unknown) => ((op.op = "update"), (op.args = [v]), cadeia),
         eq: filtro("eq"),
         in: filtro("in"),
         gte: filtro("gte"),
@@ -104,6 +105,23 @@ describe("criarQuestionario", () => {
     const dias = (new Date(link.expira_em as string).getTime() - Date.now()) / 86_400_000;
     expect(dias).toBeGreaterThan(6.9);
     expect(dias).toBeLessThan(7.1);
+  });
+
+  it("enviar o questionário avança o lembrete de reenvio do paciente e da escala", async () => {
+    estado.fila.pacientes = [{ data: { id: "p1" } }];
+    estado.fila.questionarios_enviados = [{ data: { id: "q1" } }];
+    estado.fila.reenvios_programados = [{ data: { id: "r1", intervalo_dias: 14 } }];
+    expect((await criarQuestionario("p1", "end_dor")).ok).toBe(true);
+    const u = ops("reenvios_programados", "update")[0];
+    expect(String((u.args[0] as { proximo_em: string }).proximo_em)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(u.filtros).toContainEqual(["eq", "id", "r1"]);
+  });
+
+  it("falha ao avançar o lembrete não impede o envio", async () => {
+    estado.fila.pacientes = [{ data: { id: "p1" } }];
+    estado.fila.questionarios_enviados = [{ data: { id: "q1" } }];
+    estado.fila.reenvios_programados = [{ data: { id: "r1", intervalo_dias: 7 } }, { error: { code: "XX000" } }];
+    expect((await criarQuestionario("p1", "end_dor")).ok).toBe(true);
   });
 
   it("recusa escala que o paciente não responde e paciente de outra organização", async () => {
