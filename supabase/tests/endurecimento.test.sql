@@ -8,7 +8,7 @@ language sql as $f$
   values (p_id, 'authenticated', 'authenticated', p_email, p_meta);
 $f$;
 
-select plan(9);
+select plan(11);
 
 update public.config_app set valor = 'true'::jsonb where chave = 'cadastro_publico';
 select pg_temp.novo_usuario('00000000-0000-0000-0000-0000000000c1', 'en1@teste.local');
@@ -50,6 +50,19 @@ select throws_ok(
   $$ insert into public.exercicios (org_id, nome, categoria_id)
      values (current_setting('t.org1')::uuid, 'Ponte', current_setting('t.cat2')::uuid) $$,
   '42501', null, 'exercício não usa categoria de outra organização');
+
+insert into public.atendimentos (id, org_id, paciente_id, inicio)
+values ('20000000-0000-0000-0000-0000000000c1', current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000c1', '2026-12-03 10:00-03');
+select lives_ok(
+  $$ insert into public.atendimentos (org_id, paciente_id, inicio, reposicao_de)
+     values (current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000c1', '2026-12-04 10:00-03', '20000000-0000-0000-0000-0000000000c1') $$,
+  'reposição de uma aula da própria organização continua permitida');
+select lives_ok(
+  $$ insert into public.pacotes (org_id, paciente_id, nome, sessoes_total)
+     values (current_setting('t.org1')::uuid, '10000000-0000-0000-0000-0000000000c1', 'Pacote 5', 5);
+     insert into public.atendimentos (org_id, paciente_id, inicio, pacote_id)
+     select org_id, paciente_id, '2026-12-05 10:00-03', id from public.pacotes where nome = 'Pacote 5' $$,
+  'atendimento com pacote da própria organização continua permitido');
 
 select lives_ok(
   $$ insert into public.exercicios (org_id, nome) values (current_setting('t.org1')::uuid, 'Ponte') $$, 'exercício comum continua entrando');
