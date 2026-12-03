@@ -68,6 +68,9 @@ export default function PaginaMais() {
               <LinkTurmas />
             </Suspense>
             <li>
+              <Link href="/mais/fichas">Fichas de avaliação</Link>
+            </li>
+            <li>
               <Link href="/mais/mensagens">Mensagens do WhatsApp</Link>
             </li>
             <li>
